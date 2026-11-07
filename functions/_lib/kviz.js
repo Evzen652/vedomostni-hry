@@ -121,15 +121,20 @@ export function kvizZRadku(r) {
  * Večer jde OD LEHČÍHO K TĚŽŠÍMU: kandidáti se seřadí podle pásma a hvězdiček,
  * rozdělí na kola a teprve uvnitř kola se zamíchají. Hospodský kvíz se tak rozjede
  * na otázkách, na které zná odpověď většina stolu.
+ *
+ * DĚTSKÉ OTÁZKY SE NEBEROU (rozhodl hráč 2026-11-06). Kvíz je večerní a pro dospělé;
+ * dětské otázky padaly kvůli řazení na začátek večera a nesly štítek „Pro děti".
+ * Fond tím klesl z 4 594 na 3 368 (puberťáci + dospělí).
  */
 export async function vyberOtazky(env, pocet) {
   const kandidati = (await env.DB.prepare(
     `SELECT id, band, difficulty FROM questions
-      WHERE id NOT IN (SELECT question_id FROM kviz_pouzite)
+      WHERE band != 'deti'
+        AND id NOT IN (SELECT question_id FROM kviz_pouzite)
       ORDER BY RANDOM() LIMIT ?`).bind(pocet + 4 * REZERVA).all()).results;
   const ids = bezKonfliktu(kandidati.map(r => r.id), pocet);
   if (ids.length < pocet) return null;
-  const vaha = { deti: 0, starsi: 3, dospeli: 6 };
+  const vaha = { starsi: 0, dospeli: 3 };
   const podleId = Object.fromEntries(kandidati.map(r => [r.id, (vaha[r.band] ?? 6) + (+r.difficulty || 1)]));
   return ids.sort((a, b) => podleId[a] - podleId[b]);
 }

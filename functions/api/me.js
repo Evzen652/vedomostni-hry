@@ -1,5 +1,5 @@
 import { json, fail } from '../_lib/game.js';
-import { currentUser, verifyPin, hashPin } from '../_lib/auth.js';
+import { currentUser, verifyPin, hashPin, BEZ_PINU, vekPrihlaseni, CERSTVE_MS } from '../_lib/auth.js';
 import { expireStaleGames } from '../_lib/settle.js';
 
 /** GET /api/me — profil, ratingy za pásma, posledních 20 her. */
@@ -25,9 +25,18 @@ export async function onRequestGet({ request, env }) {
   const seen = await env.DB
     .prepare('SELECT COUNT(*) n FROM seen_questions WHERE user_id = ?').bind(me.id).first();
 
+  // Jak se hráč přihlašuje (2026-11-06) — profil v režimu kvízu podle toho nabídne
+  // smazání PINem, nebo čerstvým přihlášením přes Google / odkaz e-mailem.
+  const ucet = await env.DB.prepare('SELECT pin_hash FROM users WHERE id = ?').bind(me.id).first();
+  const identity = await env.DB
+    .prepare('SELECT provider FROM user_identities WHERE user_id = ? ORDER BY created_at').bind(me.id).all();
+
   return json({
     id: me.id, nick: me.nick, avatar: me.avatar, band: me.band,
     email: maskEmail(me.email),
+    ma_pin: !!ucet && ucet.pin_hash !== BEZ_PINU,
+    prihlaseni: identity.results.map(r => r.provider),
+    cerstve: vekPrihlaseni(request) < CERSTVE_MS,
     ratings: ratings.results.map(r => ({ ...r, rating: Math.round(r.rating) })),
     seen_questions: seen.n,
     history: history.results,
@@ -58,7 +67,15 @@ export async function onRequestDelete({ request, env }) {
   try { body = await request.json(); } catch (e) { /* PIN zkontrolujeme níž */ }
 
   const ucet = await env.DB.prepare('SELECT pin_hash FROM users WHERE id = ?').bind(me.id).first();
-  if (!ucet || !(await verifyPin(String(body.pin || ''), ucet.pin_hash))) {
+  if (ucet && ucet.pin_hash === BEZ_PINU) {
+    // Profil z Googlu nebo odkazu e-mailem (2026-11-06) PIN nemá. Místo PINu se chce
+    // ČERSTVÉ přihlášení: token vydaný v posledních 15 minutách. Chrání to stejně jako
+    // PIN před cizím u odemčeného zařízení — ten by se musel přihlásit hráčovým účtem.
+    // Podpis tokenu už ověřil currentUser výš (jinak by `me` bylo null).
+    if (!(vekPrihlaseni(request) < CERSTVE_MS)) {
+      return fail('pro smazání profilu se přihlas znovu (Google nebo odkaz e-mailem) a pak to zopakuj', 401);
+    }
+  } else if (!ucet || !(await verifyPin(String(body.pin || ''), ucet.pin_hash))) {
     return fail('PIN nesedí', 401);
   }
 
@@ -93,6 +110,15 @@ export async function onRequestDelete({ request, env }) {
     // NA KONCI SCHVÁLNĚ, ať se neposunou indexy, ze kterých se níž skládá `odstraneno`.
     env.DB.prepare('UPDATE party_players SET name = ?, name_lower = ? WHERE user_id = ?')
       .bind('Smazaný hráč ' + znacka, 'deleted:' + me.id, me.id),
+    // Propojení s Googlem / e-mailem (2026-11-06). Po smazání se tímtéž účtem Googlu
+    // dá založit NOVÝ profil — starý náhrobek s ním nic nespojuje.
+    env.DB.prepare('DELETE FROM user_identities WHERE user_id = ?').bind(me.id),
+    env.DB.prepare('DELETE FROM login_links WHERE email = ?').bind(me.email || ''),
+    // Živý kvíz (2026-11-06): z kvízů, které ještě nezačaly, se hráč odhlásí — jinak by
+    // se v čekárně počítal „Smazaný hráč“. Odehrané večery zůstávají jako hry výš:
+    // ostatním by se jinak přepsalo jejich umístění.
+    env.DB.prepare('DELETE FROM kviz_hraci WHERE user_id = ? AND kviz_id IN (SELECT id FROM kvizy WHERE starts_at > ?)')
+      .bind(me.id, ted),
   ]);
 
   // Co se doopravdy smazalo, se vrací SCHVÁLNĚ. Není to ozdoba: bez toho se ta část

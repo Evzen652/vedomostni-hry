@@ -17,12 +17,18 @@ const OUT = path.join(__dirname, '..', 'data', 'd1-seed.sql');
 const band = q => (q.kids === true ? 'deti' : (q.difficulty || 1) <= 2 ? 'starsi' : 'dospeli');
 const sql = v => (v == null ? 'NULL' : "'" + String(v).replace(/'/g, "''") + "'");
 
+// Otázka bez ilustrace se nehraje nikde (pravidlo v hratelne.js). db:sync to hlídal
+// odjakživa, seed ne — a živý kvíz pak z lokální databáze vybral otázku bez obrázku
+// (zjištěno 2026-11-06 při ručním průchodu: img/sa-t-delka-vlady.jpg → 404).
+const { maIlustraci } = require('./hratelne.js');
+
 const rows = [];
 const seen = new Set();
-let skipped = 0;
+let skipped = 0, bezObrazku = 0;
 
 for (const file of fs.readdirSync(SRC).filter(f => f.endsWith('.json'))) {
   for (const q of JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8'))) {
+    if (!maIlustraci(q)) { bezObrazku++; continue; }
     if (seen.has(q.id)) { skipped++; continue; }
     if (!Array.isArray(q.distractors) || q.distractors.length !== 3) { skipped++; continue; }
     seen.add(q.id);
@@ -79,4 +85,5 @@ console.log('Přidáno ' + bots.length + ' botů (' + BOT_NAMES.length + ' na p�
 const byBand = {};
 rows.forEach((_, i) => {});
 console.log('Zapsáno ' + rows.length + ' otázek do data/d1-seed.sql' +
-  (skipped ? ' (přeskočeno ' + skipped + ')' : ''));
+  (skipped ? ' (přeskočeno ' + skipped + ')' : '') +
+  (bezObrazku ? ', bez ilustrace vynecháno ' + bezObrazku : ''));

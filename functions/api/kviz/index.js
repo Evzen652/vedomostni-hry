@@ -1,6 +1,6 @@
 import { json } from '../../_lib/game.js';
 import { currentUser } from '../../_lib/auth.js';
-import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, TERMINY } from '../../_lib/kviz.js';
+import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, casy, TERMINY } from '../../_lib/kviz.js';
 
 /**
  * GET /api/kviz — co se hraje: běžící nebo nejbližší kvíz, minulý večer s vítězem
@@ -21,6 +21,16 @@ export async function onRequestGet({ request, env }) {
     const ja = me ? await env.DB.prepare('SELECT 1 FROM kviz_hraci WHERE kviz_id = ? AND user_id = ?')
       .bind(k.id, me.id).first() : null;
     kviz = { ...verejny(k), pocet_hracu: pocet, prihlasen: !!ja };
+    if (ja) {
+      // Skóre pro hráče, který se vrátil do běžícího kvízu (obnovení stránky). Jen z otázek,
+      // které už prošly odhalením — jinak by skóre prozradilo, jestli tip u otevřené otázky sedí.
+      let odhaleno = 0;
+      while (odhaleno < k.question_ids.length && casy(k, odhaleno).odhaleni_od <= now) odhaleno++;
+      const s = await env.DB.prepare(
+        'SELECT COALESCE(SUM(points), 0) AS s FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ? AND q_index < ?')
+        .bind(k.id, me.id, odhaleno).first();
+      kviz.moje_skore = s.s;
+    }
   }
 
   let predchozi = null;
@@ -31,5 +41,12 @@ export async function onRequestGet({ request, env }) {
     if (po.pocet) predchozi = { id: p.id, starts_at: p.starts_at, pocet: po.pocet, vitez: po.top[0] || null, ja: po.ja };
   }
 
-  return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY });
+  // Které cesty přihlášení jsou v provozu (2026-11-06). Bez nastavených klíčů appka
+  // tlačítko vůbec neukáže, místo aby vedlo do chyby. E-mail lokálně jede i bez pošty
+  // (odkaz se vrátí v odpovědi, viz auth/odkaz).
+  const prihlaseni = {
+    google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    email: !!((env.RESEND_API_KEY && env.MAIL_FROM) || env.ALLOW_DEV_SECRET),
+  };
+  return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY, prihlaseni });
 }

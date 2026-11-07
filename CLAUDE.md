@@ -81,6 +81,61 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-11-06 — PŘIHLÁŠENÍ PŘES GOOGLE A ODKAZEM E-MAILEM; přezdívka + PIN zůstává jako
+  ZÁLOHA** (hráč: *„ať se tam registruje přes Google, FB nebo e-mail, jak to bývá běžné“*,
+  k PINu: *„záložní možnost“*). Facebook až po založení aplikace u Mety, stejným vzorem.
+  Postaveno a otestováno lokálně, NENASAZENO. Co musí hráč založit sám: `docs/prihlaseni.md`.
+  - **Tok:** poskytovatel ověří identitu → `prihlasIdentitu()` (`functions/_lib/prihlaseni.js`)
+    najde účet v `user_identities (provider, subject)` → známý dostane token, nový podepsaný
+    „průchod“ (30 min) a v appce si zvolí PŘEZDÍVKU + potvrdí 13+ (`/api/auth/dokoncit`).
+    Profil tedy nikdy nevznikne bez přezdívky a souhlasu. Nový profil má `pin_hash = '!'`
+    (`BEZ_PINU`) — přezdívkou se na něj přihlásit nedá.
+  - **Od Googlu jen `openid email`** — žádné jméno ani fotka; v pořadí je jen přezdívka.
+    Bez Google SDK, čisté přesměrování → CSP beze změny, žádný cizí skript. Login CSRF
+    chrání nonce v cookie `zk_oauth` (10 min, jediná cookie appky) + podepsaný `state`.
+  - **Výsledek přihlášení jde ve FRAGMENTU** (`/hra#prihlasen=…`, `#novy=…`, `#odkaz=…`),
+    takže token nevidí server, logy ani Referer; klient ho hned smaže z adresy.
+    **Odkaz z e-mailu se spotřebuje až POSTem z JS** — poštovní skenery, které odkazy
+    otevírají předem, ho tak neodpálí. Jednorázový (UPDATE `used_at IS NULL` = zámek), 20 min,
+    nejvýš 3 na adresu a 10 z IP za hodinu, odpověď vždy stejná.
+  - **Tlačítka se ukážou jen podle nastavení serveru** (`GET /api/kviz` → `prihlaseni`):
+    bez `GOOGLE_CLIENT_ID/SECRET` není Google, bez `RESEND_API_KEY/MAIL_FROM` není e-mail
+    (lokálně jede e-mail i bez pošty — odkaz se vrátí jako `dev_odkaz`). Nic tedy nevede do chyby.
+  - **Dvě pasti ošetřené cestou:** `verifyPin` na `'!'` dřív hodil výjimku v `atob` → přihlášení
+    přezdívkou na takový účet by dalo 500 (hlídá test, ověřeno mutací). A mazání profilu chtělo
+    PIN, který účet z Googlu nemá → místo PINu stačí ČERSTVÉ přihlášení (token < 15 min).
+    Mazání maže i `user_identities` a `login_links`.
+  - **Záměr „chci hrát“ přežije odchod ke Googlu i otevření odkazu v nové záložce**
+    (`kz_chci_hrat` v localStorage, hodinu) → po přihlášení se hráč rovnou zapíše do kvízu.
+  - **Zásady (`soukromi.html`) přepsané:** Google jako zpracovatel, co bereme, cookie `zk_oauth`,
+    nové klíče úložiště, A NOVĚ I SEKCE ŽIVÝ KVÍZ (účast, odpovědi, zdroj z reklamy) — ta
+    v zásadách od 5. 11. chyběla.
+  - **Úvod kvízu dostal ilustrace** (hráč: *„to je dost nuda… žádné ilustrace?“*): karta
+    s partou u stolu (`mode-party.jpg`) a „Jak to probíhá“ ve třech krocích (`zk-parta`,
+    `zk-live`, `zk-tourney` — z online lobby, které je v kvízu schované).
+  - **MŮJ PROFIL V REŽIMU KVÍZU (doplněno 2026-11-07, hráč: „Ano, doplň to“).** Online lobby
+    je schované, takže do profilu ani ke smazání (Google Play, zásady) nevedla cesta.
+    Přihlášený hráč má na úvodu kvízu vpravo nahoře pilulku s přezdívkou (`.qz-topmenu`,
+    stejná jako na původním rozcestníku) → `profil()` v `kviz.js`: přezdívka, jak se
+    přihlašuje, odhlášení, smazání. **Vlastní menší obrazovka, ne `renderAccount` z online.js**
+    — ta je celá o PINu (e-mail pro obnovu PINu, PIN u každé akce).
+    - `GET /api/me` nově vrací `ma_pin`, `prihlaseni` (poskytovatelé) a `cerstve` (token
+      < 15 min, `vekPrihlaseni()` v `auth.js`, sdílí ho i DELETE).
+    - **Profil bez PINu, který není čerstvý:** obrazovka nabídne přihlásit se znovu (Google,
+      nebo `POST /auth/odkaz {sobe:true}` — adresu doplní server z identity, appka ji zná
+      jen maskovanou). Klíč `kz_po_prihlaseni` (30 min) pak hráče vrátí rovnou do profilu.
+    - **Smazání odhlásí z kvízů, které ještě nezačaly** (`kviz_hraci` se `starts_at > teď`),
+      jinak by čekárna počítala „Smazaného hráče“. Odehrané večery zůstávají jako hry.
+      Ověřeno mutací. `smazani-uctu.html` a `soukromi.html` přepsané (už ne „ve Světové lize“).
+  - **Testy:** nový `npm run test:prihlaseni` **22 kontrol**; `test:api` 186, `test:auth` 12,
+    `test:offline` 965, `test:kviz` 29, `test:parta` 17 beze změny. Ověřeno v prohlížeči
+    (1280 i 375 px): profil s PINem (špatný PIN → hláška, správný → smazáno, počet hráčů
+    v kvízu −1), profil z e-mailu (nečerstvý → odkaz sobě → návrat do profilu → smazáno),
+    odhlášení; 0 textů malým písmenem, nic nepřetéká.
+  - **Při nasazení** nejdřív `migrations/2026-11-06-prihlaseni.sql --remote`.
+  - **Známá mezera (neřešeno):** hráč z Googlu, který se pak přihlásí odkazem na TUTÉŽ adresu,
+    dostane NOVÝ profil — identity `google` a `email` se nespojují podle adresy.
+
 - **2026-11-05 — SMĚR: CESTOKVÍZ JAKO ŽIVÝ „HOSPODSKÝ KVÍZ“ ve dvou pevných termínech týdně.
   Ostatní režimy (sólo, párty, škola, online liga) se SKRYJÍ, ne smažou.** Hráč: *„zkusil bych
   to celé strašně zjednodušit… v neděli a středu bych na fb vyhlásil, že v 19.00 začíná kvíz“*.
@@ -91,6 +146,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     a podvádění je nepříjemnost, ne problém.
   - **Fond: všechny otázky s ilustrací (4 594 = 3 792 původních + 220 serverových + 582
     z kampaně, roste s ilustracemi).** Hráč vědomě přijal, že veřejné odpovědi jdou stáhnout.
+    > **Zúženo 2026-11-06: BEZ DĚTSKÝCH OTÁZEK → 3 368** (1 503 puberťáckých + 1 865 dospěláckých;
+    > `vyberOtazky`: `band != 'deti'`). Hráč při ručním průchodu: dětské otázky padaly kvůli
+    > řazení od lehčích na začátek večera a nesly štítek „Pro děti“. Zásoba tím ~42 týdnů, ne 57.
   - **Týmy se neřeší:** přezdívka může být jeden člověk i celá rodina.
   - **Středa „pro dobrou věc“:** v přestávkách případ z Donia + QR kód a odkaz. Dar NESMÍ
     ovlivnit soutěž (body ani výhodu) a text sbírky má klidný tón, ne ironii appky.
@@ -138,7 +196,16 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     - **`build-public.js` čte `AKTIVNI` z `kviz.js`**: při true se `data/questions` a `data/cards`
       na web nenahrávají. `quiz.js` při AKTIVNI místo rozcestníku volá `ZKKviz.open()`; projde
       jen odkaz na obnovu PINu. `sw.js` VERZE v2 (+ `kviz.js` ve skořápce).
-    - **Testy:** `npm run test:kviz` 27 kontrol (celý zkrácený večer ~40 s), `test:offline` 965
+    - **Ruční průchod 2026-11-06 (celý večer se dvěma skriptovanými spoluhráči) našel tři chyby,
+      všechny opravené:** (1) štítek vlastního tipu měl po odhalení dál tealový podklad třídy
+      `kz-tip`, takže „Správně“/„Tvůj tip“ byl nečitelný — `kresliOdhaleni` třídu sundává;
+      (2) odznak skóre ukazoval 0 u každé nové otázky (`otazka()` nuloval `stav`) a po obnovení
+      stránky — `GET /kviz` nově vrací `moje_skore`, ale JEN z už odhalených otázek;
+      (3) **`seed-d1.js` (a tedy `db:init`) NEFILTROVAL ilustrace** jako `db:sync`, takže lokální
+      kvíz vybral otázku bez obrázku (404). Opraveno přes `hratelne.js`. **Před prvním večerem
+      ověřit, že produkční D1 nemá otázku bez obrázku.** Neopraveno (drobnosti): počet přihlášených
+      v čekárně se sám neobnovuje, „Správně 0 z 2 hráčů“ počítá jen ty, kdo odpověděli.
+    - **Testy:** `npm run test:kviz` 29 kontrol (celý zkrácený večer ~40 s), `test:offline` 965
       (kviz.js přidán do kontrol šipek, rodu a komentářů v šabloně), `test:api` 186 beze změny.
       Ověřeno v prohlížeči celým zkušebním večerem (2 kola × 3 otázky): přihláška, čekárna,
       tip, odhalení, přestávka, vyhlášení; 375 px bez přetečení, sken malých písmen jen planý.
@@ -149,7 +216,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
       **Před prvním ostrým večerem otestovat na Cloudflare** (oddělená testovací D1, ne produkce).
       Klient má proti náporu rozptyl 0–600 ms při stahování otázky (stojí nejvýš ~2 body).
     - **Při nasazení:** nejdřív `migrations/2026-11-05-kviz.sql --remote`, pak obsah (`db:sync`
-      kampaně s ilustracemi, fond 4 594), pak kód. Nasazuje se z PRACOVNÍ větve, ne z produkční
+      kampaně s ilustracemi, v D1 4 594, kvíz z nich bere 3 368 nedětských), pak kód. Nasazuje se z PRACOVNÍ větve, ne z produkční
       kopie — kvíz potřebuje fond s kampaní.
 
 - **2026-10-14 — Žebříček · Výzvy · profil jsou HORNÍ MENU rozcestníku** (hráč: „mělo by to být

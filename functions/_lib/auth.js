@@ -23,7 +23,14 @@ export async function hashPin(pin, saltB64) {
   return b64(salt) + ':' + b64(bits);
 }
 
+// Účet založený přes Google nebo odkaz e-mailem (2026-11-06) PIN nemá. Tahle hodnota
+// není platný tvar `sůl:otisk`, takže na ni nesedne žádný PIN (stejně jako u botů).
+export const BEZ_PINU = '!';
+
 export async function verifyPin(pin, stored) {
+  // Bez dvojtečky to není otisk PINu (BEZ_PINU, bot). Dřív by `atob('!')` vyhodilo
+  // výjimku a přihlášení přezdívkou na takový účet by skončilo chybou 500.
+  if (!stored || !String(stored).includes(':')) return false;
   const [saltB64] = String(stored).split(':');
   if (!saltB64) return false;
   const again = await hashPin(pin, saltB64);
@@ -111,6 +118,21 @@ export async function currentUser(request, env, opts) {
   if ((user.token_epoch || 0) !== overeny.epoch) return null;
   if (user.is_guest && !(opts && opts.host)) return null;
   return user;
+}
+
+/**
+ * Jak dávno byl token v hlavičce vydaný (ms), nebo Infinity. Profil bez PINu
+ * (Google, odkaz e-mailem) potvrzuje citlivé akce ČERSTVÝM přihlášením místo PINu
+ * (2026-11-06). Vydání se dopočítá z platnosti: tokeny se podepisují na 90 dní.
+ * Podpis tu NEOVĚŘUJEME — volající to dělá přes currentUser/verifyToken.
+ */
+export const CERSTVE_MS = 15 * 60 * 1000;
+export function vekPrihlaseni(request) {
+  const auth = request.headers.get('authorization') || '';
+  const t = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const exp = Number(String(t).split('.')[1]);
+  if (!Number.isFinite(exp)) return Infinity;
+  return Date.now() - (exp - 90 * 86400000);
 }
 
 export function sessionSecret(env) {

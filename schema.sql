@@ -5,6 +5,8 @@
 -- spadne v půlce na „table X already exists" a databáze zůstane rozestavěná —
 -- s částí tabulek starých a částí nových.
 -- Živý kvíz (2026-11-05), viz migrations/2026-11-05-kviz.sql.
+DROP TABLE IF EXISTS login_links;
+DROP TABLE IF EXISTS user_identities;
 DROP TABLE IF EXISTS kviz_pouzite;
 DROP TABLE IF EXISTS kviz_odpovedi;
 DROP TABLE IF EXISTS kviz_hraci;
@@ -430,3 +432,29 @@ CREATE TABLE kviz_pouzite (
   kviz_id     TEXT NOT NULL,
   pouzito_at  INTEGER NOT NULL
 );
+
+-- Přihlášení přes Google a odkazem e-mailem (2026-11-06). JEN PŘIDÁVÁ, nic nemaže
+-- (CLAUDE.md: návrat k původní verzi musí zůstat možný, databáze jen přírůstkově).
+
+-- Kdo se přihlásil čím. provider = 'google' | 'email' (později 'facebook'),
+-- subject = neměnné ID účtu u poskytovatele (u e-mailu sama adresa malými písmeny).
+-- Jméno ani fotku od poskytovatele NEUKLÁDÁME — v pořadí se ukazuje jen přezdívka.
+CREATE TABLE user_identities (
+  provider   TEXT NOT NULL,
+  subject    TEXT NOT NULL,
+  user_id    TEXT NOT NULL,
+  email      TEXT,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (provider, subject)
+);
+CREATE INDEX IF NOT EXISTS idx_identities_user ON user_identities(user_id);
+
+-- Jednorázové přihlašovací odkazy poslané e-mailem. Ukládá se jen otisk tokenu.
+CREATE TABLE login_links (
+  token_hash TEXT PRIMARY KEY,
+  email      TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  used_at    INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_login_links_email ON login_links(email, created_at);

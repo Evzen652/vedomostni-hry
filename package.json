@@ -40,7 +40,8 @@
     "db:sync": "node scripts/sync-d1-questions.js",
     "obsah:kontext": "node scripts/obsah/priprav-kontext.js",
     "obsah:prijmi": "node scripts/obsah/prijmi.js",
-    "obsah:dokonci": "node scripts/obsah/dokonci.js"
+    "obsah:dokonci": "node scripts/obsah/dokonci.js",
+    "test:prihlaseni": "node scripts/test-prihlaseni.js"
   },
   "devDependencies": {
     "sharp": "^0.35.2",

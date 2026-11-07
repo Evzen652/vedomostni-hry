@@ -1687,7 +1687,63 @@
 .kz-ok { margin: 0; font-size: 16px; color: var(--ok); font-weight: 700; }
 .kz-ok b { color: var(--ink); }
 .kz-akce { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.kz-minule { position: relative; z-index: 1; margin: 26px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); max-width: 30em; }
+.kz-minule { position: relative; z-index: 1; margin: 34px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--muted); max-width: 30em; }
+
+/* Přihlášení přes Google / e-mail (2026-11-06). Tlačítko Googlu drží předepsaný
+   vzhled (bílé, šedý obrys, barevné „G“) — značku si nesmíme přemalovat. */
+.kz-google { display: inline-flex; align-items: center; justify-content: center; gap: 12px; width: min(320px, 100%);
+  min-height: 46px; padding: 10px 18px; box-sizing: border-box; border-radius: 10px; border: 1px solid #c6c6c6;
+  background: #fff; color: #1f1f1f; font: 600 15.5px 'Nunito', sans-serif; cursor: pointer;
+  box-shadow: 0 2px 0 #e3d5b8; }
+.kz-google:hover { background: #f7f7f7; }
+.kz-google:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.kz-glogo { width: 20px; height: 20px; flex: none; }
+.kz-nebo { margin: 2px 0; font-size: 13px; color: var(--muted); }
+.kz-emailrad { display: flex; gap: 8px; width: min(380px, 100%); }
+.kz-emailrad .qz-pname-in { flex: 1; min-width: 0; }
+.kz-emailrad .qz-more { flex: none; white-space: nowrap; }
+.kz-odeslano { font-size: 15px; }
+.kz-souhlas { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 30em; }
+.kz-pinodkaz { margin-top: 6px; background: none; border: 0; padding: 4px 6px; font: 600 13.5px 'Nunito', sans-serif;
+  color: var(--teal); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.kz-pinform { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  margin-top: 6px; padding-top: 18px; border-top: 1px dashed #dccdb0; }
+.kz-pinform[hidden] { display: none; }
+.kz-dokonceni .kz-tichy { max-width: 30em; }
+.kz-dokonceni .kz-prihlaska { width: min(380px, 100%); }
+@media (max-width: 420px) {
+  .kz-emailrad { flex-direction: column; }
+}
+
+/* Ilustrace v kartě (2026-11-06): na mobilu nahoře, od 720 px vlevo vedle obsahu. */
+.kz-hero { width: 132px; height: 132px; object-fit: cover; border-radius: 16px; border: 3px solid #fffdf6;
+  outline: 2px solid #e3d5b8; box-shadow: 0 6px 16px rgba(120, 90, 50, .18); margin-bottom: 18px; }
+.kz-obsah { width: 100%; display: flex; flex-direction: column; align-items: center; }
+@media (min-width: 720px) {
+  .kz-karta { width: min(720px, 100%); flex-direction: row; align-items: center; gap: 30px; padding: 26px 30px 26px 26px; }
+  .kz-hero { width: 230px; height: 230px; margin: 0; flex: none; }
+  .kz-obsah { flex: 1; min-width: 0; }
+  .kz-charita { width: min(720px, 100%); }
+}
+
+/* Jak to probíhá — próza bez rámečku, rámeček mají jen obrázky. */
+.kz-kroky { position: relative; z-index: 1; width: min(720px, 100%); margin-top: 52px; }
+.kz-kroky h3 { margin: 0 0 22px; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
+.kz-kroky ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.kz-kroky li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.kz-kroky img { width: 112px; height: 112px; object-fit: cover; border-radius: 16px; border: 3px solid #fffdf6;
+  outline: 2px solid #e3d5b8; box-shadow: 0 4px 12px rgba(120, 90, 50, .15); margin-bottom: 10px; }
+.kz-kroky b { font-size: 16px; color: var(--ink); }
+.kz-kroky span { font-size: 14px; line-height: 1.6; color: var(--muted); }
+@media (max-width: 600px) {
+  .kz-kroky { margin-top: 44px; }
+  .kz-kroky ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .kz-kroky li { display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "img b" "img t";
+    column-gap: 16px; row-gap: 2px; text-align: left; align-items: start; }
+  .kz-kroky img { grid-area: img; width: 84px; height: 84px; margin: 0; }
+  .kz-kroky b { grid-area: b; align-self: end; }
+  .kz-kroky span { grid-area: t; }
+}
 .kz-minule b { color: var(--ink); }
 
 /* Sbírka „pro dobrou věc" — klidný tón, žádná ironie: proto bez ilustrace a bez vtipu. */
@@ -1710,6 +1766,26 @@
 .kz-wrap > .kz-odpocet { margin-top: 30px; }
 .kz-wrap > .kz-tichy { margin-top: 18px; }
 .kz-wrap > .qz-go { margin-top: 30px; }
+
+/* Můj profil v režimu kvízu (2026-11-06). Sekce jsou próza bez rámečku, oddělené
+   vzduchem a tenkou čarou; rámeček má jen to, na co se klikne. Odsazení shora 76 px
+   jako u ostatních obrazovek se „Zpět“ — hostitel sahá do 62 px a jinak by ho zakryl. */
+@media (min-width: 768px) { .qz-end.kz-profil { padding-top: 76px; } }
+.kz-profil > .qz-back { align-self: flex-start; margin-bottom: 18px; }
+.kz-profil h2 { margin-bottom: 10px; }
+.kz-profilnick { margin: 0; font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 800; color: var(--teal); overflow-wrap: anywhere; }
+.kz-profil > .kz-tichy { margin-top: 8px; }
+.kz-profil > .qz-vyzvachyba { margin-top: 14px; }
+.kz-sekce { width: min(460px, 100%); margin-top: 34px; padding-top: 26px; border-top: 1px dashed #dccdb0;
+  display: flex; flex-direction: column; align-items: center; text-align: center; }
+.kz-sekce h3 { margin: 0 0 9px; font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 800; color: var(--ink); }
+.kz-sekce > .kz-tichy { margin: 0 0 16px; line-height: 1.6; }
+.kz-smazani { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.kz-smazani .qz-pname-in { width: min(260px, 100%); }
+.kz-smazani .zk-dangerlink { margin-top: 0; }
+.kz-smazani .kz-tichy { margin: 0; }
+.kz-sekce .kz-souhlas { margin-top: 18px; }
+.kz-sekce .kz-souhlas a { color: var(--teal); }
 
 /* Hra: tip čeká na odhalení — výrazný, ale ještě ne zelený ani červený. */
 .qz-a.kz-tip { border-color: var(--teal); box-shadow: 0 3px 0 var(--teal); background: #eef6f4; }

@@ -22,9 +22,9 @@ const spi = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
 
 // Správnou odpověď test zná z dat (v kvízu ji server neposílá, tady ji potřebujeme,
 // abychom věděli, že tip 'A' je správný a tip 'B' ne).
-const odpovedi = {};
+const odpovedi = {}, detske = new Set();
 for (const f of fs.readdirSync(path.join(__dirname, '..', 'data', 'questions'))) {
-  for (const q of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'questions', f), 'utf8'))) odpovedi[q.id] = q.answer;
+  for (const q of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'questions', f), 'utf8'))) { odpovedi[q.id] = q.answer; if (q.kids === true) detske.add(q.id); }
 }
 
 async function hrac(jmeno) {
@@ -65,11 +65,13 @@ async function hrac(jmeno) {
   const otevreno = n => start + Math.floor(n / tempo.na_kolo) * (tempo.na_kolo * naOt + tempo.prestavka_s * 1000) + (n % tempo.na_kolo) * naOt;
   const celkem = tempo.kol * tempo.na_kolo;
   let ocekA = 0;
+  const vydane = [];
 
   for (let n = 0; n < celkem; n++) {
     await spi(otevreno(n) - Date.now() + 150);
     const q = await api('/kviz/' + id + '/q/' + n, {}, A.T);
     if (q.s !== 200) { kontrola(false, 'otázka ' + n + ' ' + q.s + ' ' + JSON.stringify(q.b)); break; }
+    vydane.push(q.b.id);
     if (n === 0) {
       kontrola(!('answer' in q.b) && !('correct_index' in q.b), 'otázka neobsahuje správnou odpověď');
       kontrola(q.b.kolo === 1 && q.b.v_kole === 1 && q.b.total === celkem, 'otázka nese kolo a pořadí');
@@ -83,6 +85,12 @@ async function hrac(jmeno) {
       kontrola((await api('/kviz/' + id + '/odpoved', { method: 'POST', body: { n, pick: spatny } }, A.T)).s === 409, 'druhá odpověď → 409');
     }
     const ms = a.b.ms;
+    if (n === 1) {
+      // Návrat do běžícího kvízu: skóre jen z odhalených otázek, ne z té právě tipnuté.
+      const g1 = await api('/kviz', {}, A.T);
+      kontrola(g1.b.kviz && g1.b.kviz.moje_skore === ocekA, 'GET /kviz: moje skóre jen z odhalených otázek (' +
+        (g1.b.kviz && g1.b.kviz.moje_skore) + ' = ' + ocekA + ')');
+    }
     ocekA += 100 + Math.round(100 * (tempo.limit_s * 1000 - ms) / (tempo.limit_s * 1000));
     if (n !== 1) await api('/kviz/' + id + '/odpoved', { method: 'POST', body: { n, pick: spatny } }, Bh.T);
 
@@ -110,6 +118,7 @@ async function hrac(jmeno) {
 
   await spi(start + tempo.kol * tempo.na_kolo * naOt + (tempo.kol - 1) * tempo.prestavka_s * 1000 + 300 - Date.now());
   const konec = await api('/kviz/' + id + '/poradi', {}, A.T);
+  kontrola(vydane.length === celkem && !vydane.some(id => detske.has(id)), 'večer bez dětských otázek (' + vydane.filter(id => detske.has(id)).length + ' z ' + vydane.length + ')');
   kontrola(konec.s === 200 && konec.b.konec && konec.b.pocet === 2, 'po konci: pořadí dostupné');
   kontrola(konec.b.ja && konec.b.ja.misto === 1 && konec.b.ja.score === ocekA && konec.b.ja.spravne === celkem,
     'A vyhrál, body sedí na měření od otevření (' + (konec.b.ja && konec.b.ja.score) + ' = ' + ocekA + ')');

@@ -4,3 +4,6 @@
 ALLOW_DEV_SECRET=1
 # Klíč pro generování ilustrací (scripts/batch-irony-images.js); z ai.studio, formát AQ.…
 # GEMINI_API_KEY=
+# Přihlášení přes Google (docs/prihlaseni.md). Bez nich appka tlačítko Googlu neukáže.
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=

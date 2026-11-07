@@ -29,13 +29,13 @@
 
   <main>
     <h1>Jak zacházíme s tvými údaji</h1>
-    <p class="pr-meta">Platí od 10. září 2026</p>
+    <p class="pr-meta">Platí od 6. listopadu 2026</p>
     <p class="pr-lead">Tahle stránka popisuje, jaké údaje o tobě Cestokvíz ukládá, proč, jak dlouho a kdo k nim má přístup. Snažili jsme se ji napsat jako vysvětlení, ne jako smlouvu.</p>
 
     <h2>Stručně</h2>
     <ul>
       <li>Hrát se dá i bez profilu. Sólo jízda, párty souboj a školní režim o tobě nic nikam neposílají — všechno zůstává ve tvém zařízení.</li>
-      <li>Profil potřebuješ jen pro Světovou ligu. Chceme k němu přezdívku a PIN. E-mail je nepovinný a slouží jedině k obnově zapomenutého PINu.</li>
+      <li>Profil potřebuješ pro živý kvíz a Světovou ligu. Přihlásit se můžeš přes Google, odkazem na e-mail, nebo přezdívkou a PINem. Od Googlu si bereme jen e-mail a číslo účtu, ne jméno ani fotku.</li>
       <li>Nemáme reklamu, analytiku ani sledovací cookies. Hra za běhu nenačítá nic z cizích serverů.</li>
       <li>Profil si můžeš kdykoli smazat přímo ve hře.</li>
     </ul>
@@ -47,12 +47,14 @@
     <p>Sólo jízda, párty souboj a školní režim běží celé v prohlížeči. Otázky se stahují z našeho serveru, ale o tobě při tom nic neposíláme a nic si neukládáme.</p>
     <p>Aby šlo rozehranou hru dohrát i po zavření okna, ukládá ji hra do úložiště tvého prohlížeče. Tam zůstávají i jména hráčů z párty, ať je příště nemusíš psát znovu. K těmto údajům nemáme přístup. Smažeš je křížkem u rozehrané hry, nebo vymazáním dat webu v nastavení prohlížeče.</p>
 
-    <h2>Světová online liga a profil</h2>
-    <p>Pro hru proti ostatním si zakládáš profil. Ukládáme k němu:</p>
+    <h2>Profil a přihlášení</h2>
+    <p>Pro živý kvíz a hru proti ostatním si zakládáš profil. Ukládáme k němu:</p>
     <ul>
       <li>Přezdívku. Vidí ji ostatní hráči — v soubojích, v žebříčku a v turnajích. Kdo ji zná, může ti podle ní poslat výzvu na souboj; výzvu můžeš odmítnout.</li>
-      <li>PIN, ale nikdy ne tak, jak ho píšeš. Máme jen jeho otisk (PBKDF2-SHA256 se solí), ze kterého se PIN zpátky získat nedá.</li>
-      <li>E-mail, pokud ho vyplníš. Použijeme ho jedině k tomu, abychom ti poslali odkaz na obnovu zapomenutého PINu. Nikomu ho neukazujeme a nic dalšího na něj neposíláme.</li>
+      <li>Když se přihlásíš přes Google: číslo tvého účtu Google (neměnný identifikátor, podle kterého tě příště poznáme) a e-mail, který nám Google potvrdí. Jméno, fotku ani nic dalšího si od Googlu nebereme.</li>
+      <li>Když se přihlásíš odkazem na e-mail: tu e-mailovou adresu. Odkaz platí 20 minut, dá se použít jen jednou a ukládáme jen jeho otisk.</li>
+      <li>Když se přihlásíš přezdívkou: PIN, ale nikdy ne tak, jak ho píšeš. Máme jen jeho otisk (PBKDF2-SHA256 se solí), ze kterého se PIN zpátky získat nedá.</li>
+      <li>E-mail použijeme jedině k přihlášení a k obnově zapomenutého PINu. Nikomu ho neukazujeme a nic dalšího na něj neposíláme.</li>
       <li>Obtížnostní pásmo, obrázek profilu a datum založení.</li>
     </ul>
     <p>Když hraješ, ukládáme:</p>
@@ -68,6 +70,10 @@
       <li>Počítadla pro limity — kolik her, turnajů a výzev proběhlo za poslední hodinu.</li>
       <li>IP adresu, ze které zakládáš profil. Slouží jen k tomu, aby nešlo hromadně zakládat profily. K profilu ji nevážeme a po hodině ji mažeme.</li>
     </ul>
+
+    <h2>Živý kvíz</h2>
+    <p>Když se přihlásíš do živého kvízu, ukládáme k tvému profilu účast v daném večeru, tvé odpovědi s časem odpovědi, body a pořadí. Pořadí s přezdívkami vidí ostatní hráči téhož večera a vítěze ukazujeme na úvodní stránce do dalšího kvízu.</p>
+    <p>Když přijdeš z odkazu s označením (třeba z naší reklamy na Facebooku), uložíme si i to označení, abychom věděli, odkud hráči chodí. Na Facebook ani nikam jinam o tobě nic neposíláme a měřicí kód Facebooku na webu nemáme.</p>
 
     <h2>Turnaj pro partu bez profilu</h2>
     <p>Kdo dostane pozvánku do turnaje pro partu, může hrát i bez profilu. V tom případě ukládáme jen to, co turnaj potřebuje:</p>
@@ -85,20 +91,22 @@
     <p>Když hra skončí, uložíme si, jak se na jednotlivé otázky odpovídalo — jestli správně a za jak dlouho — ale bez vazby na tebe nebo tvůj profil. Z těchto záznamů hrají počítačoví soupeři, aby odpovídali jako skuteční lidé. Kdo odpovídal, se z nich zjistit nedá.</p>
 
     <h2>Proč to smíme</h2>
-    <p>Údaje o profilu a hrách potřebujeme, abychom ti mohli hru poskytnout — bez nich by nebyl rating ani žebříček. Stejně tak e-mail, který vyplníš jen tehdy, když o obnovu PINu stojíš (plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR).</p>
+    <p>Údaje o profilu a hrách potřebujeme, abychom ti mohli hru poskytnout — bez nich by nebyl rating ani žebříček. Stejně tak e-mail a propojení s účtem Google, přes které se přihlašuješ (plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR).</p>
     <p>Bezpečnostní údaje a IP adresu zpracováváme z oprávněného zájmu chránit hru a tvůj profil před zneužitím (čl. 6 odst. 1 písm. f) GDPR).</p>
 
     <h2>Kdo další má k údajům přístup</h2>
     <p>Nikdo, komu bychom je prodali nebo předali kvůli reklamě. Technicky je za nás zpracovávají tito dodavatelé:</p>
     <ul>
       <li>Cloudflare, Inc. — provozuje server a databázi, na kterých hra běží. Databáze je umístěná v Evropě. Cloudflare je americká společnost; předávání údajů se řídí standardními smluvními doložkami EU.</li>
-      <li>Resend, Inc. — doručuje e-maily s odkazem na obnovu PINu. Dostane jen adresu a samotný odkaz, a to jen tehdy, když o obnovu požádáš. Předávání se řídí stejnými doložkami.</li>
+      <li>Resend, Inc. — doručuje e-maily s přihlašovacím odkazem a s odkazem na obnovu PINu. Dostane jen adresu a samotný odkaz, a to jen tehdy, když o něj požádáš. Předávání se řídí stejnými doložkami.</li>
+      <li>Google Ireland Limited — ověřuje tvou totožnost, když se rozhodneš přihlásit přes Google. Google se tím dozví o přihlášení do Cestokvízu a zachází s tím podle svých vlastních zásad. Když Google nepoužiješ, nedozví se nic.</li>
     </ul>
 
     <h2>Jak dlouho údaje držíme</h2>
     <ul>
       <li>Profil a herní data — dokud profil nesmažeš. Neaktivní profily automaticky nemažeme.</li>
       <li>Odkaz na obnovu PINu — platí 30 minut a dá se použít jen jednou.</li>
+      <li>Přihlašovací odkaz poslaný e-mailem — platí 20 minut, dá se použít jen jednou. Záznam o něm se smaže do dne, automaticky s provozem hry.</li>
       <li>Nedohraná hra — po 48 hodinách se uzavře a vyhodnotí podle bodů.</li>
       <li>IP adresa ze zakládání profilu — hodinu. Maže se automaticky s provozem hry, v praxi hned po uplynutí té hodiny.</li>
       <li>Přihlášení v prohlížeči — 90 dní, pak je potřeba přihlásit se znovu.</li>
@@ -106,17 +114,20 @@
     </ul>
 
     <h2>Smazání profilu</h2>
-    <p>Profil smažeš přímo ve hře, ve Světové lize v Profilu. Přezdívka i e-mail zmizí, PIN přestane fungovat a všechna přihlášení se okamžitě zruší. Smažeme rating, odeslané i přijaté výzvy a seznam otázek, které znáš.</p>
-    <p>Odehrané hry zůstanou, ale už nebudou spojené s tebou — soupeř je u sebe uvidí jako hru se „Smazaným hráčem“. Jinak bychom ostatním hráčům mazali jejich vlastní historii. Podrobně to popisujeme na stránce <a href="smazani-uctu">Smazání profilu</a>.</p>
+    <p>Profil smažeš přímo ve hře: klepni na svou přezdívku vpravo nahoře a otevře se Můj profil. Přezdívka i e-mail zmizí, z nadcházejících živých kvízů tě odhlásíme, PIN i propojení s Googlem přestanou fungovat a všechna přihlášení se okamžitě zruší. Smažeme rating, odeslané i přijaté výzvy a seznam otázek, které znáš.</p>
+    <p>Odehrané hry a výsledky odehraných večerů kvízu zůstanou, ale už nebudou spojené s tebou — ostatní u nich uvidí „Smazaného hráče“. Jinak bychom ostatním hráčům mazali jejich vlastní historii. Podrobně to popisujeme na stránce <a href="smazani-uctu">Smazání profilu</a>.</p>
 
     <h2>Tvoje práva</h2>
     <p>Máš právo vědět, jaké údaje o tobě máme, nechat je opravit nebo smazat, dostat je ve strojově čitelné podobě, omezit jejich zpracování a vznést proti němu námitku. Stačí napsat na <a href="mailto:ahoj@cestokviz.cz">ahoj@cestokviz.cz</a> — odpovíme nejpozději do měsíce.</p>
     <p>Když máš pocit, že s údaji zacházíme špatně, můžeš si stěžovat u Úřadu pro ochranu osobních údajů.</p>
 
     <h2>Cookies a úložiště prohlížeče</h2>
-    <p>Cookies nepoužíváme vůbec. Hra si do úložiště prohlížeče ukládá jen to, co ke hraní potřebuje, a nic z toho neslouží ke sledování:</p>
+    <p>Jedinou cookie <code>zk_oauth</code> nastavujeme jen ve chvíli, kdy se přihlašuješ přes Google. Chrání přihlášení před podvržením, platí nejvýš 10 minut a po návratu z Googlu ji hned mažeme. Jiné cookies nepoužíváme. Hra si do úložiště prohlížeče ukládá jen to, co ke hraní potřebuje, a nic z toho neslouží ke sledování:</p>
     <ul>
-      <li><code>zk_online_token</code> — Přihlášení do Světové ligy.</li>
+      <li><code>zk_online_token</code> — Přihlášení k profilu.</li>
+      <li><code>kz_chci_hrat</code> — Záměr hrát kvíz, abychom tě po přihlášení rovnou zapsali. Platí hodinu.</li>
+      <li><code>kz_po_prihlaseni</code> — Že ses znovu přihlašuješ kvůli smazání profilu, abychom tě pak vrátili do profilu. Platí 30 minut.</li>
+      <li><code>ck_zdroj</code> — Označení odkazu, přes který vedla cesta k nám. Jen do zavření okna.</li>
       <li><code>zk_seen</code> — Že se v tomhle prohlížeči už někdo přihlásil, abychom příště nabídli přihlášení místo registrace.</li>
       <li><code>zk_daily_done</code> — Den, kdy byla dohraná denní pětka.</li>
       <li><code>zk_parta_…</code> — Přihlášení hráče bez profilu do konkrétního turnaje pro partu.</li>
