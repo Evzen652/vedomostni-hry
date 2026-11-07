@@ -81,6 +81,30 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-11-07 — KARTA KE SDÍLENÍ PO KVÍZU: každý hráč dostane obrázek se svým výsledkem.**
+  Z rozboru konkurence (Kvízákov, Hospodský kvíz, viz konverzace 7. 11.): technicky napřed
+  nejsme, výhoda je obsah a „večer jako událost“ — a růst stojí na sdílení. Hráč se chlubí
+  SÁM SEBOU, ne appkou, proto karta dostane každý, ne jen vítěz. Postaveno, NENASAZENO.
+  - **`GET /api/kviz/:id/karta`** (jen po `konec_at`, jinak 425): místo, počet, body, správně
+    a **trefa večera** = správně zodpovězená otázka s nejnižší úspěšností (při shodě rychlejší).
+    Její ilustrace je na kartě v pozadí a text zní „Trefa večera: otázka o {about}. Dalo ji jen
+    12 % hráčů.“ (nebo „Kromě mě ji nedal nikdo.“). Ukáže se jen při ≤ 60 % a aspoň 2 odpovědích,
+    jinak nejrychlejší správná odpověď. Top 3 dostane každý (veřejné jako pořadí).
+  - **Kreslí se v prohlížeči na canvas 1080×1080** (`kreslitKartuHrace`, `kreslitKartuVecera`
+    v `kviz.js`), bez knihovny, CSP beze změny; písmo Nunito se před kreslením dotáhne
+    (`document.fonts.load`). Hláška podle umístění je v PRVNÍ osobě a bez rodu.
+    Text na dva řádky se láme VYVÁŽENĚ (`odstavec`), jinak zůstalo osamělé „hráčů.“.
+  - **Obrázek se připraví HNED po načtení dat**, ne po kliknutí: `navigator.share` chce čerstvé
+    gesto (stejná past jako výzva v quiz.js). Sdílet jen kde `canShare({files})`, jinak Stáhnout
+    (data URL, protože CSP nepouští `blob:` do `img-src`). Druhá karta „Výsledky večera“ (top 3,
+    trofej) je pro FB stránku po kvízu.
+  - **Past při ověřování:** v prohlížeči nejde `eval` (CSP bez `unsafe-eval`); upravený skript
+    se dá vložit jako inline `<script>` (CSP `unsafe-inline` má). A pozor, ve sdíleném panelu
+    může být vepředu cizí záložka — JS s `localStorage.clear()` pak smaže data CIZÍHO webu.
+  - **Testy:** `test:kviz` **34** (+5, trefa ověřena mutací ORDER ASC→DESC). Ověřeno dvěma
+    zkušebními večery se 3 skriptovanými hráči (2. a 1. místo) + zátěž rozvržení (137 hráčů,
+    přezdívka 20× „W“, dlouhé `about`), 375 px bez přetečení.
+
 - **2026-11-06 — PŘIHLÁŠENÍ PŘES GOOGLE A ODKAZEM E-MAILEM; přezdívka + PIN zůstává jako
   ZÁLOHA** (hráč: *„ať se tam registruje přes Google, FB nebo e-mail, jak to bývá běžné“*,
   k PINu: *„záložní možnost“*). Facebook až po založení aplikace u Mety, stejným vzorem.

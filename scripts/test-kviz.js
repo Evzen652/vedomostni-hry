@@ -76,6 +76,7 @@ async function hrac(jmeno) {
       kontrola(!('answer' in q.b) && !('correct_index' in q.b), 'otázka neobsahuje správnou odpověď');
       kontrola(q.b.kolo === 1 && q.b.v_kole === 1 && q.b.total === celkem, 'otázka nese kolo a pořadí');
       kontrola((await api('/kviz/' + id + '/odhaleni/0', {}, A.T)).s === 425, 'odhalení před uzávěrkou → 425');
+      kontrola((await api('/kviz/' + id + '/karta', {}, A.T)).s === 425, 'karta ke sdílení před koncem → 425');
     }
     const spravny = q.b.options.indexOf(odpovedi[q.b.id]);
     const spatny = (spravny + 1) % 4;
@@ -124,6 +125,17 @@ async function hrac(jmeno) {
     'A vyhrál, body sedí na měření od otevření (' + (konec.b.ja && konec.b.ja.score) + ' = ' + ocekA + ')');
   kontrola(konec.b.top[1] && konec.b.top[1].score === 0, 'B má nulu');
   kontrola((await api('/kviz/' + id + '/prihlasit', { method: 'POST' }, C.T)).s === 410, 'po konci se přihlásit nedá');
+
+  // Karta ke sdílení (2026-11-07): trefa večera = správně zodpovězená otázka s nejnižší
+  // úspěšností. A trefil vše, B nic → u otázek, kde odpověděli oba, je to 1 z 2 (50 %).
+  const ka = await api('/kviz/' + id + '/karta', {}, A.T);
+  kontrola(ka.s === 200 && ka.b.ja && ka.b.ja.misto === 1 && ka.b.ja.spravne === celkem && ka.b.pocet === 2,
+    'karta: moje místo a počet správných');
+  kontrola(ka.b.ja && ka.b.ja.trefa && ka.b.ja.trefa.procent === 50 && ka.b.ja.trefa.trefilo === 1 &&
+    vydane.includes(ka.b.ja.trefa.id), 'karta: trefa večera je otázka, kterou dal jen A (50 %)');
+  kontrola(ka.b.top.length === 2 && ka.b.top[0].nick === A.nick, 'karta: výsledky večera nesou top');
+  const kc = await api('/kviz/' + id + '/karta', {}, C.T);
+  kontrola(kc.s === 200 && kc.b.ja === null && kc.b.top.length === 2, 'karta: kdo nehrál, dostane jen výsledky večera');
   const g2 = await api('/kviz', {}, A.T);
   kontrola(g2.b.predchozi && g2.b.predchozi.vitez && g2.b.predchozi.vitez.nick === A.nick, 'GET /kviz hlásí vítěze minulého kvízu');
   kontrola(g2.b.kviz && g2.b.kviz.id !== id && /^k\d{12}$/.test(g2.b.kviz.id), 'další pravidelný termín se založil sám (' + (g2.b.kviz && g2.b.kviz.id) + ')');
