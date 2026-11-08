@@ -1,7 +1,7 @@
 # Předávací protokol
 
 Pro novou session (i na jiném počítači). Sepsáno **7. září 2026**, **naposledy aktualizováno
-5. 11. 2026** — hlavní blok „Předání na druhý počítač“ (stav k 5. 11.) je hned pod prvním vzkazem v bodě 0.
+8. 11. 2026** — hlavní blok „Předání na druhý počítač“ (stav k 8. 11.) je hned pod prvním vzkazem v bodě 0.
 Starší session z 26.–28. 9. mimo jiné:
 - **zrušila přátele s kódem a nahradila je výzvami podle přezdívky** (vlastní tabulka
   `challenges`, hra vzniká až přijetím; lobby nově ukazuje příchozí výzvy a hry na tahu),
@@ -32,7 +32,95 @@ Zkopíruj do prvního vzkazu:
 Nejdřív `git fetch` a posunout se na `origin/claude/pokracujeme-e79708` (fast-forward),
 teprve pak cokoli ověřovat.
 
-### ⇢ PŘEDÁNÍ NA DRUHÝ POČÍTAČ — stav k 5. 11. 2026 (čti TOHLE jako první)
+### ⇢ PŘEDÁNÍ NA DRUHÝ POČÍTAČ — stav k 8. 11. 2026 (čti TOHLE jako první)
+
+Práce 5.–7. 11. Rozhodnutí jsou v [CLAUDE.md](../CLAUDE.md) pod 2026-11-05, 2026-11-06
+a 2026-11-07; tady je jen to, co je potřeba k převzetí.
+
+**Jednou větou:** appka se mění na **živý „hospodský kvíz“** (neděle 19:00, středa 20:00,
+4 kola × 10 otázek, výhra jen sláva). Ostatní režimy jsou SKRYTÉ, ne smazané. Postavené
+a lokálně otestované: server i klient kvízu, přihlášení přes Google a odkazem e-mailem
+(přezdívka + PIN jako záloha), Můj profil se smazáním přímo v kvízu a karta ke sdílení
+po skončeném večeru. **Nic z toho není nasazené ani sloučené do `master`.**
+
+**1. Větve a produkce**
+- **Produkce beze změny: `master` = `c265050`, nasazení `a160095f`** (původní rozcestník).
+  Horní menu (`fd902ab`) pořád čeká na „nasaď“ a dnes už nejspíš nemá smysl ho nasazovat zvlášť.
+- **Pracovní větev `claude/pokracujeme-e79708`**, poslední commit **`06b0692`** (karta ke sdílení).
+  Commity kvízu: `10a0161` (kvíz), `697a0ff` (přihlášení, profil, bez dětských otázek), `06b0692` (karta).
+- **Návrat k původní verzi musí zůstat možný** (výslovné přání hráče): značky `puvodni-produkce`
+  (= `c265050`) a `puvodni-pracovni` (= `71b8c57`) NIKDY nepřesouvat; přepínač `var AKTIVNI = true`
+  v `kviz.js`; databáze jen přírůstkově. Nouzový návrat na webu = Cloudflare Pages „Rollback“
+  na `a160095f`.
+- **Kvíz se bude nasazovat z PRACOVNÍ větve**, ne z produkční kopie (potřebuje fond s kampaní).
+  Postup „čistou produkční kopií“ v bloku 5. 11. níž tedy platí jen pro drobnosti původní verze.
+
+**2. Převzetí**
+```bash
+git fetch && git checkout claude/pokracujeme-e79708 && git pull
+npm install
+```
+- `.dev.vars` není v gitu: zkopírovat z `.dev.vars.example` a nechat `ALLOW_DEV_SECRET=1`.
+  Volitelně `GEMINI_API_KEY=` (ilustrace) a `GOOGLE_CLIENT_ID/SECRET` (bez nich se tlačítko Googlu
+  neukáže, nic nespadne). **Klíče má hráč, do chatu ani do gitu nepatří.** E-mailové přihlášení
+  jede lokálně i bez pošty: odkaz se vrátí v odpovědi jako `dev_odkaz`.
+- Lokální D1: `npm run db:init` (destruktivní JEN lokálně; `schema.sql` už obsahuje tabulky kvízu
+  i přihlášení). **NIKDY `db:init:remote`.**
+- Dev server `npm run dev` (port 8788), v appce Claude preview `kviz-online`, hra na
+  `http://localhost:8788/hra` — rovnou ukáže úvod kvízu. Zkušební večer za pár vteřin:
+  `POST /api/kviz/dev` s tempem (funguje jen s `ALLOW_DEV_SECRET`), vzor je v `scripts/test-kviz.js`.
+
+**3. Očekávaná čísla na pracovní větvi**
+| Kontrola | Čekej |
+|---|---|
+| `npm run validate` | CHYBY: žádné; 6 212 otázek; serverový fond 220 |
+| `data/questions-index.json` (součet) | 4 374 |
+| `data/bez-ilustrace.json` | 1 618 id |
+| `node scripts/test-offline.js` | 965 kontrol |
+| `npm run test:auth` | 12 kontrol |
+| `npm run test:api` (běžící dev server, po `db:init`) | 186 kontrol |
+| `npm run test:parta` | 17 kontrol |
+| `npm run test:kviz` (celý zkrácený večer ~40 s) | 34 kontrol |
+| `npm run test:prihlaseni` | 22 kontrol |
+
+Jiná čísla po čistém klonu = nejdřív podezírej prostředí (chybějící `.dev.vars`, prázdná D1,
+dev server neběží), teprve potom regresi. Testy proti serveru pouštěj po jednom, ne souběžně.
+
+**4. Před prvním ostrým večerem (nic z toho se zatím nedělalo)**
+1. **Hráč založí** Google OAuth klienta, doménu v Resend (DNS) a případně později aplikaci u Mety
+   — postup v [prihlaseni.md](prihlaseni.md). Tajemství zadává sám přes
+   `wrangler pages secret put …`.
+2. **Migrace na produkci v tomto pořadí:** `migrations/2026-11-05-kviz.sql --remote`,
+   pak `migrations/2026-11-06-prihlaseni.sql --remote` (s `CLOUDFLARE_ACCOUNT_ID=3005fa92056c05be6e87ea85a5df5ab9`).
+   Pak obsah (`db:sync --remote`, ověřit, že v produkční D1 není otázka bez obrázku), pak kód.
+3. **Zátěž otestovat na Cloudflare** na oddělené testovací D1, ne lokálně (lokální wrangler padá
+   už při ~60–100 souběžných požadavcích, viz CLAUDE.md 2026-11-05).
+4. **Zkušební večer se známými** a sdílení karty na skutečném telefonu (`navigator.share`
+   se souborem lokálně ověřit nejde).
+5. Sloučení do `master` a nasazení jsou **rozhodnutí hráče**.
+
+**5. Fronta práce (navrženo, NESCHVÁLENO — začít až po „ano“ od hráče)**
+1. **Hlášky hostitele během večera** — datový soubor s ~100 hláškami (mezi koly, při vedení,
+   při těsném souboji), který si hráč sám upraví.
+2. **Vyhlášení vítěze po etapách s tituly** (Nejrychlejší prst, Pán Afriky, Comeback, Neomylný).
+3. Drobnosti z ručního průchodu: počet přihlášených v čekárně se sám neobnovuje; „Správně 0 z 2“
+   počítá jen ty, kdo odpověděli.
+4. Známá mezera: hráč z Googlu, který se pak přihlásí odkazem na TUTÉŽ adresu, dostane nový profil.
+5. Ilustrace kampaně (1 618 otázek bez obrázku) čekají na kredit Gemini — viz bod 5 v bloku 5. 11.
+
+**6. Pasti z poslední session**
+- **Ve sdíleném panelu prohlížeče může být vepředu cizí záložka.** JS bez `tabId` pak běží na ní
+  (`localStorage.clear()` smazal data cizího webu). Vždy předávat `tabId` záložky s appkou.
+- **V prohlížeči nejde `eval`** (CSP bez `unsafe-eval`). Upravený skript se dá vložit jako inline
+  `<script>` (CSP má `unsafe-inline`).
+- **Obrázek ke sdílení se připravuje hned po načtení dat**, ne po kliknutí — `navigator.share`
+  chce čerstvé gesto. Stažení jde přes data URL, protože CSP nepouští `blob:` do `img-src`.
+- **Mutace se dělají nad kopií souboru ve scratchpadu** a obnovují se z ní (`cmp` po obnově),
+  nikdy `git checkout` — smaže to i necommitnuté úpravy.
+
+---
+
+### Předání stav k 5. 11. 2026 (historie — čti až po bloku 8. 11.)
 
 Poslední práce proběhla **13.–14. 10.** Rozhodnutí z té doby jsou v [CLAUDE.md](../CLAUDE.md)
 pod daty 2026-10-13 a 2026-10-14, tady je jen to, co je potřeba k převzetí.
