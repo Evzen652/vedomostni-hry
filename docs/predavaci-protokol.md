@@ -56,6 +56,22 @@ po skončeném večeru. **Nic z toho není nasazené ani sloučené do `master`.
   Postup „čistou produkční kopií“ v bloku 5. 11. níž tedy platí jen pro drobnosti původní verze.
 
 **2. Převzetí**
+
+**Na druhém počítači, kde se na projektu už pracovalo (tam hráč pokračuje teď), stačí `git pull`**
+na větvi `claude/pokracujeme-e79708`. Závislosti se od 5. 11. nezměnily, takže `npm install` netřeba.
+Lokální databáze tam ale nemá tabulky kvízu a přihlášení — **ty doplní session (ne hráč)**,
+obě migrace jsou jen přírůstkové (žádný DROP/DELETE), stávající lokální data zůstanou:
+```bash
+npx wrangler d1 execute zemekviz --local --file=migrations/2026-11-05-kviz.sql
+npx wrangler d1 execute zemekviz --local --file=migrations/2026-11-06-prihlaseni.sql
+```
+Pozor: při běžícím dev serveru se `wrangler d1 execute --local` umí tiše zaseknout — nejdřív
+dev server zastavit. Když první migrace hlásí „table kvizy already exists“, je už provedená.
+Volitelně `npm run db:sync` a pak `npx wrangler d1 execute zemekviz --local --file=data/d1-sync.sql`,
+ať lokální kvíz losuje z aktuálního fondu (ne nutné k běhu). `.dev.vars` tam už existuje;
+nové klíče `GOOGLE_CLIENT_ID/SECRET` jsou nepovinné.
+
+**Na úplně novém stroji:**
 ```bash
 git fetch && git checkout claude/pokracujeme-e79708 && git pull
 npm install
