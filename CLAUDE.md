@@ -81,6 +81,16 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-07 — PAST: CLOUDFLARE CACHUJE CSS/JS 4 HODINY, takže hráč viděl starou appku i po
+  nasazení.** Zóna cestokviz.cz posílá `quiz.css`, `*.js` i obrázky s `max-age=14400` (Browser
+  Cache TTL zóny) a přebije tím i `_headers` — `sw.js` má od nás `no-cache`, ven jde s 4 h.
+  Service worker sice skořápku revaliduje, ale holé `fetch(req)` dostalo z HTTP cache prohlížeče
+  zase starou verzi. Opraveno v `sw.js`: revalidace jde s `{ cache: "no-cache" }` (304 přes
+  ETag, levné) a `VERZE` v3 (nasazení `bebb8d48`). **Doporučeno hráči přepnout v Cloudflaru
+  Caching → Browser Cache TTL na „Respect Existing Headers"** — jinak platí 4 h dál pro
+  soubory mimo service worker (první návštěva, prohlížeč bez SW). **Ověřování nasazení:**
+  `curl -sI` na `quiz.css` a podívat se na `Cache-Control`, ne jen na obsah.
+
 - **2026-12-07 — Odpovědi jsou POD SEBOU NA KAŽDÉ ŠÍŘCE, i na telefonu a tabletu.** Přání
   z 2026-08-14 („pod sebou, ne 2×2") se tehdy zapsalo jen do bloku od 900 px — telefon dál měl
   natvrdo 2×2 a pásmo 768–899 dokonce 4 vedle sebe, takže se dlouhé odpovědi lámaly po dvou
