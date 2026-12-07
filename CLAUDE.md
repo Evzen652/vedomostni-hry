@@ -81,6 +81,28 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-07 — NASAZENO: ŽIVÝ KVÍZ JE NA `cestokviz.cz`. `master` = `abfc242`, nasazení `83fd7d04`.**
+  Hráč: „pusť se do toho“. Poprvé ven jde celý kvíz (server, klient, přihlášení, profil, karta,
+  rychlá hra, komparz). Předchozí produkce `c265050` / `a160095f` (značka `puvodni-produkce`).
+  - **Produkce před zásahem: 3 lidé, 18 botů, 2 hry, 21 ratingů, 4 012 otázek — po zásahu tatáž
+    čísla**, otázek 4 594 (3 368 nedětských pro kvíz), `db:sync --check --remote` 0 přebytků.
+  - **Pořadí:** migrace `2026-11-05-kviz.sql` a `2026-11-06-prihlaseni.sql` (jen CREATE) → `db:sync`
+    (184 INSERTů, žádný DROP/DELETE) → `master` → `npm run deploy`. Master byl produkční kopie
+    mimo pracovní větev, proto **`git merge -s ours origin/master`** do pracovní větve (obsah beze
+    změny, ověřeno prázdným diffem) a pak fast-forward masteru.
+  - **Ověřeno na ostré adrese:** `kviz.js` shodný s repem, `/api/kviz` založil `k202612092000`
+    (středa 9. 12. 20:00, 14 přihlášených = komparz, 40 otázek, 0 z rychlé hry, 0 bez obrázku),
+    `data/questions/*` NEJSOU veřejně (SPA fallback), `data/rychla-hra.json` ano, `/api/leaderboard` 401,
+    rychlá hra v prohlížeči hraje, konzole čistá, ukázkový vítěz Hanzelka & Zikmund vidět.
+  - **Přihlášení na webu je zatím jen přezdívka + PIN** — `GOOGLE_CLIENT_ID/SECRET` ani
+    `RESEND_API_KEY/MAIL_FROM` na produkci nejsou (zadává hráč, `docs/prihlaseni.md`). Formulář
+    s PINem se ukáže sám. **Zátěž na Cloudflare ani zkušební večer neproběhly.**
+  - **PAST NOVÉHO POČÍTAČE: `wrangler login` musí proběhnout v Terminal panelu, a produkční příkazy
+    taky** — Bash/PowerShell nástroje asistenta vidí jiný (starý) `default.toml` a hlásí „Not logged
+    in“, i když terminál přihlášený je. Výstup se proto přesměruje do `.ilustrace\*.txt` a čte se ze
+    souboru (PS 5.1 píše UTF-16). **Přihlášení čeká na Authorize jen ~2 min**, pak „Timed out“ —
+    pozdní kliknutí v prohlížeči pak „spadne“.
+
 - **2026-11-09 — Odkaz „Nebo přezdívka a PIN“ na úvodu kvízu SKRYTÝ** (hráč: „tohle taky skryj“).
   Přihlášení do kvízu nabízí jen e-mail (a Google, až bude klient). Přepínač `PIN_ODKAZ = false`
   v `kviz.js`, návrat = `true`. **Přihlášení PINem na serveru zůstává** (staré profily, smazání
