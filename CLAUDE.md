@@ -97,6 +97,30 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - **Přihlášení na webu je zatím jen přezdívka + PIN** — `GOOGLE_CLIENT_ID/SECRET` ani
     `RESEND_API_KEY/MAIL_FROM` na produkci nejsou (zadává hráč, `docs/prihlaseni.md`). Formulář
     s PINem se ukáže sám. **Zátěž na Cloudflare ani zkušební večer neproběhly.**
+    > **Tentýž den: E-MAIL JEDE.** Doména `cestokviz.cz` ověřená v Resendu (region eu-west-1,
+    > nová infrastruktura „Forge“): DNS v Cloudflaru `CNAME send → send.forge.rmta.net`,
+    > `CNAME rsend → rsend-euw1.forge.rmta.net` (oba DNS only), `TXT resend._domainkey` (DKIM),
+    > `TXT _dmarc = v=DMARC1; p=none;`. **MX pro příjem přes Resend se NEPŘIDÁVÁ** — doména
+    > přijímá poštu přes thinline (`mx1d10/mx1b20.thinline.cz`) a ten by se rozbil. Hráč nastavil
+    > `RESEND_API_KEY` a `MAIL_FROM = Cestokvíz <kviz@cestokviz.cz>`, nasazení `0501e9f5`,
+    > `/api/kviz` vrací `prihlaseni: {google:false, email:true}`. Google zůstává.
+    > Past: Cloudflare při ukládání záznamu `send` dvakrát hlásil „Connection blocked“ — napotřetí prošel.
+    > **Tentýž den: GOOGLE JEDE TAKY.** Projekt `cestokviz` v Google Cloud (účet hráče), OAuth klient
+    > „Cestokvíz web“ (Web application), redirect URI `https://cestokviz.cz/api/auth/google/zpet`
+    > a `http://localhost:8788/api/auth/google/zpet` — **patří do „Authorized redirect URIs“, ne do
+    > „JavaScript origins“** (tam hlásí „must not contain a path“). Hráč nastavil `GOOGLE_CLIENT_ID`
+    > a `GOOGLE_CLIENT_SECRET`, nasazení `2abff0a9`, `/api/kviz` vrací `{google:true, email:true}`
+    > a `/api/auth/google` přesměruje na Google se `scope=openid email`. Souhlasová obrazovka musí být
+    > zveřejněná (Audience → Publish app), jinak se přihlásí jen testovací uživatelé.
+    > Client secret se odpoledne VYMĚNIL (první byl vidět na screenshotu v chatu): nový přes
+    > „Add secret“, uložen do Cloudflaru, nasazení `abe38fec`. **Secret se nefotí ani nevkládá do chatu.** Starý klíč pak vypnut a smazán, přihlášení
+    > s novým ověřil hráč. Branding vyplněn (domovská stránka, /soukromi, /podminky, doména
+    > `cestokviz.cz`), **bez loga** — s logem by Google chtěl ověření. Aplikace je **In production**.
+    > **Past: Chrome jednou ukázal na návratové adrese `/api/auth/google/zpet` červenou stránku
+    > „Nebezpečný web“**, ačkoli veřejný seznam Bezpečného prohlížení doménu nemá (Transparency Report:
+    > „Nejsou k dispozici žádné údaje“) a úvod se načítal normálně. Po vyplnění Brandingu a zveřejnění
+    > už se neukázala — příčina neověřená. Kdyby se vrátila: Podrobnosti → nahlásit omyl Googlu,
+    > případně ověřit doménu v Search Console a požádat o kontrolu.
   - **PAST NOVÉHO POČÍTAČE: `wrangler login` musí proběhnout v Terminal panelu, a produkční příkazy
     taky** — Bash/PowerShell nástroje asistenta vidí jiný (starý) `default.toml` a hlásí „Not logged
     in“, i když terminál přihlášený je. Výstup se proto přesměruje do `.ilustrace\*.txt` a čte se ze
