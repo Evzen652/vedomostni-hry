@@ -293,8 +293,14 @@
    Táž past, na kterou 2026-09-03 doplatil výběr pásma a témat, jen na hrací obrazovce.
    Měřeno na 320 px: odpovědi končily 8 px za okrajem, u nejdelšího slova ve fondu 167 px.
    `overflow-wrap` k tomu patří: bez něj se dlouhé slovo nezalomí a stopa je pořád široká. */
-.qz-ans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.qz-ans.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* ODPOVĚDI JSOU POD SEBOU NA KAŽDÉ ŠÍŘCE (přání 2026-08-14, dotaženo 2026-12-07). Do teď to
+   platilo jen od 900 px — telefon měl natvrdo 2×2 a pásmo 768–899 dokonce 4 vedle sebe,
+   takže se dlouhé odpovědi lámaly po dvou slovech do šesti řádků („to už jsme určitě
+   řešili!" — hráč na screenshotu z mobilu). Nevracet 2×2 na mobil. */
+.qz-ans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+/* text doleva a odsazený od kolečka s písmenem (padding, ne mezery v textu — zalomený
+   druhý řádek by jinak začínal víc vlevo). Na desktopu to níž zpřesňuje blok od 900 px. */
+.qz-play .qz-ans .qz-a { text-align: left; justify-content: flex-start; padding: 11px 12px 11px 32px; min-height: 52px; }
 /* uhodnutá odpověď stojí sama — ať zabere celou šířku karty, ne půlku s dírou vedle */
 /* min-height + vertikální centrování: krátká odpověď ("Pět") a dlouhá, co se zalomí na
    dva řádky ("Byla postavena teprve ve 20. století"), musí dát tlačítku stejnou výšku —
@@ -515,7 +521,6 @@
   .qz-play .qz-picframe { order: 2; }
   .qz-play .qz-box { order: 3; }
   .qz-play .qz-extra { order: 4; }
-  .qz-ans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* Pevná výška (210/190 px) nahrazena poměrem skutečné fotky — ZMĚŘENÝ DŮVOD, ne
      kosmetika. Při 375 px šířky vycházela pevná výška téměř identicky (343×190 ≈ 16:9),
      ale appka „mobil" počítá až do 767 px (phablety, telefon naležato) a tam už rám
@@ -562,6 +567,25 @@
      četlo jako jeden dvouřádkový přepínač, ne jako dvě různá rozhodnutí. */
   .qz-extra .qz-frow { gap: 14px; }
   .qz-extra .qz-fbtns { gap: 24px; }
+}
+
+/* VZDUŠNOST HRACÍ OBRAZOVKY NA TELEFONU A TABLETU (2026-12-07, hráč: „udělej to
+   vzdušnější… nevím proč pořád tak lepíš všechno na sebe"). Naměřeno PŘED: skoro všechno
+   10–14 px — rám → karta 14, štítek → otázka 12, otázka → odpovědi 12, odpověď ↔ odpověď 10,
+   vysvětlení → tlačítka 14. Jedna plochá mezera = oko nepozná skupiny (pravidlo nahoře
+   v CLAUDE.md). Nově odstupňované, uvnitř skupiny míň, mezi skupinami víc:
+   štítek → otázka 8 · otázka → odpovědi 24 · mezi odpověďmi 14 · odpovědi → hláška 28 ·
+   rám → karta 26 · karta → vysvětlení 30 · vysvětlení → tlačítka 22.
+   Desktop (od 900 px) má vlastní, sevřenější blok kvůli lícování karty s rámem. */
+@media (max-width: 899px) {
+  .qz-play .qz-picframe { margin-top: 16px; }
+  .qz-play .qz-box { margin-top: 26px; padding: 22px 20px 24px; }
+  .qz-play .qz-meta + .qz-q { margin-top: -4px; }
+  .qz-play .qz-ans { margin-top: 12px; gap: 14px; }
+  .qz-play .qz-ans .qz-a { padding: 14px 14px 14px 34px; min-height: 58px; line-height: 1.35; }
+  .qz-play .qz-quipbox { margin-top: 16px; }
+  .qz-play .qz-extra { margin-top: 30px; }
+  .qz-play .qz-extra .qz-frow { gap: 22px; }
 }
 
 /* MEZERA MEZI MOBILEM A DESKTOPEM (768–899 px, typicky tablet na výšku) — objevena

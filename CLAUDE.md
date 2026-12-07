@@ -81,6 +81,17 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-07 — Odpovědi jsou POD SEBOU NA KAŽDÉ ŠÍŘCE, i na telefonu a tabletu.** Přání
+  z 2026-08-14 („pod sebou, ne 2×2") se tehdy zapsalo jen do bloku od 900 px — telefon dál měl
+  natvrdo 2×2 a pásmo 768–899 dokonce 4 vedle sebe, takže se dlouhé odpovědi lámaly po dvou
+  slovech do šesti řádků. Hráč to našel na screenshotu z mobilu („to už jsme určitě řešili!").
+  Teď je jeden sloupec v základním `.qz-ans` a text doleva odsazený od kolečka s písmenem.
+  **Poučení: přání o rozvržení ověřit na VŠECH šířkách, ne jen na té, kde se zrovna testuje.**
+  Tentýž den i **vzdušnost hrací obrazovky pod 900 px** (hráč: *„nevím proč pořád tak lepíš
+  všechno na sebe"*): naměřeno ploše 10–14 px všude, nově štítek → otázka 8, otázka →
+  odpovědi 24, mezi odpověďmi 14 (odpověď min. 58 px), odpovědi → hláška 28, rám → karta 26,
+  karta → vysvětlení 30, vysvětlení → tlačítka 22. Desktop beze změny.
+
 - **2026-12-07 — Hláška po odpovědi je v BUBLINĚ HOSTITELE s ocáskem a jeho žárovkou vlevo.**
   Hráč, který appku dlouho neviděl, nepoznal, že citace pod odpověďmi je komentář hostitele
   (hostitel sedí vlevo nahoře, na telefonu je po odscrollování mimo obraz). Konzultováno
