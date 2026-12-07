@@ -81,6 +81,18 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-07 — Hláška po odpovědi je v BUBLINĚ HOSTITELE s ocáskem a jeho žárovkou vlevo.**
+  Hráč, který appku dlouho neviděl, nepoznal, že citace pod odpověďmi je komentář hostitele
+  (hostitel sedí vlevo nahoře, na telefonu je po odscrollování mimo obraz). Konzultováno
+  s UX designérem a 5 personami (babička, táta, studentka, hospodský kvízař, puberťák):
+  samotné kolečko 34 px vedle citace se četlo jako ikonka. Ze dvou ukázaných variant
+  (A = větší kolečko bez rámečku, B = bublina) hráč zvolil **B**. Tím se mění rozhodnutí
+  „citace vědomě bez rámečku" — bublina má styl `.qz-host-bubble` (papír, tenká linka),
+  NE zlatý `.qz-hlaska` box, ten se nevrací. Jen CSS v `quiz.css` (`.qz-quipbox > .qz-ht`
+  + `::before` žárovka oříznutá na obličej + `::after` ocásek), takže to platí pro quiz.js,
+  kviz.js i online.js najednou. Z person zaznělo navíc: dvě hlášky naráz (bublina nahoře
+  + citace) působí zdvojeně, hlášky jsou dlouhé a skóre je malé — NEŘEŠENO.
+
 - **2026-12-07 — NASAZENO: ŽIVÝ KVÍZ JE NA `cestokviz.cz`. `master` = `abfc242`, nasazení `83fd7d04`.**
   Hráč: „pusť se do toho“. Poprvé ven jde celý kvíz (server, klient, přihlášení, profil, karta,
   rychlá hra, komparz). Předchozí produkce `c265050` / `a160095f` (značka `puvodni-produkce`).

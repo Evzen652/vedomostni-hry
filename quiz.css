@@ -353,14 +353,38 @@
 .qz-hl.points b { font-family: 'Nunito', sans-serif; font-size: 27px; font-weight: 800;
   line-height: 1; color: #b07d18; }
 .qz-ht { font-family: 'Nunito', sans-serif; font-size: clamp(16px, 2.1vw, 20px); line-height: 1.45; font-weight: 560; }
-/* citace po odpovědi: vědomě bez rámečku/stínu (starý .qz-hlaska box na kartě po odpovědi
-   působil rozbitě — moc oddělených boxů). Jen seskupuje qz-ht + qz-hl.points, aby jim
-   fungovalo vzájemné odsazení bez kolize s .qz-box gapem. Timeout/vyhlášení dál používají
-   původní .qz-hlaska box beze změny.
+/* citace po odpovědi: seskupuje qz-ht + qz-hl.points, aby jim fungovalo vzájemné odsazení
+   bez kolize s .qz-box gapem. Vyhlášení dál používá původní .qz-hlaska box beze změny.
+   Hláška sama je od 2026-12-07 v BUBLINĚ hostitele (viz níž) — dřívější „vědomě bez
+   rámečku" platilo pro zlatý .qz-hlaska box se silným stínem, ten se nevrací.
 
    Odsazení nahoru je NAVÍC k `gap: 12px` z .qz-box: hláška i vysvětlení se na kartě
    po odpovědi lepily na box s výsledkem a četly se jako jeden blok. (2026-09-01) */
 .qz-quipbox { margin-top: 10px; }
+/* KDO TO ŘÍKÁ. Citace pod odpověďmi neměla autora — hráč, který appku dlouho neviděl,
+   nepoznal, že je to komentář hostitele (2026-12-07). Hostitelova hlava kouká z levého
+   horního rohu (na telefonu je po odscrollování úplně mimo obraz), takže vazbu nikdo
+   neudělá. UX designér + 5 person: samotné kolečko 34 px nestačilo (četlo se jako ikonka),
+   hráč vybral BUBLINU S OCÁSKEM mířícím na žárovku — stejný styl jako `.qz-host-bubble`.
+   - Žárovka je oříznutá na obličej (background-size 190 %), jinak je ve 40 px jen žlutá skvrna.
+   - Je to pseudoprvek, ne obrázek v šabloně: citaci kreslí čtyři místa ve třech souborech
+     (quiz.js, kviz.js, online.js) a takhle je chytí všechna, i budoucí.
+   - Stín je jen tenká linka jako u horní bubliny, ne zlatý .qz-hlaska box. */
+.qz-quipbox > .qz-ht { position: relative; margin-left: 58px; padding: 10px 16px;
+  background: var(--paper2); border: 1.8px solid #dccdb0; border-radius: 16px;
+  box-shadow: 0 3px 0 #e3d5b8; font-size: clamp(15px, 1.8vw, 18px); }
+.qz-quipbox > .qz-ht::before { content: ""; position: absolute; left: -60px; top: 2px;
+  width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #fffdf6; outline: 2px solid #d8c9ad;
+  background: #e9c873 url("assets/logo.jpg") 50% 36% / 190% no-repeat;
+  box-shadow: 0 3px 8px rgba(120,90,40,.25); }
+/* ocásek: natočený čtverec, viditelné jsou jen dvě hrany mířící na žárovku */
+.qz-quipbox > .qz-ht::after { content: ""; position: absolute; left: -8px; top: 16px;
+  width: 12px; height: 12px; background: var(--paper2);
+  border-left: 1.8px solid #dccdb0; border-bottom: 1.8px solid #dccdb0; transform: rotate(45deg); }
+@media (max-width: 519px) {
+  .qz-quipbox > .qz-ht { margin-left: 48px; padding: 9px 13px; }
+  .qz-quipbox > .qz-ht::before { left: -50px; width: 38px; height: 38px; }
+}
 
 /* Po odpovědi zůstávají všechny možnosti vidět (jako online): správná dostane .qz-a.ok
    (zeleně), tvůj špatný tip .qz-a.bad (červeně) — viz answer()/timeoutReveal v quiz.js.
