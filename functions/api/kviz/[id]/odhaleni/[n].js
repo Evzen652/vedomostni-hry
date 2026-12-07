@@ -1,6 +1,7 @@
 import { correctIndex, json, fail } from '../../../../_lib/game.js';
 import { currentUser } from '../../../../_lib/auth.js';
 import { kvizZRadku, casy } from '../../../../_lib/kviz.js';
+import { doplnKomparz, doplnOdpovedi } from '../../../../_lib/kviz-komparz.js';
 
 /**
  * GET /api/kviz/:id/odhaleni/:n — správná odpověď n-té otázky, nejdřív po uzávěrce
@@ -19,6 +20,10 @@ export async function onRequestGet({ params, request, env }) {
   if (now < c.odhaleni_od) {
     return json({ error: 'odpověď se ještě neodhalila', za_ms: c.odhaleni_od - now, server_now: now }, 425);
   }
+
+  // Komparz (falešní hráči prvních večerů) odpovídá až po uzávěrce, tedy teď.
+  await doplnKomparz(env, k, now);
+  await doplnOdpovedi(env, k, now, n);
 
   const q = await env.DB.prepare(
     'SELECT answer, quip_correct, quip_wrong, explanation, more_fact, about FROM questions WHERE id = ?')

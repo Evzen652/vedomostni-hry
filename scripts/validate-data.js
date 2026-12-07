@@ -158,6 +158,25 @@ for (const f of imgs) if (!known.has(path.basename(f, ".jpg"))) warn(`osiřelý 
   }
 }
 
+// Rychlá hra v režimu živého kvízu (2026-11-09) je ZMRAZENÝ výběr ~500 otázek, které jsou
+// veřejně na webu; server je proto z kvízu vynechává. Oba soubory generuje
+// scripts/build-rychla-hra.js — zastaralý klient by hrál starý text otázky, chybějící
+// serverový seznam by pustil veřejné otázky do kvízu. Proto CHYBA.
+{
+  const R = require("./build-rychla-hra.js");
+  const ids = R.zmrazenaId();
+  if (!ids || !ids.length) bad("chybí functions/_lib/rychla-hra.js — spusť `node scripts/build-rychla-hra.js`");
+  else {
+    const { klient, server } = R.spocitej(R.vsechny(), ids);
+    for (const [cil, cekam] of [[R.CIL_KLIENT, R.textKlient(klient)], [R.CIL_SERVER, R.textServer(server)]]) {
+      const jmeno = path.relative(process.cwd(), cil).split(path.sep).join("/");
+      if (!fs.existsSync(cil)) bad("chybí " + jmeno + " — spusť `npm run build-index`");
+      else if (fs.readFileSync(cil, "utf8").split(String.fromCharCode(13)).join("") !== cekam.split(String.fromCharCode(13)).join("")) bad(jmeno + " je zastaralý — spusť `npm run build-index`");
+    }
+    if (klient.some(q => q.kids)) bad("v rychlé hře je dětská otázka");
+  }
+}
+
 // Podíl serverového fondu. Otázky s `online_only: true` se nekopírují na web, takže
 // jejich správná odpověď není veřejně k dohledání — a jen z nich může být online hra
 // prokazatelně poctivá. Dokud jich je málo, `pickQuestions` dobírá z veřejných, takže

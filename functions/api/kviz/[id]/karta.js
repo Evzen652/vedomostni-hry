@@ -1,6 +1,7 @@
 import { json, fail } from '../../../_lib/game.js';
 import { currentUser } from '../../../_lib/auth.js';
 import { kvizZRadku, poradi } from '../../../_lib/kviz.js';
+import { doplnKomparz, doplnOdpovedi } from '../../../_lib/kviz-komparz.js';
 
 /**
  * GET /api/kviz/:id/karta — podklady pro KARTU KE SDÍLENÍ po skončeném večeru (2026-11-07).
@@ -19,6 +20,7 @@ export async function onRequestGet({ params, request, env }) {
   const now = Date.now();
   if (now < k.konec_at) return fail('karta bude po konci kvízu', 425);
 
+  await doplnOdpovedi(env, k, now);
   const po = await poradi(env, k.id, me && me.id);
   const vysledek = {
     kviz: { id: k.id, starts_at: k.starts_at, pocet_otazek: k.question_ids.length },

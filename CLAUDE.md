@@ -81,6 +81,100 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-11-09 — Odkaz „Nebo přezdívka a PIN“ na úvodu kvízu SKRYTÝ** (hráč: „tohle taky skryj“).
+  Přihlášení do kvízu nabízí jen e-mail (a Google, až bude klient). Přepínač `PIN_ODKAZ = false`
+  v `kviz.js`, návrat = `true`. **Přihlášení PINem na serveru zůstává** (staré profily, smazání
+  profilu PINem) a formulář s PINem naskočí sám, když e-mail ani Google nejsou k dispozici —
+  jinak by se nešlo přihlásit vůbec. Hlídá `test:offline` (969, ověřeno mutací 2 z 2).
+  Převzetí na tomto počítači téhož dne: obě migrace kvízu lokálně doběhly, čísla sedí s protokolem.
+  Tentýž den: **údaje na úvodu kvízu jsou tři sloupce „velké číslo + popisek“** (`.kz-fakta3`:
+  4 kola / Po 10 otázkách · 30 s / Na každou otázku · 40 min / Celý večer, zhruba), oddělené
+  linkou, bez rámečků. Čekárna má dál větný seznam `.kz-fakta`. Na 375 px bez přetečení.
+  Tentýž den: **pod „Jak to probíhá“ jsou PRAVIDLA** (`pravidlaHtml`, rozbalovací `<details>`,
+  tři skupiny Body / Odpovídání / Průběh a pořadí). Do teď nebyla nikde. Každá věta je
+  ověřená proti serveru (score, odpoved.js, q/[n].js, RANK v poradi) — **změna bodování
+  nebo pravidel na serveru = upravit i text**; `test:offline` (972) hlídá, že čísla bodů
+  sedí s `BASE_POINTS`/`BONUS_MAX` v `_lib/game.js` (ověřeno mutací).
+  Tentýž den: **podtitulek úvodu kvízu LÁKÁ, nevysvětluje** (hráč: *„tohle není text, který
+  láká… máš rád vůni dálek…“*, vybral ze 5 verzí): „Víš, kde leží Fidži, čím se platí
+  v Mongolsku a co se jí k snídani v Istanbulu? Pak jsi na správném místě. Každou neděli
+  v 19:00 a středu ve 20:00 se hraje o titul cestovatele večera.“ Slovo **„živý kvíz“ z něj
+  zmizelo** — hráč nevěděl, co znamená. Bez rodu („Víš“, ne „rád/zběhlý“), humor se nejmenuje.
+  **Předložka u času přes `vCas()`: „ve“ před 2, 3, 4, 12–14, 20–24** („ve 20:00“, „v 19:00“);
+  platí pro podtitulek i datum na kartě. Hlídá `test:offline` (982, ověřeno mutací 2 z 2).
+  Podtitulek jsou pak **DVA odstavce** (lákavá otázka / kdy se hraje, `.kz-terminy`) a nezajíždí
+  do nadpisu (hráč: *„moc nalepené na sebe“*): obecný `.qz-modesub` má okraj −44 px kvůli glóbu
+  rozcestníku, takže tu přesahoval o 7 px. Naměřeno nadpis → text 22, mezi odstavci 12, ke kartě 34.
+  > **Večer téhož dne hráč rozhodl jinak: počet na ÚVODU se nafukuje** (viz `PRIDAVEK_POCTU` níž).
+  > Pozvánka zůstává.
+  Tentýž den: **počet přihlášených se NEFABULUJE; místo toho POZVÁNKA KAMARÁDOVI pod přihláškou.**
+  Hráč chtěl ze začátku „trochu fabulovat“ číslo. Zamítnuto, protože u živého kvízu se
+  vymyšlené číslo prozradí v prvním průběžném pořadí (úvod „47 hráčů“, v přestávce tři lidé)
+  a vymyšlení hráči v pořadí by mohli vyhrát titul večera proti skutečným lidem. Hráč zvolil
+  pozvánku: `pozvatHtml`/`pozvat` v `kviz.js`, blok `.kz-pozvi` (34 px pod souhlasem), na
+  telefonu `navigator.share` přímo z kliknutí, na počítači E-mailem / WhatsApp / Zkopírovat.
+  **Odkaz nese `?zdroj=pozvanka`** → ukládá se do `kviz_hraci.zdroj`, takže jde změřit,
+  kolik lidí pozvánka přivedla. Nabídnuto a NEPROVEDENO: skrýt číslo do 10 přihlášených.
+  `test:offline` 985 (ověřeno mutací 2 z 2), na 375 px bez přetečení, tlačítko 44 px.
+  Tentýž den: **karta „Příští kvíz“ má novou ilustraci `assets/kviz-hero.jpg`** (hráč: parta
+  u stolu je „dost nuda… klidně i z otázek“; vybíral ze tří archů ve skutečném ořezu — batoh
+  se žirafou nejdřív vzal a pak chtěl „ještě jinou“). **Zmatený turista s prázdnou mapou**
+  — výřez 512×512 na střed z `img/cz-k-hymna-nazev.jpg`. Kandidáti se hledají v `irony_prompt`
+  (tourist/traveller/hiker + map/backpack/confused…, 56 nálezů) a ukazují jako arch 230 px.
+  Ilustrace je **vlastní soubor** `assets/kviz-hero.jpg`, ať karta nezávisí na tom, jestli otázka zůstane ve fondu. Karta ke sdílení
+  po večeru má jako záložní pozadí dál `mode-party.jpg`. `test:offline` 990 nově hlídá, že každý
+  `assets/…` obrázek odkazovaný z `kviz.js` existuje (ověřeno schovaným souborem).
+  Tentýž den: **RYCHLÁ HRA Z ÚVODU KVÍZU — 500 OTÁZEK NATRVALO VYČLENĚNÝCH Z KVÍZU.** Hráč:
+  *„kdyby na to člověk kliknul, nemá možnost si zahrát něco hned sám“* (kvíz je jen 2× týdně).
+  Pod kartou večera je klikací karta „Nechceš čekat do neděle/středy? Zahraj si rychlou hru“
+  (`rychlaHtml` v `kviz.js`, ilustrace `mode-quick.jpg`) → 10 otázek, bez přihlášení.
+  - **Otázky jsou VEŘEJNĚ na webu i s odpověďmi** (`data/rychla-hra.json`), takže je kvíz
+    nesmí nikdy vybrat: `vyberOtazky` má `${BEZ_RYCHLE}` (500 id jako SQL literály — vazby by
+    přetáhly limit D1; id hlídá generátor `[a-z0-9-]`). **Fond kvízu 3 368 → 2 868, ~36 týdnů.**
+  - **Výběr je ZMRAZENÝ** (`scripts/build-rychla-hra.js`, běží v `npm run build-index`): další běhy
+    jen obnoví TEXTY vybraných otázek; nový výběr `--vyber` jen dokud nic nebylo nasazené.
+    Seznam id drží `functions/_lib/rychla-hra.js`; otázka, která přijde o ilustraci, z klienta
+    vypadne, ale server ji vynechává dál. Zastaralé soubory hlásí `validate` jako CHYBU.
+  - **Pravidla výběru (hráč):** BEZ DĚTSKÝCH, jen s ilustrací (`hratelnaOffline`), 9–10 na každou
+    z 55 zemí, všech 9 témat, 280 lehčích (puberťáckých) z 500 — první dojem má jít. Jen 83 z nich
+    má `more_fact` („Více o…“): s faktem je jich jen v 18 zemích, rozložení mělo přednost.
+  - **Klient:** `rychlaHra()` v režimu kvízu volá `rychlaHraKviz()` (quiz.js, okno `window.ZKHra`),
+    neviděné otázky napřed (`zk_rychla_videne`, po vyčerpání nové kolo). Výsledek místo výzvy
+    kamarádovi (odkaz by otevřel úvod kvízu, ne tytéž otázky) zve na večer: „Příští kvíz: …“
+    + „Přihlásit se na večer“ (přihlášenému jen věta). `ZKKviz.pristi()` dává termín.
+  - **Ověřeno:** dvě hry za sebou 20 různých otázek, návrat na úvod, 375 px bez přetečení,
+    sken malých písmen jen plané nálezy. Tři zkušební kvízy (360 otázek) 0 z rychlé hry
+    (náhodou by ~53). `test:offline` 1005 (mutace 5 z 5), `test:kviz` 34, `validate` 0 chyb.
+    Lokální středeční kvíz `k202611112000` vznikl ráno PŘED změnou a 5 takových otázek má —
+    jen lokální data, produkce žádný kvíz nemá.
+  Tentýž den: **BLOK „JAK TO PROBÍHÁ“ ZRUŠEN, jeho tři ilustrace jsou u PRAVIDEL** (hráč: „texty
+  zbytečné“). Body = pohár (`zk-tourney`), Odpovídání = glóbus s rukavicí (`zk-live`), Průběh
+  a pořadí = vlaštovka (`zk-parta`). Pravidla proto už nejsou sbalená v `<details>` (obrázky by
+  nikdo neviděl), mají nadpis jako dřív kroky. Každý bod pravidel má za věcnou větou vtip
+  (hráč: „nemá to žádný vtip“), bez rodu. Hlídá `test:offline` (1007).
+  Tentýž den: **UKÁZKOVÝ „VÍTĚZ MINULÉHO KVÍZU“: Hanzelka & Zikmund, 6240 bodů, 68 hráčů.**
+  Hráč to chtěl VĚDOMĚ i na webu (upozorněn, že je to vymyšlené a že se to prozradí skokem
+  na skutečný počet). `UKAZKOVY_VITEZ` v `kviz.js` se ukáže JEN dokud server nevrátí žádný
+  odehraný kvíz (`data.predchozi` je null); po prvním skutečném večeru ho nahradí skutečné
+  výsledky samy. Vypnutí = `null`. Body (6240) jsou můj odhad, hráč zadal jen jméno a počet.
+  Tentýž den: **KOMPARZ — FALEŠNÍ HRÁČI PRVNÍCH 4 VEČERŮ** (hráč: „nafekovat… jen trochu“,
+  „ať je to věrohodné“, „aspoň první 4 hry“; ruší zamítnutí výš). Nejdřív to bylo jen číslo
+  přičtené v prohlížeči — to se ale prozradilo hned po startu, takže je to NA SERVERU:
+  `functions/_lib/kviz-komparz.js`. Falešní hráči (24 přezdívek jako u hospodského kvízu,
+  účty `komparz-NN` s `is_bot = 1`, v `kviz_hraci.zdroj = 'komparz'`) se během týdne sami
+  přihlašují (`doplnKomparz`: týden předem 4–7, na začátku 14–20, poslední hodinu +1–3)
+  a večer opravdu odpovídají (`doplnOdpovedi`, až po uzávěrce otázky), takže sedí počet
+  přihlášených, čekárna, „Odpovědělo/Správně X z Y“, pořadí, výsledky i karta.
+  - **TITUL JE VŽDYCKY LIDSKÝ:** po každé otázce má každý z komparzu OSTŘE méně než nejlepší
+    skutečný hráč (jinak se mu správná odpověď počítá jako špatná); při shodě bodů je v pořadí
+    člověk první. Slabšího člověka komparz porazit může. Bez skutečných hráčů hraje volně.
+  - Deterministické (hash id kvízu/hráče/otázky) → souběžná volání nic nezdvojí.
+  - **Zapnuto pro prvních `KOMPARZ_VECERU = 4` skončených skutečných večerů** (dev `kdev…` se
+    nepočítají); vypnutí hned = 0. Lokálně `POST /api/kviz/dev {komparz:true}` → `kdevk…`.
+  - `npm run test:komparz` (14 kontrol: počty, odpovědi, vítěz je člověk, komparz má body,
+    B za komparzem) + `test:offline` 1018 hlídá napojení a pojistku (ověřeno mutací).
+    `test:kviz` 34 beze změny (dev kvízy komparz nemají).
+
 - **2026-11-07 — KARTA KE SDÍLENÍ PO KVÍZU: každý hráč dostane obrázek se svým výsledkem.**
   Z rozboru konkurence (Kvízákov, Hospodský kvíz, viz konverzace 7. 11.): technicky napřed
   nejsme, výhoda je obsah a „večer jako událost“ — a růst stojí na sdílení. Hráč se chlubí

@@ -17,6 +17,16 @@ window.ZKKviz = (function () {
   // při true se na web NENAHRÁVÁ data/questions, takže odpovědi nejsou veřejně.
   var AKTIVNI = true;
 
+  // Odkaz „Nebo přezdívka a PIN“ pod přihlášením e-mailem / Googlem. Schovaný (hráč 9. 11.);
+  // přihlášení PINem na serveru zůstává a formulář naskočí sám, když e-mail ani Google
+  // nejsou k dispozici (jinak by se nešlo přihlásit vůbec). Návrat = true.
+  var PIN_ODKAZ = false;
+
+  // UKÁZKOVÝ „VÍTĚZ MINULÉHO KVÍZU“ (hráč 9. 11., vědomě i na webu). Ukáže se JEN dokud
+  // neproběhl žádný skutečný večer; po prvním odehraném kvízu ho nahradí skutečné výsledky
+  // ze serveru. Pozor: skok z 68 hráčů na skutečný počet bude vidět. Vypnutí = null.
+  var UKAZKOVY_VITEZ ={ vitez: { nick: "Hanzelka & Zikmund", score: 6240 }, pocet: 68 };
+
   var API = "/api";
   var TOKEN_KEY = "zk_online_token";
   var body = null;
@@ -89,10 +99,16 @@ window.ZKKviz = (function () {
   }
   var fmtDen = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", weekday: "long", day: "numeric", month: "long" });
   var fmtCas = new Intl.DateTimeFormat("cs-CZ", { timeZone: "Europe/Prague", hour: "numeric", minute: "2-digit" });
-  function kdy(ms) { return velke(fmtDen.format(new Date(ms))) + " v " + fmtCas.format(new Date(ms)); }
+  // „ve 20:00“, ale „v 19:00“: před číslem, které se čte od dva-/tři-/čtyř-/dvanáct-…
+  // (2, 3, 4, 12, 13, 14, 20–24), je vokalizované „ve“. Hráč 9. 11. — „v 20:00“ zní cize.
+  function vCas(cas) {
+    var h = parseInt(cas, 10);
+    return ([2, 3, 4, 12, 13, 14, 20, 21, 22, 23, 24].indexOf(h) >= 0 ? "ve " : "v ") + cas;
+  }
+  function kdy(ms) { return velke(fmtDen.format(new Date(ms))) + " " + vCas(fmtCas.format(new Date(ms))); }
   var DNY = ["neděli", "pondělí", "úterý", "středu", "čtvrtek", "pátek", "sobotu"];
   function terminyText(t) {
-    return (t || []).map(function (x) { return DNY[x.den] + " v " + x.hod + ":" + String(x.min || 0).padStart(2, "0"); })
+    return (t || []).map(function (x) { return DNY[x.den] + " " + vCas(x.hod + ":" + String(x.min || 0).padStart(2, "0")); })
       .join(" a ");
   }
   function odpocetText(ms) {
@@ -238,16 +254,23 @@ window.ZKKviz = (function () {
   function domu() {
     say("Vítejte u Cestokvízu! Pravidelný kvíz, pevný čas, jeden vítěz.");
     var k = K;
-    var fakta = k ? '<ul class="kz-fakta">' +
-      "<li><b>" + k.kol + " " + plur(k.kol, "kolo", "kola", "kol") + "</b> po " + k.na_kolo + " otázkách</li>" +
-      "<li><b>" + k.limit_s + " vteřin</b> na otázku</li>" +
-      "<li>Asi <b>" + Math.round((k.konec_at - k.starts_at) / 60000 / 5) * 5 + " minut</b></li></ul>" : "";
+    // Tři údaje jako sloupce „velké číslo + popisek“ (hráč 9. 11.: „to chce strukturovaněji“);
+    // řádek vět vedle sebe se četl jako jedna věta. Čekárna má dál větný seznam .kz-fakta.
+    var fakt = function (cislo, popis) {
+      return '<li><b class="kz-cislo">' + cislo + '</b><span>' + popis + "</span></li>";
+    };
+    var fakta = k ? '<ul class="kz-fakta3">' +
+      fakt(k.kol + " " + plur(k.kol, "kolo", "kola", "kol"), "Po " + k.na_kolo + " otázkách") +
+      fakt(k.limit_s + " s", "Na každou otázku") +
+      fakt(Math.round((k.konec_at - k.starts_at) / 60000 / 5) * 5 + " min", "Celý večer, zhruba") +
+      "</ul>" : "";
     var bezi = k && ted() >= k.starts_at;
-    var predchozi = data && data.predchozi && data.predchozi.vitez
-      ? '<p class="kz-minule">Vítěz minulého kvízu: <b>' + esc(data.predchozi.vitez.nick) + "</b> (" +
-        data.predchozi.vitez.score + " " + plur(data.predchozi.vitez.score, "bod", "body", "bodů") + "). Hráčů celkem: " +
-        data.predchozi.pocet + "." +
-        (data.predchozi.ja ? " Tvoje místo: <b>" + data.predchozi.ja.misto + ".</b>" : "") + "</p>"
+    var pm = (data && data.predchozi && data.predchozi.vitez) ? data.predchozi : UKAZKOVY_VITEZ;
+    var predchozi = pm && pm.vitez
+      ? '<p class="kz-minule">Vítěz minulého kvízu: <b>' + esc(pm.vitez.nick) + "</b> (" +
+        pm.vitez.score + " " + plur(pm.vitez.score, "bod", "body", "bodů") + "). Hráčů celkem: " +
+        pm.pocet + "." +
+        (pm.ja ? " Tvoje místo: <b>" + pm.ja.misto + ".</b>" : "") + "</p>"
       : "";
     body.innerHTML =
       '<div class="qz-screen qz-modepick kz-domu">' +
@@ -256,10 +279,18 @@ window.ZKKviz = (function () {
       (data && data.ja ? '<nav class="qz-topmenu" aria-label="Profil"><button class="qz-topme" id="kz-profil" title="Můj profil">' +
         esc(data.ja) + "</button></nav>" : "") +
       '<div class="qz-titlewrap"><div class="qz-globebg" id="qz-globebg"></div><h2>Cestokvíz</h2></div>' +
-      '<p class="qz-modesub">Živý kvíz o zemích světa. Každou ' + esc(terminyText(data && data.terminy)) +
-      ". Odpovídá se na čas a na konci vyhlásíme vítěze.</p>" +
+      // Podtitulek láká, ne vysvětluje (hráč 9. 11. vybral ze 5 verzí). Pravidla jsou níž
+      // v „Pravidlech“, takže sem nepatří. Bez rodu („Víš“, ne „Jsi zběhlý“).
+      // Dva odstavce (hráč 9. 11.: „moc nalepené na sebe“): otázka, která láká, a zvlášť kdy se hraje.
+      '<p class="qz-modesub">Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu? ' +
+      "Pak jsi na správném místě.</p>" +
+      '<p class="qz-modesub kz-terminy">Každou ' + esc(terminyText(data && data.terminy)) +
+      " se hraje o titul cestovatele večera.</p>" +
       (k ? '<section class="kz-karta">' +
-        '<img class="kz-hero" src="assets/mode-party.jpg" alt="" onerror="this.remove()">' +
+        // Zmatený turista s prázdnou mapou (hráč 9. 11. vybral ze tří archů; parta u stolu byla
+        // „nuda“). Výřez 512×512 z img/cz-k-hymna-nazev.jpg, vlastní soubor, ať karta nezávisí
+        // na tom, jestli ta otázka zůstane ve fondu.
+        '<img class="kz-hero" src="assets/kviz-hero.jpg" alt="" onerror="this.remove()">' +
         '<div class="kz-obsah">' +
         '<p class="kz-stitek">' + (bezi ? "Právě běží" : "Příští kvíz") + "</p>" +
         '<p class="kz-datum">' + esc(kdy(k.starts_at)) + "</p>" +
@@ -267,14 +298,22 @@ window.ZKKviz = (function () {
         fakta +
         '<p class="kz-pocet" id="kz-pocet">' + pocetText(k.pocet_hracu) + "</p>" +
         '<div class="kz-prihlaska" id="kz-prihlaska"></div>' +
+        pozvatHtml() +
         "</div></section>" + charitaHtml(k) : '<section class="kz-karta"><p class="kz-datum">Příští kvíz se připravuje</p></section>') +
-      krokyHtml(k) +
+      rychlaHtml(k) +
+      pravidlaHtml(k) +
       predchozi +
       '<div class="qz-legalfoot"><a href="podminky">Podmínky použití</a> · <a href="soukromi">Ochrana údajů</a> · <a href="smazani-uctu">Smazání profilu</a></div>' +
       "</div>";
     if (window.ZKGlobe) window.ZKGlobe.bg();
     var pr = body.querySelector("#kz-profil");
     if (pr) pr.addEventListener("click", function () { profil(); });
+    var rh = body.querySelector("#kz-rychla");
+    if (rh) rh.addEventListener("click", function () {
+      if (!window.ZKHra) return;
+      zastav();            // odpočet úvodu by jinak tikal i pod hrou
+      window.ZKHra.rychla(rh);
+    });
     if (!k) return;
     var el = body.querySelector("#kz-odpocet");
     kazdych(1000, function () {
@@ -283,23 +322,103 @@ window.ZKKviz = (function () {
       if (k.prihlasen && ted() >= k.starts_at - 15 * 60 * 1000) rozcestnik();
     });
     prihlaska(body.querySelector("#kz-prihlaska"));
+    var poz = body.querySelector("#kz-pozvat");
+    if (poz) poz.addEventListener("click", function () { pozvat(k, body.querySelector("#kz-pozvatkam")); });
+  }
+
+  // Rychlá hra hned z úvodu (hráč 9. 11.: kdo přijde v úterý, nemá si co zahrát). Otázky
+  // jsou zmrazený výběr data/rychla-hra.json, který server z kvízu vynechává; hru samotnou
+  // vede quiz.js (window.ZKHra). Nadpis má třídu .t — rychlaHra() do ní napíše „Chystám otázky…“.
+  // Den se skloňuje jen pro naše dva termíny; jindy „Nechceš čekat na večer?“.
+  function rychlaHtml(k) {
+    var den = k ? new Date(k.starts_at).toLocaleDateString("cs-CZ", { weekday: "long", timeZone: "Europe/Prague" }) : "";
+    var kdy2 = { "neděle": "do neděle", "středa": "do středy" }[den];
+    return '<button type="button" class="kz-rychla" id="kz-rychla">' +
+      '<img src="assets/mode-quick.jpg" alt="" onerror="this.remove()">' +
+      '<span class="kz-rychlatext"><span class="kz-rychlah">' + (kdy2 ? "Nechceš čekat " + kdy2 + "?" : "Nechceš čekat na večer?") + "</span>" +
+      '<span class="t">Zahraj si rychlou hru</span>' +
+      '<span class="kz-rychlap">10 otázek z celého světa, hned teď a bez přihlášení.</span></span>' +
+      '<span class="kz-rychlasip">' + handArrowSvg(false) + "</span></button>";
+  }
+
+  // Pozvánka kamarádovi pod přihláškou (hráč 9. 11.). Místo vymyšleného počtu přihlášených
+  // (u živého kvízu by se prozradil v prvním průběžném pořadí) přivádí skutečné lidi.
+  // Vzor sdílení stejný jako výzva v quiz.js a parta v online.js: na dotykovém zařízení
+  // systémové sdílení PŘÍMO z kliknutí (po čekání by ho prohlížeč odmítl), na počítači
+  // E-mailem / WhatsApp / Zkopírovat. Odkaz nese ?zdroj=pozvanka, ať jde pozvánka změřit.
+  function pozvatHtml() {
+    return '<div class="kz-pozvi">' +
+      '<p class="kz-tichy">Ve dvou se to lépe slaví. A lépe prohrává.</p>' +
+      '<button type="button" class="qz-more" id="kz-pozvat">Pozvat kamaráda</button>' +
+      '<div id="kz-pozvatkam"></div></div>';
+  }
+  function pozvat(k, kde) {
+    var url = location.origin + "/hra?zdroj=pozvanka";
+    var text = "Pojď si se mnou zahrát Cestokvíz, kvíz o zemích světa. " +
+      "Příští večer: " + kdy(k.starts_at) + ". Přihlásit se dá předem:";
+    var dotyk = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (dotyk && navigator.share) {
+      navigator.share({ title: "Cestokvíz", text: text, url: url }).catch(function () {});
+      return;
+    }
+    if (!kde) return;
+    var zprava = text + "\n\n" + url;
+    kde.innerHTML =
+      '<div class="zk-psharebox">' +
+        '<a class="qz-chip" href="mailto:?subject=' + encodeURIComponent("Zahraj si se mnou Cestokvíz") +
+          "&amp;body=" + encodeURIComponent(zprava) + '">E-mailem</a>' +
+        '<a class="qz-chip" href="https://wa.me/?text=' + encodeURIComponent(zprava) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+        '<button type="button" class="qz-chip" id="kz-pozvatcopy">Zkopírovat odkaz</button>' +
+      "</div>" +
+      '<div class="zk-plink">' + esc(url) + "</div>";
+    var kopie = kde.querySelector("#kz-pozvatcopy");
+    kopie.addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { kopie.textContent = "Zkopírováno"; }, function () {});
+    });
   }
 
   // Tři kroky večera, každý s ilustrací (2026-11-06, hráč: „to je dost nuda… žádné ilustrace?“).
   // Ilustrace jsou z online lobby, které je v režimu kvízu schované, takže se nikde nepotkají.
-  function krokyHtml(k) {
-    var limit = k ? k.limit_s : 30;
-    var krok = function (img, nadpis, text) {
-      return '<li><img src="assets/' + img + '.jpg" alt="" onerror="this.style.visibility=&quot;hidden&quot;">' +
-        "<b>" + nadpis + "</b><span>" + text + "</span></li>";
+  // Pravidla (hráč 9. 11.: „Jsou někde uvedena i pravidla?“ — nebyla). Blok „Jak to probíhá“ hráč
+  // zrušil („texty zbytečné“) a jeho tři ilustrace přešly sem, ke skupinám pravidel. Proto už
+  // nejsou sbalená v <details>: obrázky uvnitř by nikdo neviděl.
+  // Každá věta odpovídá serveru: score() v _lib/game.js (100 + až 100 za rychlost, jinak 0),
+  // odpoved.js (jedna odpověď, 409 při druhé), q/[n].js (čas od OTEVŘENÍ otázky pro všechny),
+  // poradi() v _lib/kviz.js (RANK = stejné body, stejné místo). Změníš-li server, uprav i tohle.
+  function pravidlaHtml(k) {
+    var limit = k ? k.limit_s : 30, kol = k ? k.kol : 4, naKolo = k ? k.na_kolo : 10;
+    var skupina = function (img, nadpis, body) {
+      return '<div class="kz-pravidlo"><img src="assets/' + img + '.jpg" alt="" onerror="this.style.visibility=&quot;hidden&quot;">' +
+        "<div><h4>" + nadpis + "</h4><ul>" + body.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div></div>";
     };
-    return '<section class="kz-kroky"><h3>Jak to probíhá</h3><ol>' +
-      krok("zk-parta", "Přihlas se předem", "Přes Google nebo e-mail, za pár vteřin. Připomínku si dej do kalendáře, ať ti večer neuteče.") +
-      krok("zk-live", "Odpovídej na čas", limit + " vteřin na otázku. Body za správnou odpověď i za rychlost.") +
-      krok("zk-tourney", "Vyhlásíme vítěze", "Mezi koly průběžné pořadí, na konci jeden vítěz. Odnese si jen slávu, ale velkou.") +
-      "</ol></section>";
+    return '<section class="kz-pravidla"><h3>Pravidla</h3>' +
+      '<div class="kz-pravidlaobsah">' +
+      skupina("zk-tourney", "Body", [
+        // Každé pravidlo nejdřív věcně, pak vtip (hráč 9. 11.: „nemá to žádný vtip“).
+        // Bez rodu — appka pohlaví hráče nezná.
+        "Správná odpověď: <b>100 bodů</b> a k tomu <b>až 100 za rychlost</b>. Kdo odpoví hned, má skoro 200. " +
+          "Kdo váhá do poslední vteřiny, něco přes 100 a čisté svědomí.",
+        "Špatná odpověď nebo vypršený čas: <b>0 bodů</b>. Body se ale nikdy neodečítají, takže tip naslepo je pořád lepší než nic.",
+      ]) +
+      skupina("zk-live", "Odpovídání", [
+        "Na každou otázku je <b>" + limit + " vteřin</b>. Ze čtyř možností je správná vždy jedna, i když to tak občas nevypadá.",
+        "Odpovědět jde <b>jen jednou</b>. Klik je jako razítko v pase, zpátky ho nesmažeš.",
+        "Čas běží všem stejně, od chvíle, kdy se otázka objeví. Hodinky nikoho nečekají, ani kapitána týmu.",
+        "Správnou odpověď uvidí všichni naráz, až čas vyprší. Následuje chvíle hromadného „no jasně!“.",
+      ]) +
+      skupina("zk-parta", "Průběh a pořadí", [
+        "<b>" + velke(kol + " " + plur(kol, "kolo", "kola", "kol")) + " po " + naKolo + " otázkách</b>. Mezi koly je přestávka " +
+          "s <b>průběžným pořadím</b>, tedy čas na čaj a na výmluvy.",
+        "<b>Přidat se jde i během večera</b>, jen za zmeškané otázky je 0 bodů. Vlak nezastaví, ale naskočit se dá.",
+        "Hráči se stejným počtem bodů se <b>dělí o místo</b>. O slávu taky, napůl.",
+        "Hraje se <b>o slávu, ne o ceny</b>. Titul cestovatele večera se nedá vystavit na poličku, " +
+          "zato se s ním dá chlubit celý týden. Hrát může každý <b>od 13 let</b>.",
+      ]) +
+      "</div></section>";
   }
 
+  // Počet přihlášených je skutečný řádek po řádku — první večery v něm jsou i falešní hráči
+  // („komparz“), které server sám přihlašuje (functions/_lib/kviz-komparz.js).
   function pocetText(n) {
     if (!n) return "Zatím se nikdo nepřihlásil. Buď první.";
     return "Přihlášen" + plur(n, "", "i", "o") + " " + n + " " + plur(n, "hráč", "hráči", "hráčů") + ".";
@@ -351,8 +470,8 @@ window.ZKKviz = (function () {
           '<button class="qz-more" id="kz-poslat">Poslat odkaz</button></div>' : "") +
         '<p class="qz-vyzvachyba" role="alert">' + esc(hlaskaPrihlaseni) + "</p>" +
         '<p class="kz-souhlas">Přihlášením souhlasíš s <a href="/podminky" target="_blank" rel="noopener">Podmínkami použití</a> a profil je od 13 let.</p>' +
-        '<button class="kz-pinodkaz" id="kz-pinukaz">Nebo přezdívka a PIN</button>' +
-        '<div class="kz-pinform" id="kz-pinform" hidden></div>';
+        (PIN_ODKAZ ? '<button class="kz-pinodkaz" id="kz-pinukaz">Nebo přezdívka a PIN</button>' +
+          '<div class="kz-pinform" id="kz-pinform" hidden></div>' : "");
       hlaskaPrihlaseni = "";
       var g = el.querySelector("#kz-google");
       if (g) g.addEventListener("click", function () { chceHrat(true); location.href = API + "/auth/google"; });
@@ -363,7 +482,8 @@ window.ZKKviz = (function () {
         posl.addEventListener("click", odeslat);
         pole.addEventListener("keydown", function (e) { if (e.key === "Enter") odeslat(); });
       }
-      el.querySelector("#kz-pinukaz").addEventListener("click", function () {
+      var pinUkaz = el.querySelector("#kz-pinukaz");
+      if (pinUkaz) pinUkaz.addEventListener("click", function () {
         var f = el.querySelector("#kz-pinform");
         this.remove();
         f.hidden = false;
@@ -1135,5 +1255,9 @@ window.ZKKviz = (function () {
     });
   }
 
-  return { aktivni: AKTIVNI, open: open, stop: zastav };
+  // pristi(): pro výsledek rychlé hry v quiz.js („Příští kvíz: Neděle 15. 11. v 19:00“).
+  return {
+    aktivni: AKTIVNI, open: open, stop: zastav,
+    pristi: function () { return K ? { kdy: kdy(K.starts_at), prihlasen: !!K.prihlasen } : null; },
+  };
 })();

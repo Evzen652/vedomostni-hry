@@ -2,7 +2,9 @@ import { json, fail } from '../../_lib/game.js';
 import { zalozKviz } from '../../_lib/kviz.js';
 
 /**
- * POST /api/kviz/dev  { za_s, kol?, na_kolo?, limit_s?, odhaleni_s?, prestavka_s?, charita? }
+ * POST /api/kviz/dev  { za_s, kol?, na_kolo?, limit_s?, odhaleni_s?, prestavka_s?, charita?, komparz? }
+ *
+ * `komparz: true` → id `kdevk…`, takže se do kvízu doplní falešní hráči (kviz-komparz.js).
  *
  * JEN PRO LOKÁLNÍ VÝVOJ A TESTY: založí kvíz, který začne za `za_s` vteřin, s libovolně
  * krátkým tempem — na neděli v sedm se v testu čekat nedá. V produkci neexistuje:
@@ -21,7 +23,7 @@ export async function onRequestPost({ request, env }) {
     limit_s: cislo(b.limit_s, 2, 120, 30), odhaleni_s: cislo(b.odhaleni_s, 2, 60, 12),
     prestavka_s: cislo(b.prestavka_s, 1, 900, 240),
   };
-  const id = 'kdev' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const id = (b.komparz ? 'kdevk' : 'kdev') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const start = Date.now() + cislo(b.za_s, 0, 86400, 10) * 1000;
   const charita = b.charita && typeof b.charita === 'object' ? {
     nazev: String(b.charita.nazev || '').slice(0, 120),

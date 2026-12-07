@@ -1,6 +1,7 @@
 import { json } from '../../_lib/game.js';
 import { currentUser } from '../../_lib/auth.js';
 import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, casy, TERMINY } from '../../_lib/kviz.js';
+import { doplnKomparz, doplnOdpovedi } from '../../_lib/kviz-komparz.js';
 
 /**
  * GET /api/kviz — co se hraje: běžící nebo nejbližší kvíz, minulý večer s vítězem
@@ -17,6 +18,7 @@ export async function onRequestGet({ request, env }) {
 
   let kviz = null;
   if (k) {
+    await doplnKomparz(env, k, now);   // falešní hráči prvních večerů (kviz-komparz.js)
     const pocet = (await env.DB.prepare('SELECT COUNT(*) AS n FROM kviz_hraci WHERE kviz_id = ?').bind(k.id).first()).n;
     const ja = me ? await env.DB.prepare('SELECT 1 FROM kviz_hraci WHERE kviz_id = ? AND user_id = ?')
       .bind(k.id, me.id).first() : null;
@@ -37,6 +39,7 @@ export async function onRequestGet({ request, env }) {
   const p = kvizZRadku(await env.DB.prepare(
     'SELECT * FROM kvizy WHERE konec_at <= ? ORDER BY starts_at DESC LIMIT 1').bind(now).first());
   if (p) {
+    await doplnOdpovedi(env, p, now);
     const po = await poradi(env, p.id, me && me.id);
     if (po.pocet) predchozi = { id: p.id, starts_at: p.starts_at, pocet: po.pocet, vitez: po.top[0] || null, ja: po.ja };
   }

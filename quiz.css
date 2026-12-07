@@ -1670,7 +1670,11 @@
    tady je jen to, co kvíz má navíc. Rytmus podle pravidla o vzdušnosti (CLAUDE.md):
    uvnitř skupiny malé mezery, mezi skupinami velké. */
 .kz-domu { gap: 0; }
-.kz-domu .qz-modesub { margin-bottom: 30px; }
+/* Podtitulek úvodu kvízu (hráč 9. 11.: „moc nalepené na sebe“). Základní .qz-modesub má
+   okraj −44 px kvůli glóbu původního rozcestníku — tady zajížděl do nadpisu. Dva odstavce,
+   řádkování 1.65 a mezera mezi nimi; od karty pak 34 px (hranice skupiny). */
+.kz-domu .qz-modesub { margin: -14px 0 0; max-width: 34em; line-height: 1.65; }
+.kz-domu .qz-modesub.kz-terminy { margin: 12px 0 34px; }
 .kz-karta { position: relative; z-index: 1; width: min(520px, 100%); box-sizing: border-box;
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 18px; box-shadow: 0 4px 0 #e3d5b8;
   padding: 26px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -1680,9 +1684,29 @@
 .kz-fakta { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
   font-size: 14.5px; color: var(--muted); }
 .kz-fakta b { color: var(--ink); }
+/* Úvod kvízu: tři údaje jako sloupce „velké číslo + popisek“, oddělené tenkou linkou
+   (žádné rámečky — karta už jeden má). Pod 420 px se popisky lámou, sloupce drží. */
+.kz-fakta3 { list-style: none; padding: 0; margin: 26px 0 0; width: min(460px, 100%);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kz-fakta3 li { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 2px 10px;
+  text-align: center; }
+.kz-fakta3 li + li { border-left: 1px solid rgba(74, 107, 100, .18); }
+.kz-fakta3 .kz-cislo { font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 800; color: var(--ink);
+  line-height: 1.15; white-space: nowrap; }
+.kz-fakta3 span { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 420px) {
+  .kz-fakta3 li { padding: 2px 6px; }
+  .kz-fakta3 .kz-cislo { font-size: 20px; }
+  .kz-fakta3 span { font-size: 12.5px; }
+}
 .kz-pocet { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .kz-prihlaska { width: 100%; margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .kz-prihlaska .qz-go { margin-top: 4px; }
+/* Pozvánka pod přihláškou: samostatná skupina (34 px od souhlasu), uvnitř těsně (10 px).
+   Bez rámečku a bez linky — tlačítko je odlehčené qz-more, ať nesoupeří s přihláškou. */
+.kz-pozvi { width: 100%; margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.kz-pozvi .qz-more { padding: 9px 20px; min-height: 44px; }
+.kz-pozvi #kz-pozvatkam:not(:empty) { margin-top: 4px; }
 .kz-tichy { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .kz-ok { margin: 0; font-size: 16px; color: var(--ok); font-weight: 700; }
 .kz-ok b { color: var(--ink); }
@@ -1727,22 +1751,47 @@
 }
 
 /* Jak to probíhá — próza bez rámečku, rámeček mají jen obrázky. */
-.kz-kroky { position: relative; z-index: 1; width: min(720px, 100%); margin-top: 52px; }
-.kz-kroky h3 { margin: 0 0 22px; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
-.kz-kroky ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-.kz-kroky li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-.kz-kroky img { width: 112px; height: 112px; object-fit: cover; border-radius: 16px; border: 3px solid #fffdf6;
-  outline: 2px solid #e3d5b8; box-shadow: 0 4px 12px rgba(120, 90, 50, .15); margin-bottom: 10px; }
-.kz-kroky b { font-size: 16px; color: var(--ink); }
-.kz-kroky span { font-size: 14px; line-height: 1.6; color: var(--muted); }
+/* Pravidla (2026-11-09): rozbalená, bez rámečku (próza do boxu nepatří). Blok „Jak to probíhá“
+   hráč zrušil a jeho ilustrace jsou tady u skupin. Rytmus: nadpis → první skupina 28,
+   mezi skupinami 32, nadpis skupiny → body 8, body 8. */
+.kz-pravidla { position: relative; z-index: 1; width: min(640px, 100%); margin-top: 52px; }
+.kz-pravidla h3 { margin: 0 0 28px; text-align: center; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
+.kz-pravidlaobsah { display: flex; flex-direction: column; gap: 32px; text-align: left; }
+/* Skupina = ilustrace vlevo (bývalé „Jak to probíhá“) + nadpis a body vpravo. */
+.kz-pravidlo { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 22px; align-items: start; }
+.kz-pravidlo img { width: 96px; height: 96px; object-fit: cover; border-radius: 16px; border: 3px solid #fffdf6;
+  outline: 2px solid #e3d5b8; box-shadow: 0 4px 12px rgba(120, 90, 50, .15); }
+.kz-pravidlaobsah h4 { margin: 4px 0 8px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--teal); }
+.kz-pravidlaobsah ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.kz-pravidlaobsah li { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.kz-pravidlaobsah li::marker { color: var(--teal); }
+.kz-pravidlaobsah b { color: var(--ink); }
+@media (max-width: 767px) { .kz-pravidla { margin-top: 44px; } }
 @media (max-width: 600px) {
-  .kz-kroky { margin-top: 44px; }
-  .kz-kroky ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .kz-kroky li { display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-areas: "img b" "img t";
-    column-gap: 16px; row-gap: 2px; text-align: left; align-items: start; }
-  .kz-kroky img { grid-area: img; width: 84px; height: 84px; margin: 0; }
-  .kz-kroky b { grid-area: b; align-self: end; }
-  .kz-kroky span { grid-area: t; }
+  .kz-pravidlo { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .kz-pravidlo img { width: 64px; height: 64px; border-radius: 12px; }
+}
+/* Rychlá hra z úvodu kvízu (2026-11-09): druhá akce stránky, hned pod kartou večera.
+   Klikací celá karta (rámeček si zaslouží to, na co se klikne), ale tišší než karta
+   večera — bez stínu, světlejší podklad. Na telefonu obrázek menší, šipka zůstává. */
+.kz-rychla { position: relative; z-index: 1; width: min(520px, 100%); box-sizing: border-box; margin-top: 34px;
+  display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 14px 18px 14px 14px; border: 1.6px solid #d6c7a6; border-radius: 18px; background: #fffdf8;
+  font: inherit; color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s, border-color .15s; }
+.kz-rychla:hover { transform: translateY(-2px); border-color: var(--teal); }
+.kz-rychla:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.kz-rychla:disabled { cursor: progress; transform: none; }
+.kz-rychla img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; }
+.kz-rychlatext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.kz-rychlah { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.kz-rychla .t { font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; }
+.kz-rychlap { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.kz-rychlasip { font-size: 22px; color: var(--teal); }
+@media (max-width: 420px) {
+  .kz-rychla { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px 12px 12px; }
+  .kz-rychla img { width: 64px; height: 64px; }
+  .kz-rychla .t { font-size: 17px; }
 }
 .kz-minule b { color: var(--ink); }
 

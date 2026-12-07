@@ -16,6 +16,13 @@
  */
 import { shuffledOrder } from './game.js';
 import { bezKonfliktu, REZERVA } from './pool.js';
+import { RYCHLA_HRA } from './rychla-hra.js';
+
+// Otázky rychlé hry jsou veřejně na webu i s odpověďmi (2026-11-09), takže je kvíz nesmí
+// vybrat nikdy. Id hlídá generátor (jen [a-z0-9-]), proto je smí SQL nést jako literály —
+// 500 vazeb by přetáhlo limit D1 na počet parametrů.
+const BEZ_RYCHLE = RYCHLA_HRA.length
+  ? ` AND id NOT IN (${RYCHLA_HRA.map(id => "'" + id + "'").join(',')})` : '';
 
 /** Pravidelné termíny v pražském čase. `den`: 0 = neděle … 6 = sobota. */
 export const TERMINY = [
@@ -125,12 +132,15 @@ export function kvizZRadku(r) {
  * DĚTSKÉ OTÁZKY SE NEBEROU (rozhodl hráč 2026-11-06). Kvíz je večerní a pro dospělé;
  * dětské otázky padaly kvůli řazení na začátek večera a nesly štítek „Pro děti".
  * Fond tím klesl z 4 594 na 3 368 (puberťáci + dospělí).
+ *
+ * OTÁZKY RYCHLÉ HRY SE NEBEROU (2026-11-09) — jsou veřejně na webu, viz BEZ_RYCHLE.
+ * Fond tím klesl na 2 868.
  */
 export async function vyberOtazky(env, pocet) {
   const kandidati = (await env.DB.prepare(
     `SELECT id, band, difficulty FROM questions
       WHERE band != 'deti'
-        AND id NOT IN (SELECT question_id FROM kviz_pouzite)
+        AND id NOT IN (SELECT question_id FROM kviz_pouzite)${BEZ_RYCHLE}
       ORDER BY RANDOM() LIMIT ?`).bind(pocet + 4 * REZERVA).all()).results;
   const ids = bezKonfliktu(kandidati.map(r => r.id), pocet);
   if (ids.length < pocet) return null;
@@ -189,7 +199,7 @@ export async function poradi(env, kvizId, meId) {
     `SELECT * FROM (
        SELECT h.user_id, u.nick, h.score, h.spravne,
               RANK() OVER (ORDER BY h.score DESC) AS misto,
-              ROW_NUMBER() OVER (ORDER BY h.score DESC, h.spravne DESC, h.prihlasen_at) AS poradi,
+              ROW_NUMBER() OVER (ORDER BY h.score DESC, h.spravne DESC, h.zdroj = 'komparz', h.prihlasen_at) AS poradi,
               COUNT(*) OVER () AS pocet
          FROM kviz_hraci h JOIN users u ON u.id = h.user_id
         WHERE h.kviz_id = ?)

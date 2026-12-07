@@ -1477,6 +1477,7 @@
     // Karta je div, `disabled` ji nezablokuje — dvojklik by hru rozjel dvakrát.
     if(btn && btn.dataset.busy) return;
     if(btn){ btn.dataset.busy = "1"; btn.disabled = true; (btn.querySelector(".t") || btn).textContent = "Chystám otázky…"; }
+    if(window.ZKKviz && ZKKviz.aktivni) return rychlaHraKviz();
     const ccs = shuffle(Object.keys(COUNTRY_BY_CC).filter(cc => pocetProCc(cc) > 0)).slice(0, RYCHLA_ZEMI);
     S.pickMode = "solo";
     S.sel = { conts: [...new Set(ccs.map(cc => COUNTRY_CONT[cc]))], section: "__all__" };
@@ -1488,6 +1489,32 @@
     showHomeBtn(true);
     S.rychlaStart = true;
     startGame();
+  }
+
+  // RYCHLÁ HRA V REŽIMU ŽIVÉHO KVÍZU (2026-11-09). Hráč: kdo přijde v úterý, nemá si co
+  // zahrát. Otázky NEJSOU z data/questions (ta na webu v režimu kvízu nejsou), ale ze
+  // zmrazeného výběru ~500 otázek data/rychla-hra.json, který server z kvízu vynechává
+  // (scripts/build-rychla-hra.js). Bez dětských otázek, takže pásmo „dospělí“ bere všechny.
+  // Hráč, který hraje víckrát, dostává nejdřív otázky, které ještě neviděl.
+  const RYCHLA_VIDENE = "zk_rychla_videne";
+  async function rychlaHraKviz(){
+    if(!data.rychla) data.rychla = await fetch("data/rychla-hra.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
+    if(!data.konflikty) data.konflikty = await fetch("data/konflikty.json").then(r=>r.ok?r.json():{}).catch(()=>({}));
+    let videne = [];
+    try { videne = JSON.parse(localStorage.getItem(RYCHLA_VIDENE) || "[]"); } catch(e){}
+    const v = new Set(videne);
+    let pool = data.rychla.filter(q => !v.has(q.id));
+    if(pool.length < RYCHLA_OTAZEK){ pool = data.rychla; videne = []; }   // vše viděno → nové kolo
+    if(!pool.length) return close();
+    data.questions = pool; data.cardsById = {};
+    COUNTRY = "Celý svět"; FLAG = "";
+    S.pickMode = "solo"; S.sel = { section: "__all__" };
+    S.band = "dospeli"; S.bandTouched = true;
+    S.qLimit = RYCHLA_OTAZEK; S.qLimitTouched = true;
+    showHomeBtn(true);
+    S.rychlaStart = true;
+    startGame();
+    try { localStorage.setItem(RYCHLA_VIDENE, JSON.stringify(videne.concat(S.order.map(q => q.id)))); } catch(e){}
   }
 
   // ---- výzva kamarádovi (2026-10-13) ----
@@ -1841,6 +1868,8 @@
   // opravovalo (ilustrace, plochá šipka). Kopie funkce do online.js by se dřív nebo
   // později rozešla, takže se sdílí ta jediná.
   window.ZKAnim = { cislo: (el, od, na, ms, predpona) => animujCislo(el, od, na, ms, predpona) };
+  // Rychlá hra z úvodu živého kvízu (kviz.js). Jen tohle jedno okno — stav hry zůstává tady.
+  window.ZKHra = { rychla: btn => rychlaHra(btn) };
 
   // odhalení fotky u odpovědi — fotka je odměna, ať ji není nutné hledat scrollem
   function revealPic(){
@@ -2262,8 +2291,19 @@
         </div>
         <p class="qz-vyzvaverdikt">${verdikt}</p>`;
     }
+    // V režimu živého kvízu se výzva nenabízí (odkaz by kamarádovi otevřel úvod kvízu, ne tytéž
+    // otázky). Místo ní pozvánka na nejbližší večer — rychlá hra má na kvíz přivádět.
+    const kviz = window.ZKKviz && ZKKviz.aktivni;
+    const pristi = kviz && ZKKviz.pristi ? ZKKviz.pristi() : null;
+    const kvizBox = !kviz ? "" : `<div class="qz-vyzvabox">
+        <div class="qz-vyzvah">${pristi ? "Příští kvíz: " + esc(pristi.kdy) : "Naostro se hraje každý týden"}</div>
+        <p class="qz-vyzvap">${pristi && pristi.prihlasen
+          ? "Na večer máš místo. Čtyři kola, živé pořadí a na konci vítěz."
+          : "Čtyři kola po deseti otázkách, živé pořadí a na konci vítěz. Přihláška zabere pár vteřin."}</p>
+        ${pristi && pristi.prihlasen ? "" : `<button class="qz-next qz-vyzvapos" id="qz-nakviz">Přihlásit se na večer ${handArrowSvg(false)}</button>`}
+      </div>`;
     // Ve škole se výzva nenabízí — hraje celá třída u tabule, ne jeden člověk.
-    const vyzvaBox = S.school ? "" : `<div class="qz-vyzvabox">
+    const vyzvaBox = kviz ? kvizBox : S.school ? "" : `<div class="qz-vyzvabox">
         <div class="qz-vyzvah">${S.vyzva ? "Pošli odvetu" : "Vyzvi kamaráda"}</div>
         <p class="qz-vyzvap">Pošli dál stejných ${n} ${plur(n,"otázku","otázky","otázek")} a uvidíte, kdo z vás ví víc.</p>
         <div class="qz-vyzvaform" id="qz-vyzvaprof"></div>
@@ -2295,6 +2335,8 @@
     const posli = body.querySelector("#qz-vyzvapos");
     if (posli) profilVeVyzve(body.querySelector("#qz-vyzvaprof"), posli,
       (nick, gesto) => posliVyzvu(body.querySelector("#qz-vyzvakde"), nick, spravne, !gesto));
+    const naKviz = body.querySelector("#qz-nakviz");
+    if (naKviz) naKviz.addEventListener("click", close);
     body.querySelector("#qz-home").addEventListener("click", close);
   }
 

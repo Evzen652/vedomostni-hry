@@ -1,5 +1,6 @@
 import { json, fail } from '../../../_lib/game.js';
 import { currentUser } from '../../../_lib/auth.js';
+import { doplnKomparz, doplnOdpovedi } from '../../../_lib/kviz-komparz.js';
 import { kvizZRadku } from '../../../_lib/kviz.js';
 
 /**
@@ -24,6 +25,7 @@ export async function onRequestPost({ params, request, env }) {
   await env.DB.prepare(
     `INSERT OR IGNORE INTO kviz_hraci (kviz_id, user_id, zdroj, prihlasen_at) VALUES (?, ?, ?, ?)`)
     .bind(k.id, me.id, zdroj, now).run();
+  await doplnKomparz(env, k, now);
   const pocet = (await env.DB.prepare('SELECT COUNT(*) AS n FROM kviz_hraci WHERE kviz_id = ?').bind(k.id).first()).n;
   return json({ prihlasen: true, pocet_hracu: pocet });
 }

@@ -638,6 +638,64 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     jmeno + " má `//` komentář uvnitř template literalu (vykreslí se hráči) na řádcích " + uniky.join(", "));
 }
 
+// Odkaz „Nebo přezdívka a PIN“ v kvízu je schovaný (hráč 2026-11-09) přepínačem PIN_ODKAZ.
+// Hlídá se: přepínač je vypnutý, odkaz se kreslí JEN přes něj, a záložní formulář s PINem
+// (když chybí e-mail i Google) zůstal — jinak by se při výpadku obou nešlo přihlásit.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  kontrola(/var PIN_ODKAZ = false;/.test(k), "kviz.js: PIN_ODKAZ není false — odkaz „Nebo přezdívka a PIN“ je vidět");
+  kontrola(/\(PIN_ODKAZ \? '<button class="kz-pinodkaz" id="kz-pinukaz">/.test(k),
+    "kviz.js: odkaz „Nebo přezdívka a PIN“ se nekreslí přes přepínač PIN_ODKAZ");
+  kontrola((k.match(/id="kz-pinukaz"/g) || []).length === 1, "kviz.js: odkaz „Nebo přezdívka a PIN“ se kreslí víckrát");
+  kontrola(/return;\s*\}\s*pinFormular\(el\);/.test(k), "kviz.js: chybí záložní formulář s PINem, když není e-mail ani Google");
+}
+
+// Pravidla kvízu (2026-11-09) jsou na úvodu a jejich body sedí se serverem — jinak by
+// appka slibovala jiné bodování, než jaké počítá score() v functions/_lib/game.js.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  const game = fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "game.js"), "utf8");
+  const base = +(game.match(/BASE_POINTS\s*=\s*(\d+)/) || [])[1];
+  const bonus = +(game.match(/BONUS_MAX\s*=\s*(\d+)/) || [])[1];
+  kontrola(/rychlaHtml\(k\) \+\s*pravidlaHtml\(k\)/.test(k), "kviz.js: úvod kvízu nevykresluje pravidla (pravidlaHtml)");
+  // Blok „Jak to probíhá“ hráč zrušil (9. 11.: „texty zbytečné“), jeho ilustrace jsou u pravidel.
+  kontrola(!/krokyHtml|Jak to probíhá/.test(k), "kviz.js: blok „Jak to probíhá“ je zpátky");
+  kontrola(/skupina\("zk-tourney"/.test(k) && /skupina\("zk-live"/.test(k) && /skupina\("zk-parta"/.test(k),
+    "kviz.js: pravidla nemají ilustrace u skupin");
+  kontrola(base > 0 && k.includes("<b>" + base + " bodů</b>"), "kviz.js: pravidla neuvádějí základ " + base + " bodů ze serveru");
+  kontrola(bonus > 0 && k.includes("<b>až " + bonus + " za rychlost</b>"), "kviz.js: pravidla neuvádějí bonus až " + bonus + " ze serveru");
+}
+
+// Předložka u času (2026-11-09): „ve 20:00“, ale „v 19:00“. vCas() je čistá funkce, takže
+// se spustí přímo. Hlídá se i to, že ji používají OBĚ místa, kde se skládá čas.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  const m = SRC_KVIZ.match(/function vCas\(cas\) \{[\s\S]*?\n  \}/);
+  kontrola(!!m, "kviz.js: chybí funkce vCas (předložka v/ve u času)");
+  if (m) {
+    const vCas = vm.runInNewContext("(" + m[0] + ")");
+    const ocek = { "19:00": "v 19:00", "20:00": "ve 20:00", "7:30": "v 7:30", "12:00": "ve 12:00",
+      "14:00": "ve 14:00", "21:00": "ve 21:00", "11:00": "v 11:00", "3:00": "ve 3:00" };
+    for (const [c, o] of Object.entries(ocek)) kontrola(vCas(c) === o, "vCas(\"" + c + "\") je \"" + vCas(c) + "\", čekáno \"" + o + "\"");
+  }
+  kontrola(!/" v " \+/.test(k), "kviz.js: čas se skládá s natvrdo „ v “ místo vCas()");
+}
+
+// Pozvánka kamarádovi pod přihláškou (2026-11-09): je na úvodu, má sdílení a odkaz nese
+// zdroj, jinak se nedá změřit, kolik lidí přivedla.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  kontrola(/pozvatHtml\(\) \+/.test(k), "kviz.js: úvod kvízu nevykresluje pozvánku kamarádovi");
+  kontrola(/"\/hra\?zdroj=pozvanka"/.test(k), "kviz.js: odkaz v pozvánce nenese ?zdroj=pozvanka");
+  kontrola(/function pozvat\([\s\S]{0,600}navigator\.share/.test(k), "kviz.js: pozvánka nepoužívá navigator.share na telefonu");
+}
+
+// Každý obrázek z assets/, na který kviz.js odkazuje, musí existovat — jinak ho onerror
+// tiše odstraní a karta zůstane bez ilustrace, aniž by si toho kdo všiml.
+for (const m of bezKomentaru(SRC_KVIZ).matchAll(/assets\/[a-z0-9-]+\.(?:jpg|png)/g)) {
+  kontrola(fs.existsSync(path.join(process.cwd(), m[0])), "kviz.js odkazuje na neexistující " + m[0]);
+}
+
 // ---- vysvětlení a tlačítka POD ILUSTRACÍ (2026-09-06) ----
 // Přesun `.qz-frow` a `.qz-hl.points` z karty pod obrázek zkrátí kartu, a protože se rám
 // řídí kartou, srazí se s ní i on — prázdno kolem ilustrace tím spadlo z 206 na 3 px na
@@ -1283,6 +1341,53 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
       "výzva zase posílá hráče do Světové ligy (hráč: „nechci nikam odcházet“)");
   }
 }
+// RYCHLÁ HRA V REŽIMU ŽIVÉHO KVÍZU (2026-11-09). ~500 otázek je veřejně na webu, takže je
+// kvíz nesmí nikdy vybrat; a hrají se jen otázky s ilustrací a bez dětských (hráč 9. 11.).
+{
+  const { hratelnaOffline } = require("./hratelne.js");
+  const RH = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "rychla-hra.json"), "utf8"));
+  kontrola(RH.length >= 450 && RH.length <= 500, "rychlá hra: v data/rychla-hra.json není ~500 otázek", RH.length);
+  kontrola(!RH.some(q => q.kids), "rychlá hra: je v ní dětská otázka");
+  kontrola(RH.every(q => hratelnaOffline(q)), "rychlá hra: otázka bez ilustrace nebo serverová",
+    RH.filter(q => !hratelnaOffline(q)).map(q => q.id).slice(0, 5));
+  kontrola(!RH.some(q => q.irony_prompt || q.image_prompt), "rychlá hra: v klientských datech zůstaly prompty na obrázky (zbytečné kB)");
+  kontrola(new Set(RH.map(q => q.cc)).size >= 50, "rychlá hra: otázky nejsou rozložené přes země");
+  const SRV = bezKomentaru(fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "kviz.js"), "utf8"));
+  kontrola(/import \{ RYCHLA_HRA \} from '\.\/rychla-hra\.js'/.test(SRV) &&
+    /kviz_pouzite\)\$\{BEZ_RYCHLE\}/.test(SRV), "server: vyberOtazky nevynechává otázky rychlé hry — byly by v kvízu předem známé");
+  const srvIds = [...fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "rychla-hra.js"), "utf8")
+    .matchAll(/^  "([a-z0-9-]+)",$/gm)].map(m => m[1]);
+  kontrola(RH.every(q => srvIds.includes(q.id)), "server nezná všechna id rychlé hry");
+  const BP = fs.readFileSync(path.join(process.cwd(), "scripts", "build-public.js"), "utf8");
+  kontrola(/"data\/rychla-hra\.json"\]/.test(BP), "build-public.js nenahrává data/rychla-hra.json na web");
+  const QQ = bezKomentaru(SRC);
+  kontrola(/ZKKviz\.aktivni\) return rychlaHraKviz\(\)/.test(QQ), "rychlaHra v režimu kvízu nesahá po data/rychla-hra.json");
+  kontrola(/fetch\("data\/rychla-hra\.json"\)/.test(QQ), "rychlaHraKviz nestahuje data/rychla-hra.json");
+  kontrola(/window\.ZKHra = \{ rychla:/.test(QQ), "quiz.js neexportuje ZKHra.rychla pro úvod kvízu");
+  kontrola(/const vyzvaBox = kviz \? kvizBox/.test(QQ), "výsledek rychlé hry v režimu kvízu nabízí výzvu (odkaz by otevřel úvod, ne tytéž otázky)");
+  const KK = bezKomentaru(SRC_KVIZ);
+  kontrola(/rychlaHtml\(k\) \+/.test(KK) && /window\.ZKHra\.rychla\(rh\)/.test(KK), "úvod kvízu nemá kartu rychlé hry");
+  kontrola(/pristi: function/.test(KK), "kviz.js neexportuje pristi() pro výsledek rychlé hry");
+}
+
+// KOMPARZ — falešní hráči prvních večerů (2026-11-09). Chování ověřuje `npm run test:komparz`
+// proti serveru; tady jen, že je všude napojený a že pojistka „titul je vždycky lidský“ nezmizela.
+{
+  const lib = (f) => bezKomentaru(fs.readFileSync(path.join(process.cwd(), "functions", ...f.split("/")), "utf8"));
+  const KZ = lib("_lib/kviz-komparz.js");
+  kontrola(/trefa && ted \+ body >= strop\) \{ trefa = false; body = 0; \}/.test(KZ),
+    "komparz: chybí pojistka, že falešný hráč nikdy nedožene nejlepšího skutečného");
+  kontrola(/export const KOMPARZ_VECERU = 4;/.test(KZ), "komparz: není omezený na první 4 večery");
+  kontrola(/is_bot, created_at\)/.test(KZ) && /'dospeli', 1,/.test(KZ), "komparz: účty nemají is_bot = 1 (šlo by se jimi přihlásit)");
+  for (const [f, co] of [["api/kviz/index.js", "doplnKomparz"], ["api/kviz/index.js", "doplnOdpovedi"],
+    ["api/kviz/[id]/prihlasit.js", "doplnKomparz"], ["api/kviz/[id]/odhaleni/[n].js", "doplnOdpovedi"],
+    ["api/kviz/[id]/poradi.js", "doplnOdpovedi"], ["api/kviz/[id]/karta.js", "doplnOdpovedi"]])
+    kontrola(new RegExp("await " + co + "\\(env").test(lib(f)), "komparz: " + f + " nevolá " + co);
+  kontrola(/h\.zdroj = 'komparz', h\.prihlasen_at\) AS poradi/.test(lib("_lib/kviz.js")),
+    "pořadí: při shodě bodů není skutečný hráč před komparzem");
+  kontrola(!/pridavek|PRIDAVEK/.test(bezKomentaru(SRC_KVIZ)), "kviz.js: zase přičítá počet v prohlížeči (komparz je na serveru)");
+}
+
 console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"
                          : "VŠE V POŘÁDKU: " + ok + " kontrol"));
 process.exit(chyb ? 1 : 0);

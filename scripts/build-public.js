@@ -36,7 +36,10 @@ const SOUBORY = ["hra.html", "landing.html", "quiz.js", "quiz.css", "online.js",
 // odpovědi nejsou veřejně ke stažení. Návrat k původní verzi: AKTIVNI = false a nový build.
 const KVIZ_AKTIVNI = /var AKTIVNI = true;/.test(fs.readFileSync(path.join(KOREN, "kviz.js"), "utf8"));
 const SLOZKY = KVIZ_AKTIVNI ? ["assets", "img"] : ["assets", "img", "data/questions", "data/cards"];
-const JEDNOTLIVE = ["data/fondy.json", "data/questions-index.json", "data/konflikty.json", "data/bez-ilustrace.json"];
+// data/rychla-hra.json = rychlá hra v režimu živého kvízu (2026-11-09): ~500 otázek, které
+// jsou veřejně schválně a server je z kvízu vynechává (scripts/build-rychla-hra.js).
+const JEDNOTLIVE = ["data/fondy.json", "data/questions-index.json", "data/konflikty.json", "data/bez-ilustrace.json",
+  "data/rychla-hra.json"];
 
 function kopiruj(zdroj, cil) {
   fs.mkdirSync(path.dirname(cil), { recursive: true });
