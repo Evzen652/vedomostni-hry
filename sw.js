@@ -28,7 +28,9 @@
  */
 
 // Zvedni při nasazení, které mění skořápku nebo obrázky. Staré cache se pak samy smažou.
-const VERZE = "v2";
+// v3 (2026-12-07): revalidace skořápky bez HTTP cache. Nová verze při instalaci
+// předcachuje soubory s `cache: "reload"`, takže po zavření karet naskočí čerstvá appka.
+const VERZE = "v3";
 
 const C_SKORAPKA = "cestokviz-skorapka-" + VERZE;
 const C_TRVALE = "cestokviz-trvale-" + VERZE;
@@ -112,7 +114,12 @@ async function cacheFirst(req, jmenoCache, strop) {
 async function staleWhileRevalidate(req) {
   const cache = await caches.open(C_SKORAPKA);
   const z = await cache.match(req);
-  const ze_site = fetch(req).then(odpoved => {
+  // `cache: "no-cache"` je NUTNÉ, ne kosmetika (2026-12-07): Cloudflare posílá CSS/JS
+  // s `max-age=14400` (4 h, nastavení zóny přebíjí i naše `_headers`), takže holé
+  // `fetch(req)` podalo z HTTP cache prohlížeče zase starou verzi a „revalidace" nic
+  // nerevalidovala — hráč viděl starou appku ještě hodiny po nasazení. Takhle se
+  // prohlížeč vždy zeptá serveru; když se nic nezměnilo, vrátí se jen levné 304 (ETag).
+  const ze_site = fetch(req, { cache: "no-cache" }).then(odpoved => {
     if (ulozitelna(odpoved)) cache.put(req, odpoved.clone());
     return odpoved;
   }).catch(() => null);
