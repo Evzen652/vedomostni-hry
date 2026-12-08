@@ -81,6 +81,40 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-08 — Živý kvíz: JEDEN HLAS HOSTITELE a větší skóre** (dva ze tří nálezů konzultace
+  person 7. 12.; hráč: „Doladit kvíz“). NENASAZENO.
+  - **Po tipu a u odhalení horní bublina mlčí** (`say("")` v `odpovez` a `kresliOdhaleni`).
+    Verdikt („Správně!“ / „Tentokrát vedle.“ / „Tahle ti utekla.“) je tučně na začátku bubliny
+    pod odpověďmi a hláška za ním; bublina je řeč hostitele, proto **bez uvozovek**. Bez tipu
+    bublina nese jen verdikt (dřív se pod odpověďmi neukázalo nic). Během otázky horní bublina
+    mluví dál („Tak schválně…“) — tehdy druhý hlas na obrazovce není.
+  - **Skóre:** odznak v kvízu má číslo 24 px (bylo 17), zisk pod ilustrací má malovanou hvězdu
+    a číslo 27 px jako offline hra a přetočí se od nuly souběžně s odznakem. Jen `.kz-play`,
+    offline beze změny.
+  - **Vysvětlení po odpovědi 12,5–13,5 → 16 px** (telefon 15 px, řádkování 1,55). Hráč:
+    *„tohle je na webu hrozně malým písmem“* — a čte se pod časem, odhalení trvá ~10 s.
+  - **Třetí nález (dlouhé hlášky):** medián hlášky 105 znaků + vysvětlení 141, odhalení je vidět
+    ~10,5 s (12 s − 1,5 s tolerance). Hráč navrhl „přepnout si na další otázku a počkat, až
+    dojedou všichni“ — **ZAMÍTNUTO**: čekalo by se na nejpomalejšího (vždycky někdo odběhne)
+    a každý telefon by se musel dotazovat serveru, což je přesně to, proti čemu stojí kvíz podle
+    hodin (limit bezplatného Cloudflaru). **Místo toho ROZBOR KOLA** (hráč: „Ano, udělej rozbor“):
+    v přestávce pod pořadím a po vyhlášení pod tlačítkem karty `.zk-rev` jako v offline rozboru —
+    otázka, ✓ odpověď, tvůj tip / Bez tipu, **vysvětlení rovnou vidět** (15 px, ne pod „Proč?“)
+    a „Více o…“ pod `<details>`. Data se sbírají během kola (`zapisRozbor` z `kresliOtazku`
+    a `kresliOdhaleni`), ze serveru se dotáhne jen chybějící (obnovení stránky, pozdní příchod)
+    přes existující `q/:n` a `odhaleni/:n` — **server beze změny**. Na telefonu jdou štítky
+    a vysvětlení přes celou kartu (vedle 96px obrázku zbylo 200 px, 25 znaků na řádek).
+    Zkrácení hlášek samotných a délka odhalení zůstávají otevřené.
+  - **`test:offline` 1 030 (+12), ověřeno mutací 6 z 6.** Past: kontrola velikosti písma brala
+    první nález regexu `(\d+)px` — na „12.5px“ nesedí, takže se chytila telefonního pravidla
+    (15 px) a zmenšení webového propustila. Hlídají se obě pravidla s `([\d.]+)`.
+  - **Past při ověřování: `preview_start` spouští server z HLAVNÍ složky repa**, ne z pracovního
+    stromu, ve kterém se zrovna edituje — server pak podával starý `kviz.js` a úpravy „nefungovaly“.
+    Ověřuj obsahem (`curl …/kviz.js | grep`), ne dojmem. Hlavní složka je teď na pracovní větvi
+    a starý strom `.claude/worktrees/pokracujeme-e79708` je odpojený (detached), nic z něj nezmizelo.
+  - **`test:kviz` padá na 3 kontrolách, když v lokální databázi běží jiný zkušební kvíz** (čeká,
+    že jeho kvíz je nejbližší). Není to regrese — pustit znovu, až ruční kvíz doběhne.
+
 - **2026-12-07 — PAST: CLOUDFLARE CACHUJE CSS/JS 4 HODINY, takže hráč viděl starou appku i po
   nasazení.** Zóna cestokviz.cz posílá `quiz.css`, `*.js` i obrázky s `max-age=14400` (Browser
   Cache TTL zóny) a přebije tím i `_headers` — `sw.js` má od nás `no-cache`, ven jde s 4 h.

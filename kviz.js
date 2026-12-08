@@ -805,6 +805,7 @@ window.ZKKviz = (function () {
 
   function kresliOtazku(q, c) {
     stav.q = q;
+    zapisRozbor(q.n, q, null);
     say(q.v_kole === 1 ? q.kolo + ". kolo začíná. Hodně štěstí!" : "Tak schválně…");
     body.innerHTML =
       '<div class="qz-screen qz-play kz-play">' +
@@ -855,7 +856,9 @@ window.ZKKviz = (function () {
     if (stav.tip != null || stav.n !== n) return;
     stav.tip = pick;
     zamkni(false);
-    say("Tip odeslán. Teď se čeká na ostatní…");
+    // Horní bublina mlčí: totéž říká řádek pod odpověďmi (kz-stav), a dva hlasy naráz
+    // působily zdvojeně (konzultace person 2026-12-07).
+    say("");
     var posli = function (pokus) {
       req("/kviz/" + K.id + "/odpoved", { method: "POST", body: { n: n, pick: pick } }).then(function (r) {
         if (r.status === 0 && pokus < 2) return za(600, function () { posli(pokus + 1); });
@@ -880,6 +883,7 @@ window.ZKKviz = (function () {
     var box = body.querySelector("#qz-box");
     if (!box) return;
     zastav();
+    zapisRozbor(a.n, null, a);
     var ja = a.ja || {};
     var trefa = ja.correct;
     var btns = box.querySelectorAll(".qz-a");
@@ -896,7 +900,11 @@ window.ZKKviz = (function () {
     });
     var st = box.querySelector("#kz-stav"); if (st) st.remove();
     var bar = box.querySelector("#kz-timer"); if (bar) bar.remove();
-    say(trefa ? "Správně!" : ja.pick == null ? "Tahle ti utekla." : "Tentokrát vedle.");
+    // JEDEN HLAS HOSTITELE: verdikt patří do bubliny pod odpověďmi spolu s hláškou,
+    // horní bublina u odhalení mlčí. Dřív říkala „Správně!" nahoře a hláška pod
+    // odpověďmi zněla jako druhý hostitel (konzultace person 2026-12-07).
+    say("");
+    var verdikt = trefa ? "Správně!" : ja.pick == null ? "Tahle ti utekla." : "Tentokrát vedle.";
     if (window.ZKPicframe) window.ZKPicframe.reveal();
     var stary = stav.score || 0;
     stav.score = ja.score || 0;
@@ -908,9 +916,13 @@ window.ZKKviz = (function () {
     var c = casy(K, a.n);
     var posledniVKole = (a.n + 1) % K.na_kolo === 0;
     var dalsi = a.n + 1 >= K.pocet_otazek ? "Vyhlášení" : posledniVKole ? "Přestávka" : "Další otázka";
+    // Bublina je řeč hostitele, takže bez uvozovek; verdikt tučně na začátku.
     box.insertAdjacentHTML("beforeend",
-      '<div class="qz-hl points kz-body">' + (trefa ? "+" + ja.points + " " + plur(ja.points, "bod", "body", "bodů") : "Bez bodů") + "</div>" +
-      (hlaska ? '<div class="qz-quipbox"><div class="qz-ht">„' + esc(hlaska) + "“</div></div>" : "") +
+      '<div class="qz-hl points kz-body">' + (trefa
+        ? ICO_STAR + ' <b id="kz-zisk">+' + ja.points + "</b> " + plur(ja.points, "bod", "body", "bodů")
+        : "Bez bodů") + "</div>" +
+      '<div class="qz-quipbox kz-hlas"><div class="qz-ht"><b>' + verdikt + "</b>" +
+        (hlaska ? " " + esc(hlaska) : "") + "</div></div>" +
       '<div class="qz-frow"><div class="qz-expl">' + esc(a.explanation || "") +
         (podil ? '<span class="kz-podil">' + podil + "</span>" : "") + "</div>" +
       '<div class="qz-fbtns">' +
@@ -918,6 +930,9 @@ window.ZKKviz = (function () {
         '<p class="kz-dalsi" id="kz-dalsi">' + dalsi + " za " + Math.max(0, Math.ceil((c.odhaleni_do - ted()) / 1000)) + " s</p>" +
       "</div></div>");
     if (window.ZKPicframe && window.ZKPicframe.podObrazek) window.ZKPicframe.podObrazek(box);
+    // Zisk se přetočí od nuly souběžně s celkovým skóre nahoře, ať je vidět, že spolu souvisí.
+    var zisk = body.querySelector("#kz-zisk");
+    if (zisk && window.ZKAnim) window.ZKAnim.cislo(zisk, 0, ja.points, 650, "+");
     var m = body.querySelector("#kz-more");
     if (m) m.addEventListener("click", function () { vice(a); });
     var d = body.querySelector("#kz-dalsi");
@@ -937,6 +952,74 @@ window.ZKKviz = (function () {
       "<p>" + esc(a.more_fact) + "</p>" + '<button class="qz-go" data-close="1">Zpět</button></div></div>';
     ov.addEventListener("click", function (e) { if (e.target === ov || e.target.dataset.close) ov.remove(); });
     document.getElementById("qz-shell").appendChild(ov);
+  }
+
+  // ------------------------------------------------------------------ rozbor kola (2026-12-08)
+  // Odhalení trvá ~10 s a hláška s vysvětlením se za tu dobu přečíst nedá (hráč: „jak dlouho
+  // mám na to, abych to přečetl?"). Čekat, až dočtou všichni, by znamenalo dotazovat server
+  // a čekat na nejpomalejšího — proti tomu stojí celý kvíz podle hodin. Proto se vysvětlení
+  // dočítá v PŘESTÁVCE (4 min) a po vyhlášení: karty jako v rozboru offline hry (.zk-rev).
+  // Otázky a odhalení se sbírají během kola z toho, co klient stejně stáhl; ze serveru se
+  // dotahuje jen to, co chybí (obnovení stránky, pozdní příchod) — server se nemění.
+  var rozbor = {}, rozborKviz = null;
+  function zapisRozbor(n, q, a) {
+    if (!K || n == null) return;
+    if (rozborKviz !== K.id) { rozbor = {}; rozborKviz = K.id; }
+    var z = rozbor[n] || (rozbor[n] = {});
+    if (q) z.q = q;
+    if (a) z.a = a;
+  }
+
+  function nactiRozbor(kolo) {
+    var od = (kolo - 1) * K.na_kolo, ns = [];
+    for (var n = od; n < od + K.na_kolo && n < K.pocet_otazek; n++) ns.push(n);
+    var kvizId = K.id;
+    return Promise.all(ns.map(function (n) {
+      var z = (rozborKviz === kvizId && rozbor[n]) || {};
+      var vezmi = function (cesta) {
+        return req("/kviz/" + kvizId + cesta + n).then(function (r) { return r.status === 200 ? r.body : null; });
+      };
+      return Promise.all([z.q ? z.q : vezmi("/q/"), z.a ? z.a : vezmi("/odhaleni/")]).then(function (x) {
+        if (!x[0] || !x[1]) return null;
+        if (K && K.id === kvizId) zapisRozbor(n, x[0], x[1]);
+        return { q: x[0], a: x[1] };
+      });
+    }));
+  }
+
+  function rozborHtml(kolo, polozky) {
+    polozky = (polozky || []).filter(Boolean);
+    if (!polozky.length) return "";
+    var trefy = 0;
+    var karty = polozky.map(function (p) {
+      var q = p.q, a = p.a, ja = a.ja || {};
+      var ok = !!ja.correct;
+      if (ok) trefy++;
+      var tip = ja.pick != null && q.options ? q.options[ja.pick] : null;
+      // Hodnota za dvojtečkou začíná velkým písmenem (CLAUDE.md), proto velke().
+      var stitky = '<span class="zk-tag ok">✓ ' + esc(velke(a.correct_answer)) + "</span>" +
+        (ok ? "" : tip == null ? '<span class="zk-tag miss">Bez tipu</span>'
+          : '<span class="zk-tag miss">Tvůj tip: ' + esc(velke(tip)) + "</span>");
+      return '<article class="zk-rev ' + (ok ? "ok" : "miss") + '">' +
+        '<div class="zk-revpic"><img src="img/' + esc(q.id) + '.jpg" alt="" loading="lazy" onerror="this.remove()">' +
+          '<span class="zk-revno" aria-label="' + (ok ? "Správně" : "Špatně") + '">' + (ok ? "✓" : "✕") + "</span></div>" +
+        '<div class="zk-revtxt">' +
+          '<p class="zk-revq"><span class="zk-revn">' + q.v_kole + ".</span> " + esc(q.question) + "</p>" +
+          '<div class="zk-revtags">' + stitky + "</div>" +
+          (a.explanation ? '<p class="kz-revexpl">' + esc(a.explanation) + "</p>" : "") +
+          (a.more_fact ? '<details class="zk-revwhy"><summary>Více o ' + esc(a.about || "tom") + "</summary><p>" +
+            esc(a.more_fact) + "</p></details>" : "") +
+        "</div></article>";
+    }).join("");
+    return '<section class="zk-revlist kz-rozbor"><h3>Rozbor ' + kolo + '. kola <span class="zk-revsum">' +
+      trefy + " z " + polozky.length + " správně</span></h3>" + karty + "</section>";
+  }
+
+  function ukazRozbor(kolo) {
+    nactiRozbor(kolo).then(function (pol) {
+      var el = body.querySelector("#kz-rozbor");
+      if (pripojeno(el)) el.innerHTML = rozborHtml(kolo, pol);
+    });
   }
 
   // ------------------------------------------------------------------ pořadí
@@ -962,7 +1045,8 @@ window.ZKKviz = (function () {
       '<p class="kz-stitek">Po ' + kolo + ". kole</p><h2>Průběžné pořadí</h2>" +
       '<div id="kz-poradi"><p class="kz-tichy">Načítám pořadí…</p></div>' +
       '<p class="kz-odpocet">' + (kolo + 1) + '. kolo začne za <span id="kz-cas">' + hodiny(dalsiOd - ted()) + "</span></p>" +
-      charitaHtml(K) + "</div>";
+      charitaHtml(K) + '<div id="kz-rozbor"></div></div>';
+    ukazRozbor(kolo);
     var el = body.querySelector("#kz-cas");
     kazdych(250, function () {
       if (!pripojeno(el)) return;
@@ -989,8 +1073,12 @@ window.ZKKviz = (function () {
       '<p class="kz-stitek">Konec kvízu</p><h2 id="kz-vitez">Vyhlášení</h2>' +
       '<div id="kz-poradi"><p class="kz-tichy">Načítám výsledky…</p></div>' +
       '<p class="kz-tichy" id="kz-dalsikviz"></p>' +
-      '<button class="qz-go" id="kz-domu">Na úvod ' + handArrowSvg(false) + "</button></div>";
+      '<button class="qz-go" id="kz-domu">Na úvod ' + handArrowSvg(false) + "</button>" +
+      // Rozbor posledního kola (to nemá přestávku) stojí POD tlačítkem jako v offline hře:
+      // hlavní věc vyhlášení je pořadí a karta ke sdílení, rozbor je pro zvědavé.
+      '<div id="kz-rozbor"></div></div>';
     body.querySelector("#kz-domu").addEventListener("click", nacti);
+    ukazRozbor(Math.ceil(K.pocet_otazek / K.na_kolo));
     req("/kviz/" + K.id + "/poradi").then(function (r) {
       var box = body.querySelector("#kz-poradi");
       if (!pripojeno(box)) return;

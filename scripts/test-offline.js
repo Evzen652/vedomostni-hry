@@ -690,6 +690,46 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   kontrola(/function pozvat\([\s\S]{0,600}navigator\.share/.test(k), "kviz.js: pozvánka nepoužívá navigator.share na telefonu");
 }
 
+// Živý kvíz 2026-12-08: JEDEN HLAS HOSTITELE (horní bublina po tipu a u odhalení mlčí,
+// verdikt je v bublině pod odpověďmi), čitelné vysvětlení a ROZBOR KOLA v přestávce
+// a po vyhlášení. Dvojí hlas a drobné písmo vytkla konzultace person i hráč.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  const telo = jm => { const z = k.indexOf("function " + jm + "("); const kon = k.indexOf("\n  function ", z + 1); return z < 0 ? "" : k.slice(z, kon < 0 ? undefined : kon); };
+  const odhaleni = telo("kresliOdhaleni"), tip = telo("odpovez");
+  kontrola(/say\(""\)/.test(odhaleni) && !/say\(trefa/.test(odhaleni), "kviz.js: u odhalení zase mluví horní bublina (dva hlasy hostitele naráz)");
+  kontrola(/qz-quipbox kz-hlas"><div class="qz-ht"><b>' \+ verdikt/.test(odhaleni), "kviz.js: verdikt není na začátku bubliny pod odpověďmi");
+  kontrola(!/Tip odeslán/.test(tip) && /say\(""\)/.test(tip), "kviz.js: po tipu mluví horní bublina i řádek pod odpověďmi");
+  kontrola(/zapisRozbor\(q\.n, q, null\)/.test(telo("kresliOtazku")) && /zapisRozbor\(a\.n, null, a\)/.test(odhaleni),
+    "kviz.js: otázky a odhalení se během kola nesbírají do rozboru");
+  kontrola(/id="kz-rozbor"/.test(telo("prestavka")) && /ukazRozbor\(kolo\)/.test(telo("prestavka")), "kviz.js: přestávka nekreslí rozbor kola");
+  kontrola(/id="kz-rozbor"/.test(telo("konec")) && /ukazRozbor\(/.test(telo("konec")), "kviz.js: vyhlášení nekreslí rozbor posledního kola");
+
+  const esc = funkce("esc", {}, SRC_KVIZ), velke = funkce("velke", {}, SRC_KVIZ);
+  const rozborHtml = funkce("rozborHtml", { esc, velke }, SRC_KVIZ);
+  const h = rozborHtml(2, [
+    { q: { id: "cz-q-a", v_kole: 1, question: "Otázka A?", options: ["Praha", "Brno", "Ostrava", "Plzeň"] },
+      a: { correct_answer: "Praha", explanation: "Vysvětlení A.", more_fact: "Fakt A.", about: "Praze", ja: { pick: 0, correct: true } } },
+    { q: { id: "cz-q-b", v_kole: 2, question: "Otázka B?", options: ["Ano", "ne <b>", "Snad", "Asi"] },
+      a: { correct_answer: "Ano", explanation: "Vysvětlení B.", ja: { pick: 1, correct: false } } },
+    { q: { id: "cz-q-c", v_kole: 3, question: "Otázka C?", options: ["X", "Y", "Z", "W"] },
+      a: { correct_answer: "X", explanation: "", ja: null } },
+    null,
+  ]);
+  kontrola(h.includes("Rozbor 2. kola") && h.includes("1 z 3 správně"), "rozborHtml: nadpis nebo souhrn nesedí", h.slice(0, 200));
+  kontrola(/class="kz-revexpl">Vysvětlení A\./.test(h), "rozborHtml: vysvětlení není vidět rovnou (je schované nebo chybí)");
+  kontrola(h.includes("Tvůj tip: Ne &lt;b&gt;"), "rozborHtml: tip není escapovaný nebo nezačíná velkým písmenem");
+  kontrola(h.includes("Bez tipu") && h.includes("Více o Praze") && (h.match(/<article/g) || []).length === 3,
+    "rozborHtml: chybí „Bez tipu“, „Více o…“ nebo nesedí počet karet");
+  kontrola(rozborHtml(1, [null]) === "", "rozborHtml: prázdný rozbor má vrátit prázdný řetězec");
+
+  const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8");
+  // Pravidla jsou dvě (web a telefon) a hlídají se OBĚ: s jen prvním nálezem test přehlédl
+  // zmenšení webového (ověřeno mutací), protože `\d+` na „12.5px“ nesedí a chytil se telefonní.
+  const vel = [...css.matchAll(/\.kz-play \.qz-extra \.qz-expl, \.kz-play \.qz-expl \{ font-size: ([\d.]+)px/g)].map(m => +m[1]);
+  kontrola(vel.length === 2 && vel.every(v => v >= 15), "quiz.css: vysvětlení v kvízu je zase drobné (" + vel.join(", ") + " px)");
+}
+
 // Každý obrázek z assets/, na který kviz.js odkazuje, musí existovat — jinak ho onerror
 // tiše odstraní a karta zůstane bez ilustrace, aniž by si toho kdo všiml.
 for (const m of bezKomentaru(SRC_KVIZ).matchAll(/assets\/[a-z0-9-]+\.(?:jpg|png)/g)) {

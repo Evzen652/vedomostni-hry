@@ -1901,6 +1901,35 @@
 .qz-a.kz-tip small { background: var(--teal); color: #fff; border-radius: 6px; padding: 1px 6px; width: auto; height: auto; }
 .kz-stav { margin: 10px 0 0; font-size: 14px; color: var(--muted); text-align: center; min-height: 1.5em; }
 .kz-podil { display: block; margin-top: 8px; font-weight: 700; color: var(--teal); }
+/* Skóre je to, o co se celý večer hraje — v kvízu ho nese velké číslo, ne poznámka
+   v rohu (konzultace person 2026-12-07: „skóre je malé"). Jen kvíz, offline beze změny. */
+.kz-play .qz-scorepill { padding: 7px 16px; gap: 9px; }
+.kz-play .qz-scorepill b { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* Vysvětlení po odpovědi mělo 12,5–13,5 px (hráč 2026-12-08: „hrozně malým písmem") a čte se
+   pod tlakem času — odhalení trvá ~10 s. V kvízu proto běžná velikost textu. Tři třídy, aby
+   přebily `.qz-picwrap > .qz-extra .qz-expl` z bloků výš (stejná specificita, pozdější vyhrává). */
+.kz-play .qz-extra .qz-expl, .kz-play .qz-expl { font-size: 16px; line-height: 1.55; }
+@media (max-width: 519px) { .kz-play .qz-extra .qz-expl, .kz-play .qz-expl { font-size: 15px; } }
+/* Rozbor kola v přestávce a po vyhlášení (2026-12-08). Vysvětlení je vidět rovnou, ne pod
+   „Proč?" — kvůli dočtení rozbor vznikl. Písmo běžné velikosti, ne 13px jako v offline rozboru. */
+.kz-wrap #kz-rozbor { width: 100%; max-width: 640px; }
+.kz-wrap #kz-rozbor:empty { display: none; }
+.kz-rozbor { margin-top: 40px; }
+.kz-revexpl { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.kz-rozbor .zk-revwhy { font-size: 14.5px; margin-top: 0; }
+/* Dlouhá odpověď se ve štítku láme na dva řádky a kulatý „pilulkový" tvar by z ní udělal
+   kapku — v rozboru proto mírnější zaoblení. */
+.kz-rozbor .zk-tag { font-size: 13.5px; border-radius: 10px; }
+/* Telefon: vedle 96px obrázku zbylo na vysvětlení ~200 px (25 znaků na řádek, zeď textu).
+   Obrázek s otázkou zůstávají vedle sebe, štítky a vysvětlení jdou přes celou kartu. */
+@media (max-width: 520px) {
+  .kz-rozbor .zk-rev { grid-template-columns: 84px minmax(0, 1fr); gap: 10px 12px; padding: 10px 12px 12px; }
+  .kz-rozbor .zk-revtxt { display: contents; }
+  .kz-rozbor .zk-revq { grid-column: 2; align-self: center; }
+  .kz-rozbor .zk-revtags, .kz-rozbor .kz-revexpl, .kz-rozbor .zk-revwhy { grid-column: 1 / -1; }
+}
+/* Verdikt hostitele na začátku bubliny: tučně, ať se přečte jako první. */
+.kz-hlas .qz-ht > b:first-child { font-weight: 800; }
 .kz-dalsi { margin: 0; font-size: 14px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
 @media (max-width: 520px) {
   .kz-karta { padding: 22px 16px 20px; }
