@@ -81,6 +81,41 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-08 — Odpovědi na e-maily z appky jdou na `ahoj@cestokviz.cz` (`reply_to`).**
+  Hráč: *„ať se to jmenuje jakkoliv, ať se na to dá poslat mail a já dostanu kopii“*. Přihlašovací
+  e-maily chodí od `kviz@cestokviz.cz` a ten u Thinline (MX domény: `mx1d10`/`mx1b20.thinline.cz`)
+  **schránku nemá** — odpověď by se vrátila jako nedoručitelná. Ověřeno dotazem na poštovní server
+  (EHLO → `MAIL FROM:<>` → `RCPT TO` → QUIT, **bez DATA, nic se neodešle**): `ahoj@` → 250,
+  vymyšlená adresa i `kviz@` → 550, takže doména nemá catch-all a `ahoj@` opravdu existuje.
+  - `functions/_lib/mail.js`: konstanta `ODPOVEDI_NA` a `reply_to` u obou odeslání (přihlašovací
+    odkaz i obnova PINu); do přihlašovacího e-mailu věta „Kdyby něco nešlo, stačí na tenhle e-mail
+    odpovědět.“ Zastaralá hlavička souboru („nedoručuje se, chybí doména“) přepsána.
+  - **Kopie na osobní mail hráče se NEnastavuje v kódu, ale u Thinline** (přesměrování schránky
+    `ahoj@` s ponecháním kopie) — to dělá hráč v administraci Thinline, appka k ní přístup nemá.
+    Osobní adresa hráče do repa nepatří.
+  - `test:offline` 1 058 (+4: každé odeslání má `reply_to` a adresa sedí s kontaktem na právních
+    stránkách), ověřeno mutací 2 ze 2. `test:prihlaseni` 22. **Past: heredoc v Bashi znovu spolkl
+    zdvojená zpětná lomítka** (`\\n` → konec řádku) — úpravy s `\n` v řetězcích psát nástrojem Write.
+
+- **2026-12-08 — PRAVIDLA NA ÚVODU KVÍZU JSOU NA ROZKLIK, s ilustrací sovy rozhodčí a vtipem.**
+  Hráč: *„pravidla by bylo udělat až na rozklik a nějaký vtipný text a ilustraci k tomu“*. Ruší to
+  „pravidla rozbalená“ z 9. 11. — tehdy šlo o to, aby byly vidět ilustrace skupin; teď je zavřená
+  pozvánka sama malovaná, takže blok nezanikne.
+  - **Nativní `<details>`** (klávesnice i odečítač bez JS). Zavřené = dlaždice stejného vzhledu
+    a šířky jako „Zahraj si rychlou hru“ nad ní (720 px od 720 px šířky, 18 px pod ní): sova,
+    „Pravidla“, vtip „Kratší než podmínky u letenky. A bez příplatku za zavazadlo.“ a teal
+    „Ukázat pravidla“ / „Schovat pravidla“ (přepíná CSS podle `[open]`). Malovaná šipka
+    (`handArrowSvg`) otočená dolů, rozbalené nahoru. Rozbalená próza je pod dlaždicí bez rámečku,
+    34 px pod ní a užší (640 px).
+  - **Ilustrace `assets/kviz-pravidla.jpg`** (sova rozhodčí v pruhovaném dresu a tropické helmě,
+    píská, drží prázdnou kartičku, u nohou kufr). **Vygeneroval ji hráč sám v Gemini** — na tomhle
+    počítači v `.dev.vars` klíč ke Gemini není (řádek je zakomentovaný). Prompt je v
+    `data/ui-irony-prompts.json` pod `kviz-pravidla`; do Gemini se přikládala předloha stylu
+    `assets/mode-quick.jpg`. Ve scéně schválně nejsou stopky — měřidla si řeknou o čísla.
+    Rohy zkontrolované archem, bez podpisu. Zmenšeno 2048 → 512 px (68 kB).
+  - `test:offline` 1 054 (+6), ověřeno mutací 5 z 5. **Past znovu: `sed -i` v Git Bash převedl
+    `kviz.js` na LF** — opraveno převodem holých LF zpět na CRLF, ne gitem.
+
 - **2026-12-08 — Dlaždice „Zahraj si rychlou hru“ je od 720 px stejně široká jako karta večera
   (720 px, dřív 520) a řádky v ní nejsou nalepené.** Hráč: *„tohle by chtělo taky na celou šířku,
   ne tak nalepené na sebe“*. Obrázek 84 → 112 px, nadpis 21 px, popisek 15 px, odsazení 18/30 px.
@@ -345,6 +380,8 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   a pořadí = vlaštovka (`zk-parta`). Pravidla proto už nejsou sbalená v `<details>` (obrázky by
   nikdo neviděl), mají nadpis jako dřív kroky. Každý bod pravidel má za věcnou větou vtip
   (hráč: „nemá to žádný vtip“), bez rodu. Hlídá `test:offline` (1007).
+  > **Změněno 2026-12-08: pravidla jsou zase na rozklik**, ale s vlastní ilustrací a vtipem
+  > v zavřeném stavu, takže je vidět, že tam něco je (viz zápis nahoře).
   Tentýž den: **UKÁZKOVÝ „VÍTĚZ MINULÉHO KVÍZU“: Hanzelka & Zikmund, 6240 bodů, 68 hráčů.**
   Hráč to chtěl VĚDOMĚ i na webu (upozorněn, že je to vymyšlené a že se to prozradí skokem
   na skutečný počet). `UKAZKOVY_VITEZ` v `kviz.js` se ukáže JEN dokud server nevrátí žádný

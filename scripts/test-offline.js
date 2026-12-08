@@ -664,6 +664,12 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     "kviz.js: pravidla nemají ilustrace u skupin");
   kontrola(base > 0 && k.includes("<b>" + base + " bodů</b>"), "kviz.js: pravidla neuvádějí základ " + base + " bodů ze serveru");
   kontrola(bonus > 0 && k.includes("<b>až " + bonus + " za rychlost</b>"), "kviz.js: pravidla neuvádějí bonus až " + bonus + " ze serveru");
+  // Na rozklik (hráč 2026-12-08): nativní <details>, zavřená jen pozvánka se sovou rozhodčí,
+  // vtipem a přepínačem Ukázat/Schovat. Bez ilustrace by pozvánka byla jen řádek textu.
+  kontrola(/'<details class="kz-pravidla"/.test(k) && /<\/div><\/details>";/.test(k), "kviz.js: pravidla nejsou na rozklik (<details>)");
+  kontrola(/<summary class="kz-pravidlasum">[\s\S]{0,120}assets\/kviz-pravidla\.jpg/.test(k), "kviz.js: rozklik pravidel nemá ilustraci (assets/kviz-pravidla.jpg)");
+  kontrola(/kz-ukaz">Ukázat pravidla/.test(k) && /kz-schovej">Schovat pravidla/.test(k), "kviz.js: rozklik pravidel nemá Ukázat/Schovat");
+  kontrola(/kz-pravidlavtip">[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/.test(k), "kviz.js: rozklik pravidel nemá vtip pod nadpisem");
 }
 
 // Předložka u času (2026-11-09): „ve 20:00“, ale „v 19:00“. vCas() je čistá funkce, takže
@@ -722,10 +728,27 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   };
   kontrola(!!sirka(".kz-karta") && sirka(".kz-rychla") === sirka(".kz-karta"),
     "quiz.css: od 720 px má rychlá hra jinou šířku (" + sirka(".kz-rychla") + ") než karta večera (" + sirka(".kz-karta") + ")");
+  kontrola(sirka(".kz-pravidla") === sirka(".kz-karta"),
+    "quiz.css: od 720 px mají pravidla jinou šířku (" + sirka(".kz-pravidla") + ") než karta večera");
   const nadpis = (css.match(/\.kz-rychla \.t \{([^}]*)\}/) || [, ""])[1];
   const popis = (css.match(/\.kz-rychlap \{([^}]*)\}/) || [, ""])[1];
   kontrola(/margin: 6px 0 0/.test(nadpis) && /margin: 8px 0 0/.test(popis),
     "quiz.css: řádky v dlaždici rychlé hry nemají mezery (štítek → nadpis 6 px, nadpis → popisek 8 px)");
+}
+
+// Odpovědi na e-maily z appky (2026-12-08): odesílatel kviz@ u Thinline schránku nemá, takže
+// každé odeslání musí nést reply_to na adresu, která poštu přijímá — tutéž, kterou právní
+// stránky uvádějí jako kontakt.
+{
+  const mail = bezKomentaru(fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "mail.js"), "utf8"));
+  const adresa = (mail.match(/const ODPOVEDI_NA = '([^']+)'/) || [])[1];
+  const odeslani = mail.match(/JSON\.stringify\(\{ from: env\.MAIL_FROM[^}]*\}/g) || [];
+  kontrola(odeslani.length >= 2 && odeslani.every(o => /reply_to: ODPOVEDI_NA/.test(o)),
+    "mail.js: některé odeslání e-mailu nemá reply_to (odpověď by se vrátila jako nedoručitelná)");
+  for (const f of ["podminky.html", "soukromi.html", "smazani-uctu.html"]) {
+    const html = fs.readFileSync(path.join(process.cwd(), f), "utf8");
+    kontrola(!!adresa && html.includes("mailto:" + adresa), "mail.js: odpovědi jdou na „" + adresa + "“, ale " + f + " uvádí jiný kontakt");
+  }
 }
 
 // Pozvánka kamarádovi pod přihláškou (2026-11-09): je na úvodu, má sdílení a odkaz nese

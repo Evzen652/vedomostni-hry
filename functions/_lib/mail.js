@@ -1,22 +1,23 @@
 /**
- * Odesílání pošty. Jediné, k čemu appka poštu potřebuje, je obnova zapomenutého PINu.
+ * Odesílání pošty přes Resend: přihlašovací odkaz a obnova PINu.
  *
- * STAV: nedoručuje se. Poskytovatelé (Resend, Postmark…) pustí poštu na cizí adresy
- * až po ověření odesílající domény přes SPF/DKIM, a projekt zatím žádnou doménu nemá
- * (běží na *.pages.dev). Do té doby se odkaz jen zaloguje — reset jde tedy dokončit
- * ručně z logů, ale hráči nedorazí nic.
+ * STAV (2026-12-07): doručuje se. Doména cestokviz.cz je v Resendu ověřená, na produkci jsou
+ * nastavené RESEND_API_KEY a MAIL_FROM (Cestokvíz <kviz@cestokviz.cz>). Bez nich (lokálně)
+ * se nic neodesílá — funkce se řídí přítomností klíče.
  *
- * AŽ BUDE DOMÉNA: nastav tajemství RESEND_API_KEY a proměnnou MAIL_FROM
- * (`wrangler pages secret put RESEND_API_KEY`), zbytek už je hotový — funkce se
- * přepne sama, protože se řídí přítomností klíče.
+ * ODPOVĚDI jdou na ODPOVEDI_NA (2026-12-08). Odesílatel kviz@ u Thinline (MX domény) žádnou
+ * schránku nemá, takže odpověď na přihlašovací e-mail by se vrátila jako nedoručitelná;
+ * ahoj@ existuje (ověřeno dotazem RCPT TO, vymyšlená adresa server odmítl).
  */
+const ODPOVEDI_NA = 'ahoj@cestokviz.cz';
+
 /** Odeslání přes Resend. Bez nastavené pošty vrací `{ odeslano: false }` a nic neloguje. */
 async function posli(env, email, predmet, text) {
   if (!env.RESEND_API_KEY || !env.MAIL_FROM) return { odeslano: false, duvod: 'neni-nastavena-posta' };
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: email, subject: predmet, text: text }),
+    body: JSON.stringify({ from: env.MAIL_FROM, reply_to: ODPOVEDI_NA, to: email, subject: predmet, text: text }),
   });
   if (!r.ok) {
     console.log('[mail] poskytovatel odmítl: ' + r.status + ' ' + (await r.text()).slice(0, 300));
@@ -31,7 +32,8 @@ export async function sendLoginLink(env, { email, url }) {
     'Ahoj,\n\n' +
     'tímhle odkazem se přihlásíš do Cestokvízu:\n\n' + url + '\n\n' +
     'Odkaz platí 20 minut a dá se použít jen jednou.\n' +
-    'Pokud o přihlášení nežádáš ty, nic nedělej — bez kliknutí se nic nestane.\n');
+    'Pokud o přihlášení nežádáš ty, nic nedělej — bez kliknutí se nic nestane.\n\n' +
+    'Kdyby něco nešlo, stačí na tenhle e-mail odpovědět.\n');
 }
 
 export async function sendPinReset(env, { email, nick, resetUrl }) {
@@ -59,7 +61,7 @@ export async function sendPinReset(env, { email, nick, resetUrl }) {
       'Authorization': 'Bearer ' + env.RESEND_API_KEY,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: email, subject: predmet, text: text }),
+    body: JSON.stringify({ from: env.MAIL_FROM, reply_to: ODPOVEDI_NA, to: email, subject: predmet, text: text }),
   });
 
   if (!r.ok) {

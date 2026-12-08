@@ -399,7 +399,17 @@ window.ZKKviz = (function () {
       return '<div class="kz-pravidlo"><img src="assets/' + img + '.jpg" alt="" onerror="this.style.visibility=&quot;hidden&quot;">' +
         "<div><h4>" + nadpis + "</h4><ul>" + body.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div></div>";
     };
-    return '<section class="kz-pravidla"><h3>Pravidla</h3>' +
+    // Na rozklik (hráč 8. 12.: „pravidla by bylo udělat až na rozklik a nějaký vtipný text
+    // a ilustraci k tomu“). Zavřená ukazují jen pozvánku: sovu rozhodčí (assets/kviz-pravidla.jpg,
+    // prompt v data/ui-irony-prompts.json), nadpis a vtip. Nativní <details> umí klávesnici
+    // i odečítač bez JS; „Ukázat/Schovat“ a otočení šipky přepíná CSS podle [open].
+    return '<details class="kz-pravidla" id="kz-pravidla">' +
+      '<summary class="kz-pravidlasum">' +
+      '<img src="assets/kviz-pravidla.jpg" alt="" onerror="this.remove()">' +
+      '<span class="kz-pravidlatext"><span class="kz-pravidlah">Pravidla</span>' +
+      '<span class="kz-pravidlavtip">Kratší než podmínky u letenky. A bez příplatku za zavazadlo.</span>' +
+      '<span class="kz-pravidlaakce"><span class="kz-ukaz">Ukázat pravidla</span><span class="kz-schovej">Schovat pravidla</span></span></span>' +
+      '<span class="kz-pravidlasip">' + handArrowSvg(false) + "</span></summary>" +
       '<div class="kz-pravidlaobsah">' +
       skupina("zk-tourney", "Body", [
         // Každé pravidlo nejdřív věcně, pak vtip (hráč 9. 11.: „nemá to žádný vtip“).
@@ -422,7 +432,7 @@ window.ZKKviz = (function () {
         "Hraje se <b>o slávu, ne o ceny</b>. Titul cestovatele večera se nedá vystavit na poličku, " +
           "zato se s ním dá chlubit celý týden. Hrát může každý <b>od 13 let</b>.",
       ]) +
-      "</div></section>";
+      "</div></details>";
   }
 
   // Počet přihlášených je skutečný řádek po řádku — první večery v něm jsou i falešní hráči
