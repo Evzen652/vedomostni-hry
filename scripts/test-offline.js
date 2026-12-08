@@ -1170,10 +1170,26 @@ sekce("PWA: manifest, service worker a ikony");
   // konkrétní partie — ze cache by podaly cizí data nebo rozbitou hru.
   kontrola(/pathname\.startsWith\("\/api\/"\)/.test(bezSW),
     "sw.js nemá výjimku pro /api/ — online hra by se cachovala");
-  // Výměna skriptů pod rozehranou hrou je horší než chvíli běžet na staré verzi.
-  kontrola(!/skipWaiting/.test(bezSW), "sw.js volá skipWaiting — vyměnil by kód pod rozehranou hrou");
+  // Od v4 (2026-12-08) jde skořápka ZE SÍTĚ NEJDŘÍV, aby po nasazení naskočil nový kód hned
+  // (stale-while-revalidate ho podával až napříště, 8. 12. dokonce až na třetí načtení).
+  // Zápis do cache drží waitUntil a nová verze přebírá stránky hned (skipWaiting) —
+  // jinak by na telefonu s trvale otevřenou kartou čekala neomezeně dlouho.
+  kontrola(!/staleWhileRevalidate/.test(bezSW) && /\n  sitNejdriv\(e\);\n\}\);/.test(bezSW.replace(/\r/g, "")),
+    "sw.js: skořápka nejde ze sítě nejdřív (vrátilo se stale-while-revalidate?)");
+  const mSit = /function sitNejdriv\(e\) \{([\s\S]*?)\n\}/.exec(bezSW.replace(/\r/g, ""));
+  kontrola(mSit && /fetch\(req, \{ cache: "no-cache" \}\)/.test(mSit[1]) && /e\.waitUntil\(/.test(mSit[1]),
+    "sw.js: síť bez cache: \"no-cache\" (4h cache Cloudflaru) nebo zápis do cache bez waitUntil");
+  kontrola(mSit && /const kopie = ulozitelna\(odpoved\) \? odpoved\.clone\(\)/.test(mSit[1]),
+    "sw.js: kopie odpovědi pro cache se nedělá hned po příchodu (clone by selhal)");
+  kontrola(/self\.skipWaiting\(\)/.test(bezSW) && /self\.clients\.claim\(\)/.test(bezSW),
+    "sw.js: nová verze nepřebírá stránky hned (chybí skipWaiting nebo clients.claim)");
 
   const HRA = fs.readFileSync("hra.html", "utf8");
+  // Po převzetí novou verzí se stránka jednou obnoví — ale jen když předtím nějaký service
+  // worker byl, jen krátce po otevření a jen jednou (jinak smyčka nebo restart uprostřed hry).
+  kontrola(/controllerchange/.test(HRA) && /if \(!mel \|\| Date\.now\(\) - t0 > 20000\) return;/.test(HRA) &&
+    /sessionStorage\.getItem\("ck_sw_obnova"\)/.test(HRA),
+    "hra.html: obnovení po převzetí novým service workerem chybí nebo nemá pojistky");
   kontrola(/<link rel="manifest"/.test(HRA), "hra.html neodkazuje na manifest");
   kontrola(/serviceWorker/.test(HRA) && /register\("\/sw\.js"\)/.test(HRA),
     "hra.html neregistruje service worker");

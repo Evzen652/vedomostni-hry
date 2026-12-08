@@ -81,6 +81,32 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-08 — SERVICE WORKER v4: SKOŘÁPKA ZE SÍTĚ NEJDŘÍV a nová verze přebírá hned
+  (`skipWaiting`). RUŠÍ dvě pravidla z 2025-09-25** („skořápka stale-while-revalidate“
+  a „skipWaiting se NEVOLÁ“). Hráč: *„oprav ten service worker, ať se to načte hned“* — po
+  nasazení času 8. 12. naskočila nová verze až na TŘETÍ načtení, u kvízu s pevným časem
+  nepřijatelné.
+  - **`sitNejdriv`:** HTML/JS/CSS/malé JSONy vždy ze sítě s `cache: "no-cache"` (304 přes ETag
+    je levné, statické požadavky Pages se do limitu nepočítají); ze cache jen offline nebo když
+    síť neodpoví do 4 s. Zápis do cache přes `e.waitUntil` a kopie odpovědi HNED po příchodu
+    (později by `clone()` selhal, tělo už čte stránka). Obrázky a data dál cache-first.
+  - **`skipWaiting` + `clients.claim`:** obava „vyměnit kód pod rozehranou hrou“ byla planá —
+    přepnutí workeru nemění běžící kód stránky, jen kdo obsluhuje další požadavky. Bez něj
+    nová verze čekala na zavření VŠECH karet, a na telefonu je karta otevřená dny.
+  - **`hra.html` se po převzetí jednou obnoví** (`controllerchange`) — jen když předtím nějaký
+    worker byl (ne při první návštěvě), jen do 20 s po otevření (ne uprostřed večera) a jen
+    jednou za relaci (`ck_sw_obnova`, proti smyčce). Tím i přechod ze staré v3 naskočí hned.
+  - **`VERZE` v4** → staré cache v3 (i obrázky) se smažou a stáhnou znovu; skořápka už VERZI
+    nepotřebuje, zvyšuje se jen kvůli obrázkům.
+  - **Ověřeno v prohlížeči na `http://test.localhost:8788`** (na `localhost` se worker schválně
+    neregistruje; `*.localhost` je bezpečný kontext a worker tam běží): v3 aktivní → nasazení
+    v4 se značkou v `kviz.js` → stránka se sama jednou obnovila a měla nový kód; pak změna
+    značky → nový kód HNED při prvním načtení; vypnutý server → stránka z cache za 46 ms
+    s hláškou „Zkontroluj připojení“. **Past: `sed -i` v Git Bash převedl `kviz.js` z CRLF
+    na LF** — soubor se pak vracel bajtovou kopií ze zálohy, ne gitem.
+  - `test:offline` 1 037 (kontrola „nevolá skipWaiting“ nahrazena čtyřmi novými), ověřeno
+    mutací 5 z 5.
+
 - **2026-12-08 — KVÍZ JE V NEDĚLI I VE STŘEDU VE 20:00** (hráč: *„sjednoť čas… nevím, který je
   lepší“*; doporučeno 20:00). Dřív neděle 19:00. Proč 20:00: středeční večer 9. 12. už je ve 20:00
   založený i s přihlášenými (19:00 by znamenalo přesouvat ho den předem) a 19:00 koliduje s večeří

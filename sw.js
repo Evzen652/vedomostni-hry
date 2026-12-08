@@ -11,10 +11,13 @@
  * staré verzi a hráč se z toho sám nedostane — smazat cache přes nastavení prohlížeče
  * nikoho nenapadne. Proto je tu všechno postavené tak, aby se to samo spravilo:
  *
- *   - Skořápka (HTML, JS, CSS, malé JSONy) jede „stale-while-revalidate": ze cache se
- *     podá okamžitě STARÁ verze a na pozadí se stáhne nová. Po nasazení tedy hráč jednou
- *     uvidí starý kód a při dalším otevření už nový, BEZ nutnosti cokoli povyšovat ručně.
- *     To je ta pojistka proti zamrznutí.
+ *   - Skořápka (HTML, JS, CSS, malé JSONy) jede „SÍŤ NEJDŘÍV" (od 2026-12-08, v4): vždy
+ *     se zeptá serveru (304 přes ETag je levné) a ze cache podá jen bez připojení nebo
+ *     když síť neodpoví do 4 s. Po nasazení tedy hráč dostane nový kód HNED při prvním
+ *     otevření. Do v3 tu bylo „stale-while-revalidate" — podalo starou verzi a novou až
+ *     napříště, a 8. 12. nová verze naskočila dokonce až na TŘETÍ načtení, což je u kvízu
+ *     s pevným časem nepřijatelné (hráč: „ať se to načte hned"). Pojistka proti
+ *     zamrznutí tím zůstává: o verzi rozhoduje server, ne cache.
  *   - Obrázky a data otázek jedou „cache-first" — jsou velké a mění se zřídka, takže
  *     stahovat je znovu při každém zobrazení by na mobilních datech bylo drahé.
  *     ⚠ PLATÍ SE ZA TO TÍMHLE: když se přegeneruje ILUSTRACE (a to se u tohohle projektu
@@ -23,14 +26,19 @@
  *   - `/api/` se necachuje VŮBEC. Online hra na něm stojí a odpovědi jsou vázané na
  *     přihlášeného hráče — cache by tu mohla podat cizí data nebo rozbitou partii.
  *
- * `skipWaiting()` se SCHVÁLNĚ nevolá: nová verze se ujme až po zavření všech karet.
- * Vyměnit skripty pod rozehranou hrou je horší než chvíli běžet na staré verzi.
+ * `skipWaiting()` se OD v4 VOLÁ (do v3 schválně ne — „vyměnit skripty pod rozehranou
+ * hrou"). Ta obava se ukázala jako planá: přepnutí service workeru nemění kód, který
+ * už v otevřené stránce běží, mění jen to, kdo obsluhuje DALŠÍ požadavky. Naopak bez něj
+ * nová verze čekala, až hráč zavře VŠECHNY karty — a na telefonu karta Cestokvízu
+ * zůstává otevřená dny, takže by stará „stale" verze vydržela neomezeně dlouho.
+ * `hra.html` po převzetí stránku jednou znovu načte (jen krátce po otevření, viz tam).
  */
 
-// Zvedni při nasazení, které mění skořápku nebo obrázky. Staré cache se pak samy smažou.
-// v3 (2026-12-07): revalidace skořápky bez HTTP cache. Nová verze při instalaci
-// předcachuje soubory s `cache: "reload"`, takže po zavření karet naskočí čerstvá appka.
-const VERZE = "v3";
+// Zvedni při nasazení, které mění obrázky (cache-first). Staré cache se pak samy smažou.
+// Skořápka VERZI nepotřebuje — jde ze sítě (v4).
+// v3 (2026-12-07): revalidace skořápky bez HTTP cache.
+// v4 (2026-12-08): skořápka ze sítě nejdřív, skipWaiting, zápis do cache přes waitUntil.
+const VERZE = "v4";
 
 const C_SKORAPKA = "cestokviz-skorapka-" + VERZE;
 const C_TRVALE = "cestokviz-trvale-" + VERZE;
@@ -71,6 +79,8 @@ self.addEventListener("install", (e) => {
     await Promise.all(SKORAPKA.map(u =>
       cache.add(new Request(u, { cache: "reload" })).catch(err =>
         console.warn("[sw] nepodařilo se předcachovat " + u, err))));
+    // Převzít stránky hned, nečekat na zavření všech karet (viz hlavička).
+    await self.skipWaiting();
   })());
 });
 
@@ -111,20 +121,38 @@ async function cacheFirst(req, jmenoCache, strop) {
   return odpoved;
 }
 
-async function staleWhileRevalidate(req) {
-  const cache = await caches.open(C_SKORAPKA);
-  const z = await cache.match(req);
+// Jak dlouho se na síť čeká, než se podá uložená verze. Kvíz bez sítě stejně nepojede,
+// takže tohle je pojistka pro hodně pomalou linku, ne běžná cesta.
+const LIMIT_SITE_MS = 4000;
+
+function sitNejdriv(e) {
+  const req = e.request;
   // `cache: "no-cache"` je NUTNÉ, ne kosmetika (2026-12-07): Cloudflare posílá CSS/JS
   // s `max-age=14400` (4 h, nastavení zóny přebíjí i naše `_headers`), takže holé
-  // `fetch(req)` podalo z HTTP cache prohlížeče zase starou verzi a „revalidace" nic
-  // nerevalidovala — hráč viděl starou appku ještě hodiny po nasazení. Takhle se
-  // prohlížeč vždy zeptá serveru; když se nic nezměnilo, vrátí se jen levné 304 (ETag).
-  const ze_site = fetch(req, { cache: "no-cache" }).then(odpoved => {
-    if (ulozitelna(odpoved)) cache.put(req, odpoved.clone());
-    return odpoved;
-  }).catch(() => null);
-  // Když je něco v cache, podá se hned a síť dojede na pozadí. Bez cache se čeká na síť.
-  return z || (await ze_site) || new Response("", { status: 504, statusText: "offline" });
+  // `fetch(req)` podalo z HTTP cache prohlížeče zase starou verzi. Takhle se prohlížeč
+  // vždy zeptá serveru; když se nic nezměnilo, vrátí se jen levné 304 (ETag).
+  const sit = fetch(req, { cache: "no-cache" });
+  // Zápis do cache drží service worker naživu přes waitUntil — bez toho ho prohlížeč smí
+  // uspat dřív, než zápis doběhne (v3 neměla, cache pak zůstávala pozadu). Kopie odpovědi
+  // se dělá HNED po příchodu, než si tělo přečte stránka (pak by clone() selhalo).
+  e.waitUntil(sit.then(odpoved => {
+    const kopie = ulozitelna(odpoved) ? odpoved.clone() : null;
+    return kopie && caches.open(C_SKORAPKA).then(c => c.put(req, kopie));
+  }).catch(() => {}));
+  e.respondWith((async () => {
+    const zCache = caches.open(C_SKORAPKA).then(c => c.match(req));
+    const casovac = new Promise(res => setTimeout(() => res("cas"), LIMIT_SITE_MS));
+    try {
+      const prvni = await Promise.race([sit, casovac]);
+      if (prvni !== "cas") return prvni;
+      // Síť je pomalá: podej uloženou verzi, a když žádná není, počkej na síť.
+      return (await zCache) || (await sit);
+    } catch (_) {
+      // Bez připojení: uložená verze, jinak prázdná odpověď (hra si s chybějícím
+      // souborem poradí stejně jako dřív).
+      return (await zCache) || new Response("", { status: 504, statusText: "offline" });
+    }
+  })());
 }
 
 self.addEventListener("fetch", (e) => {
@@ -168,5 +196,5 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  e.respondWith(staleWhileRevalidate(req));
+  sitNejdriv(e);
 });

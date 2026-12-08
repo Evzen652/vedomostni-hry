@@ -89,6 +89,20 @@
           .then(function () { location.reload(); });
       });
     } else if ("serviceWorker" in navigator) {
+      // Nová verze service workeru převezme stránku hned (skipWaiting, 2026-12-08). Pokud
+      // stránku do té doby obsluhovala STARÁ verze, mohla podat starý kód — stránka se proto
+      // jednou znovu načte. Jen když už předtím nějaký service worker byl (první návštěva
+      // se nenačítá zbytečně), jen do 20 s po otevření (ne uprostřed rozehraného večera)
+      // a jen jednou za relaci (pojistka proti smyčce).
+      var mel = !!navigator.serviceWorker.controller, t0 = Date.now();
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!mel || Date.now() - t0 > 20000) return;
+        try {
+          if (sessionStorage.getItem("ck_sw_obnova")) return;
+          sessionStorage.setItem("ck_sw_obnova", "1");
+        } catch (e) { return; }
+        location.reload();
+      });
       addEventListener("load", function () {
         navigator.serviceWorker.register("/sw.js").catch(function (e) {
           console.warn("[sw] registrace neprošla, hra běží dál bez offline režimu", e);
