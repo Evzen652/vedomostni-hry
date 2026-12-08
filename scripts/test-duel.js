@@ -1,6 +1,6 @@
 // Ověří, že /live posílá soupeřovy odpovědi AŽ po mé odpovědi (anti-cheat hranice)
 // a že po dohrání otázky vidím, jak si soupeř vedl.
-const BASE = process.env.API_BASE || 'http://127.0.0.1:8790';
+const BASE = process.env.API_BASE || 'http://127.0.0.1:8788';
 const uniq = () => Math.random().toString(36).slice(2, 8);
 
 async function api(path, { method = 'GET', token, body } = {}) {
@@ -18,10 +18,13 @@ async function api(path, { method = 'GET', token, body } = {}) {
   const ok = (p, popis, extra) => { if (p) console.log('  OK    ' + popis);
     else { chyb++; console.log('  CHYBA ' + popis + (extra ? ' — ' + extra : '')); } };
 
+  // `age13: true` — registrace chce od 2026-09-10 potvrzení věku; bez něj neprojde
+  // a test pak padal na `undefined` u první kontroly, ne na skutečné chybě.
   const A = (await api('/api/auth/register', { method: 'POST',
-    body: { band: 'dospeli', nick: 'DuelA_' + uniq(), pin: '1234' } })).body;
+    body: { band: 'dospeli', nick: 'DuelA_' + uniq(), pin: '1234', age13: true } })).body;
   const B = (await api('/api/auth/register', { method: 'POST',
-    body: { band: 'dospeli', nick: 'DuelB_' + uniq(), pin: '1234' } })).body;
+    body: { band: 'dospeli', nick: 'DuelB_' + uniq(), pin: '1234', age13: true } })).body;
+  if (!A?.token || !B?.token) { console.log('Registrace neprošla:', JSON.stringify(A), JSON.stringify(B)); process.exit(1); }
 
   await api('/api/match', { method: 'POST', token: A.token, body: { time_control: 'blesk' } });
   const par = await api('/api/match', { method: 'POST', token: B.token, body: { time_control: 'blesk' } });

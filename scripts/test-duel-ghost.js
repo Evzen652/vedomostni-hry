@@ -1,7 +1,7 @@
 // Ověří, že v GHOST hře (mode "odkaz" — cesta „Hrát teď") vidím po své odpovědi,
 // jak si soupeř vedl na téže otázce. Právě tahle cesta se při prvním pokusu minula,
 // protože souboj byl podmíněný jen mode duel/turnaj.
-const BASE = process.env.API_BASE || 'http://127.0.0.1:8790';
+const BASE = process.env.API_BASE || 'http://127.0.0.1:8788';
 const uniq = () => Math.random().toString(36).slice(2, 8);
 
 async function api(path, { method = 'GET', token, body } = {}) {
@@ -21,7 +21,9 @@ async function api(path, { method = 'GET', token, body } = {}) {
 
   console.log('\nGhost („Hrát teď"): souboj se musí ukázat i v režimu odkaz\n');
   const A = (await api('/api/auth/register', { method: 'POST',
-    body: { band: 'dospeli', nick: 'Ghost_' + uniq(), pin: '1234' } })).body;
+    body: { band: 'dospeli', nick: 'Ghost_' + uniq(), pin: '1234', age13: true } })).body;
+  // Registrace chce od 2026-09-10 potvrzení věku (`age13`); bez něj test padal na `undefined`.
+  if (!A?.token) { console.log('Registrace neprošla:', JSON.stringify(A)); process.exit(1); }
 
   // Přesně to, co dělá klient po offer_bot: založ hru na odkaz a nasaď bota.
   const g = await api('/api/game', { method: 'POST', token: A.token,
