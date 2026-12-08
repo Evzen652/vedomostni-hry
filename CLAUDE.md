@@ -81,6 +81,14 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-08 — Dlaždice „Zahraj si rychlou hru“ je od 720 px stejně široká jako karta večera
+  (720 px, dřív 520) a řádky v ní nejsou nalepené.** Hráč: *„tohle by chtělo taky na celou šířku,
+  ne tak nalepené na sebe“*. Obrázek 84 → 112 px, nadpis 21 px, popisek 15 px, odsazení 18/30 px.
+  Mezi štítkem a nadpisem 6 px, mezi nadpisem a popiskem 8 px (dřív obojí 3 px, takže se tři
+  řádky slily v jeden blok); na telefonu 4 a 6 px. Pod 720 px měla dlaždice šířku karty už dřív.
+  Pravidla pod ní zůstávají užší (640 px) schválně: je to próza a na plné šířce by se četla hůř.
+  `test:offline` 1 048 (+2, ověřeno mutací 2 ze 2).
+
 - **2026-12-08 — Úvod kvízu: PŘIHLÁŠENÝ nevidí lákavý podtitulek a text úvodu je TMAVÝ.**
   Hráč: *„je tam tohle potřeba, když už jsem registrován? To písmo dej černé, ať je pořádně
   vidět.“* Oba odstavce podtitulku („Víš, kde leží Fidži…“ a „Každou neděli a středu ve 20:00…“)

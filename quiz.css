@@ -1831,15 +1831,27 @@
 .kz-rychla:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .kz-rychla:disabled { cursor: progress; transform: none; }
 .kz-rychla img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; }
-.kz-rychlatext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+/* Řádky textu (hráč 8. 12.: „ne tak nalepené na sebe“): dřív jen 3 px mezi štítkem, nadpisem
+   a popiskem, takže se slily v jeden blok. Štítek k nadpisu blíž (patří k sobě), popisek dál. */
+.kz-rychlatext { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .kz-rychlah { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
-.kz-rychla .t { font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; }
-.kz-rychlap { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.kz-rychla .t { margin: 6px 0 0; font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; }
+.kz-rychlap { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .kz-rychlasip { font-size: 22px; color: var(--teal); }
+/* Od 720 px na celou šířku karty večera nad ní (hráč 8. 12.: „taky na celou šířku“), ať obě
+   karty drží jednu svislou linku. Širší dlaždice snese větší obrázek a víc vzduchu. */
+@media (min-width: 720px) {
+  .kz-rychla { width: min(720px, 100%); grid-template-columns: 112px minmax(0, 1fr) auto; gap: 26px;
+    padding: 18px 30px 18px 18px; }
+  .kz-rychla img { width: 112px; height: 112px; border-radius: 14px; }
+  .kz-rychla .t { font-size: 21px; }
+  .kz-rychlap { font-size: 15px; }
+}
 @media (max-width: 420px) {
   .kz-rychla { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px 12px 12px; }
   .kz-rychla img { width: 64px; height: 64px; }
-  .kz-rychla .t { font-size: 17px; }
+  .kz-rychla .t { margin-top: 4px; font-size: 17px; }
+  .kz-rychlap { margin-top: 6px; }
 }
 .kz-minule b { color: var(--ink); }
 

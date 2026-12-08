@@ -713,6 +713,19 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     kontrola(pravidla.some(m => m[1].split(",").map(x => x.trim()).includes(s)),
       "quiz.css: „" + s + "“ na úvodu kvízu není tmavé (var(--ink))");
   }
+  // Dlaždice rychlé hry má od 720 px stejnou šířku jako karta večera nad ní (hráč 8. 12.:
+  // „taky na celou šířku“) a řádky textu v ní nejsou nalepené (dřív gap 3 px).
+  const sirka = (sel) => {
+    const blok = (css.match(/@media \(min-width: 720px\) \{([\s\S]*?)\n\}/g) || []).join("\n");
+    const m = blok.match(new RegExp("\\" + sel + " \\{[^}]*?width: (min\\([^)]*\\))"));
+    return m && m[1];
+  };
+  kontrola(!!sirka(".kz-karta") && sirka(".kz-rychla") === sirka(".kz-karta"),
+    "quiz.css: od 720 px má rychlá hra jinou šířku (" + sirka(".kz-rychla") + ") než karta večera (" + sirka(".kz-karta") + ")");
+  const nadpis = (css.match(/\.kz-rychla \.t \{([^}]*)\}/) || [, ""])[1];
+  const popis = (css.match(/\.kz-rychlap \{([^}]*)\}/) || [, ""])[1];
+  kontrola(/margin: 6px 0 0/.test(nadpis) && /margin: 8px 0 0/.test(popis),
+    "quiz.css: řádky v dlaždici rychlé hry nemají mezery (štítek → nadpis 6 px, nadpis → popisek 8 px)");
 }
 
 // Pozvánka kamarádovi pod přihláškou (2026-11-09): je na úvodu, má sdílení a odkaz nese
