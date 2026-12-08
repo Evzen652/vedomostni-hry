@@ -90,6 +90,12 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   NEJBLIŽŠÍ kvíz, takže nedělní `k202612132000` vznikne až po středečním — **nasadit nejpozději do
   konce středečního večera**, jinak se neděle založí podle starého kódu v 19:00 a oprava by chtěla
   zásah do produkční D1. `test:offline` 1 033 (+3, ověřeno mutací 2 z 2), `test:kviz` 34.
+  **NASAZENO týž večer: `master` = `dfe99d0`, nasazení `a14c5650`.** Ověřeno: `/api/kviz` vrací
+  oba termíny ve 20:00, středeční `k202612092000` beze změny (18 přihlášených, 40 otázek),
+  `kviz.js` bajtově shodný s repem. **V prohlížeči se službou (service worker) naskočila nová verze
+  až na TŘETÍ načtení** — první dvě podala skořápku z cache, revalidace na pozadí doběhla později.
+  Podmíněný dotaz se starou ETag vrací 200, takže server je v pořádku. Možná příčina: `sw.js`
+  nedrží revalidaci přes `e.waitUntil`, takže ji prohlížeč může uspat. NEŘEŠENO.
 
 - **2026-12-08 — Živý kvíz: JEDEN HLAS HOSTITELE a větší skóre** (dva ze tří nálezů konzultace
   person 7. 12.; hráč: „Doladit kvíz“). **NASAZENO týž večer: `master` = `123f53a`, nasazení
