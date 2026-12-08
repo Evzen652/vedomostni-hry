@@ -108,8 +108,13 @@ window.ZKKviz = (function () {
   function kdy(ms) { return velke(fmtDen.format(new Date(ms))) + " " + vCas(fmtCas.format(new Date(ms))); }
   var DNY = ["neděli", "pondělí", "úterý", "středu", "čtvrtek", "pátek", "sobotu"];
   function terminyText(t) {
-    return (t || []).map(function (x) { return DNY[x.den] + " " + vCas(x.hod + ":" + String(x.min || 0).padStart(2, "0")); })
-      .join(" a ");
+    t = t || [];
+    var cas = function (x) { return x.hod + ":" + String(x.min || 0).padStart(2, "0"); };
+    // Stejný čas u všech termínů se řekne jednou: „neděli a středu ve 20:00“.
+    if (t.length > 1 && t.every(function (x) { return cas(x) === cas(t[0]); })) {
+      return t.map(function (x) { return DNY[x.den]; }).join(" a ") + " " + vCas(cas(t[0]));
+    }
+    return t.map(function (x) { return DNY[x.den] + " " + vCas(cas(x)); }).join(" a ");
   }
   function odpocetText(ms) {
     if (ms <= 0) return "Začínáme";

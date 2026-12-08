@@ -81,6 +81,16 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-08 — KVÍZ JE V NEDĚLI I VE STŘEDU VE 20:00** (hráč: *„sjednoť čas… nevím, který je
+  lepší“*; doporučeno 20:00). Dřív neděle 19:00. Proč 20:00: středeční večer 9. 12. už je ve 20:00
+  založený i s přihlášenými (19:00 by znamenalo přesouvat ho den předem) a 19:00 koliduje s večeří
+  a dětmi (riziko zapsané od návrhu kvízu 5. 11.). Mění se jen `TERMINY` ve `functions/_lib/kviz.js`.
+  Na úvodu se stejný čas řekne jednou: „Každou neděli a středu ve 20:00 se hraje o titul
+  cestovatele večera.“ (`terminyText`, různé časy dál u každého dne). Server zakládá vždy jen
+  NEJBLIŽŠÍ kvíz, takže nedělní `k202612132000` vznikne až po středečním — **nasadit nejpozději do
+  konce středečního večera**, jinak se neděle založí podle starého kódu v 19:00 a oprava by chtěla
+  zásah do produkční D1. `test:offline` 1 033 (+3, ověřeno mutací 2 z 2), `test:kviz` 34.
+
 - **2026-12-08 — Živý kvíz: JEDEN HLAS HOSTITELE a větší skóre** (dva ze tří nálezů konzultace
   person 7. 12.; hráč: „Doladit kvíz“). **NASAZENO týž večer: `master` = `123f53a`, nasazení
   `f352a245`** (předchozí `bebb8d48`). Šly jen `kviz.js` a `quiz.css` (5 souborů nahráno,

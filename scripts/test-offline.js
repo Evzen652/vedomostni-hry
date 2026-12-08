@@ -679,6 +679,22 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     for (const [c, o] of Object.entries(ocek)) kontrola(vCas(c) === o, "vCas(\"" + c + "\") je \"" + vCas(c) + "\", čekáno \"" + o + "\"");
   }
   kontrola(!/" v " \+/.test(k), "kviz.js: čas se skládá s natvrdo „ v “ místo vCas()");
+
+  // Sjednocený čas (hráč 2026-12-08: oba termíny ve 20:00). Stejný čas se řekne jednou,
+  // různé časy dál u každého dne zvlášť. A na serveru mají všechny termíny tutéž hodinu.
+  if (m) {
+    const vCas = vm.runInNewContext("(" + m[0] + ")");
+    const DNY = vm.runInNewContext("(" + (SRC_KVIZ.match(/var DNY = (\[[^\]]*\]);/) || [, "[]"])[1] + ")");
+    const terminyText = funkce("terminyText", { vCas, DNY }, SRC_KVIZ);
+    const t1 = terminyText([{ den: 0, hod: 20, min: 0 }, { den: 3, hod: 20, min: 0 }]);
+    const t2 = terminyText([{ den: 0, hod: 19, min: 0 }, { den: 3, hod: 20, min: 0 }]);
+    kontrola(t1 === "neděli a středu ve 20:00", "terminyText při stejném čase: „" + t1 + "“");
+    kontrola(t2 === "neděli v 19:00 a středu ve 20:00", "terminyText při různých časech: „" + t2 + "“");
+  }
+  const srv = fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "kviz.js"), "utf8");
+  const blok = (srv.match(/export const TERMINY = \[([\s\S]*?)\];/) || [, ""])[1];
+  const hodiny = [...blok.matchAll(/hod: (\d+), min: (\d+)/g)].map(x => x[1] + ":" + x[2]);
+  kontrola(hodiny.length >= 2 && hodiny.every(h => h === "20:0"), "server: termíny kvízu nejsou všechny ve 20:00 (" + hodiny.join(", ") + ")");
 }
 
 // Pozvánka kamarádovi pod přihláškou (2026-11-09): je na úvodu, má sdílení a odkaz nese

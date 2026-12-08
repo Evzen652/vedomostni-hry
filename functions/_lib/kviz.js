@@ -24,9 +24,10 @@ import { RYCHLA_HRA } from './rychla-hra.js';
 const BEZ_RYCHLE = RYCHLA_HRA.length
   ? ` AND id NOT IN (${RYCHLA_HRA.map(id => "'" + id + "'").join(',')})` : '';
 
-/** Pravidelné termíny v pražském čase. `den`: 0 = neděle … 6 = sobota. */
+/** Pravidelné termíny v pražském čase. `den`: 0 = neděle … 6 = sobota.
+ *  Oba ve 20:00 (hráč 8. 12.: „sjednoť čas“; dřív neděle 19:00 — koliduje s večeří a dětmi). */
 export const TERMINY = [
-  { den: 0, hod: 19, min: 0 },   // neděle 19:00
+  { den: 0, hod: 20, min: 0 },   // neděle 20:00
   { den: 3, hod: 20, min: 0 },   // středa 20:00 — „pro dobrou věc" (sbírka se zadává u kvízu)
 ];
 /** Výchozí tempo večera (odsouhlaseno 2026-11-05: ~45 min). */
