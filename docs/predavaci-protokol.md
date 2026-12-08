@@ -41,10 +41,11 @@ tady je jen to, co je potřeba k převzetí.
 jede**, první ostrý večer je **středa 9. 12. 2026 ve 20:00** (komparz zapnutý, přihlášeno 14).
 
 **1. Větve a produkce**
-- > **Aktualizace 8. 12. večer:** produkce je `master` = **`dfe99d0`**, nasazení **`a14c5650`**
+- > **Aktualizace 8. 12. večer:** produkce je `master` = **`49e49d7`**, nasazení **`a837c8ac`**
   > (jeden hlas hostitele, větší skóre a písmo vysvětlení, rozbor kola v přestávce, kvíz v neděli
-  > i ve středu ve 20:00 — CLAUDE.md 2026-12-08). Hlavní složka repa je na pracovní větvi;
-  > `test:offline` 1 033, `test:kviz` 34. Wrangler je v Terminal panelu přihlášený.
+  > i ve středu ve 20:00, service worker v4 — nový kód naskočí hned — CLAUDE.md 2026-12-08).
+  > Hlavní složka repa je na pracovní větvi; `test:offline` 1 037, `test:kviz` 34.
+  > Wrangler je v Terminal panelu přihlášený.
 - Předtím: **Produkce: `master` = `7687dc5`, nasazení `bebb8d48`.** Pracovní větev `claude/pokracujeme-e79708`
   = **`ad634ec`** (o jeden commit napřed, jen zápis do CLAUDE.md — nasazovat ho netřeba).
 - Nasazení 7. 12. po sobě: `83fd7d04` živý kvíz → `0501e9f5` e-mail (Resend) → `2abff0a9` Google →

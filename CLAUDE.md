@@ -106,6 +106,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     na LF** — soubor se pak vracel bajtovou kopií ze zálohy, ne gitem.
   - `test:offline` 1 037 (kontrola „nevolá skipWaiting“ nahrazena čtyřmi novými), ověřeno
     mutací 5 z 5.
+  - **NASAZENO týž večer: `master` = `49e49d7`, nasazení `a837c8ac`.** Ověřeno NA OSTRÉ ADRESE
+    prohlížečem, který měl `cestokviz.cz` s workerem v3 a cache v3: po prvním otevření se
+    stránka jednou sama obnovila, běží v4 (cache `-v4`, žádný čekající worker) a ukazuje
+    aktuální text („Každou neděli a středu ve 20:00…“). Středeční kvíz beze změny (19 přihlášených).
 
 - **2026-12-08 — KVÍZ JE V NEDĚLI I VE STŘEDU VE 20:00** (hráč: *„sjednoť čas… nevím, který je
   lepší“*; doporučeno 20:00). Dřív neděle 19:00. Proč 20:00: středeční večer 9. 12. už je ve 20:00
