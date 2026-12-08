@@ -1,7 +1,7 @@
 # Předávací protokol
 
 Pro novou session (i na jiném počítači). Sepsáno **7. září 2026**, **naposledy aktualizováno
-8. 11. 2026** — hlavní blok „Předání na druhý počítač“ (stav k 8. 11.) je hned pod prvním vzkazem v bodě 0.
+8. 12. 2026** — hlavní blok „Předání na druhý počítač“ (stav k 8. 12.) je hned pod prvním vzkazem v bodě 0.
 Starší session z 26.–28. 9. mimo jiné:
 - **zrušila přátele s kódem a nahradila je výzvami podle přezdívky** (vlastní tabulka
   `challenges`, hra vzniká až přijetím; lobby nově ukazuje příchozí výzvy a hry na tahu),
@@ -32,7 +32,77 @@ Zkopíruj do prvního vzkazu:
 Nejdřív `git fetch` a posunout se na `origin/claude/pokracujeme-e79708` (fast-forward),
 teprve pak cokoli ověřovat.
 
-### ⇢ PŘEDÁNÍ NA DRUHÝ POČÍTAČ — stav k 8. 11. 2026 (čti TOHLE jako první)
+### ⇢ PŘEDÁNÍ NA DRUHÝ POČÍTAČ — stav k 8. 12. 2026 (čti TOHLE jako první)
+
+Práce 9. 11.–7. 12. Rozhodnutí jsou v [CLAUDE.md](../CLAUDE.md) pod 2026-11-09 a 2026-12-07;
+tady je jen to, co je potřeba k převzetí.
+
+**Jednou větou:** živý kvíz je **NASAZENÝ na `cestokviz.cz`**, přihlášení přes **Google i e-mail
+jede**, první ostrý večer je **středa 9. 12. 2026 ve 20:00** (komparz zapnutý, přihlášeno 14).
+
+**1. Větve a produkce**
+- **Produkce: `master` = `7687dc5`, nasazení `bebb8d48`.** Pracovní větev `claude/pokracujeme-e79708`
+  = **`ad634ec`** (o jeden commit napřed, jen zápis do CLAUDE.md — nasazovat ho netřeba).
+- Nasazení 7. 12. po sobě: `83fd7d04` živý kvíz → `0501e9f5` e-mail (Resend) → `2abff0a9` Google →
+  `abe38fec` výměna Client secret → `16ae0cad` hláška v bublině hostitele → `520df1dd` odpovědi
+  pod sebou + vzdušnost na telefonu → `bebb8d48` service worker v3 (revalidace bez HTTP cache).
+- Návratové pojistky beze změny: značky `puvodni-produkce` / `puvodni-pracovni` NIKDY nepřesouvat,
+  přepínač `AKTIVNI` v `kviz.js`, D1 jen přírůstkově.
+- Produkční tajemství (`GOOGLE_CLIENT_ID/SECRET`, `RESEND_API_KEY`, `MAIL_FROM`) jsou nastavená
+  na Cloudflaru. **Do chatu ani do gitu nepatří a nefotí se.**
+
+**2. Převzetí na počítači, kde se už pracovalo (tam hráč pokračuje teď)**
+```bash
+git fetch && git checkout claude/pokracujeme-e79708 && git pull   # čekej HEAD ad634ec
+```
+- **Závislosti ani migrace se od 8. 11. nezměnily** (v `package.json` přibyl jen skript `test:komparz`),
+  takže `npm install` ani lokální migrace netřeba — tabulky kvízu a přihlášení tam už jsou.
+- Volitelně `npm run db:sync` + `npx wrangler d1 execute zemekviz --local --file=data/d1-sync.sql`
+  (dev server předtím zastavit). Lokální dev kvízy po ověření hned smazat — hráč je vidí na úvodu.
+- **Produkční příkazy (`wrangler … --remote`, `npm run deploy`) jen v Terminal panelu** po
+  `npx wrangler login` (Authorize do ~2 min). Nástroje asistenta vidí jiný přihlašovací soubor
+  a hlásí „Not logged in“. Výstup přesměrovat do `.ilustrace\*.txt` a číst ze souboru
+  (PS 5.1 píše UTF-16). Deploy občas spadne na „fetch failed“ — stačí zopakovat.
+- Před `npm run deploy` zastavit dev server (`netstat` na port 8788).
+
+**3. Očekávaná čísla**
+| Kontrola | Čekej |
+|---|---|
+| `npm run validate` | CHYBY: žádné; 6 212 otázek |
+| `data/questions-index.json` (součet) | 4 374 |
+| `data/bez-ilustrace.json` | 1 618 id |
+| `node scripts/test-offline.js` | 1 018 kontrol |
+| `npm run test:kviz` | 34 kontrol |
+| `npm run test:komparz` | 14 kontrol |
+| `npm run test:prihlaseni` | 22 kontrol |
+| `npm run test:api` (dev server, po `db:init`) | 186 kontrol |
+
+**4. Co čeká (v tomhle pořadí)**
+1. **Hráč: Cloudflare → cestokviz.cz → Caching → Configuration → Browser Cache TTL = „Respect
+   Existing Headers“.** Zóna dnes posílá CSS/JS 4 h (`max-age=14400`) a přebíjí `_headers`.
+   Nepotvrzeno, jestli je přepnuté. Ověření: `curl -sI https://cestokviz.cz/quiz.css` → `Cache-Control`.
+2. **Před středou:** zátěž na Cloudflare (oddělená testovací D1, ne produkce) a zkušební průchod
+   se známými. Ani jedno neproběhlo.
+3. **Ve středu po večeru:** zkontrolovat výsledky, kartu ke sdílení a že titul má člověk
+   (komparz běží první 4 skutečné večery, `KOMPARZ_VECERU = 4`).
+4. **Z konzultace person (7. 12.), NEŘEŠENO:** dvě hlášky hostitele naráz (bublina nahoře + citace
+   pod odpověďmi) působí zdvojeně, hlášky jsou dlouhé, skóre je malé.
+5. Starší fronta z bloku 8. 11. bod 5 (hlášky během večera, tituly při vyhlášení, obnovování
+   čekárny, spojení Google + e-mail na tutéž adresu, ilustrace kampaně) platí dál.
+
+**5. Pasti z poslední session**
+- **Hráč viděl po nasazení starou appku** — příčina byla 4h cache Cloudflaru + service worker,
+  který revalidoval přes HTTP cache. Opraveno v `sw.js` (v3). Na telefonu, kde visí stará verze:
+  Chrome → Nastavení webu → cestokviz.cz → Vymazat a resetovat.
+- **Nasazení se ověřuje `curl -sI` na hlavičky a obsah**, ne jen stavovým kódem (SPA fallback vrací 200).
+- **Přání o rozvržení ověřit na VŠECH šířkách** (375, 768, 899, 1280) — „odpovědi pod sebou“ platilo
+  měsíce jen od 900 px.
+- **Mezery měřit `getBoundingClientRect()`**, ne odhadovat ze screenshotu; skupiny = odstupňované mezery.
+- Screenshot v panelu prohlížeče umí být zastaralý — posunout stránku nebo změnit velikost okna.
+
+---
+
+### Předání stav k 8. 11. 2026 (historie — čti až po bloku 8. 12.)
 
 Práce 5.–7. 11. Rozhodnutí jsou v [CLAUDE.md](../CLAUDE.md) pod 2026-11-05, 2026-11-06
 a 2026-11-07; tady je jen to, co je potřeba k převzetí.
