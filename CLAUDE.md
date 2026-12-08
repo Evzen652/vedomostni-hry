@@ -94,6 +94,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - `test:offline` 1 046 (+9), ověřeno mutací 3 ze 3. Past při psaní kontroly: komentář nad
     CSS pravidlem obsahuje čárky, takže dělení selektorů podle čárky ho rozsekalo — komentáře
     se před parsováním CSS musí odstranit.
+  - **NASAZENO týž večer: `master` = `2bc3dc2`, nasazení `b508c799`** (2 soubory). Ověřeno na
+    `cestokviz.cz`: `kviz.js` i `quiz.css` bajtově shodné s repem, podtitulek pro nepřihlášeného
+    tmavý (rgb 61,50,41), středeční `k202612092000` beze změny (19 přihlášených). Přihlášený stav
+    ověřen jen lokálně.
 
 - **2026-12-08 — SERVICE WORKER v4: SKOŘÁPKA ZE SÍTĚ NEJDŘÍV a nová verze přebírá hned
   (`skipWaiting`). RUŠÍ dvě pravidla z 2025-09-25** („skořápka stale-while-revalidate“
