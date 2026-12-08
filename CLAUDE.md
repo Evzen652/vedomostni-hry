@@ -96,6 +96,12 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - `test:offline` 1 058 (+4: každé odeslání má `reply_to` a adresa sedí s kontaktem na právních
     stránkách), ověřeno mutací 2 ze 2. `test:prihlaseni` 22. **Past: heredoc v Bashi znovu spolkl
     zdvojená zpětná lomítka** (`\\n` → konec řádku) — úpravy s `\n` v řetězcích psát nástrojem Write.
+  - **NASAZENO s pravidly na rozklik (zápis níž): `master` = `405f566`, nasazení `6e97a2b0`.**
+    Ověřeno na `cestokviz.cz`: `kviz.js`, `quiz.css` i `assets/kviz-pravidla.jpg` bajtově shodné
+    s repem; pravidla zavřená, po kliknutí 3 skupiny, šířka 720 px. Přihlášení beze změny
+    (`{google:true, email:true}`), středeční kvíz 19 přihlášených. Odpověď na skutečný
+    přihlašovací e-mail NEOVĚŘENA (chtělo by to odeslat e-mail). Kopii na osobní mail si hráč
+    nastavuje u Thinline sám.
 
 - **2026-12-08 — PRAVIDLA NA ÚVODU KVÍZU JSOU NA ROZKLIK, s ilustrací sovy rozhodčí a vtipem.**
   Hráč: *„pravidla by bylo udělat až na rozklik a nějaký vtipný text a ilustraci k tomu“*. Ruší to
