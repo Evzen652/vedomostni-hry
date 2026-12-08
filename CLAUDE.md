@@ -81,6 +81,20 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-08 — Úvod kvízu: PŘIHLÁŠENÝ nevidí lákavý podtitulek a text úvodu je TMAVÝ.**
+  Hráč: *„je tam tohle potřeba, když už jsem registrován? To písmo dej černé, ať je pořádně
+  vidět.“* Oba odstavce podtitulku („Víš, kde leží Fidži…“ a „Každou neděli a středu ve 20:00…“)
+  se v `kviz.js` kreslí jen bez `data.ja` — přihlášeného lákat netřeba a termín večera stojí
+  hned pod nadpisem na kartě. Karta pak stojí 37 px pod nadpisem (vlastní okraj `h2`), naměřeno
+  na 1280 i 375 px, žádné odsazení navíc netřeba.
+  - **Šedé `--muted` (#7a6a56) na úvodu nahrazeno `--ink`**: podtitulek, popisky údajů, počet
+    přihlášených, tiché věty, „Nebo e-mailem“, souhlas, popisek rychlé hry, text pravidel, vítěz
+    minulého kvízu. **Ink, ne čistá černá** — na teplém papíře by #000 trčela. Jen `.kz-domu`;
+    čekárna, přestávka, profil a patička zůstávají šedé.
+  - `test:offline` 1 046 (+9), ověřeno mutací 3 ze 3. Past při psaní kontroly: komentář nad
+    CSS pravidlem obsahuje čárky, takže dělení selektorů podle čárky ho rozsekalo — komentáře
+    se před parsováním CSS musí odstranit.
+
 - **2026-12-08 — SERVICE WORKER v4: SKOŘÁPKA ZE SÍTĚ NEJDŘÍV a nová verze přebírá hned
   (`skipWaiting`). RUŠÍ dvě pravidla z 2025-09-25** („skořápka stale-while-revalidate“
   a „skipWaiting se NEVOLÁ“). Hráč: *„oprav ten service worker, ať se to načte hned“* — po

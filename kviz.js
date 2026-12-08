@@ -287,10 +287,13 @@ window.ZKKviz = (function () {
       // Podtitulek láká, ne vysvětluje (hráč 9. 11. vybral ze 5 verzí). Pravidla jsou níž
       // v „Pravidlech“, takže sem nepatří. Bez rodu („Víš“, ne „Jsi zběhlý“).
       // Dva odstavce (hráč 9. 11.: „moc nalepené na sebe“): otázka, která láká, a zvlášť kdy se hraje.
-      '<p class="qz-modesub">Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu? ' +
-      "Pak jsi na správném místě.</p>" +
-      '<p class="qz-modesub kz-terminy">Každou ' + esc(terminyText(data && data.terminy)) +
-      " se hraje o titul cestovatele večera.</p>" +
+      // Přihlášenému se NEUKAZUJE (hráč 8. 12.: „je tam tohle potřeba, když už jsem registrován?“) —
+      // lákat ho není na co a termín večera stojí hned pod tím na kartě.
+      (data && data.ja ? "" :
+        '<p class="qz-modesub">Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu? ' +
+        "Pak jsi na správném místě.</p>" +
+        '<p class="qz-modesub kz-terminy">Každou ' + esc(terminyText(data && data.terminy)) +
+        " se hraje o titul cestovatele večera.</p>") +
       (k ? '<section class="kz-karta">' +
         // Zmatený turista s prázdnou mapou (hráč 9. 11. vybral ze tří archů; parta u stolu byla
         // „nuda“). Výřez 512×512 z img/cz-k-hymna-nazev.jpg, vlastní soubor, ať karta nezávisí

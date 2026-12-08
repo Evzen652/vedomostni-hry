@@ -697,6 +697,24 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   kontrola(hodiny.length >= 2 && hodiny.every(h => h === "20:0"), "server: termíny kvízu nejsou všechny ve 20:00 (" + hodiny.join(", ") + ")");
 }
 
+// Úvod kvízu (hráč 2026-12-08): přihlášenému se lákavý podtitulek neukazuje („je tam tohle
+// potřeba, když už jsem registrován?“), nepřihlášenému ano. A text úvodu je tmavý, ne šedý
+// („To písmo dej černé, ať je pořádně vidět“).
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  kontrola(/'<p class="qz-modesub">Víš, kde leží Fidži/.test(k), "kviz.js: úvod kvízu ztratil podtitulek pro nepřihlášené");
+  kontrola(/\(data && data\.ja \? "" :\s*'<p class="qz-modesub">Víš, kde leží Fidži[\s\S]{0,400}?kz-terminy[\s\S]{0,200}?<\/p>"\)/.test(k),
+    "kviz.js: podtitulek úvodu (oba odstavce) není schovaný přihlášenému hráči");
+  const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const tmave = [".kz-domu .qz-modesub", ".kz-domu .kz-fakta3 span", ".kz-domu .kz-pocet", ".kz-domu .kz-souhlas",
+    ".kz-domu .kz-pravidlaobsah li", ".kz-domu .kz-rychlap", ".kz-domu .kz-tichy"];
+  const pravidla = [...css.matchAll(/([^{}]*)\{([^}]*)\}/g)].filter(m => /color:\s*var\(--ink\)/.test(m[2]));
+  for (const s of tmave) {
+    kontrola(pravidla.some(m => m[1].split(",").map(x => x.trim()).includes(s)),
+      "quiz.css: „" + s + "“ na úvodu kvízu není tmavé (var(--ink))");
+  }
+}
+
 // Pozvánka kamarádovi pod přihláškou (2026-11-09): je na úvodu, má sdílení a odkaz nese
 // zdroj, jinak se nedá změřit, kolik lidí přivedla.
 {
