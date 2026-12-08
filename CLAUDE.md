@@ -82,7 +82,13 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
 - **2026-12-08 — Živý kvíz: JEDEN HLAS HOSTITELE a větší skóre** (dva ze tří nálezů konzultace
-  person 7. 12.; hráč: „Doladit kvíz“). NENASAZENO.
+  person 7. 12.; hráč: „Doladit kvíz“). **NASAZENO týž večer: `master` = `123f53a`, nasazení
+  `f352a245`** (předchozí `bebb8d48`). Šly jen `kviz.js` a `quiz.css` (5 souborů nahráno,
+  4 841 beze změny), migrace ani `db:sync` netřeba. Ověřeno na `cestokviz.cz`: oba soubory bajtově
+  shodné s repem, `/api/kviz` vrací středeční `k202612092000` beze změny, `/api/leaderboard` 401,
+  stránka bez chyb. **Zóna pořád posílá `max-age=14400`** — Browser Cache TTL v Cloudflaru hráč
+  zatím nepřepnul. **Wrangler na tomhle PC nebyl přihlášený** — `npx wrangler whoami` v Terminal
+  panelu otevřel OAuth, hráč klikl Allow (účet `3005fa92…`).
   - **Po tipu a u odhalení horní bublina mlčí** (`say("")` v `odpovez` a `kresliOdhaleni`).
     Verdikt („Správně!“ / „Tentokrát vedle.“ / „Tahle ti utekla.“) je tučně na začátku bubliny
     pod odpověďmi a hláška za ním; bublina je řeč hostitele, proto **bez uvozovek**. Bez tipu
