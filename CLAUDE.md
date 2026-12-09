@@ -100,6 +100,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - **Tentýž den karta na počítači:** velké „Stáhnout obrázek“ bylo zbytečné (hráč: „pořád
     mi tam přijde zbytečné“) → bez sdílení souborů je pod náhledem jen tichý odkaz „Uložit
     obrázek“ a hlavní tlačítko zůstává „Na úvod“. Na telefonu beze změny („Sdílet výsledek“).
+  - **NASAZENO 9. 12. v noci: `master` = `80a6bea`, nasazení `805c6366`.** `kviz.js` na
+    `cestokviz.cz` bajtově shodný s repem, středeční kvíz beze změny (19 přihlášených — výběr
+    komparzu se nepřeskupil). Odpovědi komparzu na ostrém večeru ověří až dnešní 20:00.
 
 - **2026-12-09 — Karta hráče po večeru je NA VÝŠKU 1080×1350 a ilustrace na ní je CELÁ.**
   Hráč: *„u obrázku není vidět hlava… dej ho klidně větší, aby to bylo celé“*. Ilustrace se
