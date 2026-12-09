@@ -736,6 +736,24 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     "quiz.css: řádky v dlaždici rychlé hry nemají mezery (štítek → nadpis 6 px, nadpis → popisek 8 px)");
 }
 
+// Karta hráče po večeru (2026-12-09): ilustrace celá, bez ořezu (hráč: „u obrázku není vidět
+// hlava“), proto karta na výšku 1080×1350 a náhled v poměru 4:5.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  const telo = (k.match(/function kreslitKartuHrace\([\s\S]*?\n  \}\r?\n/) || [""])[0];
+  kontrola(/W = 1080, H = 1350/.test(telo), "kviz.js: karta hráče není na výšku 1080×1350");
+  kontrola(/ilustraceCela\(c, img,/.test(telo) && !/[^a-zA-Z]ilustrace\(c, img,/.test(telo),
+    "kviz.js: karta hráče kreslí ilustraci s ořezem místo celé (ilustraceCela)");
+  const cela = (k.match(/function ilustraceCela\([\s\S]*?\n  \}\r?\n/) || [""])[0];
+  kontrola(/var s = Math\.min\(maxW \/ img\.width, maxH \/ img\.height\)/.test(cela), "kviz.js: ilustraceCela neskládá obrázek celý (min, ne max)");
+  kontrola(/\.kz-kartanahled \{[^}]*aspect-ratio: 4 \/ 5/.test(fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8")),
+    "quiz.css: náhled karty nemá poměr 4:5 jako karta");
+  // „Obrázek s výsledky večera“ je jen pro pořadatele (?poradatel=1), hráčům se neukazuje.
+  kontrola(/if \(poradatel\) sekce\.innerHTML \+= '<button[^']*id="kz-kartavecer"/.test(k),
+    "kviz.js: odkaz „Obrázek s výsledky večera“ vidí i hráči, ne jen pořadatel");
+  kontrola(/poradatel=1/.test(k) && /if \(vecer\) vecer\.addEventListener/.test(k), "kviz.js: přepínač pořadatele nebo ošetření chybějícího odkazu chybí");
+}
+
 // Odpovědi na e-maily z appky (2026-12-08): odesílatel kviz@ u Thinline schránku nemá, takže
 // každé odeslání musí nést reply_to na adresu, která poštu přijímá — tutéž, kterou právní
 // stránky uvádějí jako kontakt.

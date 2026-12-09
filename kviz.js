@@ -1192,12 +1192,12 @@ window.ZKKviz = (function () {
     return text + "…";
   }
 
-  function podklad(c, S) {
-    var g = c.createLinearGradient(0, 0, 0, S);
+  function podklad(c, W, H) {
+    var g = c.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#fffaf0"); g.addColorStop(1, "#f6ead2");
-    c.fillStyle = g; c.fillRect(0, 0, S, S);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.strokeStyle = "#e3d5b8"; c.lineWidth = 4;
-    zaobleny(c, 26, 26, S - 52, S - 52, 34); c.stroke();
+    zaobleny(c, 26, 26, W - 52, H - 52, 34); c.stroke();
   }
 
   function ilustrace(c, img, x, y, w, h) {
@@ -1213,6 +1213,19 @@ window.ZKKviz = (function () {
     c.restore();
   }
 
+  // Celá ilustrace bez ořezu (hráč 9. 12.: „u obrázku není vidět hlava… dej ho klidně větší,
+  // aby to bylo celé“). Rám má přesně poměr obrázku a vejde se do maxW × maxH, takže ořez
+  // v ilustrace() nic neubere. Vrací spodní hranu rámu.
+  function ilustraceCela(c, img, cx, y, maxW, maxH) {
+    var w = maxW, h = maxH;
+    if (img && img.width && img.height) {
+      var s = Math.min(maxW / img.width, maxH / img.height);
+      w = Math.round(img.width * s); h = Math.round(img.height * s);
+    }
+    ilustrace(c, img, cx - w / 2, y, w, h);
+    return y + h;
+  }
+
   function hlavicka(c, S, starts_at) {
     c.textAlign = "center"; c.textBaseline = "alphabetic";
     c.fillStyle = "#2a7f7f"; c.font = "900 64px Nunito";
@@ -1221,46 +1234,59 @@ window.ZKKviz = (function () {
     c.fillText(velke(fmtDatumKarty.format(new Date(starts_at))), S / 2, 164);
   }
 
-  function paticka(c, S, dalsi) {
+  function paticka(c, W, H, dalsi) {
     c.textAlign = "center";
     c.fillStyle = "#e2725b"; c.font = "900 36px Nunito";
-    c.fillText("cestokviz.cz", S / 2, S - 96);
+    c.fillText("cestokviz.cz", W / 2, H - 96);
     c.fillStyle = "#7a6a56"; c.font = "600 28px Nunito";
-    c.fillText(dalsi ? "Zahraj si taky. Další kvíz: " + kdy(dalsi) : "Zahraj si taky. Živý kvíz o zemích světa.", S / 2, S - 56);
+    c.fillText(dalsi ? "Zahraj si taky. Další kvíz: " + kdy(dalsi) : "Zahraj si taky. Živý kvíz o zemích světa.", W / 2, H - 56);
   }
 
+  // Karta hráče je NA VÝŠKU 4:5 (1080×1350, formát příspěvku na Instagramu i Facebooku), aby se
+  // vešla celá ilustrace i text. Dřív čtverec 1080 s pevným rámem 860×372, do kterého se obrázek
+  // ořezával — čtvercové záložní mode-party.jpg přišlo o horní třetinu včetně hlav.
+  // Ilustrace do 920×560 (16:9 vyjde 920×518, čtverec 560×560) a celý blok (ilustrace + texty)
+  // se svisle vycentruje mezi datum (164) a patičku (~1228) — výšku textu jde spočítat předem,
+  // odstavec() láme nejvýš na dva řádky. Bez toho zůstávala dole díra ~200 px.
   function kreslitKartuHrace(d, dalsi) {
-    var S = 1080, cv = document.createElement("canvas");
-    cv.width = cv.height = S;
+    var W = 1080, H = 1350, cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
     var c = cv.getContext("2d"), ja = d.ja, t = ja.trefa;
     var src = t && trefaText(t) ? "img/" + t.id + ".jpg" : "assets/mode-party.jpg";
     return nactiObrazek(src).then(function (img) {
       return img || nactiObrazek("assets/mode-party.jpg");
     }).then(function (img) {
-      podklad(c, S);
-      hlavicka(c, S, d.kviz.starts_at);
-      ilustrace(c, img, 110, 206, S - 220, 372);
+      podklad(c, W, H);
+      hlavicka(c, W, d.kviz.starts_at);
+      var maxW = W - 160, maxH = 560, ih = maxH;
+      if (img && img.width && img.height) ih = Math.round(img.height * Math.min(maxW / img.width, maxH / img.height));
+      var hl = hlaskaKarty(ja.misto, d.pocet);
+      var tt0 = trefaText(t) || (ja.nejrychlejsi_ms ? "Nejrychlejší správná odpověď: " +
+        (ja.nejrychlejsi_ms / 1000).toFixed(1).replace(".", ",") + " s." : "");
+      c.font = "800 34px Nunito"; var hlR = c.measureText(hl).width <= W - 200 ? 1 : 2;
+      c.font = "600 30px Nunito"; var ttR = tt0 ? (c.measureText(tt0).width <= W - 240 ? 1 : 2) : 0;
+      var blok = ih + 244 + (ttR ? 44 * hlR + 2 + 38 * (ttR - 1) : 44 * (hlR - 1));
+      var Y = Math.max(200, Math.round(164 + (1228 - 164 - (blok + 8)) / 2));
+      var yb = ilustraceCela(c, img, W / 2, Y, maxW, maxH);
 
       // „4. místo z 23“: velké číslo, menší zbytek, celé vycentrované.
       var a = ja.misto + ". místo", b = " z " + d.pocet;
       c.font = "900 104px Nunito"; var wa = c.measureText(a).width;
       c.font = "800 52px Nunito"; var wb = c.measureText(b).width;
-      var x0 = (S - wa - wb) / 2;
+      var x0 = (W - wa - wb) / 2;
       c.textAlign = "left";
-      c.fillStyle = "#3d3229"; c.font = "900 104px Nunito"; c.fillText(a, x0, 690);
-      c.fillStyle = "#7a6a56"; c.font = "800 52px Nunito"; c.fillText(b, x0 + wa, 690);
+      c.fillStyle = "#3d3229"; c.font = "900 104px Nunito"; c.fillText(a, x0, yb + 118);
+      c.fillStyle = "#7a6a56"; c.font = "800 52px Nunito"; c.fillText(b, x0 + wa, yb + 118);
 
       c.textAlign = "center";
       c.fillStyle = "#3d3229"; c.font = "700 36px Nunito";
       c.fillText(ja.spravne + " z " + d.kviz.pocet_otazek + " správně · " + cislo(ja.score) + " " +
-        plur(ja.score, "bod", "body", "bodů"), S / 2, 746);
+        plur(ja.score, "bod", "body", "bodů"), W / 2, yb + 176);
 
       c.fillStyle = "#2a7f7f"; c.font = "800 34px Nunito";
-      var y = odstavec(c, hlaskaKarty(ja.misto, d.pocet), S / 2, 810, S - 200, 44);
-      var tt = trefaText(t) || (ja.nejrychlejsi_ms ? "Nejrychlejší správná odpověď: " +
-        (ja.nejrychlejsi_ms / 1000).toFixed(1).replace(".", ",") + " s." : "");
-      if (tt) { c.fillStyle = "#7a6a56"; c.font = "600 30px Nunito"; odstavec(c, tt, S / 2, y + 2, S - 240, 38); }
-      paticka(c, S, dalsi);
+      var y = odstavec(c, hl, W / 2, yb + 244, W - 200, 44);
+      if (tt0) { c.fillStyle = "#7a6a56"; c.font = "600 30px Nunito"; odstavec(c, tt0, W / 2, y + 2, W - 240, 38); }
+      paticka(c, W, H, dalsi);
       return cv;
     });
   }
@@ -1270,7 +1296,7 @@ window.ZKKviz = (function () {
     cv.width = cv.height = S;
     var c = cv.getContext("2d");
     return nactiObrazek("assets/zk-tourney.jpg").then(function (img) {
-      podklad(c, S);
+      podklad(c, S, S);
       hlavicka(c, S, d.kviz.starts_at);
       ilustrace(c, img, (S - 250) / 2, 206, 250, 250);
       c.textAlign = "center"; c.fillStyle = "#3d3229"; c.font = "900 56px Nunito";
@@ -1291,7 +1317,7 @@ window.ZKKviz = (function () {
       });
       c.textAlign = "center"; c.fillStyle = "#7a6a56"; c.font = "600 30px Nunito";
       c.fillText(plur(d.pocet, "Hrál ", "Hráli ", "Hrálo ") + d.pocet + " " + plur(d.pocet, "hráč", "hráči", "hráčů") + ".", S / 2, 572 + (d.top || []).length * 88 + 44);
-      paticka(c, S, dalsi);
+      paticka(c, S, S, dalsi);
       return cv;
     });
   }
@@ -1302,9 +1328,21 @@ window.ZKKviz = (function () {
     });
   }
 
+  // „Obrázek s výsledky večera“ (top 3) je pro pořadatele na Facebook, ne pro hráče (hráč 9. 12.:
+  // „co je obrázek s výsledky večera?“). Vidí ho jen zařízení, na kterém se jednou otevřela
+  // adresa s ?poradatel=1 — pak si to pamatuje v localStorage (kz_poradatel).
+  function jePoradatel() {
+    try {
+      if (/[?&]poradatel=1(&|$)/.test(location.search)) localStorage.setItem("kz_poradatel", "1");
+      return localStorage.getItem("kz_poradatel") === "1";
+    } catch (e) { return false; }
+  }
+
   function karty(d, dalsi) {
     var misto = body.querySelector("#kz-dalsikviz");
     if (!pripojeno(misto) || !d || !d.pocet) return;
+    var poradatel = jePoradatel();
+    if (!d.ja && !poradatel) return;
     var sekce = document.createElement("section");
     sekce.className = "kz-pochlub";
     sekce.innerHTML = d.ja
@@ -1312,7 +1350,7 @@ window.ZKKviz = (function () {
         '<img class="kz-kartanahled" id="kz-kartaja" alt="Karta s tvým výsledkem">' +
         '<div class="kz-akce" id="kz-kartaakce"></div>'
       : "";
-    sekce.innerHTML += '<button type="button" class="kz-pinodkaz" id="kz-kartavecer">Obrázek s výsledky večera</button>';
+    if (poradatel) sekce.innerHTML += '<button type="button" class="kz-pinodkaz" id="kz-kartavecer">Obrázek s výsledky večera</button>';
     misto.insertAdjacentElement("afterend", sekce);
 
     var datum = new Date(d.kviz.starts_at).toISOString().slice(0, 10);
@@ -1345,7 +1383,7 @@ window.ZKKviz = (function () {
     }).then(function (x) {
       if (!x || !pripojeno(sekce)) return;
       var vecer = sekce.querySelector("#kz-kartavecer");
-      vecer.addEventListener("click", function () { sdilej(x.sb[1]); });
+      if (vecer) vecer.addEventListener("click", function () { sdilej(x.sb[1]); });
       if (!d.ja) return;
       sekce.querySelector("#kz-kartaja").src = x.cvs[0].toDataURL("image/jpeg", 0.8);
       // Hlavní akce je teď sdílení; „Na úvod“ ustoupí, ať pod sebou nejsou dvě stejně silná tlačítka.

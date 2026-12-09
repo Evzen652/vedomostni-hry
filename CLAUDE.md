@@ -81,6 +81,53 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-09 — Karta hráče po večeru je NA VÝŠKU 1080×1350 a ilustrace na ní je CELÁ.**
+  Hráč: *„u obrázku není vidět hlava… dej ho klidně větší, aby to bylo celé“*. Ilustrace se
+  kreslila do pevného rámu 860×372 s ořezem (`cover`); čtvercová záložní `mode-party.jpg` tak
+  přišla o horní třetinu i s hlavou skákající postavy, 16:9 o čtvrtinu výšky.
+  - Nově `ilustraceCela()`: rám má přesně poměr obrázku a vejde se do 920×560 (16:9 → 920×518,
+    čtverec → 560×560). Aby se to vešlo s textem, karta hráče je **4:5 (1080×1350)** — formát
+    příspěvku na Instagramu i Facebooku; náhled `.kz-kartanahled` má poměr 4/5.
+  - **Obsah se svisle centruje** mezi datum a patičku: výšku textu jde spočítat předem
+    (`odstavec()` láme nejvýš na dva řádky). Bez toho zůstávala dole díra ~200 px.
+  - **Karta „Výsledky večera“ zůstává čtverec 1080×1080** (pohár, top 3) — jen sdílí
+    `podklad(c, W, H)` a `paticka(c, W, H, dalsi)` s novými parametry.
+  - Ověřeno v prohlížeči třemi krátkými lokálními kvízy (čtverec bez trefy, s nejrychlejší
+    odpovědí, 16:9 s trefou). `test:offline` 1 062 (+4), ověřeno mutací 4 ze 4 (past: výraz
+    `Math.min(maxW / img.width…)` je v kódu dvakrát, kontrola se musí dívat do těla funkce).
+  - **Nález cestou (NEOPRAVENO):** komparz hraje „volně“, dokud žádný člověk neodpověděl
+    (`strop = Infinity`). Přihlášený člověk, který nic nezodpoví, skončí pod komparzem s body
+    (viděno: 9. místo z 22 s 0 body). Horší je, kdyby se VŠICHNI lidé přidali až později večer:
+    komparz by si mezitím nahrál náskok a titul by mohl vyhrát falešný hráč.
+  - **„Obrázek s výsledky večera“ (top 3) vidí jen POŘADATEL** (hráč: „schovej“). Zařízení se
+    jako pořadatelské označí jednou adresou `cestokviz.cz/hra?poradatel=1` → `localStorage`
+    `kz_poradatel`; hráčům se odkaz neukazuje a nepřihlášený nehráč nevidí sekci vůbec.
+    `test:offline` 1 064 (ověřeno mutací).
+
+- **2026-12-09 — ZKUŠEBNÍ VEČER (simulace) a NALEZENÁ CHYBA KOMPARZU: falešný hráč trefí buď
+  skoro všechno, nebo skoro nic.** Hráč: *„představ si, že je středa 20:00 a hra začíná, nasimuluj
+  8 lidí a taky naše falešné účty“*. Nový nástroj `npm run simulace:kviz [za_s]`
+  (`scripts/simulace-vecera.js`, JEN proti lokálnímu serveru — jinou adresu odmítne): založí
+  `/api/kviz/dev` s komparzem, 4 kola × 10 otázek, 8 s na otázku (~9 min), a osm lidí s povahou
+  (hospodský kvízař, studentka, táta, babička, puberťák, rodina, kdo po 2. kole odejde, opozdilec
+  po 1. kole). Vypisuje průběh, pořadí v přestávkách, výsledky, kontroly a zátěž.
+  - **Výsledek (kvíz `kdevkmxfd8js4r8kq`, 30 hráčů):** vyhrál člověk (Hospodský Mirek 5 502 b),
+    komparz nikdy nad nejlepším člověkem, 0 chyb serveru, opozdilec i odchod fungují, karta s trefou
+    večera taky. **Zátěž ≈ 113 požadavků na hráče za večer → 100 lidí ≈ 11 300**, bezplatný
+    Cloudflare má 100 000 denně. Doby odezvy lokálně (medián odhalení 1,8 s) neříkají nic o produkci.
+  - **První pokus spadl: lokální wrangler po 2 minutách skončil s chybou** (známá vlastnost
+    na Windows, viz 2026-11-05). Druhý běh se serverem v Terminal panelu (`npm run dev *> log`)
+    doběhl čistě. Skript teď 200 bez těla počítá jako chybu serveru místo pádu.
+  - **CHYBA KOMPARZU (`functions/_lib/kviz-komparz.js`, NEOPRAVENO):** `nahoda()` je holé FNV-1a
+    a pro vstupy lišící se jen koncem (`kviz + hráč + ':' + n`) vrací silně korelovaná čísla.
+    Síla hráčů je tak skoro jen 0,31 nebo 0,75 (ne rozpětí 30–75 %) a trefy po otázkách jsou
+    všechno-nebo-nic: v simulaci dva falešní hráči 40 z 40, další 39 z 40, jiní 0 z 40 (bez bodů).
+    Titul to neohrozí (strop nejlepšího člověka platí), ale je to nevěrohodné. V UI to skoro vidět
+    není — počet správných vidí hráč jen u sebe; v datech z `/poradi` (top 10) ano.
+    **Oprava:** u odpovědí (síla, trefa, čas) míchat výstup (např. finalizér murmur3) — ale
+    **`hash()` pro výběr přezdívek a počty přihlášených NEMĚNIT**, jinak se u už založeného kvízu
+    přeskupí, kdo z komparzu je přihlášený, a počet poskočí.
+
 - **2026-12-08 — Odpovědi na e-maily z appky jdou na `ahoj@cestokviz.cz` (`reply_to`).**
   Hráč: *„ať se to jmenuje jakkoliv, ať se na to dá poslat mail a já dostanu kopii“*. Přihlašovací
   e-maily chodí od `kviz@cestokviz.cz` a ten u Thinline (MX domény: `mx1d10`/`mx1b20.thinline.cz`)
@@ -420,7 +467,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     Její ilustrace je na kartě v pozadí a text zní „Trefa večera: otázka o {about}. Dalo ji jen
     12 % hráčů.“ (nebo „Kromě mě ji nedal nikdo.“). Ukáže se jen při ≤ 60 % a aspoň 2 odpovědích,
     jinak nejrychlejší správná odpověď. Top 3 dostane každý (veřejné jako pořadí).
-  - **Kreslí se v prohlížeči na canvas 1080×1080** (`kreslitKartuHrace`, `kreslitKartuVecera`
+  - **Kreslí se v prohlížeči na canvas 1080×1080** (karta hráče od 2026-12-09 1080×1350, viz výš) (`kreslitKartuHrace`, `kreslitKartuVecera`
     v `kviz.js`), bez knihovny, CSP beze změny; písmo Nunito se před kreslením dotáhne
     (`document.fonts.load`). Hláška podle umístění je v PRVNÍ osobě a bez rodu.
     Text na dva řádky se láme VYVÁŽENĚ (`odstavec`), jinak zůstalo osamělé „hráčů.“.

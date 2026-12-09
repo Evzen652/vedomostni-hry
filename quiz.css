@@ -1944,7 +1944,7 @@
   display: flex; flex-direction: column; align-items: center; text-align: center; }
 .kz-pochlub h3 { margin: 0 0 9px; font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 800; color: var(--ink); }
 .kz-pochlub > .kz-tichy { margin: 0 0 18px; line-height: 1.6; }
-.kz-kartanahled { width: min(320px, 100%); aspect-ratio: 1 / 1; border-radius: 18px; background: #f3e7cf;
+.kz-kartanahled { width: min(320px, 100%); aspect-ratio: 4 / 5; border-radius: 18px; background: #f3e7cf;
   box-shadow: 0 8px 22px rgba(120, 90, 50, .22); margin-bottom: 20px; }
 .kz-kartanahled:not([src]) { visibility: hidden; }
 .kz-pochlub .kz-pinodkaz { margin-top: 14px; }
