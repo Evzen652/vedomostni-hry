@@ -11,7 +11,8 @@ import { casy } from './kviz.js';
  * TVRDÁ POJISTKA: komparz NIKDY nepředběhne nejlepšího skutečného hráče. Po každé
  * otázce má každý falešný hráč skóre OSTŘE menší než nejlepší skutečný; kdyby správná
  * odpověď tu hranici přetáhla, počítá se mu jako špatná. Titul večera tak vždycky získá
- * člověk. (Bez skutečných hráčů hraje komparz volně — nikdo nepřijde o nic.)
+ * člověk. Do stropu se počítá každý přihlášený člověk, i s nulou, než poprvé odpoví.
+ * (Bez skutečných hráčů hraje komparz volně — nikdo nepřijde o nic.)
  *
  * Všechno je DETERMINISTICKÉ (hash z id kvízu, hráče a otázky), takže souběžná volání
  * vyrobí totéž a INSERT OR IGNORE nic nezdvojí. Odpovědi komparzu se dopočítávají až po
@@ -40,7 +41,18 @@ function hash(s) {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
-const nahoda = s => hash(s) / 4294967296;            // 0 … 1, deterministicky
+// Kostka pro ODPOVĚDI komparzu (2026-12-09). Holé FNV-1a dává pro řetězce lišící se jen koncem
+// („kvíz + hráč + ':' + n“) silně korelovaná čísla: síla hráčů vycházela jen 0,31 nebo 0,75
+// a trefy všechno-nebo-nic (v simulaci 40 z 40 i 0 z 40). Finalizér murmur3 bity promíchá.
+// Samotný hash() zůstává beze změny: řídí výběr přezdívek a počty přihlášených, a jeho změna
+// by u už založeného kvízu přeskupila, kdo z komparzu je přihlášený.
+function promichat(h) {
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+const kostka = s => promichat(hash(s)) / 4294967296;
 const mez = (x, a, b) => Math.max(a, Math.min(b, x));
 const jeKomparz = id => typeof id === 'string' && id.startsWith(PREFIX);
 
@@ -124,26 +136,34 @@ export async function doplnOdpovedi(env, k, now = Date.now(), doN = Infinity) {
   for (const r of (await env.DB.prepare(
     `SELECT id, band FROM questions WHERE id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results) pasma[r.id] = r.band;
 
+  // Přihlášení lidé se do stropu počítají i s NULOU, než poprvé odpovědí (2026-12-09). Dřív
+  // se strop bral jen z těch, kdo už odpověděli — přihlášený, ale mlčící (nebo později
+  // dorazivší) člověk tak nechal komparz hrát volně a ten si nahrál náskok, který by člověk
+  // nedohnal: titul mohl vyhrát falešný hráč. Volně hraje komparz jen večer úplně bez lidí.
+  for (const r of (await env.DB.prepare(
+    "SELECT user_id FROM kviz_hraci WHERE kviz_id = ? AND user_id NOT LIKE 'komparz-%'").bind(k.id).all()).results) {
+    if (skore[r.user_id] == null) skore[r.user_id] = 0;
+  }
+
   const st = [];
   for (let n = od; n <= posledni; n++) {
     for (const r of skutecne) if (r.q_index === n) skore[r.user_id] = (skore[r.user_id] || 0) + r.points;
-    // Strop = nejlepší skutečný hráč, který už odpověděl. Dokud žádný neodpovídá (nikdo
-    // nepřišel), hraje komparz volně. Kdo se přidá pozdě, může komparz dohánět.
+    // Strop = nejlepší přihlášený člověk (i s nulou). Bez lidí hraje komparz volně.
     let strop = Infinity;
     for (const [u, s] of Object.entries(skore)) if (!jeKomparz(u)) strop = strop === Infinity ? s : Math.max(strop, s);
     const order = k.orders[n], spravna = correctIndex(order);
     const spatna = [0, 1, 2, 3].filter(i => i !== spravna);
     for (const u of hraci) {
-      const sila = 0.3 + 0.45 * nahoda(k.id + u);                     // 30–75 % trefa
+      const sila = 0.3 + 0.45 * kostka(k.id + u);                     // 30–75 % trefa
       const p = mez(sila + (pasma[k.question_ids[n]] === 'starsi' ? 0.12 : -0.04), 0.1, 0.92);
-      let trefa = nahoda(k.id + u + ':' + n) < p;
-      const x = nahoda(u + ':' + n + ':ms');
+      let trefa = kostka(k.id + u + ':' + n) < p;
+      const x = kostka(u + ':' + n + ':ms');
       const ms = Math.round((trefa ? 2500 : 4000) + Math.pow(x, 1.4) * (k.limit_s * 1000 * 0.82));
       let body = score(trefa, ms, k.limit_s);
       const ted = skore[u] || 0;
       if (trefa && ted + body >= strop) { trefa = false; body = 0; }  // nikdy před nejlepšího člověka
       skore[u] = ted + body;
-      const pick = trefa ? spravna : spatna[Math.floor(nahoda(u + ':' + n + ':pick') * 3)];
+      const pick = trefa ? spravna : spatna[Math.floor(kostka(u + ':' + n + ':pick') * 3)];
       st.push(env.DB.prepare(
         `INSERT OR IGNORE INTO kviz_odpovedi (kviz_id, user_id, q_index, pick, ms, correct, points)
          VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(k.id, u, n, pick, ms, trefa ? 1 : 0, body));

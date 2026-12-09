@@ -82,6 +82,33 @@ async function hrac(jmeno) {
   const karta = await api('/kviz/' + id + '/karta', {}, A.T);
   kontrola(karta.s === 200 && karta.b.pocet === komparz + 2 && karta.b.ja && karta.b.ja.misto === 1, 'karta: 1. místo z ' + (karta.b && karta.b.pocet));
 
+  // Druhý večer (2026-12-09): jediný člověk je přihlášený, ale celé 1. kolo mlčí (nebo
+  // dorazil pozdě), pak odpovídá správně. Dřív komparz v 1. kole hrál volně, nahrál si
+  // náskok a titul mohl vyhrát falešný hráč. Teď se mlčící člověk počítá do stropu s nulou.
+  const C = await hrac('KmC');
+  const z2 = await api('/kviz/dev', { method: 'POST', body: tempo });
+  const id2 = z2.b.id, start2 = z2.b.starts_at;
+  await api('/kviz/' + id2 + '/prihlasit', { method: 'POST' }, C.T);
+  const otevreno2 = n => start2 + Math.floor(n / tempo.na_kolo) * (tempo.na_kolo * naOt + tempo.prestavka_s * 1000) + (n % tempo.na_kolo) * naOt;
+  for (let n = 0; n < celkem; n++) {
+    await spi(otevreno2(n) - Date.now() + 150);
+    const q = await api('/kviz/' + id2 + '/q/' + n, {}, C.T);
+    // Ve 2. kole odpovídá, ale správně jen na poslední otázku — jinak by člověk náskok
+    // komparzu z 1. kola dohnal i se starým kódem a test by chybu nechytil (ověřeno mutací).
+    if (n >= tempo.na_kolo && q.s === 200) {
+      const s = q.b.options.indexOf(odpovedi[q.b.id]);
+      await api('/kviz/' + id2 + '/odpoved', { method: 'POST', body: { n, pick: n === celkem - 1 ? s : (s + 1) % 4 } }, C.T);
+    }
+    await spi(otevreno2(n) + tempo.limit_s * 1000 + 1600 - Date.now());
+    await api('/kviz/' + id2 + '/odhaleni/' + n, {}, C.T);
+  }
+  await spi(start2 + celkem * naOt + (tempo.kol - 1) * tempo.prestavka_s * 1000 + 300 - Date.now());
+  const konec2 = await api('/kviz/' + id2 + '/poradi', {}, C.T);
+  kontrola(konec2.s === 200 && konec2.b.top[0].nick === C.nick,
+    'mlčící 1. kolo: vítěz je pořád člověk (' + (konec2.b && konec2.b.top[0] && konec2.b.top[0].nick) + ')');
+  kontrola(konec2.b.top.filter(r => r.nick !== C.nick).every(r => r.score < konec2.b.top[0].score),
+    'mlčící 1. kolo: komparz pod člověkem');
+
   console.log('\n' + (chyb ? 'NEPROŠLO: ' + chyb + ' chyb, ' + ok + ' v pořádku' : 'VŠE V POŘÁDKU: ' + ok + ' kontrol'));
   console.log('Zkušební kvíz ' + id + ' zůstal v lokální databázi (skončil, na úvodu se neukáže jako příští).');
   process.exit(chyb ? 1 : 0);

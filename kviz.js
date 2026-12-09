@@ -1386,13 +1386,17 @@ window.ZKKviz = (function () {
       if (vecer) vecer.addEventListener("click", function () { sdilej(x.sb[1]); });
       if (!d.ja) return;
       sekce.querySelector("#kz-kartaja").src = x.cvs[0].toDataURL("image/jpeg", 0.8);
-      // Hlavní akce je teď sdílení; „Na úvod“ ustoupí, ať pod sebou nejsou dvě stejně silná tlačítka.
-      var domu = body.querySelector("#kz-domu");
-      if (domu) domu.className = "qz-more";
       var muze = navigator.canShare && x.sb[0] && navigator.canShare({ files: [x.sb[0]] });
+      // Na telefonu je hlavní akce sdílení a „Na úvod“ ustoupí. Na počítači sdílet nejde a velké
+      // „Stáhnout obrázek“ bylo zbytečné (hráč 9. 12.) — je z něj tichý odkaz pod náhledem
+      // a hlavní tlačítko zůstává „Na úvod“.
+      var domu = body.querySelector("#kz-domu");
+      if (domu && muze) domu.className = "qz-more";
       var akce = sekce.querySelector("#kz-kartaakce");
-      akce.innerHTML = (muze ? '<button class="qz-go" id="kz-sdilet">Sdílet výsledek ' + handArrowSvg(false) + "</button>" : "") +
-        '<button class="' + (muze ? "qz-more" : "qz-go") + '" id="kz-stahnout">Stáhnout obrázek</button>';
+      akce.innerHTML = muze
+        ? '<button class="qz-go" id="kz-sdilet">Sdílet výsledek ' + handArrowSvg(false) + "</button>" +
+          '<button class="qz-more" id="kz-stahnout">Stáhnout obrázek</button>'
+        : '<button type="button" class="kz-pinodkaz" id="kz-stahnout">Uložit obrázek</button>';
       var bs = akce.querySelector("#kz-sdilet");
       if (bs) bs.addEventListener("click", function () { sdilej(x.sb[0]); });
       akce.querySelector("#kz-stahnout").addEventListener("click", function () { stahni(x.sb[0]); });

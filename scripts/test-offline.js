@@ -752,6 +752,39 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   kontrola(/if \(poradatel\) sekce\.innerHTML \+= '<button[^']*id="kz-kartavecer"/.test(k),
     "kviz.js: odkaz „Obrázek s výsledky večera“ vidí i hráči, ne jen pořadatel");
   kontrola(/poradatel=1/.test(k) && /if \(vecer\) vecer\.addEventListener/.test(k), "kviz.js: přepínač pořadatele nebo ošetření chybějícího odkazu chybí");
+  // Na počítači (bez sdílení souborů) jen tichý odkaz „Uložit obrázek“, hlavní zůstává „Na úvod“.
+  kontrola(/: '<button type="button" class="kz-pinodkaz" id="kz-stahnout">Uložit obrázek<\/button>'/.test(k) &&
+    /if \(domu && muze\) domu\.className = "qz-more"/.test(k),
+    "kviz.js: na počítači je u karty zase velké tlačítko stažení místo tichého odkazu");
+}
+
+// Komparz (2026-12-09): náhoda odpovědí nesmí být „všechno nebo nic“. Holé FNV-1a dávalo
+// sílu jen 0,31/0,75 a trefy 0 z 40 nebo 40 z 40. Počítá se tímtéž kódem jako server.
+{
+  const src = fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "kviz-komparz.js"), "utf8");
+  const vyber = re => (src.match(re) || [""])[0];
+  const kod = vyber(/function hash\(s\) \{[\s\S]*?\n\}/) + "\n" + vyber(/function promichat\(h\) \{[\s\S]*?\n\}/) +
+    "\n" + vyber(/const kostka = [^\n]*/) + "\nkostka;";
+  let kostka = null;
+  try { kostka = vm.runInNewContext(kod); } catch (e) { /* níž se ohlásí */ }
+  kontrola(typeof kostka === "function", "kviz-komparz.js: chybí kostka/promichat pro odpovědi komparzu");
+  kontrola(/0\.3 \+ 0\.45 \* kostka\(/.test(src) && /kostka\(k\.id \+ u \+ ':' \+ n\)/.test(src),
+    "kviz-komparz.js: síla nebo trefa komparzu nejde přes promíchanou kostku");
+  if (kostka) for (const kid of ["k202612092000", "k202612132000", "kdevkabc123"]) {
+    const sily = [], tref = [];
+    for (let i = 1; i <= 24; i++) {
+      const u = "komparz-" + String(i).padStart(2, "0"), sila = 0.3 + 0.45 * kostka(kid + u);
+      sily.push(sila);
+      let t = 0; for (let n = 0; n < 40; n++) if (kostka(kid + u + ":" + n) < Math.min(0.92, sila - 0.04)) t++;
+      tref.push(t);
+    }
+    kontrola(Math.min(...tref) >= 3 && Math.max(...tref) <= 37,
+      "komparz " + kid + ": trefy všechno-nebo-nic (" + Math.min(...tref) + "–" + Math.max(...tref) + " z 40)");
+    kontrola(Math.max(...sily) - Math.min(...sily) > 0.3 && new Set(sily.map(s => Math.round(s * 10))).size >= 4,
+      "komparz " + kid + ": síla hráčů nepokrývá rozpětí 30–75 %");
+  }
+  kontrola(/user_id NOT LIKE 'komparz-%'"\)\.bind\(k\.id\)\.all\(\)\)\.results\) \{\s*if \(skore\[r\.user_id\] == null\) skore\[r\.user_id\] = 0;/.test(src),
+    "kviz-komparz.js: přihlášení lidé bez odpovědi se nepočítají do stropu (komparz by hrál volně)");
 }
 
 // Odpovědi na e-maily z appky (2026-12-08): odesílatel kviz@ u Thinline schránku nemá, takže

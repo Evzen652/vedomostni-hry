@@ -81,6 +81,26 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-09 — KOMPARZ OPRAVEN: věrohodná náhoda odpovědí a strop i pro mlčícího člověka.**
+  Hráč: *„oprav ty chyby komparzu a nasaď“* (obě nalezené simulací, zápis níž).
+  - **Náhoda:** odpovědi komparzu (síla, trefa, čas, špatná volba) jdou přes `kostka()` =
+    `promichat(hash(s))` (finalizér murmur3). Dřív holé FNV-1a: síla jen 0,31/0,75, trefy 0 nebo
+    40 ze 40. Teď pro dnešní kvíz 9–30 ze 40, síla 0,30–0,75. **`hash()` beze změny** — řídí výběr
+    přezdívek a počty přihlášených, takže už založený kvíz (středa `k202612092000`) se nepřeskupil.
+    Nepoužitá `nahoda()` smazána.
+  - **Strop:** v `doplnOdpovedi` se každý přihlášený člověk (`kviz_hraci` mimo komparz) počítá
+    do stropu i s nulou, než poprvé odpoví. Volně hraje komparz jen večer úplně bez lidí.
+    Mlčící člověk tak není pod komparzem s body a pozdní příchozí nedohání náskok. Daň: když
+    všichni lidé otázku zkazí nebo mlčí, komparz na ni taky „netrefí“ (stejně jako dřív při
+    nulovém skóre lidí).
+  - **Testy:** `test:offline` 1 074 (rozložení tref a síly tímtéž kódem jako server, strop;
+    mutace 2 ze 2), `test:komparz` 16 (+2: člověk mlčí celé 1. kolo a ve 2. dá správně jen
+    poslední otázku — **se starým kódem vyhrála „Rodina Kubíčkových“**, s opravou člověk).
+    První verze testu (člověk ve 2. kole vše správně) starou chybu NECHYTILA — dohnal náskok.
+  - **Tentýž den karta na počítači:** velké „Stáhnout obrázek“ bylo zbytečné (hráč: „pořád
+    mi tam přijde zbytečné“) → bez sdílení souborů je pod náhledem jen tichý odkaz „Uložit
+    obrázek“ a hlavní tlačítko zůstává „Na úvod“. Na telefonu beze změny („Sdílet výsledek“).
+
 - **2026-12-09 — Karta hráče po večeru je NA VÝŠKU 1080×1350 a ilustrace na ní je CELÁ.**
   Hráč: *„u obrázku není vidět hlava… dej ho klidně větší, aby to bylo celé“*. Ilustrace se
   kreslila do pevného rámu 860×372 s ořezem (`cover`); čtvercová záložní `mode-party.jpg` tak
