@@ -103,6 +103,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     jako pořadatelské označí jednou adresou `cestokviz.cz/hra?poradatel=1` → `localStorage`
     `kz_poradatel`; hráčům se odkaz neukazuje a nepřihlášený nehráč nevidí sekci vůbec.
     `test:offline` 1 064 (ověřeno mutací).
+  - **NASAZENO 9. 12. v noci: `master` = `0a3b577`, nasazení `56660b67`.** Na `cestokviz.cz`
+    `kviz.js` a `quiz.css` bajtově shodné s repem, `/api/kviz/dev` 404 (zkušební endpoint
+    v produkci není), středeční kvíz 19 přihlášených beze změny. Chyby komparzu NEOPRAVENY.
 
 - **2026-12-09 — ZKUŠEBNÍ VEČER (simulace) a NALEZENÁ CHYBA KOMPARZU: falešný hráč trefí buď
   skoro všechno, nebo skoro nic.** Hráč: *„představ si, že je středa 20:00 a hra začíná, nasimuluj
