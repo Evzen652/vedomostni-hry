@@ -34,7 +34,7 @@
     "zatez:kviz": "node scripts/zatez-kviz.js",
     "simulace:kviz": "node scripts/simulace-vecera.js",
     "db:init:remote": "npm run db:seed && wrangler d1 execute zemekviz --remote --file=schema.sql && wrangler d1 execute zemekviz --remote --file=data/d1-seed.sql",
-    "predeploy": "npm run validate && npm run test:offline && npm run test:pool && npm run test:auth",
+    "predeploy": "npm run validate && npm run test:offline && npm run test:pool && npm run test:auth && npm run test:jazyky",
     "deploy": "npm run build && wrangler pages deploy dist --project-name zemekviz --branch master",
     "build": "node scripts/build-public.js",
     "nahledy": "node scripts/gen-nahledy.js",
@@ -43,7 +43,13 @@
     "obsah:kontext": "node scripts/obsah/priprav-kontext.js",
     "obsah:prijmi": "node scripts/obsah/prijmi.js",
     "obsah:dokonci": "node scripts/obsah/dokonci.js",
-    "test:prihlaseni": "node scripts/test-prihlaseni.js"
+    "test:prihlaseni": "node scripts/test-prihlaseni.js",
+    "i18n:sluc": "node scripts/i18n/sluc.js",
+    "i18n:kontrola": "node scripts/i18n/sluc.js --kontrola",
+    "db:preklady": "node scripts/i18n/sync-d1.js && wrangler d1 execute zemekviz --local --file=data/d1-preklady.sql",
+    "test:jazyky": "node scripts/test-jazyky.js",
+    "i18n:klice": "node scripts/i18n/klice.js",
+    "i18n:rychla": "node scripts/i18n/rychla.js"
   },
   "devDependencies": {
     "sharp": "^0.35.2",

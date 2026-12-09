@@ -31,3 +31,6 @@ data/d1-sync.sql
 
 # pracovní složka psaní otázek po dávkách (scripts/obsah/*): kontext, dodávky agentů, zapsané dodávky
 .obsah/
+data/d1-preklady.sql
+data/i18n/_casti/
+data/i18n/_zdroj/

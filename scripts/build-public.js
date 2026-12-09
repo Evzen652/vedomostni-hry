@@ -27,7 +27,7 @@ const WEB = "https://cestokviz.cz";
 // `manifest.json` a `sw.js` MUSÍ ležet v kořeni nasazení. U service workeru to není
 // kosmetika: jeho rozsah je dán jeho umístěním, takže odjinud než z kořene by neobsloužil
 // celou appku. (2026-09-25)
-const SOUBORY = ["hra.html", "landing.html", "quiz.js", "quiz.css", "online.js", "kviz.js", "_headers",
+const SOUBORY = ["hra.html", "landing.html", "quiz.js", "quiz.css", "online.js", "kviz.js", "i18n.js", "_headers",
   "podminky.html", "soukromi.html", "smazani-uctu.html", "pravni.css",
   "manifest.json", "sw.js", "favicon.ico"];
 // ŽIVÝ KVÍZ (2026-11-05): když je v kviz.js zapnutý přepínač AKTIVNI, appka je jen kvíz
@@ -35,11 +35,14 @@ const SOUBORY = ["hra.html", "landing.html", "quiz.js", "quiz.css", "online.js",
 // a data/cards) se pak na web NENAHRÁVAJÍ — kvíz bere otázky ze serveru po jedné, takže
 // odpovědi nejsou veřejně ke stažení. Návrat k původní verzi: AKTIVNI = false a nový build.
 const KVIZ_AKTIVNI = /var AKTIVNI = true;/.test(fs.readFileSync(path.join(KOREN, "kviz.js"), "utf8"));
-const SLOZKY = KVIZ_AKTIVNI ? ["assets", "img"] : ["assets", "img", "data/questions", "data/cards"];
+const SLOZKY = KVIZ_AKTIVNI ? ["assets", "img", "i18n"] : ["assets", "img", "i18n", "data/questions", "data/cards"];
 // data/rychla-hra.json = rychlá hra v režimu živého kvízu (2026-11-09): ~500 otázek, které
 // jsou veřejně schválně a server je z kvízu vynechává (scripts/build-rychla-hra.js).
 const JEDNOTLIVE = ["data/fondy.json", "data/questions-index.json", "data/konflikty.json", "data/bez-ilustrace.json",
-  "data/rychla-hra.json"];
+  "data/rychla-hra.json",
+  // Vícejazyčnost (2026-12-09, docs/vicejazycnost.md): veřejné jsou jen překlady RYCHLÉ HRY a hlášek
+  // hostitele. Překlady otázek živého kvízu (data/i18n/) jsou tajné stejně jako české a jdou jen do D1.
+  ...["sk", "pl", "de", "en", "es"].flatMap(l => [`data/rychla-hra.${l}.json`, `data/fondy.${l}.json`])];
 
 function kopiruj(zdroj, cil) {
   fs.mkdirSync(path.dirname(cil), { recursive: true });

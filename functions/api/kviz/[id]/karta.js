@@ -1,6 +1,7 @@
 import { json, fail } from '../../../_lib/game.js';
 import { currentUser } from '../../../_lib/auth.js';
 import { kvizZRadku, poradi } from '../../../_lib/kviz.js';
+import { jazykPozadavku, preloz } from '../../../_lib/jazyky.js';
 import { doplnKomparz, doplnOdpovedi } from '../../../_lib/kviz-komparz.js';
 
 /**
@@ -43,7 +44,8 @@ export async function onRequestGet({ params, request, env }) {
   let trefa = null;
   if (vz) {
     const qid = k.question_ids[vz.q_index];
-    const q = await env.DB.prepare('SELECT about, cc FROM questions WHERE id = ?').bind(qid).first();
+    const q = await preloz(env, await env.DB.prepare('SELECT about, cc FROM questions WHERE id = ?').bind(qid).first(),
+      qid, jazykPozadavku(request, env));
     trefa = {
       id: qid, cc: q && q.cc, about: q && q.about,
       procent: Math.round(100 * vz.trefilo / vz.odpovedelo), trefilo: vz.trefilo, odpovedelo: vz.odpovedelo,

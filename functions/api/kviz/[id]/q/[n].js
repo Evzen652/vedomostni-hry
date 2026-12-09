@@ -1,6 +1,7 @@
 import { optionsFor, json, fail } from '../../../../_lib/game.js';
 import { currentUser } from '../../../../_lib/auth.js';
 import { kvizZRadku, casy } from '../../../../_lib/kviz.js';
+import { jazykPozadavku, preloz } from '../../../../_lib/jazyky.js';
 
 /**
  * GET /api/kviz/:id/q/:n — n-tá otázka večera, nejdřív v čase jejího otevření.
@@ -24,9 +25,10 @@ export async function onRequestGet({ params, request, env }) {
   const now = Date.now();
   if (now < c.otevreno) return json({ error: 'otázka ještě není otevřená', za_ms: c.otevreno - now, server_now: now }, 425);
 
-  const q = await env.DB.prepare(
+  const lang = jazykPozadavku(request, env);
+  const q = await preloz(env, await env.DB.prepare(
     'SELECT id, cc, question, answer, distractors, country, section, band, difficulty FROM questions WHERE id = ?')
-    .bind(k.question_ids[n]).first();
+    .bind(k.question_ids[n]).first(), k.question_ids[n], lang);
   if (!q) return fail('otázka nenalezena', 404);
 
   const moje = await env.DB.prepare(
@@ -34,7 +36,7 @@ export async function onRequestGet({ params, request, env }) {
 
   return json({
     n, total: k.question_ids.length, kolo: Math.floor(n / k.na_kolo) + 1, v_kole: (n % k.na_kolo) + 1,
-    limit_s: k.limit_s, ...c, server_now: now,
+    limit_s: k.limit_s, ...c, server_now: now, lang,
     id: q.id, cc: q.cc, country: q.country, section: q.section,
     difficulty: q.difficulty || 1, kids: q.band === 'deti',
     question: q.question, options: optionsFor(q, k.orders[n]),

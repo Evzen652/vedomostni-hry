@@ -1,0 +1,93 @@
+{
+  "_verdikt": "Bocadillo del anfitrión tras responder. Es un VEREDICTO BREVE, no un chiste: el chiste ya va en la frase de la tarjeta (quip_correct/quip_wrong), y dos chistes seguidos se pisan. Máximo cinco palabras y SIN adjetivos ni participios con género (nada de «qué listo»: también juegan chicas).",
+  "verdict_correct": [
+    "¡Correcto!", "¡Exacto!", "¡Eso es!", "¡Diana!", "¡Lo tienes!",
+    "¡Ahí está!", "¡Sin dudarlo!", "¡En el clavo!", "¡Muy bien!", "¡Claro que sí!",
+    "¡Clavado!", "¡Punto para ti!", "Así es.", "¡Genial!", "¡Estupendo!",
+    "Sí, exactamente.", "¡Buena elección!", "¡Chapó!", "Fácil, ¿eh?",
+    "¿Ves? Sale solo.", "¡Totalmente correcto!", "¡Sin un fallo!", "Eso es precisión.",
+    "¡Directo a la diana!"
+  ],
+  "verdict_wrong": [
+    "Esta vez no.", "Casi.", "Por ahí no es.", "Pues no.", "Uy.",
+    "No ha salido.", "Frío, frío.", "No exactamente.", "Error de cálculo.",
+    "Caliente… pero no.", "Qué va.", "Cayó la trampa.", "Tentadora, ¿eh?",
+    "Lástima, estaba cerca.", "A por la siguiente.", "Esta vez, mala suerte.", "No, pero se entiende.",
+    "Todavía no.", "Un poco desviado.", "Apúntatelo.", "Valía la pena probar.",
+    "No pasa nada.", "Era una trampa.", "Fuera.", "Mmm, no.", "La próxima.",
+    "Fallo, pero con honor.", "Esa era traicionera.", "Esta te estaba esperando.",
+    "No había nada que hacer.", "Esa tenía truco.", "Pregunta trampa.", "Tranquilidad."
+  ],
+  "verdict_gold": [
+    "¡Respuesta de oro!", "¡Oro!", "¡Diana de oro!", "¡Rápido y certero!",
+    "¡Eso es clase!", "¡Punto de oro!", "¡Como un rayo!", "¡Perfecto!", "¡De oro!",
+    "¡Eso sí que fue rápido!"
+  ],
+  "timeout": [
+    "¡Tiempo! La Tierra ha girado más rápido que tú.",
+    "Tic, tac, tic, tac… y se esfumó. Eso sí, qué reflexión tan concienzuda.",
+    "El reloj de arena se vació. ¡La próxima, dispara sin pensar!",
+    "Se acabó el tiempo: esta pregunta se fue como un tren del andén."
+  ],
+  "steal_offer": [
+    "¿Quién se atreve? ¡La pregunta está libre!",
+    "Una oportunidad para valientes: ¿quién se la lleva?"
+  ],
+  "rozstrel_intro": [
+    "Señoras y señores… ¡DESEMPATE! La respuesta más cercana se lo lleva todo.",
+    "¡Empate! Esto solo lo resuelve una estimación. Apostad como si os jugarais un helado."
+  ],
+  "placement_last": [
+    "Último puesto, pero primer puesto en risas. ¡Y eso cuenta!",
+    "Hoy no ha salido, pero la Tierra sigue girando. ¡La revancha te llama!",
+    "¡Qué lucha! Alguien tenía que vigilar la cola del pelotón."
+  ],
+  "placement_middle": [
+    "Un centro sólido: el famoso término medio.",
+    "Muy cerca del grupo de cabeza. ¡La próxima te escapas!"
+  ],
+  "placement_second": [
+    "¡Plata! Tan cerca que en el primer puesto notaron tu aliento en la nuca.",
+    "Segundo puesto, a un pasito del trono. La revancha está servida."
+  ],
+  "victory": {
+    "deti": [
+      "Y el primer puesto es para… ¡TI! ¡Hoy la Tierra gira solo para ti!",
+      "¡Lo mejor de la noche! Confeti, fanfarrias y gloria eterna… bueno, hasta la próxima partida."
+    ],
+    "starsi": [
+      "Victoria. Tú haz como si no fuera para tanto.",
+      "Primer puesto. Y lo dice el mapa, no solo tú."
+    ],
+    "dospeli": [
+      "¡Primer puesto! Acepta la corona y, con ella, la obligación de defenderla en la revancha.",
+      "¡Primer puesto! Fuera modestias, esto merece un cuadro en la pared. De hecho… lo estamos colgando ahora mismo."
+    ]
+  },
+  "tie": {
+    "deti": [
+      "La Tierra no sabía por quién decidirse, así que gira para todos.",
+      "Mismos puntos, misma gloria. ¡Lo decidirá la revancha!"
+    ],
+    "starsi": [
+      "Nadie gana, nadie pierde y todo el mundo pone cara de satisfacción.",
+      "Empate. La única respuesta digna es la revancha."
+    ],
+    "dospeli": [
+      "Una solución diplomática que ni a la ONU se le habría ocurrido.",
+      "¡Empate! La corona os la tendréis que turnar… o ganárosla en la revancha."
+    ]
+  },
+  "hall_hang": [
+    "Y ahora, con toda solemnidad… ¡al muro de la fama! Que todo el mundo te vea.",
+    "El retrato ya cuelga y la gloria perdura. ¡El salón de la fama tiene nuevo inquilino!"
+  ],
+  "farewell": [
+    "Te vas en plena gloria. ¡Buenas noches y que sueñes con tierras lejanas!",
+    "¡Nos despedimos de un miembro de la partida! La puntuación se queda, la silla se enfría y la puerta de la revancha sigue abierta."
+  ],
+  "late_join": [
+    "¡Refuerzos! Hay sitio en la mesa: acerca una silla, que las preguntas vuelan.",
+    "¡Nueva incorporación a bordo! Empiezas de cero, pero con el expediente limpio."
+  ]
+}

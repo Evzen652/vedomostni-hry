@@ -1,0 +1,1922 @@
+[
+ {
+  "id": "ar-q-madres",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za čo protestovali Matky z Plaza de Mayo počas argentínskej vojenskej diktatúry?",
+  "answer": "Žiadali informácie o svojich zmiznutých deťoch (desaparecidos)",
+  "distractors": [
+   "Za zníženie daní pre drobných obchodníkov a remeselníkov",
+   "Za rozšírenie volebného práva na prisťahovalcov bez občianstva",
+   "Za návrat Falklandských ostrovov pod argentínsku správu"
+  ],
+  "quip_correct": "Štát mlčal, tak si matky vzali námestie namiesto odpovede.",
+  "quip_wrong": "Hoci to znelo dôstojne – Matky z Plaza de Mayo bojovali za oveľa osobnejšiu a bolestnejšiu vec než dane či volebné právo.",
+  "explanation": "Počas argentínskej vojenskej diktatúry (1976–1983) zmizlo podľa odhadov až tridsaťtisíc ľudí; matky nezvestných sa od roku 1977 každý štvrtok stretávajú na Plaza de Mayo v bielych šatkách a pochodujú dodnes, aj desaťročia po páde junty.",
+  "about": "Matkách z Plaza de Mayo"
+ },
+ {
+  "id": "ar-t-slavnost-hroznu-v-mendoze",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo sa každoročne oslavuje v Mendoze veľkým sprievodom, tancom aj voľbou kráľovnej?",
+  "answer": "Zber hrozna",
+  "distractors": [
+   "Začiatok jari",
+   "Otvorenie lyžiarskej sezóny",
+   "Výročie založenia mesta"
+  ],
+  "quip_correct": "Bingo! Kde inde by hrozno dostalo vlastnú kráľovnú, sprievod a ohňostroj?",
+  "quip_wrong": "Začiatok jari ani lyžovačku tu s kráľovnou neoslavujú. Mendoza oslavuje to, čo rastie na všetkých okolitých svahoch.",
+  "explanation": "Fiesta Nacional de la Vendimia sa koná začiatkom marca a vrcholí večerným predstavením v amfiteátri pod holým nebom. Volí sa pri nej kráľovná z miestnych obvodov.",
+  "about": "oberačkových slávnostiach v Mendoze",
+  "more_fact": "Prvý ročník sa konal roku 1936 a odvtedy priláka do Mendozy desaťtisíce divákov. Pred hlavným večerom prechádzajú ulicami vozy ozdobené hroznom z každého okresu."
+ },
+ {
+  "id": "at-a-kava-pro-kocarek",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Káva Einspänner sa podáva vo vysokom pohári s čiapkou zo šľahačky a vraj ju vymysleli pre jedno povolanie. Pre ktoré?",
+  "answer": "Pre viedenských fiakristov",
+  "distractors": [
+   "Pre baníkov z Álp",
+   "Pre nočných strážnikov",
+   "Pre vojenských trubačov"
+  ],
+  "quip_correct": "Fiakristi by zatlieskali, lenže jednou rukou držia opraty a druhou šľahačku.",
+  "quip_wrong": "Baníci majú prilby, strážnici lampáše a trubači trúbky – šľahačku nad kávou si vymyslela partia s jednou voľnou rukou.",
+  "explanation": "Šľahačka drží kávu horúcu a dá sa piť bez miešania, takže stačí jedna ruka. Názov odkazuje na jednozáprahový koč.",
+  "about": "káve Einspänner",
+  "more_fact": "Káva Kapuziner dostala meno podľa hnedej farby habitov kapucínskych mníchov, ktorú s trochou smotany pripomína. Nápoj Melange je viedenský príbuzný cappuccina."
+ },
+ {
+  "id": "at-t-vlajka-povest",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Podľa starej povesti dostala rakúska červeno-bielo-červená vlajka farby od plášťa istého vojvodu. Ako sa to vraj stalo?",
+  "answer": "Plášť mal od krvi z bitky celý červený, len pod opaskom zostal biely pruh",
+  "distractors": [
+   "Vojvoda si dal vlajku namaľovať podľa farieb západu slnka nad Dunajom",
+   "Farby vyžrebovali šľachtici na hostine, každý z nich ťahal jednu stuhu",
+   "Vlajku ušili z kusov dvoch susedných zástav, ktoré vojvoda ukoristil v bitke"
+  ],
+  "quip_correct": "Legenda spojila krv z bitky s čistotou pod opaskom – drsný začiatok pre farby, ktoré skončili aj na dresoch futbalistov.",
+  "quip_wrong": "Žiadne žrebovanie ani maľovanie západu slnka – povesť je o dosť krvavejšia, doslova.",
+  "explanation": "Podľa legendy patril plášť vojvodovi Leopoldovi V. a príbeh sa viaže k tretej krížovej výprave koncom 12. storočia.",
+  "about": "povesti o vzniku rakúskej vlajky"
+ },
+ {
+  "id": "au-q-dreamtime",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako chápu pôvodní Austrálčania čas v poňatí Dreamtime (Čas snenia)?",
+  "answer": "Minulosť, prítomnosť a budúcnosť existujú zároveň",
+  "distractors": [
+   "Čas plynie presne ako v západnom kalendári",
+   "Čas sa počíta len podľa fáz Mesiaca",
+   "Minulosť sa úplne vytráca"
+  ],
+  "quip_correct": "Minulosť, prítomnosť a budúcnosť pokope – lineárny kalendár by z toho dostal infarkt.",
+  "quip_wrong": "Tentoraz nie – lineárny čas tu neplatí, poňatie je oveľa zvláštnejšie.",
+  "explanation": "Dreamtime (Čas snenia) je duchovné poňatie pôvodných Austrálčanov, podľa ktorého mýtickí predkovia stvorili a formovali krajinu – čas v ňom nie je minulosťou, ale trvá „navždy“.",
+  "about": "duchovnom svete Aborigincov"
+ },
+ {
+  "id": "au-t-prvni-leden-1901",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čo sa v Austrálii stalo 1. januára 1901?",
+  "answer": "Šesť britských kolónií sa spojilo do jednej federácie",
+  "distractors": [
+   "Posledná loď s trestancami priplávala do Sydney",
+   "Krajina sa rozišla s Novým Zélandom",
+   "Britský parlament zrušil austrálske súdy"
+  ],
+  "quip_correct": "Šesť kolónií, šesť colníc a šesť železníc s rôznym rozchodom koľají. Aspoň jeden z tých problémov tým padol.",
+  "quip_wrong": "Trestanecké lode prestali priplávať už o tridsať rokov skôr. Tento dátum je o zlepovaní, nie o lúčení.",
+  "explanation": "Novú krajinu vytvorili Nový Južný Wales, Victoria, Queensland, Južná Austrália, Západná Austrália a Tasmánia. Britská koruna však zostala na čele a plná samostatnosť prichádzala po kúskoch ešte desaťročia.",
+  "about": "vzniku austrálskej federácie",
+  "more_fact": "Nový Zéland sa na rokovaniach zúčastnil a v ústave mal dokonca pripravené miesto, keby sa rozhodol pripojiť. Napokon zostal sám a to miesto sa nikdy nevyužilo."
+ },
+ {
+  "id": "be-a-sest-vlad",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Koľko rôznych vlád (federálnych, regionálnych a jazykových) má Belgicko, hoci má len asi 11,5 milióna obyvateľov?",
+  "answer": "Šesť",
+  "distractors": [
+   "Jednu",
+   "Deväť",
+   "Dvadsať"
+  ],
+  "quip_correct": "Šesť vlád na jedenásť a pol milióna ľudí – na jednu vládu tam pripadá menej občanov než na nejedno mesto.",
+  "quip_wrong": "Ani toľko, ani tak málo. Belgicko si vystačí – ak sa to tak dá povedať – so šiestimi vládami naraz.",
+  "explanation": "Okrem federálnej vlády má Belgicko tri regionálne vlády (Flámsko, Valónsko, Brusel) a tri jazykové komunitné vlády (flámsku, francúzsku, nemeckojazyčnú) – každá riadi inú časť školstva, kultúry aj zdravotníctva.",
+  "about": "belgickej federálnej štruktúre"
+ },
+ {
+  "id": "be-t-pivo-unesco",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čo zapísali v roku 2016 do zoznamu nehmotného kultúrneho dedičstva UNESCO ako typicky belgickú tradíciu?",
+  "answer": "Belgickú pivnú kultúru",
+  "distractors": [
+   "Belgickú výrobu praliniek",
+   "Belgické pestovanie chmeľu",
+   "Belgické syrárstvo"
+  ],
+  "quip_correct": "Belgicko tak má v zozname svetového dedičstva aj niečo, čo sa dá vypiť pri posedení.",
+  "quip_wrong": "Nie celkom – táto vec sa do pohára rozhodne nenalieva.",
+  "explanation": "V Belgicku sa varí vyše 1 500 druhov piva a ku každému štýlu patrí aj vlastný tvar pohára, v ktorom sa má podávať.",
+  "about": "belgickej pivnej kultúre"
+ },
+ {
+  "id": "bg-a-nova-mena-2026",
+  "cc": "bg",
+  "country": "Bulharsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako sa volá mena, ktorú Bulharsko od 1. januára 2026 nahradilo eurom?",
+  "answer": "Lev",
+  "distractors": [
+   "Leu",
+   "Forint",
+   "Dinár"
+  ],
+  "quip_correct": "Sedí. Lev odchádza do penzie a ktovie, či mu niekto aspoň kúpi kávu.",
+  "quip_wrong": "Leu je rumunský, forint maďarský a dinár srbský. Bulharsko malo do januára 2026 lev.",
+  "explanation": "Kurz bol dlho pevne naviazaný na euro a Bulharsko sa stalo dvadsiatou prvou krajinou eurozóny.",
+  "about": "bulharskom leve",
+  "more_fact": "Lev zaviedlo Bulharsko roku 1881 krátko po oslobodení, naviazalo ho na francúzsky frank a delilo ho na sto stotinek."
+ },
+ {
+  "id": "bg-q-shopska",
+  "cc": "bg",
+  "country": "Bulharsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Prečo farby šopského šalátu náhodou pripomínajú bulharskú vlajku?",
+  "answer": "Pre červené paradajky a biely syr sirene",
+  "distractors": [
+   "Šalát bol zámerne navrhnutý podľa vlajky",
+   "Pre modré uhorky",
+   "Nie je to náhoda, recept vznikol na objednávku vlády"
+  ],
+  "quip_correct": "Paradajky a syr sirene sa do vlajkových farieb trafili čírou náhodou, nie podľa plánu.",
+  "quip_wrong": "Pekný nápad, ale za tými farbami nijaký plán nestál.",
+  "explanation": "Šopský šalát z paradajok, uhoriek, paprík a strúhaného syra sirene je od 50. rokov 20. storočia bulharským národným jedlom a jeho červeno-biele farby náhodou pripomínajú bulharskú vlajku.",
+  "about": "šopskom šaláte"
+ },
+ {
+  "id": "br-q-acai",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako sa plod açaí tradične je na severe Brazílie, v oblasti Pará?",
+  "answer": "Ako slané hlavné jedlo, napríklad s rybou",
+  "distractors": [
+   "Vždy len ako sladký dezert s granolou",
+   "Nikdy sa nejedol, len sa predával inam",
+   "Ako nápoj miešaný s alkoholom"
+  ],
+  "quip_correct": "Trafené, a slušne presne – na severe obed s rybou, na juhu dezert s granolou. Jedna plodina, dva svety.",
+  "quip_wrong": "Trend áno, tradícia nie – na severe Brazílie chutí açaí úplne inak.",
+  "explanation": "Açaí je plod amazonskej palmy; v brazílskych štátoch Pará a Maranhão sa tradične je ako slané hlavné jedlo s rybou, na rozdiel od sladkej açaí bowl, ktorú pozná zvyšok sveta.",
+  "about": "açaí"
+ },
+ {
+  "id": "br-t-kdo-vyhlasil-nezavislost-na-lisabonu",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kto roku 1822 vyhlásil, že sa Brazília odtrháva od Portugalska?",
+  "answer": "Portugalský princ, ktorého tu otec nechal ako správcu",
+  "distractors": [
+   "Vodca povstania utečených otrokov zo severovýchodu",
+   "Generál vyslaný susednou Argentínou na pomoc",
+   "Zhromaždenie obchodníkov a plantážnikov z Ria"
+  ],
+  "quip_correct": "Otec ho tu nechal strážiť kolóniu a on ju namiesto toho odpojil. Rodinným vzťahom to asi neprospelo.",
+  "quip_wrong": "Neboli to povstalci, ani cudzí generál, ani obchodníci. Odtrhnutie vyhlásil niekto, kto mal kolóniu pre Lisabon naopak udržať.",
+  "explanation": "Dom Pedro dostal z Lisabonu rozkaz vrátiť sa domov, ale zostal a podľa legendy zvolanie o nezávislosti vykríkol pri riečke Ipiranga. Sám sa potom dal korunovať za prvého panovníka nového štátu.",
+  "about": "vyhlásení brazílskej nezávislosti",
+  "more_fact": "Odtrhnutie prebehlo takmer bez bitiek na hlavnej osi krajiny, ale Portugalsko ho uznalo až o tri roky neskôr – a to výmenou za dva milióny libier, ktoré si Brazília musela požičať od britských bankárov."
+ },
+ {
+  "id": "ca-q-bilingualismus",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo je Musical Ride, tradičné vystúpenie kanadskej jazdnej polície RCMP?",
+  "answer": "Presná jazdecká choreografia koní a jazdcov v červených uniformách",
+  "distractors": [
+   "Súťaž policajtov v streľbe na terč z idúceho koňa",
+   "Módna prehliadka zimných policajných uniforiem a kožušín",
+   "Hasičská ukážka zásahu s konskými povozmi a rebríkmi"
+  ],
+  "quip_correct": "Červený kabát, čierny kôň, presná formácia – vyzerá to skôr ako balet než ako hliadka.",
+  "quip_wrong": "Toto nesedí – streľba na terč, módna prehliadka či hasičská ukážka; Musical Ride je o presných jazdeckých formáciách, nie o výstroji.",
+  "explanation": "RCMP vznikla v roku 1873 ako Severozápadná jazdná polícia a jej červená uniforma sa stala jedným z najrozšírenejších symbolov Kanady vo svete; pri Musical Ride dnes Mounties predvádzajú presné jazdecké formácie, nie skutočné zásahy.",
+  "about": "kanadskej jazdnej polícii RCMP a jej Musical Ride"
+ },
+ {
+  "id": "ca-t-ananas-na-pizze",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Ktorá pizza so šunkou a ananásom, dodnes predmet sporov, vznikla vraj v šesťdesiatych rokoch minulého storočia v kanadskom meste Chatham?",
+  "answer": "Havajská",
+  "distractors": [
+   "Margherita",
+   "Štyri syry",
+   "Neapolská"
+  ],
+  "quip_correct": "Ananás na pizzi? Kanaďania to spískali a zvyšok sveta sa dodnes háda.",
+  "quip_wrong": "Margherita, štyri syry či neapolská? Tie sú z Talianska, túto vymyslel Kanaďan s ananásom a odvahou.",
+  "explanation": "Vymyslel ju reštauratér gréckeho pôvodu Sam Panopoulos, ktorý skúsil ananás na pizzu len preto, že chcel vyskúšať niečo nové.",
+  "about": "havajskej pizzi",
+  "more_fact": "Názov prevzal podľa značky konzervovaného ananásu, ktorý k pizzi používal; prvé kúsky sa podávali v reštaurácii Satellite v Chathame v Ontáriu."
+ },
+ {
+  "id": "ch-t-jmeno-tvrdeho-syru",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ako sa volá tvrdý syr pomenovaný podľa kraja vo Fribourgu, ktorý tvorí základ švajčiarskeho fondue?",
+  "answer": "Gruyère",
+  "distractors": [
+   "Ementál",
+   "Tête de Moine",
+   "Sbrinz"
+  ],
+  "quip_correct": "Gruyère. Syr, ktorý sa tvári obyčajne, kým ho nevidíš v horúcom hrnci s vínom.",
+  "quip_wrong": "Ementál má diery, Tête de Moine sa strúha na ružičky a Sbrinz je tvrdý ako kameň. Tento je z Fribourgu.",
+  "explanation": "Bochník váži okolo 35 kilogramov a zreje najmenej päť mesiacov. Kravy, z ktorých mlieka sa vyrába, smú žrať len trávu a seno.",
+  "about": "syre Gruyère",
+  "more_fact": "Označenie pôvodu smie niesť len syr vyrobený v kantónoch Fribourg, Vaud, Neuchâtel, Jura a v časti kantónu Bern, teda len na malom území v západnom Švajčiarsku."
+ },
+ {
+  "id": "ch-t-skalni-zver-v-lucernu",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Aké zviera vytesali do skaly v Luzerne na pamiatku švajčiarskych gardistov, ktorí padli roku 1792 pri obrane francúzskeho paláca?",
+  "answer": "Raneného leva",
+  "distractors": [
+   "Zraneného medveďa",
+   "Smutného orla",
+   "Bdelého kozorožca"
+  ],
+  "quip_correct": "Ranený lev s kopijou v boku. Švajčiari síce stáročia predávali žoldnierov, ale toto pripomína, že sa to občas skončilo zle.",
+  "quip_wrong": "Medveď stráži Bern, orol zdobí cudzie erby a kozorožec šplhá po skalách. Táto skala dostala namiesto nich kráľa zvierat.",
+  "explanation": "Pamätník vytesal roku 1821 sochár Lukas Ahorn podľa návrhu Bertela Thorvaldsena. Lev leží v skalnom výklenku s kopijou v boku a pod labou drží štít.",
+  "about": "luzernskom levovi",
+  "more_fact": "Americký spisovateľ Mark Twain o pamätníku napísal, že je to najsmutnejší a najdojímavejší kus kameňa na svete. Dnes pred ním leží pokojné jazierko plné leknín."
+ },
+ {
+  "id": "cl-h-valdivia-1960",
+  "cc": "cl",
+  "country": "Chile",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím sa do svetových rekordov zapísalo zemetrasenie, ktoré roku 1960 postihlo čilskú Valdiviu?",
+  "answer": "Je najsilnejšie, aké kedy prístroje zaznamenali",
+  "distractors": [
+   "Trvalo najdlhšie v histórii merania otrasov",
+   "Ako jediné ho bolo cítiť na všetkých kontinentoch",
+   "Vyvolalo najvyššiu zaznamenanú vlnu na mori"
+  ],
+  "quip_correct": "Stupnica sa kvôli nemu musela natiahnuť smerom nahor. To sa nepodarí každému zemetraseniu.",
+  "quip_wrong": "Najdlhšie to netrvalo – otrasy skončili za niekoľko minút. Rekord je v sile, nie v dĺžke.",
+  "explanation": "Otras mal magnitúdu 9,5 a vlna cunami po ňom dorazila cez celý Pacifik až k Japonsku a Filipínam. Pobrežie pri Valdivii navyše natrvalo kleslo o viac než dva metre a časti mesta zostali pod vodou.",
+  "about": "zemetrasení vo Valdivii",
+  "more_fact": "Otrasy uvoľnili zosuv, ktorý zahradil odtok z jazera Riñihue, a hladina začala stúpať nad mestom. Robotníci potom niekoľko týždňov ručne kopali kanál, aby vodu pustili pomaly a riadene."
+ },
+ {
+  "id": "cl-k-vina-del-mar-publikum",
+  "cc": "cl",
+  "country": "Chile",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Akú prezývku má publikum na veľkom hudobnom festivale vo Viña del Mar, ktoré dokáže vypískať aj hviezdu svetového formátu?",
+  "answer": "Netvor (el Monstruo)",
+  "distractors": [
+   "Porota (el Jurado)",
+   "Svorka (la Jauría)",
+   "Tribúna (la Tribuna)"
+  ],
+  "quip_correct": "Publikum, ktoré si umelca buď zamiluje, alebo ho odnesie v zuboch. Strednú cestu nepozná.",
+  "quip_wrong": "Porota tam sedí tiež, lenže tá nikoho nevypíska. Táto prezývka patrí davu pod pódiom.",
+  "explanation": "Festival sa koná od roku 1960 v prímorskom amfiteátri Quinta Vergara a prenáša sa do celej Latinskej Ameriky. Umelci, ktorí si dav získajú, dostávajú striebornú a zlatú fakľu.",
+  "about": "festivale vo Viña del Mar",
+  "more_fact": "Najznámejšou porážkou je vystúpenie komika, ktorého dav umlčal za niekoľko minút. Naopak speváci, ktorí publikum zvládnu, zostanú na scéne pokojne aj vyše hodiny, lebo ich nikto nechce pustiť."
+ },
+ {
+  "id": "cn-q-caj",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Aká stará je čínska čajová kultúra?",
+  "answer": "Vyše štyritisíc rokov",
+  "distractors": [
+   "Asi 500 rokov",
+   "Vyše desaťtisíc rokov",
+   "Necelých tisíc rokov"
+  ],
+  "quip_correct": "Šen-nungovi vraj spadol list do vody náhodou – šťastná nehoda, ktorá založila štyritisícročnú tradíciu.",
+  "quip_wrong": "Päťsto rokov by čínsky čaj bral ako urážku – táto tradícia počíta vek na tisícročia.",
+  "explanation": "Pitie čaju vzniklo v juhozápadnej Číne už pred viac než štyritisíc rokmi a stalo sa ústrednou súčasťou čínskej kultúry.",
+  "about": "čínskej čajovej kultúre"
+ },
+ {
+  "id": "cn-t-valky-kvuli-obchodu",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kvôli obchodu s akou látkou vypukli v 19. storočí vojny, po ktorých musela Čína otvoriť prístavy Britom a vzdať sa Hongkongu?",
+  "answer": "S ópiom",
+  "distractors": [
+   "S čajom",
+   "So striebrom",
+   "So soľou"
+  ],
+  "quip_correct": "Vojna vedená za právo predávať drogu niekomu, kto ju nechce. Britská diplomacia v najlepšej forme.",
+  "quip_wrong": "Čaj do toho patrí len nepriamo, Británia ho nakupovala a nemala čím platiť. Bojovalo sa kvôli tomu, čím platiť začala.",
+  "explanation": "Briti vozili do Číny ópium z Indie, aby vyrovnali odliv striebra za nakúpený čaj. Keď úradník Lin Ce-sü dal v Kantone zhabať a zničiť tisíce debien nákladu, poslala Británia loďstvo.",
+  "about": "ópiových vojnách",
+  "more_fact": "Obdobie po týchto porážkach označujú čínske učebnice ako storočie poníženia a odvoláva sa naň aj dnešná politika. Nerovnoprávne zmluvy vtedy otvorili päť prístavov a zaviedli pre cudzincov vlastné súdy."
+ },
+ {
+  "id": "cz-q-fronty-socialismus",
+  "cc": "cz",
+  "country": "Česko",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo bolo za socializmu v Československu bežné pre nedostatok tovaru v obchodoch?",
+  "answer": "Dlhé rady ľudí čakajúcich napríklad na banány, pomaranče či toaletný papier",
+  "distractors": [
+   "Nakupovanie cez internet z pohodlia domova s doručením tovaru až k dverám bytu",
+   "Voľný dovoz zahraničného tovaru bez cla a bez akýchkoľvek obmedzení",
+   "Platenie platobnou kartou namiesto hotovosti, aj v malých obchodoch na dedine"
+  ],
+  "quip_correct": "Banán ako udalosť roka – dnes ťažko predstaviteľné, vtedy realita.",
+  "quip_wrong": "Toto patrí skôr do dnešnej doby než do socialistickej predajne – vtedy ľudia naopak zháňali aj ten najobyčajnejší tovar, so šťastím a v rade.",
+  "explanation": "Niektorý zahraničný tovar, napríklad pravé džínsy či žuvačky, sa dal zohnať len v predajniach Tuzex výmenou za špeciálne poukážky, nie za bežné koruny.",
+  "about": "nedostatkovom tovare za socializmu",
+  "more_fact": "Vlastniť osobné auto bolo také vzácne, že na nový model Škody sa čakalo v poradovníku aj celé roky."
+ },
+ {
+  "id": "cz-q-kolace-slovacko-folklor",
+  "cc": "cz",
+  "country": "Česko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "S ktorým regiónom Česka sa najviac spájajú tradičné malé kysnuté koláčiky plnené tvarohom, makom alebo lekvárom?",
+  "answer": "So Slováckom na južnej Morave",
+  "distractors": [
+   "S Krkonošami na severe Čiech",
+   "So Šumavou v južných Čechách",
+   "S Krušnými horami na severe"
+  ],
+  "quip_correct": "Kraj krojov a vínnych pivníc má aj vlastnú koláčovú pýchu.",
+  "quip_wrong": "Šumava je skôr o hubách a jazerách, koláčiky patria inam.",
+  "explanation": "Koláčiky sa v regióne pečú hlavne pri folklórnych slávnostiach a svadbách, keď ich hostitelia ponúkajú hosťom ako pohostenie.",
+  "about": "koláčikoch zo Slovácka",
+  "more_fact": "Na rozdiel od veľkej vianočky či mazanca sú tieto koláčiky malé, okrúhle a jednotlivo plnené, takže sa ľahko rozdávajú po kúskoch."
+ },
+ {
+  "id": "de-a-prikaz-fridricha",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čo dal pruský kráľ Fridrich II. Veľký v 18. storočí povinne pestovať, aby zmiernil hladomory?",
+  "answer": "Zemiaky",
+  "distractors": [
+   "Kukuricu",
+   "Šošovicu",
+   "Paradajky"
+  ],
+  "quip_correct": "Najprv ľuďom niečo zakázať a potom sa čudovať, že to chcú. Marketing na kráľovskej úrovni.",
+  "quip_wrong": "Iná plodina vtedy Prusko nespasila. Tá pravá bola hľuza, ktorú ľudia spočiatku nechceli ani ochutnať.",
+  "explanation": "Podľa legendy dal polia strážiť vojakom, pretože zakázané vraj chutí lepšie, a sedliaci ich začali potajomky kradnúť a sadiť u seba doma.",
+  "about": "Fridrichovom príkaze na pestovanie plodín",
+  "more_fact": "Na hrobe Fridricha II. v Postupime ležia dodnes zemiaky, ktoré tam nosia návštevníci. Za života dostal prezývku Alter Fritz, teda Starý Fric."
+ },
+ {
+  "id": "de-t-kanclerka-delka",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ako dlho bola Angela Merkelová nemeckou kancelárkou?",
+  "answer": "Šestnásť rokov",
+  "distractors": [
+   "Osem rokov",
+   "Dvanásť rokov",
+   "Dvadsať rokov"
+  ],
+  "quip_correct": "Šestnásť rokov v jednom kresle. Dieťa, ktoré nastúpilo do prvej triedy, si medzitým stihlo urobiť vodičák.",
+  "quip_wrong": "Počty tentoraz nesedia: za ten čas v jej úrade vyrástla celá jedna generácia prvákov.",
+  "explanation": "Do úradu nastúpila v roku 2005 a odišla koncom roka 2021. Bola prvou ženou na čele nemeckej vlády.",
+  "about": "Angele Merkelovej",
+  "more_fact": "Merkelová sa narodila v Hamburgu, ale vyrastala v NDR v Brandenbursku. Pred vstupom do politiky pracovala ako fyzikálna chemička a doktorát získala v roku 1986."
+ },
+ {
+  "id": "dk-s-kodex-skromnosti",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako sa volá nepísaný severský kódex, na ktorý sa v Dánsku odvoláva takmer každý rozhovor o skromnosti a ktorý káže nemyslieť si o sebe, že si viac než ostatní?",
+  "answer": "Janteloven",
+  "distractors": [
+   "Allemansrätten",
+   "Folkhemmet",
+   "Lagom"
+  ],
+  "quip_correct": "Desatoro o tom, aby sa láskavo nikto nevyťahoval. Autor ho písal ako výsmech a pol severu si ho vzalo k srdcu.",
+  "quip_wrong": "Lagom znamená „akurát“ a je to švédske slovo o miere, nie zákaz vyčnievať. Tu ide o pravidlá jedného vymysleného mestečka.",
+  "explanation": "Pravidlá spísal Aksel Sandemose v románe z roku 1933 a nechal ich platiť vo fiktívnom mestečku Jante. Myslel ich ako kritiku malomeštiactva, lenže sa z nich stala všeobecná skratka pre severskú nechuť k vyťahovaniu.",
+  "about": "Janteloven",
+  "more_fact": "Prvé z desiatich pravidiel znie, že si nemáš myslieť, že si niečo zvláštne. Dánski manažéri dodnes tvrdia, že práve preto tu šéf pije kávu v tej istej kuchynke ako všetci ostatní."
+ },
+ {
+  "id": "dk-t-kodanske-kolo",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Místa",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čím je Kodaň známa po celom svete, pokiaľ ide o dopravu v meste?",
+  "answer": "Patrí k najpriateľskejším veľkomestám na svete pre jazdu na bicykli",
+  "distractors": [
+   "Je to jediné európske veľkomesto, kde sú autá v centre úplne zakázané",
+   "Má najrozsiahlejšiu a najstaršiu sieť podzemného metra v celej Európe",
+   "Zakázala autobusy aj električky a nahradila ich loďkami na kanáloch"
+  ],
+  "quip_correct": "Sedí na jednotku – v Kodani sa do práce jazdí na bicykli aj v daždi a potme. Auto tam takmer pôsobí ako výstrednosť.",
+  "quip_wrong": "Kúsok vedľa – autá v Kodani jazdia ďalej a metro tam síce je, ale nie rekordné; preslávila sa hlavne tým, ako ľahko sa tam jazdí na bicykli.",
+  "explanation": "V Kodani je registrovaných viac bicyklov než obyvateľov a vyše polovice ciest do práce a do školy sa odohráva na bicykli.",
+  "about": "kodanskej cyklistike"
+ },
+ {
+  "id": "ec-s-polevka-na-kocovinu",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ktorá rybacia polievka s maniokom a nakladanou cibuľou platí v Ekvádore za najlepší liek na opicu?",
+  "answer": "Encebollado",
+  "distractors": [
+   "Locro de papa",
+   "Caldo de bolas",
+   "Sancocho"
+  ],
+  "quip_correct": "Ráno po oslave sa v Ekvádore nerieši, či jesť rybu. Rieši sa len to, kde je najbližší stánok.",
+  "quip_wrong": "Locro de papa je zemiaková polievka so syrom a avokádom. Zahreje, ale na rannú opicu sa predpisuje niečo iné.",
+  "explanation": "Základom je tuniak albakor varený s paradajkami a rascou, k tomu mäkké kúsky manioku a kopa cibule naloženej v limetkovej šťave. Podáva sa s banánovými lupienkami, ktoré sa do polievky drobia, a je sa najčastejšie skoro ráno.",
+  "about": "encebollade",
+  "more_fact": "Stánky s touto polievkou otvárajú v prístavných mestách okolo šiestej ráno a do obeda bývajú prázdne. Kto si pridá pálivú omáčku z tomate de árbol, vraj sa preberie ešte o poznanie rýchlejšie."
+ },
+ {
+  "id": "ec-t-soucast-vetsiho-statu",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Súčasťou akého väčšieho štátu bol Ekvádor, kým sa roku 1830 osamostatnil?",
+  "answer": "Veľkej Kolumbie",
+  "distractors": [
+   "Peruánskeho miestokráľovstva",
+   "Spojených provincií Južnej Ameriky",
+   "Brazílskeho cisárstva"
+  ],
+  "quip_correct": "Spoločný štát vydržal desať rokov. Potom sa rozpadol na krajiny, ktoré sa o hranice dohadovali ďalšie storočie.",
+  "quip_wrong": "Miestokráľovstvo Peru bolo španielske a skončilo sa s nezávislosťou. Ekvádor patril do štátu, ktorý si oslobodené územia založili samy.",
+  "explanation": "Veľká Kolumbia vznikla z vízie Simóna Bolívara ako jeden veľký štát na severe kontinentu. Zahŕňala dnešnú Kolumbiu, Venezuelu, Panamu a Ekvádor. Rozpadla sa krátko po Bolívarovom páde a Ekvádor sa vydal vlastnou cestou.",
+  "about": "Veľkej Kolumbii",
+  "more_fact": "Ekvádorská časť sa vo federácii volala Distrito del Sur, teda Južný obvod, a rozhodovalo sa o nej až v Bogote. Práve vzdialenosť hlavného mesta bola jedným z dôvodov, prečo sa územie napokon odtrhlo."
+ },
+ {
+  "id": "eg-a-vylouceni-z-ligy",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím sa Egypt roku 1979 vymkol zvyšku arabského sveta natoľko, že ho ostatné štáty na desať rokov vylúčili zo svojej spoločnej ligy?",
+  "answer": "Ako prvá arabská krajina podpísal mier s Izraelom",
+  "distractors": [
+   "Ako jediná arabská krajina vstúpil do sovietskeho bloku",
+   "Odmietol dodávať ropu do celej západnej Európy",
+   "Vystúpil z Organizácie Spojených národov"
+  ],
+  "quip_correct": "Podpis, po ktorom si dvaja muži odniesli Nobelovu cenu za mier a Egypt desať rokov samoty medzi susedmi. Mier vyšiel drahšie, než ktokoľvek čakal.",
+  "quip_wrong": "So Sovietskym zväzom sa Egypt v tom čase naopak rozišiel a poradcov poslal domov. Vylúčenie prišlo za dohodu s úplne iným susedom.",
+  "explanation": "Zmluvu z Camp Davidu podpísali Anvar Sadat a Menachem Begin a Egypt ňou získal späť Sinajský polostrov. Sídlo Ligy arabských štátov sa presťahovalo z Káhiry do Tunisu a vrátilo sa až roku 1990.",
+  "about": "egyptsko-izraelskej mierovej zmluve",
+  "more_fact": "Sadat rok pred podpisom priletel do Jeruzalema a prehovoril priamo v izraelskom parlamente. Bola to vôbec prvá návšteva arabskej hlavy štátu v Izraeli a veľká časť arabského sveta ju prijala ako zradu."
+ },
+ {
+  "id": "eg-q-kosari",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čoho sa skladá egyptské národné jedlo košari?",
+  "answer": "Ryža, šošovica, cestoviny, cícer a paradajková omáčka",
+  "distractors": [
+   "Len ryža s kuracím mäsom a korením",
+   "Zemiaky, ryba a citrónová omáčka",
+   "Chlieb, jahňacie mäso a jogurtová omáčka"
+  ],
+  "quip_correct": "Štyri druhy škrobu na jednom tanieri – a rady pri pouličných stánkoch bývajú dlhšie než v banke.",
+  "quip_wrong": "Chutná domnienka, žiaľ, mimo – kura s ryžou by bolo nudné; toto jedlo je zraz štyroch rôznych škrobov naraz.",
+  "explanation": "Košari – zmes ryže, šošovice, cestovín, cíceru a paradajkovej omáčky s chrumkavou cibuľkou – je egyptské národné jedlo a obľúbené pouličné občerstvenie.",
+  "about": "košari"
+ },
+ {
+  "id": "es-a-cizinci",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Prečo Španielsko nie je v tom istom časovom pásme ako Británia a Portugalsko, hoci geograficky patrí medzi ne?",
+  "answer": "Franco v roku 1940 posunul čas, aby bol synchrónny s Hitlerovým Nemeckom",
+  "distractors": [
+   "Španieli hlasovali v referende za letný čas natrvalo",
+   "Námorná zmluva z 18. storočia určila španielsky čas podľa Barcelony",
+   "Vatikán trval na tom, aby Španielsko zdieľalo čas s Talianskom"
+  ],
+  "quip_correct": "Trafené bez váhania – Franco posunul čas, aby ladil s Berlínom. Berlín ten plán napokon zahodil, Španieli s jeho následkom žijú dodnes.",
+  "quip_wrong": "Netrafené – za španielskym časovým pásmom stojí temnejšia história.",
+  "explanation": "Pre tento posun slnko v Španielsku vychádza aj zapadá o hodinu „neskôr“, než by zodpovedalo geografickej polohe. Odborníci tvrdia, že chronický nedostatok spánku Španielov (v priemere o 53 minút menej spánku než zvyšok EÚ) má pôvod práve tu.",
+  "about": "španielskom časovom pásme"
+ },
+ {
+  "id": "es-t-siesta",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Prečo si Španieli tradične doprajú siestu práve uprostred dňa?",
+  "answer": "Je to únik pred najväčšou poludňajšou horúčavou",
+  "distractors": [
+   "Aby stihli dve večere",
+   "Zakotvili ju v stredovekých zákonoch",
+   "Aby ušetrili za elektrinu na klimatizáciu"
+  ],
+  "quip_correct": "Bez váhania – pri štyridsiatich stupňoch sa jednoducho nepracuje. Španieli to pochopili ako prví a nazvali to siesta.",
+  "quip_wrong": "Skoro, ale siesta vznikla z pragmatizmu, nie zo zákona.",
+  "explanation": "Siesta pôvodne umožňovala roľníkom prečkať najhorúcejšiu časť dňa. Pracovný deň potom pokračoval neskoro popoludní a večer – odtiaľ neskorá večera, neskoro otvorené reštaurácie, neskoro všetko.",
+  "about": "španielskej sieste"
+ },
+ {
+  "id": "fi-a-sibelius",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Akú úlohu zohrala skladba Finlandia od Jeana Sibelia na konci 19. storočia?",
+  "answer": "Stala sa hudobným symbolom odporu proti rusifikácii Fínska",
+  "distractors": [
+   "Bola oficiálnou hymnou ruského cára vo Fínsku",
+   "Zaznela prvý raz až pri vstupe Fínska do NATO",
+   "Sibelius ju napísal na objednávku švédskeho kráľa"
+  ],
+  "quip_correct": "Sibelius vpísal vlastenectvo priamo do nôt, a to cenzorom pred nosom.",
+  "quip_wrong": "Nie – cárovi táto melódia slúžila ako symbol všetkého, len nie pocty, a so švédskym kráľom ani s NATO nemá nič spoločné.",
+  "explanation": "Ruská cenzúra skladbu pod jej vlastným názvom načas zakázala, takže ju hudobníci na koncertoch museli uvádzať pod inými, neutrálne znejúcimi názvami, aby sa vyhli postihu.",
+  "about": "skladbe Finlandia od Jeana Sibelia"
+ },
+ {
+  "id": "fi-t-salmiakki",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo je typická fínska pochúťka salmiakki?",
+  "answer": "Slané sladké drievko",
+  "distractors": [
+   "Sladké želé cukríky",
+   "Kyslé žuvačky",
+   "Medovníkové sušienky"
+  ],
+  "quip_correct": "Cudzinci po prvom súste zvyčajne neveria vlastnému jazyku.",
+  "quip_wrong": "Nie – toto nie je sladké, ale slané tak, že sa pri tom mračia aj skúsení jedáci.",
+  "explanation": "Tá intenzívna slaná chuť pochádza z chloridu amónneho (salmiaku), ktorý sa do cukríkov pridáva už od dvadsiatych rokov minulého storočia.",
+  "about": "slanom sladkom drievku salmiakki"
+ },
+ {
+  "id": "fj-q-lovo",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako sa pripravuje slávnostná fidžijská hostina lovo?",
+  "answer": "V jame vykopanej v zemi, na rozžeravených kameňoch",
+  "distractors": [
+   "Na otvorenom ohni, na dlhom železnom ražni nad uhlíkmi",
+   "V hlinenej peci, nad tlejúcim kokosovým drevom",
+   "V obrovskom kotli zavesenom nad otvoreným ohňom"
+  ],
+  "quip_correct": "Trafené do čierneho – rúra bez gombíkov, bez elektriny, bez plameňa, len jama, kamene a trpezlivosť. Výsledok je hodovanie.",
+  "quip_wrong": "Fantázia hodná kuchárskej šou. Fidžijská realita je oveľa prízemnejšia – doslova, je pod zemou.",
+  "explanation": "Lovo je slávnostný fidžijský spôsob varenia v zemnej jame – jedlo zabalené v listoch sa položí na rozžeravené kamene, zasype sa a niekoľko hodín sa dusí v pare.",
+  "about": "hostine lovo"
+ },
+ {
+  "id": "fj-t-pisecne-duny",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čo archeológovia objavili v piesočných dunách Sigatoka na hlavnom ostrove Viti Levu?",
+  "answer": "Jedny z najstarších dokladov ľudského osídlenia Fidži",
+  "distractors": [
+   "Trosky európskej lode zo 17. storočia",
+   "Ložisko zlata, ktoré rozpútalo zlatú horúčku",
+   "Pozostatky vyhynutého druhu obrovského vtáka"
+  ],
+  "quip_correct": "Vietor tam roky odkrýval kosti a keramiku staré tisíce rokov, akoby duny samy listovali v dejinách.",
+  "quip_wrong": "Žiadne poklady ani vraky lodí – len kosti a črepy, vďaka ktorým archeológovia v dunách Sigatoka datovali osídlenie Fidži o tisíce rokov dozadu.",
+  "explanation": "Piesočné duny v Sigatoke sú dnes chránené ako národný park a vietor z nich priebežne odkrýva ďalšie kostrové pozostatky a keramiku, takže nálezov pribúda dodnes.",
+  "about": "archeologických nálezoch v dunách Sigatoka"
+ },
+ {
+  "id": "fr-q-14-juillet",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo pripomína francúzsky štátny sviatok 14. júla?",
+  "answer": "Dobytie Bastily v roku 1789",
+  "distractors": [
+   "Podpis Versaillskej zmluvy",
+   "Korunováciu Napoleona",
+   "Koniec druhej svetovej vojny"
+  ],
+  "quip_correct": "Jasné, klasika. 14. júl, Champs-Élysées, prehliadka – Francúzi to robia rovnako generáciu za generáciou a stále ich to baví.",
+  "quip_wrong": "Tento tip nevyšiel – Versaillská zmluva ani koniec druhej svetovej to nie sú; 14. júl oslavuje niečo o dosť staršie.",
+  "explanation": "Francúzsky štátny sviatok 14. júla pripomína dobytie Bastily v roku 1789 aj Sviatok federácie z roku 1790.",
+  "about": "francúzskom štátnom sviatku 14. júla"
+ },
+ {
+  "id": "fr-t-lumiere",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kto usporiadal 28. decembra 1895 v Paríži prvé verejné filmové predstavenie v histórii, čím dal vzniknúť celej kinematografii?",
+  "answer": "Bratia Auguste a Louis Lumièrovci z Lyonu",
+  "distractors": [
+   "Thomas Edison so svojím laboratóriom z New Jersey",
+   "Georges Méliès so svojím divadlom z Paríža",
+   "Charles Pathé so svojou firmou z Vincennes"
+  ],
+  "quip_correct": "Bratia z Lyonu, jedna parížska sála, päťdesiat sekúnd záznamu – a svet začal chodiť do kina.",
+  "quip_wrong": "Intuícia tentoraz zablúdila – Edison pracoval na podobnej veci za oceánom, ale prvé verejné premietanie v Paríži majú na svedomí bratia Lumièrovci.",
+  "explanation": "Bratia Lumièrovci premietali v parížskom Salon Indien záznamy zo skutočného života. Medzi prvými filmami bol Príchod vlaku do stanice – diváci, ktorí pohyblivé obrázky nikdy nevideli, vraj v panike vstávali a utekali zo sály.",
+  "about": "bratoch Lumièrovcoch"
+ },
+ {
+  "id": "ga-q-bwiti",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "S čím je spojené gabonské duchovné učenie Bwiti?",
+  "answer": "S rituálmi, hudbou a rastlinou iboga",
+  "distractors": [
+   "S pozorovaním hviezd a výpočtom kalendára",
+   "S rybárskymi zvykmi na pobreží oceánu",
+   "S výrobou textilu z kôry stromov"
+  ],
+  "quip_correct": "Celonočné bubnovanie a ibogové sny na kontakt s predkami – program, aký neponúkne žiadna cestovka.",
+  "quip_wrong": "Odhad s dušou, bez faktov. Bwiti sa točí okolo niečoho úplne iného než astronómia či textil.",
+  "explanation": "Bwiti je tradičné gabonské duchovné učenie spojené s rituálmi, hudbou a využívaním rastliny iboga.",
+  "about": "tradícii Bwiti"
+ },
+ {
+  "id": "ga-q-nezavislost",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "V ktorom roku získal Gabon nezávislosť od Francúzska?",
+  "answer": "V roku 1960",
+  "distractors": [
+   "V roku 1945",
+   "V roku 1975",
+   "V roku 1990"
+  ],
+  "quip_correct": "Trafené, presné ako dátum samotný. Nezávislosť v roku 1960 – a o štyri roky prišla francúzska armáda obnoviť zvrhnutého prezidenta. Nezávislosť má rôzne definície.",
+  "quip_wrong": "Nabudúce to vyjde. Gabonská nezávislosť pripadá na iný rok.",
+  "explanation": "Gabon získal nezávislosť od Francúzska 17. augusta 1960 – už o štyri roky neskôr však francúzska armáda priamo zasiahla, aby v krajine obnovila zvrhnutého prezidenta Léona M'bu, takže samostatnosť bola od začiatku dosť úzko previazaná s bývalou koloniálnou mocnosťou.",
+  "about": "vyhlásení nezávislosti Gabonu"
+ },
+ {
+  "id": "gb-a-tikka-masala",
+  "cc": "gb",
+  "country": "Velká Británie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Chicken Tikka Masala sa považuje za jedno z britských národných jedál. V čom spočíva paradox jej vzniku?",
+  "answer": "Vznikla v Škótsku pridaním paradajkovej polievky k indickému receptu",
+  "distractors": [
+   "Vymyslela ju kráľovská rodina počas pobytu v Indii",
+   "Pôvodne šlo o francúzsky recept upravený na britských lodiach",
+   "Bolo to núdzové jedlo britských vojakov v kolóniách"
+  ],
+  "quip_correct": "Bod pre teba, celkom právom. Národné jedlo Británie vzniklo v Glasgowe z indického receptu a konzervovanej paradajkovej polievky – identity sú zložité veci.",
+  "quip_wrong": "Pôvabná predstava, ale mylná – na indický palác zabudni, tento hit vznikol oveľa bližšie, v obyčajnej reštaurácii.",
+  "explanation": "Britský minister zahraničných vecí Robin Cook vyhlásil v roku 2001 Chicken Tikka Masalu za symbol modernej Británie – ukážku toho, ako krajina prijíma a pretvára zahraničné vplyvy. V Británii je dnes viac indických reštaurácií než vo väčšine indických miest.",
+  "about": "pôvode jedla Chicken Tikka Masala"
+ },
+ {
+  "id": "gb-a-valka-scilly",
+  "cc": "gb",
+  "country": "Velká Británie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Mier medzi Holandskom a britskými ostrovmi Scilly podpísali v roku 1986 po 335 rokov trvajúcej „vojne“. V čom bol tento konflikt jedinečný?",
+  "answer": "Za celých 335 rokov nepadol ani jediný výstrel",
+  "distractors": [
+   "Boje prebiehali výhradne v lodných šachových turnajoch",
+   "Strany bojovali len zhabávaním rybárskych sietí",
+   "Vojna sa viedla výhradne tajnou diplomatickou korešpondenciou"
+  ],
+  "quip_correct": "335 rokov technicky vo vojne, ani jeden výstrel, mier podpísaný pri čaji – typicky britské riešenie.",
+  "quip_wrong": "Vtipný nápad, no mylný – rybári ani šach v tom nefigurujú, táto „vojna“ bola jedinečná hlavne tým, čo sa v nej nikdy nestalo.",
+  "explanation": "Keď historik Roy Duncan v roku 1985 preveril archívy, zistil, že mier nikdy nepodpísali. Pozval holandského veľvyslanca na čaj na Scilly a formálne vojnu ukončili. Ostrovania sa potom zo žartu sťažovali, že prišli o bezpečnostné záruky.",
+  "about": "335-ročnej vojne medzi Britániou a Holandskom"
+ },
+ {
+  "id": "gr-q-minojska-civilizace",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kde prekvitala mínojská civilizácia, považovaná za prvú vyspelú civilizáciu Európy?",
+  "answer": "Na Kréte",
+  "distractors": [
+   "Na Peloponéze",
+   "V Aténach",
+   "Na Cypre"
+  ],
+  "quip_correct": "Trafené, a hlboko v dejinách – Európa sa začala na Kréte, nie na pevnine; Mínojci stavali paláce, keď Atény ešte neexistovali.",
+  "quip_wrong": "Ale ostrovne – pevnina počká, Mínojci si vybrali ostrov.",
+  "explanation": "Mínojská civilizácia na Kréte sa považuje za prvú vyspelú civilizáciu v Európe.",
+  "about": "mínojskej civilizácii"
+ },
+ {
+  "id": "gr-q-venizelos",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "O čo sa zaslúžil Elefterios Venizelos počas balkánskych vojen?",
+  "answer": "O takmer zdvojnásobenie územia aj obyvateľstva Grécka",
+  "distractors": [
+   "O stratu polovice gréckeho územia v prospech Turecka",
+   "O definitívne pripojenie Cypru ku gréckemu štátu",
+   "O presun hlavného mesta z Atén do Solúna"
+  ],
+  "quip_correct": "Kto by to povedal – presne tak. Osem mandátov premiéra a mapa Grécka vyzerala po každom z nich trochu inak, po balkánskych vojnách takmer dvojnásobne.",
+  "quip_wrong": "Venizelos posunul mapu Grécka úplne opačným smerom, než naznačuje tento tip.",
+  "explanation": "Elefterios Venizelos zastával úrad premiéra osemkrát a počas balkánskych vojen takmer zdvojnásobil územie Grécka.",
+  "about": "Elefteriovi Venizelosovi"
+ },
+ {
+  "id": "hu-q-paprika",
+  "cc": "hu",
+  "country": "Maďarsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako Maďari spočiatku pestovali papriku, ktorú priniesli Turci?",
+  "answer": "Len ako okrasnú rastlinu, lebo ju považovali za jedovatú",
+  "distractors": [
+   "Hneď ju pridávali do všetkých jedál, lebo bola lacnejšia než korenie",
+   "Vôbec ju nepestovali, dovážala sa len sušená z Turecka",
+   "Používali ju len ako liek proti horúčke a bolesti zubov"
+  ],
+  "quip_correct": "Bystrá hlava – štyri generácie sa báli zjesť to, čo im zatiaľ kvitlo na záhonoch. Potom to niekto skúsil a celá kuchyňa sa prepísala.",
+  "quip_wrong": "Múdro uvažované, ale vedľa – hneď do všetkých jedál alebo len ako liek? Maďarská kuchyňa by dnes vyzerala inak, keby reakčný čas trval ešte pár generácií.",
+  "explanation": "Papriku priniesli do Uhorska osmanskí Turci v 16. – 17. storočí a Maďari ju spočiatku pestovali len ako okrasnú rastlinu.",
+  "about": "paprike v Maďarsku"
+ },
+ {
+  "id": "hu-t-kral-stefan",
+  "cc": "hu",
+  "country": "Maďarsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ako sa volal prvý kresťanský kráľ, ktorý zjednotil Uhorsko a je jeho patrónom?",
+  "answer": "Svätý Štefan",
+  "distractors": [
+   "Kráľ Matej",
+   "Kráľ Belo",
+   "Kráľ Ondrej"
+  ],
+  "quip_correct": "Skvelé! Hádaj, čo má viac ochranky než nejeden prezident – Štefanova koruna nikdy neopúšťa budovu bez sprievodu.",
+  "quip_wrong": "Matej, Belo aj Ondrej boli slávni králi, ale ten úplne prvý kresťanský sa volal inak.",
+  "explanation": "Svätý Štefan zjednotil maďarské kmene a prijal kresťanstvo okolo roku 1000. Dodnes je najväčším národným hrdinom Maďarov – jeho sviatok 20. augusta je najväčším maďarským štátnym sviatkom.",
+  "about": "svätom Štefanovi"
+ },
+ {
+  "id": "id-q-proklamace",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kde prečítali Sukarno a Hatta vyhlásenie nezávislosti Indonézie?",
+  "answer": "Pred domom v Jakarte, kde Sukarno býval",
+  "distractors": [
+   "V holandskom guvernérskom paláci v Bandungu",
+   "Na vojenskom štadióne v Surabaji pred vojakmi",
+   "Na palube lode zakotvenej pri pobreží Jávy"
+  ],
+  "quip_correct": "Je to tam, bez zaváhania. Nový štát sa zrodil pred obyčajnými dverami na obyčajnej ulici – žiadny palác, žiadny ceremoniál, len mikrofón a pár viet.",
+  "quip_wrong": "Hádanie sa nevyplatilo. Vyhlásenie nezávislosti nezaznelo v paláci ani na štadióne.",
+  "explanation": "Sukarno a Hatta prečítali 17. augusta 1945 vyhlásenie nezávislosti priamo pred domom, kde Sukarno býval v Jakarte.",
+  "about": "vyhlásení nezávislosti Indonézie"
+ },
+ {
+  "id": "id-t-tempeh",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ako sa volá tradičné jávske jedlo z fermentovaných sójových bôbov, ktoré biela pleseň spojí do pevného bloku?",
+  "answer": "Tempeh",
+  "distractors": [
+   "Tofu",
+   "Miso",
+   "Natto"
+  ],
+  "quip_correct": "Biela pleseň zviaže bôby pevne dokopy – vyzerá to zvláštne, chutí to skvele a tým je všetko povedané.",
+  "quip_wrong": "Tofu, miso aj natto sú tiež zo sóje, ale odinakiaľ. Jávsky blok sójových bôbov spojený plesňou sa volá tempeh.",
+  "explanation": "Tempeh sa na Jáve vyrába už stovky rokov, dávno predtým, než ho svet objavil ako obľúbenú náhradu mäsa pre vegetariánov a vegánov.",
+  "about": "tempehu"
+ },
+ {
+  "id": "ie-t-keltsky-kriz",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo je typické pre keltský kríž, ktorý nájdeš na cintorínoch aj starých kamenných pamiatkach po celom Írsku?",
+  "answer": "Kruh obopínajúci stred kríža",
+  "distractors": [
+   "Dvojité vodorovné rameno",
+   "Hrot na vrchole namiesto ramena",
+   "Had obtočený okolo celého kríža"
+  ],
+  "quip_correct": "Akoby kríž dostal navyše svätožiaru okolo pása.",
+  "quip_wrong": "Dvojité rameno, hrot ani had k tomu nepatria – poznávacím znamením keltského kríža je jednoduchý kruh uprostred.",
+  "explanation": "Kruh na keltskom kríži pravdepodobne nadväzuje na starší pohanský symbol slnka, ktorý kresťanskí misionári v ranom stredoveku spojili s krížom, aby uľahčili obrátenie miestneho obyvateľstva.",
+  "about": "keltskom kríži"
+ },
+ {
+  "id": "ie-t-whiskey",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čím sa tradične líši írska whiskey od škótskej whisky?",
+  "answer": "Destiluje sa zvyčajne trikrát, škótska len dvakrát",
+  "distractors": [
+   "Vyrába sa výhradne zo zemiakov, škótska len z jačmeňa",
+   "Nesmie zrieť v dubových sudoch, škótska naopak musí",
+   "Musí sa piť teplá, škótska sa podáva s ľadom"
+  ],
+  "quip_correct": "Ten tretí krok navyše v kotli robí írsku whiskey jemnejšou a menej dymovou než tú škótsku.",
+  "quip_wrong": "Zemiaky, zákaz dubových sudov ani pitie nahriatej s tým nemajú nič spoločné – rozdiel je v počte prechodov destilačným kotlom.",
+  "explanation": "Írska whiskey sa navyše píše s „e“ (whiskey), kým škótska whisky bez neho – rozdiel v pravopise presadili írski výrobcovia v 19. storočí, aby sa jasne odlíšili od konkurencie.",
+  "about": "írskej whiskey"
+ },
+ {
+  "id": "il-q-shakshuka",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kto priniesol šakšuku do Izraela v 50. rokoch 20. storočia?",
+  "answer": "Prisťahovalci zo severnej Afriky",
+  "distractors": [
+   "Prisťahovalci z východnej Európy",
+   "Turisti z Ameriky",
+   "Obchodníci z Indie"
+  ],
+  "quip_correct": "Recept pricestoval spolu s ľuďmi a zostal, aj keď po iných veciach sa stopa stratila.",
+  "quip_wrong": "Recept nepricestoval cez Atlantik ani z Indie – mapa ukazuje oveľa bližšie, na severnú Afriku.",
+  "explanation": "Šakšuku do Izraela v 50. rokoch 20. storočia priniesli prisťahovalci zo severnej Afriky.",
+  "about": "šakšuke"
+ },
+ {
+  "id": "il-q-vznik-statu-izrael",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kto vyhlásil 14. mája 1948 vznik štátu Izrael?",
+  "answer": "David Ben Gurion",
+  "distractors": [
+   "Chaim Weizmann",
+   "Golda Meirová",
+   "Eliezer Ben Jehuda"
+  ],
+  "quip_correct": "Na prvý raz – šestnásť minút čítania a nový štát na mape. Ben Gurion bol vecný tam, kde by iní mali päťhodinový prejav.",
+  "quip_wrong": "Toto meno hrá v príbehu inú úlohu – skús ho priradiť správne.",
+  "explanation": "David Ben Gurion vyhlásil 14. mája 1948 vznik štátu Izrael; čítanie vyhlásenia mu trvalo 16 minút.",
+  "about": "vzniku štátu Izrael"
+ },
+ {
+  "id": "in-q-indus",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím boli pozoruhodné mestá civilizácie v údolí Indu, napríklad Mohendžodáro?",
+  "answer": "Prepracovaným systémom kanalizácie a rovných dláždených ulíc",
+  "distractors": [
+   "Obrovskými kamennými pyramídami podobnými tým egyptským",
+   "Vysokými hradbami z kovaného železa, ktoré obopínali celé mesto",
+   "Podzemnými chrámami vytesanými hlboko do skalných stien"
+  ],
+  "quip_correct": "Presnosť, ktorá si zaslúži uznanie. Pred 4 000 rokmi tam mali kanalizáciu a rovné ulice – a kým sa Rím chváli sám sebou, údolie Indu tu bolo dávno pred ním.",
+  "quip_wrong": "Žiadne pyramídy, žiadne hradby zo železa. Civilizácia v údolí Indu stavila na kanalizáciu a rovné ulice, tisíce rokov pred Rímom.",
+  "explanation": "Civilizácia v údolí Indu bola jednou z prvých mestských civilizácií na svete; mestá ako Harappa a Mohendžodáro mali prepracovaný systém kanalizácie a ulíc.",
+  "about": "civilizácii v údolí Indu"
+ },
+ {
+  "id": "in-q-samosy",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Odkiaľ pochádzajú samosy, kým sa rozšírili po celej Indii?",
+  "answer": "Z Perzie",
+  "distractors": [
+   "Z južnej Afriky",
+   "Priamo z Indie, bez zahraničného vplyvu",
+   "Z Japonska"
+  ],
+  "quip_correct": "Klobúk dole, sedí to presne. Z Perzie po obchodných cestách – a dnes sa po celej Indii hádajú, čí recept na plnku je ten pravý.",
+  "quip_wrong": "Tentoraz bez zásahu – žiadny domáci indický vynález. Aj tieto trojuholníčky sa do Indie dotrmácali z Perzie po obchodných cestách.",
+  "explanation": "Samosy sú vyprážané trojuholníčky plnené zemiakmi, hráškom a korením; pochádzajú z Perzie a do Indie sa dostali po obchodných cestách.",
+  "about": "samosách"
+ },
+ {
+  "id": "it-q-parmigiano",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kde sa podľa chráneného označenia smie vyrábať Parmigiano Reggiano?",
+  "answer": "Len v piatich konkrétnych talianskych provinciách",
+  "distractors": [
+   "Kdekoľvek v Taliansku, ak sa dodrží pôvodný recept",
+   "V celej Európskej únii s talianskym mliekom",
+   "Len vo Švajčiarsku a v Rakúsku pri hraniciach"
+  ],
+  "quip_correct": "Ten istý recept kúsok za hranicou kraja dá legálne iný syr – meno na kôrke strážia prísnejšie než mnohé patenty.",
+  "quip_wrong": "Kreatívne, ale mimo – ani kdekoľvek v Taliansku, ani v celej EÚ. Parmigiano Reggiano má prísnejšie strážené hranice výroby než mnohé štátne záležitosti.",
+  "explanation": "Parmigiano Reggiano sa podľa chráneného označenia smie vyrábať len v piatich konkrétnych talianskych provinciách.",
+  "about": "syre Parmigiano Reggiano"
+ },
+ {
+  "id": "it-q-pompeje",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Ako rýchlo zasypával sopečný spad Pompeje pri erupcii Vezuvu roku 79?",
+  "answer": "Asi 15 centimetrov za hodinu",
+  "distractors": [
+   "Len 1 centimeter za rok",
+   "Za desať sekúnd celé mesto",
+   "Postupne počas desiatich rokov"
+  ],
+  "quip_correct": "Rovno do čierneho – ráno obyčajný deň, večer meter popola. Pompeje stačilo pochovať a o konzerváciu na 1 500 rokov sa postarali samy.",
+  "quip_wrong": "Trochu sa to minulo – centimeter za rok ani desať sekúnd. Pompeje mali čas na útek, ale nie toľko, koľko si niektorí mysleli.",
+  "explanation": "Pri erupcii Vezuvu roku 79 zasypával sopečný spad Pompeje rýchlosťou asi 15 centimetrov za hodinu.",
+  "about": "zániku Pompejí"
+ },
+ {
+  "id": "jp-q-ainu",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím je jedinečný jazyk pôvodných Ainuov?",
+  "answer": "Nesúvisí s japončinou ani so žiadnym iným známym jazykom",
+  "distractors": [
+   "Je to len starobylý dialekt japončiny z južného ostrova Kjúšú",
+   "Je blízko príbuzný s kórejčinou aj mongolskými jazykmi",
+   "Vznikol zmiešaním japončiny a ruštiny v 18. storočí"
+  ],
+  "quip_correct": "Bod pre teba, jazykovo unikátne zistenie – ainčina nie je príbuzná s japončinou, kórejčinou ani s ničím iným; lingvisti ju radia samostatne, lebo inam sa zaradiť nedá.",
+  "quip_wrong": "Elegantná teória o príbuznosti. Lingvisti ju, žiaľ, nezdieľajú.",
+  "explanation": "Ainčina je izolovaný jazyk bez preukázanej príbuznosti s inými jazykmi; hokkaidská vetva dnes prakticky vymrela.",
+  "about": "Ainuoch a ich jazyku"
+ },
+ {
+  "id": "jp-q-origami",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Aké je základné pravidlo klasického origami?",
+  "answer": "Skladať len z jedného štvorcového papiera, bez strihania a lepenia",
+  "distractors": [
+   "Použiť vždy aspoň dva rôznofarebné papiere zlepené k sebe",
+   "Papier sa môže ľubovoľne strihať nožnicami, ale nikdy sa nesmie lepiť",
+   "Každý spoj sa musí zaistiť kvapkou ryžového lepidla"
+  ],
+  "quip_correct": "Trafené, a presne – jeden štvorec papiera, žiadne nožnice, žiadne lepidlo, a predsa tisíce rôznych tvarov. Obmedzenie ako motor tvorivosti.",
+  "quip_wrong": "Skoro, ale nie. Klasické origami je prísnejšie, než by sa zdalo.",
+  "explanation": "Origami je tradičné japonské skladanie papiera; pravidlom klasického origami je skladať len z jedného štvorcového kusa papiera, bez strihania či lepenia.",
+  "about": "origami"
+ },
+ {
+  "id": "ke-q-ugali",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čoho sa varí kenské národné jedlo ugali?",
+  "answer": "Z kukuričnej múky uvarenej na hustú kašu",
+  "distractors": [
+   "Z ryže a kokosového mlieka",
+   "Z pšeničnej múky pečenej ako chlieb",
+   "Z prosa a medu"
+  ],
+  "quip_correct": "Kukuričná múka a voda – na ničom viac nestojí celý jedálny lístok východnej Afriky.",
+  "quip_wrong": "Exotická predstava. Skutočnosť je oveľa jednoduchšia a lacnejšia.",
+  "explanation": "Ugali je hustá kaša z kukuričnej múky uvarenej vo vode alebo v mlieku do tuhej konzistencie; patrí k základným jedlám celej východnej Afriky.",
+  "about": "ugali"
+ },
+ {
+  "id": "ke-t-kanga",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím je ozdobená tradičná kenská ženská látka kanga, ktorú v obchode nenájdeš úplne rovnakú dvakrát?",
+  "answer": "Napísaným svahilským príslovím alebo odkazom",
+  "distractors": [
+   "Zlatými nitkami vtkanými do okrajov",
+   "Vyšitým menom svojej majiteľky",
+   "Dátumom narodenia svojej majiteľky"
+  ],
+  "quip_correct": "Odkaz na leme si žena môže vybrať zámerne – napríklad aby susede nenápadne niečo naznačila.",
+  "quip_wrong": "Zlaté nitky, meno, dátum narodenia – pekné nápady, ale kanga hovorí inak: píše sa na ňu múdre svahilské porekadlo.",
+  "explanation": "Kanga sa od podobnej látky kitenge líši práve tým textom – nosí sa ako sukňa, šatka alebo aj na bábätko uviazané na chrbte.",
+  "about": "látke kanga"
+ },
+ {
+  "id": "kp-q-kimchi-jidlo",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Z čoho sa zvyčajne vyrába kimči?",
+  "answer": "Z čínskej kapusty s čili, cesnakom a zázvorom",
+  "distractors": [
+   "Zo zemiakov a mrkvy naložených v octe",
+   "Z ryže a fazule opražených na panvici",
+   "Z uhoriek a paradajok s kyslou smotanou"
+  ],
+  "quip_correct": "Stôl bez kimči by v Kórei vyzeral ako nedokončená príprava, nie ako hotové jedlo.",
+  "quip_wrong": "Skoro, ale základom je iná zelenina.",
+  "explanation": "Kimči je fermentovaná zelenina, zvyčajne čínska kapusta s čili, cesnakom a zázvorom, základná príloha takmer ku každému jedlu.",
+  "about": "kimči"
+ },
+ {
+  "id": "kp-q-koguryo",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kde sa rozkladalo staroveké kráľovstvo Kogurjo?",
+  "answer": "Na severe Kórejského polostrova a v časti dnešného Mandžuska",
+  "distractors": [
+   "Len na juhu Kórejského polostrova, okolo dnešného Pusanu",
+   "Výhradne na ostrovoch v Japonskom mori a v okolí ostrova Sachalin",
+   "Na území dnešného Japonska, na ostrovoch Kjúšú a Šikoku"
+  ],
+  "quip_correct": "Kráľovstvo siahalo za dnešné hranice Kórey hlboko do Mandžuska – a Mandžusko na to nikdy celkom nezabudlo.",
+  "quip_wrong": "Geograficky netrafené – ostrovy ani Japonsko to neboli, Kogurjo sa rozkladalo na severe Kórejského polostrova a zaberalo aj kus dnešného Mandžuska.",
+  "explanation": "Kogurjo bolo jedným z najväčších starovekých kórejských kráľovstiev, rozkladalo sa na severe polostrova a v Mandžusku.",
+  "about": "kráľovstve Kogurjo"
+ },
+ {
+  "id": "kr-q-chuseok-jizni",
+  "cc": "kr",
+  "country": "Jižní Korea",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Podľa čoho sa určuje dátum sviatku Čchusok?",
+  "answer": "Podľa splnu v 8. mesiaci lunárneho kalendára",
+  "distractors": [
+   "Vždy podľa 1. januára gregoriánskeho kalendára",
+   "Podľa prvého jarného dňa",
+   "Podľa výročia založenia štátu"
+  ],
+  "quip_correct": "Trafené presne do stredu – dátum sa každý rok posúva inam podľa mesiaca, ale dôvod na oslavu zostáva stále rovnaký.",
+  "quip_wrong": "Nie celkom – kalendáre sa tu neriadia slnkom ani januárom.",
+  "explanation": "Čchusok, kórejský sviatok jesennej úrody, sa oslavuje 15. deň 8. mesiaca lunárneho kalendára, za splnu.",
+  "about": "sviatku Čchusok v Južnej Kórei"
+ },
+ {
+  "id": "kr-q-joseon",
+  "cc": "kr",
+  "country": "Jižní Korea",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako dlho vládla Kórei dynastia Čoson?",
+  "answer": "505 rokov",
+  "distractors": [
+   "50 rokov",
+   "1000 rokov",
+   "150 rokov"
+  ],
+  "quip_correct": "Päťsto rokov, jeden rod – inde by sa za ten čas vystriedali dynastie, revolúcie a navrch zopár republík.",
+  "quip_wrong": "Jeden rod na tróne vydržal podstatne dlhšie, než napovedá tento odhad.",
+  "explanation": "Dynastiu Čoson založil roku 1392 generál Thedžo a jeho rod potom vládol Kórei 505 rokov.",
+  "about": "dynastii Čoson"
+ },
+ {
+  "id": "mn-q-ger",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo je mongolský ger?",
+  "answer": "Prenosná okrúhla jurta kočovníkov",
+  "distractors": [
+   "Kamenný palác mongolských chánov",
+   "Malý budhistický chrám v horách",
+   "Podzemný úkryt pastierov pred mrazom"
+  ],
+  "quip_correct": "Jasná voľba, klobúk dole – skúsený Mongol postaví ger za hodinu, priemerný turista potrebuje na stan v záhrade celé popoludnie.",
+  "quip_wrong": "Kúsok vedľa – kamenný palác by kočovníci len ťažko zbalili na koňa, ger je stavaný na cesty.",
+  "explanation": "Mongolská jurta, ger, je tradičné prenosné obydlie kočovníkov, dokonale prispôsobené podnebiu stepí.",
+  "about": "mongolskej jurte ger"
+ },
+ {
+  "id": "mn-q-rise",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "V ktorom roku vznikla Mongolská ríša, keď Džingischána vyhlásili za veľkého chána?",
+  "answer": "V roku 1206",
+  "distractors": [
+   "V roku 1000",
+   "V roku 1500",
+   "V roku 1911"
+  ],
+  "quip_correct": "Z roztrúsených kmeňov jeden šéf v roku 1206 – o pár desaťročí mala ríša rozlohu väčšiu než celá Európa.",
+  "quip_wrong": "Letopočet ušiel inam – step dostala jedného vládcu v inom roku.",
+  "explanation": "Mongolská ríša vznikla v roku 1206, keď Džingischána vyhlásili za veľkého chána.",
+  "about": "vzniku Mongolskej ríše"
+ },
+ {
+  "id": "mx-q-tacos",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kto podľa jednej teórie jedol tacos plnené rybkami už pred príchodom Španielov?",
+  "answer": "Obyvatelia Mexického údolia",
+  "distractors": [
+   "Len španielski conquistadori",
+   "Obyvatelia karibských ostrovov",
+   "Nikto, tacos vznikli až v 20. storočí"
+  ],
+  "quip_correct": "Trafené, a slušne. Tortilla s rybkami pred Kolumbom – recept starý vyše päťsto rokov a stále funguje lepšie než nejeden nový trend.",
+  "quip_wrong": "Tacos ako dovoz Španielov alebo vymoženosť dvadsiateho storočia? Archeológia by sa tomu len sucho zasmiala – recept bol na stole dávno predtým, než ktokoľvek z nich dorazil.",
+  "explanation": "Tacos sú možno staršie než príchod Španielov – podľa jednej teórie jedli obyvatelia Mexického údolia tacos plnené rybkami už pred dobytím Ameriky.",
+  "about": "pôvode tacos"
+ },
+ {
+  "id": "mx-q-tenochtitlan",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čo pomohlo Španielom roku 1521 dobyť aztécke hlavné mesto Tenochtitlán?",
+  "answer": "Spojenectvo s domorodými národmi, ktoré sa Aztékom odplácali za skoršie podrobenie",
+  "distractors": [
+   "Výrazne väčší počet španielskych vojakov, koní a moderných strelných zbraní",
+   "Zrada aztéckych kňazov, ktorí Španielom v noci otvorili brány mesta",
+   "Kapitulácia mesta bez boja, keď obrancovia uvideli španielske plachetnice na jazere"
+  ],
+  "quip_correct": "Presne tak. Španieli mali zbrane, ale bez spojencov zo susedných národov by Tenochtitlán nepadol tak rýchlo. Aztékovia mali viac nepriateľov než len Španielov.",
+  "quip_wrong": "Pekný mýtus o osamelých dobyvateľoch – história je menej hollywoodska.",
+  "explanation": "Pád aztéckeho hlavného mesta Tenochtitlánu roku 1521 umožnila nielen vojenská sila Španielov, ale aj spojenectvo s domorodými národmi, ktoré sa Aztékom odplácali za skoršie podrobenie.",
+  "about": "páde Tenochtitlánu"
+ },
+ {
+  "id": "my-q-malacky-sultanat",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím bol Malacký sultanát?",
+  "answer": "Kľúčovým obchodným centrom medzi Indickým a Tichým oceánom",
+  "distractors": [
+   "Izolovaným poľnohospodárskym štátom vo vnútrozemí bez prístupu k moru",
+   "Horskou pevnosťou, ktorá žila len z chovu dobytka",
+   "Náboženským centrom budhistických mníchov z celej Ázie"
+  ],
+  "quip_correct": "Uzol medzi dvoma oceánmi, cez ktorý prúdilo korenie, hodváb a vplyv celej juhovýchodnej Ázie.",
+  "quip_wrong": "Izolovaná farma by taký obchodný ruch nikdy neutiahla, sultanát spájal dva oceány.",
+  "explanation": "Malacký sultanát bol kľúčovým obchodným centrom medzi Indickým a Tichým oceánom.",
+  "about": "Malackom sultanáte"
+ },
+ {
+  "id": "my-t-vlajka",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Koľko pruhov má malajzijská vlajka Jalur Gemilang?",
+  "answer": "Štrnásť",
+  "distractors": [
+   "Tri",
+   "Sedem",
+   "Dvadsaťjeden"
+  ],
+  "quip_correct": "Trinásť štátov, jedna federálna vláda, každý chce svoj pruh – matematika vlajky sedí.",
+  "quip_wrong": "Tri, sedem, dvadsaťjeden? Ani jedno – pruhov je presne štrnásť, podľa trinástich štátov a federálnej vlády.",
+  "explanation": "V modrom poli vlajky svieti žltý polmesiac a štrnásťcípa hviezda, symboly islamu a federácie; meno Jalur Gemilang znamená doslova „pruhy slávy“.",
+  "about": "malajzijskej vlajke"
+ },
+ {
+  "id": "nl-t-delfska-keramika",
+  "cc": "nl",
+  "country": "Nizozemsko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Slávna delftská keramika (Delfts blauw) vznikla ako pokus napodobniť drahý ázijský porcelán. Akou farebnou kombináciou je typická?",
+  "answer": "Modrým maľovaným vzorom na bielom podklade",
+  "distractors": [
+   "Zlatým vzorom na čiernom podklade",
+   "Červeným vzorom na zelenom podklade",
+   "Hnedým vzorom na žltom podklade"
+  ],
+  "quip_correct": "Trafené na celej čiare – modrá a biela, štyri storočia, a holandské babičky na ňu nedajú dopustiť dodnes.",
+  "quip_wrong": "Ale so štýlom – zlato na čiernom by pristalo skôr faraónovi, delftská keramika verne drží modrú na bielom.",
+  "explanation": "Holandskí hrnčiari nemali k dispozícii pravý porcelánový íl, a tak používali obyčajnú hlinu s bielou cínovou glazúrou a čínske motívy prekresľovali kobaltovou modrou. Dnes je delftská keramika jedným z najexportovanejších suvenírov Holandska.",
+  "about": "delftskej modro-bielej keramike"
+ },
+ {
+  "id": "nl-t-hranolky-majoneza",
+  "cc": "nl",
+  "country": "Nizozemsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo si Holanďania typicky dajú na hranolčeky namiesto kečupu?",
+  "answer": "Majonézu",
+  "distractors": [
+   "Sójovú omáčku",
+   "Jogurtovú omáčku s kôprom",
+   "Nič, hranolčeky jedia vždy bez omáčky"
+  ],
+  "quip_correct": "Správna stávka – kečup si tu radšej nechaj pre seba, hranolčeky s majonézou sú v Holandsku takmer národná hymna.",
+  "quip_wrong": "Tentoraz to nesedí – sója ani kôpor, klasika k hranolčekom je tu hustá biela majonéza.",
+  "explanation": "Špeciálna majonézová omáčka na hranolčeky sa volá fritessaus a oproti bežnej majonéze je menej sladká a menej mastná, presne prispôsobená na namáčanie. Holanďania patria k najväčším konzumentom hranolčekov v Európe a predávajú sa v stánkoch pod vlastnými menami, napríklad patat alebo friet.",
+  "about": "holandských hranolčekoch s majonézou"
+ },
+ {
+  "id": "no-a-treska-rybolov",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako sa volá treska, ktorá každú zimu migruje stovky kilometrov z Barentsovho mora až k Lofotom, aby sa tam vytrela?",
+  "answer": "Skrei",
+  "distractors": [
+   "Klippfisk",
+   "Lutefisk",
+   "Fenalår"
+  ],
+  "quip_correct": "Stovky kilometrov cesty len kvôli tomu jedinému správnemu miestu na trenie – disciplína, ktorá by imponovala aj lososom.",
+  "quip_wrong": "Klippfisk, lutefisk aj fenalår sú hotové jedlá nórskej kuchyne, nie živá migrujúca ryba – tá, čo pláva z Barentsovho mora k Lofotom, sa volá skrei.",
+  "explanation": "Nórske slovo skrei znamená zhruba „pútnik“ alebo „tulák“ a rybári sa podľa presného načasovania jej ťahu odjakživa riadili, kedy vyraziť na Lofoty za úlovkom.",
+  "about": "migrujúcej treske skrei"
+ },
+ {
+  "id": "no-t-bryggen",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ako sa volá rad farebných drevených hanzových domov v prístave Bergenu, zapísaný v zozname UNESCO?",
+  "answer": "Bryggen",
+  "distractors": [
+   "Vågen",
+   "Torget",
+   "Fisketorget"
+  ],
+  "quip_correct": "Farebné drevené domčeky v Bryggene vyzerajú, akoby ich niekto postavil kvôli fotkám na sociálne siete – a pritom tam stoja stáročia.",
+  "quip_wrong": "Fisketorget je len rybí trh kúsok vedľa, slávu UNESCO mu nikto nepriznal.",
+  "explanation": "Bryggen niekoľkokrát vyhorel a dnešná podoba domov väčšinou pochádza z prestavby po požiari z roku 1702, stojí však na stredovekých základoch a pivniciach.",
+  "about": "hanzovej štvrti Bryggen v Bergene"
+ },
+ {
+  "id": "nz-a-zeme-valky",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ako sa súhrnne označujú ozbrojené konflikty medzi britskou korunou a maorskými kmeňmi v rokoch 1845 – 1872 o pôdu?",
+  "answer": "Novozélandské vojny (Land Wars)",
+  "distractors": [
+   "Maorská revolúcia (Māori Rising)",
+   "Vojny o Waitangi (Treaty Wars)",
+   "Južné povstanie (Southern Revolt)"
+  ],
+  "quip_correct": "Konflikt starý vyše stopäťdesiat rokov, ktorého dôsledky sa v novozélandskej politike riešia dodnes.",
+  "quip_wrong": "Nie, ale aj tak išlo o desaťročia bojov, ktoré vtedajšie noviny rozhodne nezamlčiavali.",
+  "explanation": "Po vojnách rozsiahlu maorskú pôdu skonfiškovali ako trest za takzvanú vzburu – až od 90. rokov 20. storočia ju štát prostredníctvom tribunálu Waitangi čiastočne vracia alebo za ňu vypláca odškodnenie.",
+  "about": "novozélandských vojnách o pôdu"
+ },
+ {
+  "id": "nz-q-hangi",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kde sa varí tradičné maorské jedlo hāngi?",
+  "answer": "V jame vykopanej v zemi, vyhriatej kameňmi",
+  "distractors": [
+   "V hlinenej peci postavenej nad otvoreným ohňom",
+   "Na drevenom rošte nad otvoreným ohniskom",
+   "V železnom kotli zavesenom nad ohniskom"
+  ],
+  "quip_correct": "Bod pre teba, a zaslúžený. Diera v zemi, rozžeravené kamene, jedlo zabalené v listoch – rúra bez elektriny, ktorá uvarí obed pre celé mesto.",
+  "quip_wrong": "Nie celkom – rúra to síce je, ale úplne iná, než by sa čakalo.",
+  "explanation": "Hāngi je tradičný maorský spôsob varenia jedla v jame vykopanej v zemi a vyhriatej rozžeravenými kameňmi – vďaka tomu sa naraz uvarí jedlo pre celú skupinu ľudí.",
+  "about": "hāngi"
+ },
+ {
+  "id": "pe-q-ceviche",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čím sa ryba v peruánskom ceviche „uvarí“ bez tepla?",
+  "answer": "Citrusovou kyselinou, ktorá denaturuje bielkoviny",
+  "distractors": [
+   "Morskou soľou, ktorá z ryby vytiahne všetku vodu",
+   "Pálenkou pisco, ktorá rybu rýchlo vydezinfikuje",
+   "Studeným dymom z údiarne na eukalyptovom dreve"
+  ],
+  "quip_correct": "Presný odhad – ryba uvarená bez plameňa; citrusová kyselina to zvládne za dvadsať minút a chutí to lepšie.",
+  "quip_wrong": "Tentoraz to nesedí – bez ohňa, bez dymu, len kyselina, ktorá urobí všetku prácu.",
+  "explanation": "Ceviche je ryba marinovaná v citrusovej šťave, ktorej kyselina denaturuje bielkoviny a rybu tak „uvarí“ bez tepla.",
+  "about": "ceviche"
+ },
+ {
+  "id": "pe-q-inkarsise",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Bez čoho vybudovala Incká ríša svoj rozsiahly systém ciest a zásobární?",
+  "answer": "Bez kolesa, písma a kovových nástrojov na ťažkú prácu",
+  "distractors": [
+   "Bez zlata a striebra, ktoré ešte nepoznali",
+   "Bez poľnohospodárstva, jedlo získavali len lovom",
+   "Bez náboženstva a bez chrámov"
+  ],
+  "quip_correct": "Cesty bez kolesa, záznamy bez písma, stavby bez železa – Incká ríša vyriešila logistiku po svojom a fungovalo to.",
+  "quip_wrong": "Vznešená domnienka, no vedľa – zlata mali Inkovia dosť, chýbali im úplne iné veci, a predsa postavili ríšu.",
+  "explanation": "Tawantinsuyu, Inckú ríšu, vybudovala kultúra bez písma, kolesa a kovových nástrojov na ťažkú prácu.",
+  "about": "Inckej ríši"
+ },
+ {
+  "id": "ph-q-bayanihan",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čo je najznámejším symbolom princípu bayanihan?",
+  "answer": "Spoločné prenesenie celého domu na nové miesto",
+  "distractors": [
+   "Spoločný lov divých prasiat v horskom pralese",
+   "Spoločná stavba rybárskej lode na pláži",
+   "Spoločný tanec celej dediny okolo ohňa"
+  ],
+  "quip_correct": "Celá komunita zdvihne dom na žrde a odnesie ho inam – susedská výpomoc tu nemá strop.",
+  "quip_wrong": "Tentoraz nie – žiadny lov, žiadna loď; symbolom je dom na pleciach celej dediny.",
+  "explanation": "Bayanihan je princíp susedskej spolupráce, ktorého symbolom je spoločné prenesenie domu na nové miesto.",
+  "about": "princípe bayanihan"
+ },
+ {
+  "id": "ph-q-nezavislost",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kedy USA formálne uznali nezávislosť Filipínskej republiky?",
+  "answer": "4. júla 1946",
+  "distractors": [
+   "1. januára 1900",
+   "V roku 2000",
+   "Nikdy ju formálne neuznali"
+  ],
+  "quip_correct": "Štvrtý júl, dátum vybraný zámerne, a Filipíny s tým museli súhlasiť.",
+  "quip_wrong": "Skoro, ale nie táto možnosť – 1900 je priskoro, 2000 zbytočne neskoro, USA si na ten dátum počkali do leta 1946.",
+  "explanation": "Spojené štáty formálne uznali nezávislosť Filipínskej republiky 4. júla 1946 – dátum vybrali zámerne tak, aby sa zhodoval s americkým Dňom nezávislosti.",
+  "about": "vyhlásení nezávislosti Filipín"
+ },
+ {
+  "id": "pk-q-biryani",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Za aký druh jedla sa biryani v Pakistane považuje?",
+  "answer": "Za kráľovské jedlo",
+  "distractors": [
+   "Za jedlo len pre chudobných",
+   "Za rýchle občerstvenie do ruky",
+   "Za polievku na raňajky"
+  ],
+  "quip_correct": "Trafené, a hneď na prvý raz. Biryani vzniklo v mughalských kuchyniach pre šľachticov. Dnes ho predávajú na každom rohu – a stále pôsobí ako sviatok.",
+  "quip_wrong": "Odhad, ktorý nevyšiel – jedlo pre chudobných alebo raňajková polievka? Biryani má úplne iný spoločenský status, kráľovský.",
+  "explanation": "Biryani je obľúbené jedlo z ryže, mäsa a korenia, ktoré sa v Pakistane považuje za kráľovské.",
+  "about": "biryani"
+ },
+ {
+  "id": "pk-q-vznik",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kedy sa Pakistan stal nezávislým štátom?",
+  "answer": "14. augusta 1947",
+  "distractors": [
+   "4. júla 1946",
+   "1. januára 1950",
+   "23. marca 1940"
+  ],
+  "quip_correct": "Bod pre teba, žiadna náhoda. 14. augusta 1947 – deň pred Indiou; Pakistan si vzal nezávislosť s náskokom.",
+  "quip_wrong": "Nebolo to ono – 4. júla oslavuje iná krajina; Pakistan má svoj deň o mesiac neskôr a inde, 14. augusta.",
+  "explanation": "Pakistan sa stal nezávislým štátom 14. augusta 1947 ako výsledok zápasu Muhammada Aliho Džinnáha a Moslimskej ligy.",
+  "about": "vzniku Pakistanu"
+ },
+ {
+  "id": "pl-q-gorale",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kto sú Gorali?",
+  "answer": "Horali žijúci na Podhalí pod Tatrami",
+  "distractors": [
+   "Rybári z pobrežia Baltu",
+   "Kočovní obchodníci z juhu Poľska",
+   "Baníci zo sliezskych baní"
+  ],
+  "quip_correct": "Tento detail pozná málokto. Svojrázny kroj, drevené domy a muzika o ovciach. Szymanowski aj Kilar prišli ako turisti a odišli ako skladatelia.",
+  "quip_wrong": "Správny kraj hôr, nesprávne povolanie.",
+  "explanation": "Na Podhalí pod Tatrami žijú Gorali – horali so svojráznym krojom, drevenou architektúrou a temperamentnou muzikou o živote pastierov.",
+  "about": "Goraloch a Podhalí"
+ },
+ {
+  "id": "pl-t-bigos",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo hovorí staré porekadlo o chuti tradičného poľského bigosu?",
+  "answer": "Že čím viackrát sa zohreje, tým lepšie chutí",
+  "distractors": [
+   "Že sa musí zjesť do hodiny po uvarení",
+   "Že chutí najlepšie úplne studený",
+   "Že na druhý deň chutí vždy horšie"
+  ],
+  "quip_correct": "Slušný inštinkt. Jedlo, ktorému čas robí dobre – niektoré rodiny svoj hrniec bigosu zohrievajú a dopĺňajú celé týždne, akoby varili nesmrteľnú polievku.",
+  "quip_wrong": "Skoro, ale logika naopak – bigos je presne to jedlo, ktoré čas nepokazí, ale vylepší.",
+  "explanation": "Bigos sa varí z kyslej aj čerstvej kapusty a rôznych druhov mäsa a údenín; vďaka dlhému duseniu a opakovanému zohrievaniu sa chute postupne prelínajú a jedlo sa považuje za lepšie po pár dňoch než čerstvé.",
+  "about": "bigose"
+ },
+ {
+  "id": "pt-t-bacalhau",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Aká surovina je základom stoviek tradičných portugalských receptov, hoci sa v portugalských vodách takmer neloví?",
+  "answer": "Sušená solená treska (bacalhau)",
+  "distractors": [
+   "Čerstvý losos z Nórska",
+   "Krevety z Atlantiku",
+   "Chobotnica sušená na slnku"
+  ],
+  "quip_correct": "Recept na tresku na každý deň v roku – Portugalci to sľubujú so smrteľnou vážnosťou.",
+  "quip_wrong": "Táto ryba sa na portugalských tanieroch veľmi neobjavuje – hlavnú úlohu tam odjakživa hrá sušená treska.",
+  "explanation": "Treska sa loví hlavne v severnom Atlantiku pri Nórsku či Newfoundlande; do Portugalska sa odpradávna dováža už nasolená a sušená, lebo vydržala dlhé plavby na mori.",
+  "about": "bacalhau"
+ },
+ {
+  "id": "pt-t-coimbra",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím je výnimočná univerzita v meste Coimbra?",
+  "answer": "Patrí medzi najstaršie univerzity v Európe",
+  "distractors": [
+   "Založili ju až v 20. storočí",
+   "Prijíma len zahraničných študentov",
+   "Vyučuje sa tam iba po latinsky"
+  ],
+  "quip_correct": "Študenti v Coimbre dodnes chodia v čiernych talároch, akoby stáročia stáli na mieste.",
+  "quip_wrong": "Novoveká rozhodne nie je – táto univerzita naopak patrí medzi najstaršie v celej Európe.",
+  "explanation": "Univerzitná knižnica Biblioteca Joanina si na ochranu vzácnych kníh pred hmyzom drží kolóniu netopierov, ktoré tam po nociach lietajú a lovia škodcov.",
+  "about": "univerzite v Coimbre"
+ },
+ {
+  "id": "ro-q-sapanta",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čím sú výnimočné náhrobky na Veselom cintoríne v Săpânțe?",
+  "answer": "Zdobia ich farebné maľby a vtipné veršované epitafy",
+  "distractors": [
+   "Sú vyrobené z farebného skla a v noci jemne svietia",
+   "Sú úplne bez nápisov, len s vytesaným symbolom rodu",
+   "Stoja hore nohami, aby odháňali zlých duchov"
+  ],
+  "quip_correct": "Trafené na celej čiare – farebné maľby a vtipné epitafy na náhrobkoch; cintorín, kde sa smrť berie menej smrteľne.",
+  "quip_wrong": "Skoro, ale nie dosť blízko – cintorín je výnimočný, len nie pre toto.",
+  "explanation": "Na Veselom cintoríne v Săpânțe zdobia vyše 800 drevených krížov farebné maľby a veršované epitafy.",
+  "about": "Veselom cintoríne v Săpânțe"
+ },
+ {
+  "id": "ro-q-sarmale",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čo sú sarmale, rumunské národné jedlo?",
+  "answer": "Kapustné listy plnené mletým mäsom a ryžou",
+  "distractors": [
+   "Kukuričná kaša so syrom",
+   "Sladké taštičky plnené tvarohom",
+   "Polievka z hovädzích držiek"
+  ],
+  "quip_correct": "Sedí ako uliate – kapustné listy s mäsom a ryžou; na sviatočný stôl ich nikdy nepríde menej, než koľko sa zmestí na tanier.",
+  "quip_wrong": "Blízko, ale nie dosť blízko – sviatočný stôl vyzerá inak.",
+  "explanation": "Sarmale, kapustné listy plnené mletým mäsom a ryžou, sa v Rumunsku považujú za národné jedlo, ktoré sa podáva na Vianoce a Veľkú noc.",
+  "about": "sarmale"
+ },
+ {
+  "id": "ru-q-chleb-sul",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Čím tradične Rusi vítajú vzácnych hostí?",
+  "answer": "Chlebom a soľou",
+  "distractors": [
+   "Medovinou a orechmi",
+   "Ikonou a sviečkou",
+   "Kvetmi a ovocím"
+  ],
+  "quip_correct": "Chlieb a soľ – vítanie také jednoduché, že fungovalo skôr, než si ktokoľvek vymyslel niečo zložitejšie.",
+  "quip_wrong": "Tentoraz to nesedí – medovina, ikona so sviečkou, kvety s ovocím; ruské uvítanie stavilo na to najjednoduchšie.",
+  "explanation": "Tradičným ruským uvítaním vzácnych hostí – napríklad aj novomanželov po svadbe – je ponúknutie chleba a soli.",
+  "about": "chlebe a soli"
+ },
+ {
+  "id": "ru-t-sputnik",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Ako sa volala prvá umelá družica, ktorú Sovietsky zväz vypustil na obežnú dráhu Zeme v roku 1957?",
+  "answer": "Sputnik 1",
+  "distractors": [
+   "Vostok 1",
+   "Mir",
+   "Sojuz 1"
+  ],
+  "quip_correct": "Bod pre teba, čisto – kovová guľa s anténami, veľká ako plážová lopta, a Amerika kvôli nej hneď začala horúčkovito počítať vlastné rakety.",
+  "quip_wrong": "Skoro, ale nie – Vostok vozil ľudí, Mir bola stanica a Sojuz prišiel až neskôr; prvé pípnutie na obežnej dráhe patrilo inému menu.",
+  "explanation": "Sputnik 1 vážil len 83,6 kilogramu a obletel Zem raz za 96 minút; jeho pravidelné pípanie sa dalo zachytiť aj na obyčajnom rádiu, čo po celom svete vyvolalo takzvaný sputnikový šok.",
+  "about": "Sputniku 1"
+ },
+ {
+  "id": "sa-q-ajwa",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Ktorá odroda datlí patrí v Saudskej Arábii k najcennejším a pestuje sa predovšetkým okolo Mediny?",
+  "answer": "Ajwa",
+  "distractors": [
+   "Deglet Nour",
+   "Medjool",
+   "Barhi"
+  ],
+  "quip_correct": "Trafené presne do stredu – Ajwa sa predáva v malých škatuľkách ako pralinky, nie vo vreciach ako obyčajné datle.",
+  "quip_wrong": "Solídny tip, ale vedľa – táto odroda sa pestuje inde, najcennejšia saudská rastie hlavne okolo Mediny.",
+  "explanation": "Saudská Arábia pestuje vyše 400 pomenovaných odrôd datlí, ktoré sa líšia chuťou, farbou aj cenou. Ajwa, tmavá a mäkká odroda, patrí medzi najdrahšie a často sa predáva ako darčekové balenie.",
+  "about": "odrode datlí Ajwa"
+ },
+ {
+  "id": "se-t-vasa",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čo sa stalo s honosnou švédskou vojnovou loďou Vasa pri jej prvej plavbe na more?",
+  "answer": "Potopila sa v štokholmskom prístave po necelom kilometri plavby",
+  "distractors": [
+   "Vyhrala hneď prvú námornú bitku s Dánmi a stala sa legendou",
+   "Doplávala bez zastávky cez Atlantik až k brehom Ameriky",
+   "Hneď po prvej plavbe ju kráľ predal Dánsku za tonu striebra a zlata"
+  ],
+  "quip_correct": "Najhonosnejšia loď flotily nedoplávala ani na dohľad otvoreného mora – zato mala parádnu premiéru priamo pred zrakmi prístavných rybárov.",
+  "quip_wrong": "Takto to nebolo – Vasa dopadla dramatickejšie, než napovedá tento tip.",
+  "explanation": "Loď Vasa vytiahli z dna po 333 rokoch takmer neporušenú – studená a málo slaná voda Baltu totiž nedovolila drevokazným červom, aby ju rozožrali. Dnes ju vidia milióny návštevníkov v múzeu Vasa v Štokholme.",
+  "about": "lodi Vasa a jej potopení"
+ },
+ {
+  "id": "sk-q-kapustnica",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Kedy sa na Slovensku tradične podáva kapustnica?",
+  "answer": "Ako prvý chod štedrovečernej večere",
+  "distractors": [
+   "Ako raňajky na veľkonočný pondelok",
+   "Ako hlavné jedlo na oslave narodenín",
+   "Ako studené predjedlo na letných dožinkách"
+  ],
+  "quip_correct": "Rovno do čierneho. Štedrý večer na Slovensku sa začína kyslou kapustou. Až potom príde zvyšok večere.",
+  "quip_wrong": "Poradie sa pomiešalo – štedrovečerný stôl má na poradie chodov úplne iný názor.",
+  "explanation": "Kapustnica je tradičná hustá slovenská polievka z kyslej kapusty, ktorá sa na Štedrý deň podáva ako prvý chod štedrovečernej večere.",
+  "about": "kapustnici"
+ },
+ {
+  "id": "th-q-pad-ajutthaje",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čo sa stalo s Ajutthajou v apríli 1767?",
+  "answer": "Padla do rúk barmského vojska po štrnásťmesačnom obliehaní",
+  "distractors": [
+   "Vyhlásila nezávislosť od Číny po storočí platenia tribútu",
+   "Zasiahlo ju ničivé zemetrasenie a z väčšej časti ju zaplavilo",
+   "Stala sa novým hlavným mestom Siamu namiesto opusteného Sukhothaja"
+  ],
+  "quip_correct": "Bod pre teba, tentoraz jasne – štrnásť mesiacov obliehania, potom pár týždňov. Štyristo rokov hlavného mesta sa skončilo za jednu sezónu.",
+  "quip_wrong": "Dramatická verzia, realita však bola ešte drvivejšia.",
+  "explanation": "Po štrnásťmesačnom obliehaní padla v apríli 1767 Ajutthaja do rúk barmského vojska, čím sa skončilo 417-ročné kráľovstvo.",
+  "about": "páde Ajutthaje"
+ },
+ {
+  "id": "tr-q-konstantinopol-istanbul",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kedy sa oficiálnym medzinárodným názvom mesta na Bospore stalo meno Istanbul namiesto Konštantínopolu?",
+  "answer": "V roku 1930",
+  "distractors": [
+   "Hneď po dobytí v roku 1453",
+   "V roku 1923 so založením republiky",
+   "Až po roku 2000"
+  ],
+  "quip_correct": "Bod pre teba – premenovanie prišlo takmer päťsto rokov po dobytí mesta, nie hneď s ním. Turecká pošta jednoducho prestala doručovať listy adresované do Konštantínopolu.",
+  "quip_wrong": "Dátum vedľa o pekných pár desaťročí – oficiálne premenovanie na Istanbul prišlo až v roku 1930.",
+  "explanation": "Meno Istanbul sa v turečtine neformálne používalo už stáročia, ale medzinárodne uznávaným oficiálnym názvom sa stalo až reformou z roku 1930.",
+  "about": "premenovaní Konštantínopolu na Istanbul"
+ },
+ {
+  "id": "tw-q-palac-muzeum-1949",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Prečo má taiwanské Národné palácové múzeum jednu z najväčších zbierok čínskeho cisárskeho umenia na svete?",
+  "answer": "Zbierku si pri ústupe na Taiwan v roku 1949 odviezla čínska národná vláda",
+  "distractors": [
+   "Zbierku múzeu darovala britská kráľovná na znak priateľstva",
+   "Poklady tam objavili miestni archeológovia pri stavbe nového letiska",
+   "Zbierku počas 70. rokov vykúpili taiwanskí podnikatelia na aukciách v Európe"
+  ],
+  "quip_correct": "Bod pre teba. Tisíce debien s pokladmi putovali cez more v čase, keď išlo hlavne o to zachrániť ich pred vojnou – a nakoniec skončili na ostrove.",
+  "quip_wrong": "Nikto ich nedaroval ani nevykopal – poklady odviezla ustupujúca čínska vláda so sebou na Taiwan, keď prehrávala občiansku vojnu.",
+  "explanation": "Počas čínskej občianskej vojny koncom 40. rokov dala vláda presunúť tisíce umeleckých diel z pekinských palácových zbierok na Taiwan, kam sa neskôr sama presídlila.",
+  "about": "taiwanskom Národnom palácovom múzeu",
+  "more_fact": "Zbierka je taká rozsiahla, že sa exponáty v múzeu pravidelne obmieňajú – na nejednu vec sa tak čaká roky, kým ju človek uvidí na vlastné oči."
+ },
+ {
+  "id": "ua-q-holodomor",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Koľko obetí si podľa novších odhadov vyžiadal Holodomor v rokoch 1932 – 1933?",
+  "answer": "Medzi 3,5 a 5 miliónmi",
+  "distractors": [
+   "Medzi 3 500 a 5 000",
+   "Medzi 50 a 70 miliónmi",
+   "Menej než tisíc ľudí"
+  ],
+  "quip_correct": "Áno, a je to ťažké číslo – medzi 3,5 a 5 miliónmi, také veľké, že historici spresňujú len jeho rozpätie, nie presný súčet.",
+  "quip_wrong": "Mimo – a nie o pár čísel, ale o celé rády.",
+  "explanation": "Holodomor bol hladomor v rokoch 1932 – 1933 na sovietskej Ukrajine; podľa novších odhadov si vyžiadal medzi 3,5 a 5 miliónmi obetí.",
+  "about": "Holodomore"
+ },
+ {
+  "id": "us-t-levis-jeans",
+  "cc": "us",
+  "country": "USA",
+  "section": "Historie",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Prečo vznikli pôvodné modré džínsy Levi's v 19. storočí?",
+  "answer": "Ako odolné pracovné nohavice pre zlatokopov a robotníkov",
+  "distractors": [
+   "Ako módny doplnok pre bohaté dámy z New Yorku",
+   "Ako uniforma pre vojakov armády Únie v občianskej vojne",
+   "Ako reklamný kostým pre predavačov textilnej firmy"
+  ],
+  "quip_correct": "Nohavice na ťažkú drinu dnes nosia aj ľudia, ktorí nikdy nezdvihli nič ťažšie než tašku z obchodu.",
+  "quip_wrong": "Boli to pracovné nohavice pre zlatokopov, nie večerná róba – plátno, ktoré malo vydržať kopanie v horninách, dnes vydrží akurát sedenie v kaviarni.",
+  "explanation": "Vrecká džínsov spevňujú kovové nity, ktoré si dal patentovať krajčír Jacob Davis spolu s obchodníkom Levim Straussom v roku 1873 – a tie isté nity na vreckách držia dodnes.",
+  "about": "vzniku džínsov Levi's"
+ },
+ {
+  "id": "vn-q-dien-bien-phu",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "K čomu viedla kapitulácia francúzskej posádky v bitke pri Dien Bien Phu v roku 1954?",
+  "answer": "K postupnému stiahnutiu Francúzska z celej Indočíny",
+  "distractors": [
+   "K rozšíreniu francúzskej kolonizácie",
+   "K okamžitému zjednoteniu Vietnamu",
+   "K vyhláseniu vojny medzi Francúzskom a Čínou"
+  ],
+  "quip_correct": "Bod je tvoj, poctivo vydretý – jedna prehratá bitka v odľahlom údolí a Francúzsko sa stiahlo z celej Indočíny. Impériá majú svoj bod zlomu.",
+  "quip_wrong": "Presný opak toho, čo sa naozaj stalo s francúzskou Indočínou.",
+  "explanation": "Bitka pri Dien Bien Phu sa skončila kapituláciou francúzskej posádky, čo viedlo k postupnému stiahnutiu Francúzska z Indočíny.",
+  "about": "bitke pri Dien Bien Phu"
+ },
+ {
+  "id": "za-q-apartheid",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ako sa skončil juhoafrický systém apartheidu?",
+  "answer": "Prvými slobodnými voľbami pre všetky rasy v roku 1994",
+  "distractors": [
+   "Násilnou občianskou vojnou medzi armádou a odbojom v 80. rokoch",
+   "Medzinárodnou vojenskou intervenciou jednotiek OSN v roku 1991",
+   "Nikdy sa oficiálne neskončil, len sa postupne zmierňoval"
+  ],
+  "quip_correct": "Vyše štyridsať rokov zákonnej segregácie sa skončilo pri volebnej urne, nie vo vojne – a to bolo skutočné prekvapenie.",
+  "quip_wrong": "Tentoraz mimo – koniec apartheidu prišiel inou cestou, než by sa čakalo.",
+  "explanation": "Apartheid bol juhoafrický systém zákonnej rasovej segregácie, ktorý trval od roku 1948 do prvých slobodných volieb pre všetky rasy v roku 1994.",
+  "about": "apartheide a jeho konci"
+ }
+]

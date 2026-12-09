@@ -1,0 +1,93 @@
+{
+  "_verdikt": "Host's bubble after an answer. It is a SHORT VERDICT, not a joke — the joke is already in the quip on the card (quip_correct/quip_wrong), and two jokes stacked on top of each other cancel out. Keep it under five words and with NO gendered past tense (in Czech, girls play too).",
+  "verdict_correct": [
+    "Correct!", "Spot on!", "That's it!", "Bang on!", "Got it!",
+    "That's the one!", "No hesitation!", "Bullseye!", "Excellent!", "Of course!",
+    "Nailed it!", "A point for you!", "Exactly right.", "Lovely!", "Brilliant!",
+    "Yes, exactly.", "Right choice!", "Hats off!", "Easy, wasn't it?",
+    "See? You can do it.", "Absolutely right!", "Flawless!", "Precisely.",
+    "Right on the money!"
+  ],
+  "verdict_wrong": [
+    "Not this time.", "Close.", "Not that way.", "Sadly not.", "Oops.",
+    "That didn't work.", "Wide of the mark.", "Not quite.", "Wrong turning.",
+    "Warm — but no.", "Nope.", "The trap snapped shut.", "Tempting, wasn't it?",
+    "Shame, so close.", "On to the next.", "Hard luck this time.", "No, but fair enough.",
+    "Not yet.", "Slightly off.", "Worth remembering.", "Worth a shot.",
+    "No harm done.", "That was a trap.", "Missed.", "Hmm, no.", "Next time.",
+    "Wrong, but with dignity.", "That one was sneaky.", "That one bided its time.",
+    "Nothing you could do.", "There's a catch.", "Tricky question.", "Never mind."
+  ],
+  "verdict_gold": [
+    "Golden answer!", "Gold!", "Golden shot!", "Quick and correct!",
+    "Pure class!", "Golden point!", "Lightning fast!", "Perfect!", "Golden!",
+    "That was speedy!"
+  ],
+  "timeout": [
+    "Time! The globe spun faster than you did.",
+    "Tick tock, tick tock… and it's gone. Very thorough deliberation, though.",
+    "The hourglass has run out. Next time, shoot from the hip!",
+    "Time's up — that question has left the platform like a train."
+  ],
+  "steal_offer": [
+    "Who dares? This question is up for grabs!",
+    "A chance for the brave — who'll snatch it?"
+  ],
+  "rozstrel_intro": [
+    "Ladies and gentlemen… SHOOT-OUT! The closest guess takes it all.",
+    "It's a tie! Only a guess can settle this. Guess as if there's ice cream at stake."
+  ],
+  "placement_last": [
+    "Last place — but first at the table for laughs. That counts!",
+    "It didn't happen today, but the globe keeps spinning. A rematch is calling!",
+    "A brave fight! Somebody had to guard the back of the pack."
+  ],
+  "placement_middle": [
+    "A solid middle — the golden mean, as they say.",
+    "Right on their heels. Next time you'll break away!"
+  ],
+  "placement_second": [
+    "Silver! So close the winner could feel your breath on their neck.",
+    "Second place — just a whisker from the throne. A rematch is practically begging."
+  ],
+  "victory": {
+    "deti": [
+      "And the winner is… YOU! Today the globe is spinning just for you!",
+      "Champion of the evening! Confetti, fanfare and eternal glory — well, until the next game at least."
+    ],
+    "starsi": [
+      "Won. Feel free to act like it was nothing.",
+      "First place. And that's according to the map, not just to you."
+    ],
+    "dospeli": [
+      "Winner! Accept the crown — and with it the duty to defend it in a rematch.",
+      "First place! Modesty aside, you could frame this one. Actually… we're doing just that."
+    ]
+  },
+  "tie": {
+    "deti": [
+      "The globe couldn't make up its mind, so it's spinning for everyone.",
+      "Same points, same glory. A rematch will settle it!"
+    ],
+    "starsi": [
+      "Nobody won, nobody lost, and everyone looks pleased with themselves.",
+      "A draw. The only decent reply is a rematch."
+    ],
+    "dospeli": [
+      "A diplomatic solution even the UN couldn't have come up with.",
+      "A draw! You'll have to take turns wearing the crown — or fight for it in a rematch."
+    ]
+  },
+  "hall_hang": [
+    "And now, with due ceremony… onto the wall of fame with you! Let everyone see.",
+    "The portrait is hung, the glory lives on. The hall of fame has a new resident!"
+  ],
+  "farewell": [
+    "You leave us in full glory — good night, and may you dream of faraway lands!",
+    "Farewell to a player! The score stays, the chair goes cold, and the door to a rematch is wide open."
+  ],
+  "late_join": [
+    "Reinforcements! Welcome to the table — pull up a chair, the questions are flying.",
+    "A new traveller on board! You start from zero, but with a clean slate."
+  ]
+}

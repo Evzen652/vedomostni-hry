@@ -1,0 +1,93 @@
+{
+  "_verdikt": "Dymek gospodarza po odpowiedzi. To KRÓTKI WERDYKT, nie żart — żart niesie już komentarz w karcie (quip_correct/quip_wrong), a dwa żarty jeden nad drugim nawzajem się gaszą. Do pięciu słów i BEZ czasu przeszłego z rodzajem (żadnego „zgadłeś” — grają też dziewczyny).",
+  "verdict_correct": [
+    "Dobrze!", "Dokładnie tak!", "Pasuje!", "Trafione!", "Jest!",
+    "O to chodziło!", "Bez wahania!", "Strzał w dziesiątkę!", "Świetnie!", "Jasne!",
+    "Weszło!", "Punkt dla ciebie!", "Tak właśnie jest.", "Super!", "Znakomicie!",
+    "Tak, dokładnie.", "Dobry wybór!", "Czapki z głów!", "Poszło gładko, co?",
+    "Widzisz, da się.", "Absolutnie dobrze!", "Bez najmniejszego błędu!", "Precyzyjnie.",
+    "Idealnie w punkt!"
+  ],
+  "verdict_wrong": [
+    "Tym razem pudło.", "Prawie.", "Nie tędy droga.", "Niestety nie.", "Ups.",
+    "Nie wyszło.", "Kulą w płot.", "Nie do końca.", "Pudło jak stąd do Krakowa.",
+    "Ciepło, ciepło — ale nie.", "Gdzie tam.", "Pułapka zadziałała.", "Kuszące, co?",
+    "Szkoda, było blisko.", "Lecimy dalej.", "Tym razem pech.", "Nie, ale rozumiem.",
+    "Jeszcze nie.", "Trochę obok.", "To warto zapamiętać.", "Warto było spróbować.",
+    "Nic się nie stało.", "To była pułapka.", "Obok.", "Hm, nie.", "Następnym razem.",
+    "Pudło, ale z honorem.", "Ta była podstępna.", "Ta się zaczaiła.",
+    "Nic nie dało się zrobić.", "Tu był haczyk.", "Zdradliwe pytanie.", "Nie szkodzi."
+  ],
+  "verdict_gold": [
+    "Złota odpowiedź!", "Złoto!", "Złoty strzał!", "Szybko i celnie!",
+    "To była klasa!", "Złoty punkt!", "Błyskawicznie!", "Perfekcyjnie!", "Złota!",
+    "Ekspresowo!"
+  ],
+  "timeout": [
+    "Czas! Ziemia obróciła się szybciej niż ty.",
+    "Tik-tak, tik-tak… i po ptakach. Za to namysł był solidny.",
+    "Klepsydra się przesypała. Następnym razem strzelaj z biodra!",
+    "Koniec czasu — to pytanie odjechało jak pociąg z peronu."
+  ],
+  "steal_offer": [
+    "Kto się odważy? Pytanie jest wolne!",
+    "Szansa dla odważnych — kto je przejmie?"
+  ],
+  "rozstrel_intro": [
+    "Panie i panowie… DOGRYWKA! Najbliższy strzał bierze wszystko.",
+    "Remis! Rozstrzygnie to tylko strzał na oko. Typujcie, jakby chodziło o lody."
+  ],
+  "placement_last": [
+    "Ostatnie miejsce — ale pierwsze przy stole w śmiechu. To się liczy!",
+    "Dziś nie wyszło, ale Ziemia kręci się dalej. Rewanż wzywa!",
+    "Dzielna walka! Ktoś po prostu musiał pilnować końca peletonu."
+  ],
+  "placement_middle": [
+    "Solidny środek — złoty środek, jak to mówią.",
+    "Ładnie, tuż za czołówką. Następnym razem odskoczysz!"
+  ],
+  "placement_second": [
+    "Srebro! Tak blisko, że zwycięzca czuł twój oddech na karku.",
+    "Drugie miejsce — tylko krok od tronu. Rewanż sam się prosi."
+  ],
+  "victory": {
+    "deti": [
+      "A zwycięzcą zostaje… TY! Ziemia kręci się dziś tylko dla ciebie!",
+      "Mistrz wieczoru! Konfetti, fanfary i wieczna chwała — no, przynajmniej do następnej gry."
+    ],
+    "starsi": [
+      "Wygrana. Możesz udawać, że to nic takiego.",
+      "Pierwsze miejsce. I to według mapy, nie tylko według ciebie."
+    ],
+    "dospeli": [
+      "Zwycięstwo! Przyjmijcie koronę — a wraz z nią obowiązek obrony w rewanżu.",
+      "Pierwsze miejsce! Skromność na bok, to można spokojnie powiesić na ścianie. Właściwie… właśnie to robimy."
+    ]
+  },
+  "tie": {
+    "deti": [
+      "Ziemia nie mogła się zdecydować, więc kręci się dla wszystkich.",
+      "Tyle samo punktów, tyle samo chwały. Rozstrzygnie dopiero rewanż!"
+    ],
+    "starsi": [
+      "Nikt nie wygrał, nikt nie przegrał, a wszyscy wyglądają na zadowolonych.",
+      "Remis. Jedyna przyzwoita odpowiedź to rewanż."
+    ],
+    "dospeli": [
+      "Rozwiązanie tak dyplomatyczne, że nie wymyśliłoby go nawet ONZ.",
+      "Remis! Koronę będziecie pożyczać na zmianę — albo wywalczcie ją w rewanżu."
+    ]
+  },
+  "hall_hang": [
+    "A teraz uroczyście… na ścianę chwały z tobą! Niech wszyscy cię widzą.",
+    "Portret wisi, chwała trwa. Galeria sław ma nowego mieszkańca!"
+  ],
+  "farewell": [
+    "Odchodzisz w pełnej chwale — dobranoc i niech ci się śnią dalekie krainy!",
+    "Żegnamy gracza! Wynik zostaje, krzesło stygnie, drzwi do rewanżu stoją otworem."
+  ],
+  "late_join": [
+    "Posiłki! Witaj przy stole — przysuń krzesło, pytania lecą.",
+    "Nowy podróżnik na pokładzie! Startujesz od zera, ale z czystą kartą."
+  ]
+}

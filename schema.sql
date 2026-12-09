@@ -5,6 +5,7 @@
 -- spadne v půlce na „table X already exists" a databáze zůstane rozestavěná —
 -- s částí tabulek starých a částí nových.
 -- Živý kvíz (2026-11-05), viz migrations/2026-11-05-kviz.sql.
+DROP TABLE IF EXISTS question_i18n;
 DROP TABLE IF EXISTS login_links;
 DROP TABLE IF EXISTS user_identities;
 DROP TABLE IF EXISTS kviz_pouzite;
@@ -458,3 +459,20 @@ CREATE TABLE login_links (
   used_at    INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_login_links_email ON login_links(email, created_at);
+
+-- Překlady otázek do dalších jazyků (2026-12-09, docs/vicejazycnost.md).
+-- Jen přírůstek: nová tabulka, nic se nemaže ani nemění. Bez proměnné KVIZ_JAZYKY ji
+-- appka nečte vůbec, takže migrace je bezpečná i v produkci.
+CREATE TABLE question_i18n (
+  id           TEXT NOT NULL,          -- questions.id
+  lang         TEXT NOT NULL,          -- sk | pl | de | en | es
+  question     TEXT NOT NULL,
+  answer       TEXT NOT NULL,
+  distractors  TEXT NOT NULL,          -- JSON pole tří řetězců, STEJNÉ POŘADÍ jako v questions
+  quip_correct TEXT,
+  quip_wrong   TEXT,
+  explanation  TEXT,
+  more_fact    TEXT,
+  about        TEXT,
+  PRIMARY KEY (id, lang)
+);

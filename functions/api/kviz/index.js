@@ -2,6 +2,7 @@ import { json } from '../../_lib/game.js';
 import { currentUser } from '../../_lib/auth.js';
 import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, casy, TERMINY } from '../../_lib/kviz.js';
 import { doplnKomparz, doplnOdpovedi } from '../../_lib/kviz-komparz.js';
+import { zapnute } from '../../_lib/jazyky.js';
 
 /**
  * GET /api/kviz — co se hraje: běžící nebo nejbližší kvíz, minulý večer s vítězem
@@ -51,5 +52,7 @@ export async function onRequestGet({ request, env }) {
     google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
     email: !!((env.RESEND_API_KEY && env.MAIL_FROM) || env.ALLOW_DEV_SECRET),
   };
-  return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY, prihlaseni });
+  return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY, prihlaseni,
+    // Zapnuté jazyky (KVIZ_JAZYKY). Jen „cs“ = klient přepínač jazyka vůbec neukáže.
+    jazyky: zapnute(env) });
 }

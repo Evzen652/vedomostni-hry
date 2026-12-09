@@ -1,0 +1,93 @@
+{
+  "_verdikt": "Sprechblase des Gastgebers nach der Antwort. Ein KURZES URTEIL, kein Witz – den trägt schon der Spruch in der Karte (quip_correct/quip_wrong), und zwei Witze übereinander heben sich gegenseitig auf. Höchstens fünf Wörter und ohne Formen, die ein Geschlecht der spielenden Person voraussetzen.",
+  "verdict_correct": [
+    "Richtig!", "Genau so!", "Sitzt!", "Treffer!", "Hast du!",
+    "Das ist es!", "Ohne Zögern!", "Volltreffer!", "Hervorragend!", "Klar doch!",
+    "Passt!", "Punkt für dich!", "So ist es.", "Klasse!", "Super!",
+    "Ja, genau.", "Gute Wahl!", "Hut ab!", "Ging ganz von selbst, oder?",
+    "Siehst du, geht doch.", "Völlig richtig!", "Fehlerfrei!", "Punktgenau.",
+    "Mitten ins Schwarze!"
+  ],
+  "verdict_wrong": [
+    "Diesmal daneben.", "Fast.", "Da geht's nicht lang.", "Leider nein.", "Hoppla.",
+    "Hat nicht geklappt.", "Daneben ist auch vorbei.", "Nicht ganz.", "Falsche Spur.",
+    "Warm – aber nein.", "Ach was.", "Die Falle schnappte zu.", "Verlockend, was?",
+    "Schade, war knapp.", "Auf zur nächsten.", "Diesmal Pech.", "Nein, aber verständlich.",
+    "Noch nicht.", "Knapp vorbei.", "Merk dir das.", "Einen Versuch war's wert.",
+    "Halb so wild.", "Das war eine Falle.", "Vorbei.", "Hm, nein.", "Nächstes Mal.",
+    "Daneben, aber mit Würde.", "Die war hinterhältig.", "Die hat gelauert.",
+    "Da war nichts zu machen.", "Die hat einen Haken.", "Gemeine Frage.", "Macht nichts."
+  ],
+  "verdict_gold": [
+    "Goldene Antwort!", "Gold!", "Goldtreffer!", "Schnell und genau!",
+    "Das war Klasse!", "Goldener Punkt!", "Blitzschnell!", "Perfekt!", "Gold wert!",
+    "Das ging ja fix!"
+  ],
+  "timeout": [
+    "Zeit! Die Erde hat sich schneller gedreht als du.",
+    "Tick, tack, tick, tack … und weg. Dafür war die Bedenkzeit gründlich.",
+    "Die Sanduhr ist durch. Nächstes Mal aus der Hüfte schießen!",
+    "Zeit abgelaufen – diese Frage ist abgefahren wie ein Zug ohne dich."
+  ],
+  "steal_offer": [
+    "Wer traut sich? Die Frage ist frei!",
+    "Chance für Mutige – wer schnappt sie sich?"
+  ],
+  "rozstrel_intro": [
+    "Meine Damen und Herren … STECHEN! Der nächste Tipp räumt alles ab.",
+    "Gleichstand! Das entscheidet nur noch eine Schätzung. Tippt, als ginge es ums letzte Eis."
+  ],
+  "placement_last": [
+    "Letzter Platz – aber erster Platz beim Lachen am Tisch. Das zählt!",
+    "Heute hat's nicht gereicht, aber die Erde dreht sich weiter. Revanche ruft!",
+    "Tapfer gekämpft! Irgendwer muss ja das Ende des Feldes bewachen."
+  ],
+  "placement_middle": [
+    "Solides Mittelfeld – der goldene Durchschnitt, wie man so sagt.",
+    "Schön im Windschatten. Nächstes Mal ziehst du vorbei!"
+  ],
+  "placement_second": [
+    "Silber! So knapp, dass der Sieg deinen Atem im Nacken gespürt hat.",
+    "Zweiter Platz – nur ein Stückchen vom Thron entfernt. Eine Revanche drängt sich auf."
+  ],
+  "victory": {
+    "deti": [
+      "Und gewonnen hast … DU! Heute dreht sich die Erde nur für dich!",
+      "Champion des Abends! Konfetti, Fanfaren und ewiger Ruhm – na ja, zumindest bis zum nächsten Spiel."
+    ],
+    "starsi": [
+      "Gewonnen. Tu ruhig so, als wäre das nichts gewesen.",
+      "Platz eins. Und zwar laut Landkarte, nicht nur laut dir."
+    ],
+    "dospeli": [
+      "Sieg! Nimm die Krone entgegen – und mit ihr die Pflicht, sie in der Revanche zu verteidigen.",
+      "Platz eins! Bescheidenheit beiseite, das darfst du dir an die Wand hängen. Genau genommen … machen wir das gerade."
+    ]
+  },
+  "tie": {
+    "deti": [
+      "Die Erde konnte sich nicht entscheiden, also dreht sie sich für alle.",
+      "Gleich viele Punkte, gleich viel Ruhm. Entscheiden wird erst die Revanche!"
+    ],
+    "starsi": [
+      "Niemand hat gewonnen, niemand verloren, und alle schauen zufrieden.",
+      "Unentschieden. Die einzig anständige Antwort darauf ist eine Revanche."
+    ],
+    "dospeli": [
+      "Eine diplomatische Lösung, auf die nicht mal die UNO gekommen wäre.",
+      "Unentschieden! Die Krone wird abwechselnd getragen – oder ihr erkämpft sie euch in der Revanche."
+    ]
+  },
+  "hall_hang": [
+    "Und nun feierlich … ab an die Ruhmeswand! Damit dich hier alle sehen.",
+    "Das Porträt hängt, der Ruhm bleibt. Die Ruhmeshalle hat einen neuen Stammgast!"
+  ],
+  "farewell": [
+    "Du verlässt uns in vollem Glanz – gute Nacht, und träum von fernen Ländern!",
+    "Abschied vom Tisch! Der Punktestand bleibt, der Stuhl wird kalt, die Tür zur Revanche steht weit offen."
+  ],
+  "late_join": [
+    "Verstärkung! Willkommen am Tisch – rück dir einen Stuhl ran, die Fragen fliegen schon.",
+    "Neu an Bord! Du startest bei null, aber mit weißer Weste."
+  ]
+}

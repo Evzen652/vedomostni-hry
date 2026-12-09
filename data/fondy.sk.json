@@ -1,0 +1,93 @@
+{
+  "_verdikt": "Bublina hostiteľa po odpovedi. Je to KRÁTKY VERDIKT, nie vtip — ten už nesie hláška v karte (quip_correct/quip_wrong), a dva vtipy nad sebou sa navzájom zhodia. Držať do piatich slov a BEZ minulého času v rode (žiadne „uhádol si“ — hrajú aj dievčatá).",
+  "verdict_correct": [
+    "Správne!", "Presne tak!", "Sedí!", "Trefa!", "Máš to!",
+    "To je ono!", "Bez zaváhania!", "Presná trefa!", "Výborne!", "Jasné!",
+    "Sadlo to!", "Bod pre teba!", "Tak to je.", "Paráda!", "Skvele!",
+    "Áno, presne.", "Správna voľba!", "Klobúk dolu!", "Išlo to samo, však?",
+    "Vidíš, ide to.", "Úplne správne!", "Bez chybičky!", "To je presné.",
+    "Presne do čierneho!"
+  ],
+  "verdict_wrong": [
+    "Tentoraz vedľa.", "Skoro.", "Tadiaľto cesta nevedie.", "Žiaľ, nie.", "Ups.",
+    "To nevyšlo.", "Vedľa ako tá jedľa.", "Nie celkom.", "Omyl.",
+    "Prihorieva — ale nie.", "Kdeže.", "Pasca sklapla.", "Lákavé, však?",
+    "Škoda, bolo to blízko.", "Skúsime ďalšiu.", "Tentoraz smola.", "Nie, ale chápem.",
+    "Ešte nie.", "Trochu vedľa.", "To si zapamätaj.", "Za pokus to stálo.",
+    "Nič sa nedeje.", "Bola to pasca.", "Mimo.", "Hm, nie.", "Nabudúce.",
+    "Vedľa, ale so cťou.", "Tá bola zákerná.", "Táto si počkala.",
+    "Nedalo sa nič robiť.", "Tá má háčik.", "Zradná otázka.", "Nevadí."
+  ],
+  "verdict_gold": [
+    "Zlatá odpoveď!", "Zlato!", "Zlatá trefa!", "Rýchlo a presne!",
+    "To bola trieda!", "Zlatý bod!", "Bleskovo!", "Perfektné!", "Zlatá!",
+    "Toto bola rýchlovka!"
+  ],
+  "timeout": [
+    "Čas! Zemeguľa sa otočila rýchlejšie ako ty.",
+    "Tik-tak, tik-tak… a je to fuč. Zato tá rozvaha bola dôkladná.",
+    "Presýpacie hodiny dosypali. Nabudúce strieľaj od boku!",
+    "Čas vypršal — táto otázka odišla ako vlak z nástupišťa."
+  ],
+  "steal_offer": [
+    "Kto si trúfne? Otázka je voľná!",
+    "Šanca pre odvážnych — kto ju zoberie?"
+  ],
+  "rozstrel_intro": [
+    "Dámy a páni… ROZSTREL! Najbližší tip berie všetko.",
+    "Remíza! Toto rozsekne len odhad. Tipujte, akoby išlo o zmrzlinu."
+  ],
+  "placement_last": [
+    "Posledné miesto — ale prvé pri stole v smiechu. To sa počíta!",
+    "Dnes to nevyšlo, ale zemeguľa sa točí ďalej. Odveta volá!",
+    "Statočný boj! Niekto proste musel strážiť koniec pelotónu."
+  ],
+  "placement_middle": [
+    "Solídny stred — zlatý priemer, ako sa hovorí.",
+    "Pekne v závese. Nabudúce to utrhneš!"
+  ],
+  "placement_second": [
+    "Striebro! Tak blízko, že víťaz cítil tvoj dych na zátylku.",
+    "Druhé miesto — len kúsoček od trónu. Odveta sa priam ponúka."
+  ],
+  "victory": {
+    "deti": [
+      "A víťazom sa stáva… TY! Zemeguľa sa dnes točí len pre teba!",
+      "Šampión večera! Konfety, fanfáry a večná sláva — teda aspoň do ďalšej hry."
+    ],
+    "starsi": [
+      "Vyhraté. Pokojne sa tvár, že to nič nebolo.",
+      "Prvé miesto. A to aj podľa mapy, nielen podľa teba."
+    ],
+    "dospeli": [
+      "Víťaz! Prijmite korunu — a s ňou povinnosť obhájiť ju v odvete.",
+      "Prvé miesto! Skromnosť bokom, toto si pokojne zaveste na stenu. Vlastne… práve to robíme."
+    ]
+  },
+  "tie": {
+    "deti": [
+      "Zemeguľa sa nevedela rozhodnúť, tak sa točí pre všetkých.",
+      "Rovnako bodov, rovnako slávy. Rozhodne až odveta!"
+    ],
+    "starsi": [
+      "Nikto nevyhral, nikto neprehral a všetci sa tvária spokojne.",
+      "Plichta. Jediná slušná odpoveď je odveta."
+    ],
+    "dospeli": [
+      "Diplomatické riešenie, aké by nevymyslela ani OSN.",
+      "Plichta! Korunu si budete požičiavať na striedačku — alebo si ju vybojujte v odvete."
+    ]
+  },
+  "hall_hang": [
+    "A teraz slávnostne… na stenu slávy s tebou! Nech ťa tu všetci vidia.",
+    "Portrét visí, sláva trvá. Sieň slávy má nového obyvateľa!"
+  ],
+  "farewell": [
+    "Opúšťaš nás v plnej sláve — dobrú noc a nech sa ti sníva o ďalekých krajoch!",
+    "Lúčime sa s hráčom! Skóre zostáva, stolička chladne, dvere odvety sú dokorán."
+  ],
+  "late_join": [
+    "Posila! Vitaj pri stole — stoličku si prisuň, otázky letia.",
+    "Nový cestovateľ na palube! Štartuješ z nuly, ale s čistým štítom."
+  ]
+}

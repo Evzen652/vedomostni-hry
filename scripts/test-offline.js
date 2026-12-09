@@ -638,6 +638,22 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     jmeno + " má `//` komentář uvnitř template literalu (vykreslí se hráči) na řádcích " + uniky.join(", "));
 }
 
+// i18n (2026-12-09): kviz.js volá T/N/ZKJazyk z i18n.js (v hra.html načtený dřív). Funkce
+// vytažené do vm je potřebují taky — načte se skutečný i18n.js s minimálními atrapami
+// prohlížeče, ať test běží proti stejné logice jako appka. jazyk = "cs" je výchozí.
+function jazykovyKontextKvizu(jazyk) {
+  const ulozene = {};
+  const ctx = {
+    window: {}, document: { documentElement: {} }, navigator: { language: "cs", languages: ["cs"] },
+    location: { search: "" }, URLSearchParams, Intl,
+    localStorage: { getItem: k => (k in ulozene ? ulozene[k] : null), setItem: (k, v) => { ulozene[k] = String(v); } },
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(process.cwd(), "i18n.js"), "utf8"), ctx);
+  const Z = ctx.window.ZKJazyk;
+  if (jazyk && jazyk !== "cs") { Z.nastavDostupne(["cs", jazyk]); Z.zvol(jazyk); }
+  return { T: ctx.window.T, N: ctx.window.N, ZKJazyk: Z, cesky: () => Z.jazyk() === "cs" };
+}
+
 // Odkaz „Nebo přezdívka a PIN“ v kvízu je schovaný (hráč 2026-11-09) přepínačem PIN_ODKAZ.
 // Hlídá se: přepínač je vypnutý, odkaz se kreslí JEN přes něj, a záložní formulář s PINem
 // (když chybí e-mail i Google) zůstal — jinak by se při výpadku obou nešlo přihlásit.
@@ -668,8 +684,9 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   // vtipem a přepínačem Ukázat/Schovat. Bez ilustrace by pozvánka byla jen řádek textu.
   kontrola(/'<details class="kz-pravidla"/.test(k) && /<\/div><\/details>";/.test(k), "kviz.js: pravidla nejsou na rozklik (<details>)");
   kontrola(/<summary class="kz-pravidlasum">[\s\S]{0,120}assets\/kviz-pravidla\.jpg/.test(k), "kviz.js: rozklik pravidel nemá ilustraci (assets/kviz-pravidla.jpg)");
-  kontrola(/kz-ukaz">Ukázat pravidla/.test(k) && /kz-schovej">Schovat pravidla/.test(k), "kviz.js: rozklik pravidel nemá Ukázat/Schovat");
-  kontrola(/kz-pravidlavtip">[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/.test(k), "kviz.js: rozklik pravidel nemá vtip pod nadpisem");
+  // Od i18n (2026-12-09) je text v T("…") hned za značkou: (?:' \+ T\(")? ho připustí.
+  kontrola(/kz-ukaz">(?:' \+ T\(")?Ukázat pravidla/.test(k) && /kz-schovej">(?:' \+ T\(")?Schovat pravidla/.test(k), "kviz.js: rozklik pravidel nemá Ukázat/Schovat");
+  kontrola(/kz-pravidlavtip">(?:' \+ T\(")?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]/.test(k), "kviz.js: rozklik pravidel nemá vtip pod nadpisem");
 }
 
 // Předložka u času (2026-11-09): „ve 20:00“, ale „v 19:00“. vCas() je čistá funkce, takže
@@ -691,11 +708,27 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   if (m) {
     const vCas = vm.runInNewContext("(" + m[0] + ")");
     const DNY = vm.runInNewContext("(" + (SRC_KVIZ.match(/var DNY = (\[[^\]]*\]);/) || [, "[]"])[1] + ")");
-    const terminyText = funkce("terminyText", { vCas, DNY }, SRC_KVIZ);
+    const terminyText = funkce("terminyText", Object.assign({ vCas, DNY }, jazykovyKontextKvizu("cs")), SRC_KVIZ);
     const t1 = terminyText([{ den: 0, hod: 20, min: 0 }, { den: 3, hod: 20, min: 0 }]);
     const t2 = terminyText([{ den: 0, hod: 19, min: 0 }, { den: 3, hod: 20, min: 0 }]);
     kontrola(t1 === "neděli a středu ve 20:00", "terminyText při stejném čase: „" + t1 + "“");
     kontrola(t2 === "neděli v 19:00 a středu ve 20:00", "terminyText při různých časech: „" + t2 + "“");
+
+    // Cizí jazyk (i18n 2026-12-09): termín zadaný v pražském čase se přepočte na skutečný
+    // okamžik a ukáže v MÍSTNÍM čase hráče. Okamžik musí v Praze vyjít přesně na den a hodinu.
+    const en = jazykovyKontextKvizu("en");
+    const posunPrahy = funkce("posunPrahy", {}, SRC_KVIZ);
+    const pristiOkamzik = funkce("pristiOkamzik", { posunPrahy, ted: () => Date.now() }, SRC_KVIZ);
+    const vPraze = ms => new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Prague", weekday: "short", hour: "numeric",
+      minute: "2-digit", hourCycle: "h23" }).format(new Date(ms));
+    for (const [x, ocek] of [[{ den: 0, hod: 20, min: 0 }, "Sun 20:00"], [{ den: 3, hod: 20, min: 0 }, "Wed 20:00"], [{ den: 5, hod: 7, min: 30 }, "Fri 07:30"]]) {
+      const ms = pristiOkamzik(x);
+      kontrola(vPraze(ms) === ocek && ms > Date.now() && ms - Date.now() <= 7 * 86400000,
+        "pristiOkamzik(" + JSON.stringify(x) + ") vyšel v Praze „" + vPraze(ms) + "“, čekáno „" + ocek + "“");
+    }
+    const terminyEn = funkce("terminyText", Object.assign({ vCas, DNY, pristiOkamzik }, en), SRC_KVIZ);
+    const te = terminyEn([{ den: 0, hod: 20, min: 0 }, { den: 3, hod: 20, min: 0 }]);
+    kontrola(/Sunday/.test(te) && /Wednesday/.test(te) && !/neděli|středu/.test(te), "terminyText anglicky: „" + te + "“");
   }
   const srv = fs.readFileSync(path.join(process.cwd(), "functions", "_lib", "kviz.js"), "utf8");
   const blok = (srv.match(/export const TERMINY = \[([\s\S]*?)\];/) || [, ""])[1];
@@ -708,8 +741,9 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
 // („To písmo dej černé, ať je pořádně vidět“).
 {
   const k = bezKomentaru(SRC_KVIZ);
-  kontrola(/'<p class="qz-modesub">Víš, kde leží Fidži/.test(k), "kviz.js: úvod kvízu ztratil podtitulek pro nepřihlášené");
-  kontrola(/\(data && data\.ja \? "" :\s*'<p class="qz-modesub">Víš, kde leží Fidži[\s\S]{0,400}?kz-terminy[\s\S]{0,200}?<\/p>"\)/.test(k),
+  // Od i18n (2026-12-09) je text v T("…"): (?:' \+\s*T\(")? to připustí.
+  kontrola(/'<p class="qz-modesub">(?:' \+\s*T\(")?Víš, kde leží Fidži/.test(k), "kviz.js: úvod kvízu ztratil podtitulek pro nepřihlášené");
+  kontrola(/\(data && data\.ja \? "" :\s*'<p class="qz-modesub">(?:' \+\s*T\(")?Víš, kde leží Fidži[\s\S]{0,400}?kz-terminy[\s\S]{0,200}?<\/p>"\)/.test(k),
     "kviz.js: podtitulek úvodu (oba odstavce) není schovaný přihlášenému hráči");
   const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const tmave = [".kz-domu .qz-modesub", ".kz-domu .kz-fakta3 span", ".kz-domu .kz-pocet", ".kz-domu .kz-souhlas",
@@ -753,7 +787,7 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
     "kviz.js: odkaz „Obrázek s výsledky večera“ vidí i hráči, ne jen pořadatel");
   kontrola(/poradatel=1/.test(k) && /if \(vecer\) vecer\.addEventListener/.test(k), "kviz.js: přepínač pořadatele nebo ošetření chybějícího odkazu chybí");
   // Na počítači (bez sdílení souborů) jen tichý odkaz „Uložit obrázek“, hlavní zůstává „Na úvod“.
-  kontrola(/: '<button type="button" class="kz-pinodkaz" id="kz-stahnout">Uložit obrázek<\/button>'/.test(k) &&
+  kontrola(/: '<button type="button" class="kz-pinodkaz" id="kz-stahnout">(?:' \+ T\(")?Uložit obrázek(?:"\) \+ ")?<\/button>['"]/.test(k) &&
     /if \(domu && muze\) domu\.className = "qz-more"/.test(k),
     "kviz.js: na počítači je u karty zase velké tlačítko stažení místo tichého odkazu");
 }
@@ -827,7 +861,7 @@ for (const [jmeno, src] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kviz.
   kontrola(/id="kz-rozbor"/.test(telo("konec")) && /ukazRozbor\(/.test(telo("konec")), "kviz.js: vyhlášení nekreslí rozbor posledního kola");
 
   const esc = funkce("esc", {}, SRC_KVIZ), velke = funkce("velke", {}, SRC_KVIZ);
-  const rozborHtml = funkce("rozborHtml", { esc, velke }, SRC_KVIZ);
+  const rozborHtml = funkce("rozborHtml", Object.assign({ esc, velke }, jazykovyKontextKvizu("cs")), SRC_KVIZ);
   const h = rozborHtml(2, [
     { q: { id: "cz-q-a", v_kole: 1, question: "Otázka A?", options: ["Praha", "Brno", "Ostrava", "Plzeň"] },
       a: { correct_answer: "Praha", explanation: "Vysvětlení A.", more_fact: "Fakt A.", about: "Praze", ja: { pick: 0, correct: true } } },
@@ -1499,7 +1533,8 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     kontrola(/S\.order\s*=\s*pevne\s*\|\|/.test(telo("startGame")), "startGame nepoužije pořadí otázek z výzvy");
     kontrola(/vyzva:\s*S\.vyzva/.test(telo("serializeState")) && /S\.vyzva\s*=\s*st\.vyzva/.test(telo("resumeSave")),
       "výzva se neukládá s rozehranou hrou — po obnovení by zmizelo srovnání");
-    kontrola(/správně<\/div>/.test(telo("endGame")), "výsledek sóla neukazuje počet správných jako hlavní číslo");
+    // Od vícejazyčnosti (2026-12-09) je hlavní číslo šablona T("<b>{spravne} z {n}</b> správně").
+    kontrola(/<div class="qz-endscore">[^\n]*\{spravne\} z \{n\}<\/b> správně[^\n]*<\/div>/.test(telo("endGame")), "výsledek sóla neukazuje počet správných jako hlavní číslo");
     // Výzvu posílá i přijímá jen hráč s profilem (hráč 2026-10-13) a profil se zakládá
     // přímo v bloku výzvy (profilVeVyzve), ne na obrazovce ligy.
     const O = fs.readFileSync(path.join(process.cwd(), "online.js"), "utf8").replace(/\r\n/g, "\n");
@@ -1536,7 +1571,11 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     .matchAll(/^  "([a-z0-9-]+)",$/gm)].map(m => m[1]);
   kontrola(RH.every(q => srvIds.includes(q.id)), "server nezná všechna id rychlé hry");
   const BP = fs.readFileSync(path.join(process.cwd(), "scripts", "build-public.js"), "utf8");
-  kontrola(/"data\/rychla-hra\.json"\]/.test(BP), "build-public.js nenahrává data/rychla-hra.json na web");
+  kontrola(/const JEDNOTLIVE = \[[^\]]*"data\/rychla-hra\.json"/.test(BP), "build-public.js nenahrává data/rychla-hra.json na web");
+  // Vícejazyčnost (2026-12-09): veřejné smí být jen překlady rychlé hry a hlášek, ne data/i18n
+  // (překlady TAJNÝCH otázek živého kvízu jdou jen do D1).
+  kontrola(/rychla-hra\.\$\{l\}\.json/.test(BP) && /fondy\.\$\{l\}\.json/.test(BP), "build-public.js nenahrává rychlou hru a hlášky v cizích jazycích");
+  kontrola(!/data\/i18n/.test(BP.replace(/\/\/.*$/gm, "")), "build-public.js nesmí nahrát data/i18n (překlady tajných otázek kvízu)");
   const QQ = bezKomentaru(SRC);
   kontrola(/ZKKviz\.aktivni\) return rychlaHraKviz\(\)/.test(QQ), "rychlaHra v režimu kvízu nesahá po data/rychla-hra.json");
   kontrola(/fetch\("data\/rychla-hra\.json"\)/.test(QQ), "rychlaHraKviz nestahuje data/rychla-hra.json");

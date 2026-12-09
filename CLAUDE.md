@@ -81,6 +81,35 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-09 — KVÍZ VE VÍCE JAZYCÍCH (sk, pl, de, en, es): JEDEN SPOLEČNÝ VEČER PRO VŠECHNY,
+  každý hráč vidí tytéž otázky ve svém jazyce. NENASAZENO (hráč: „nenasazuj zatím na ostrý web“).**
+  Podrobnosti, stav a pravidla pro překladatele: [docs/vicejazycnost.md](docs/vicejazycnost.md).
+  - **Vypínač je proměnná `KVIZ_JAZYKY`** (lokálně v `.dev.vars` `cs,sk,pl,de,en,es`). Bez ní je
+    zapnutá jen čeština a appka běží přesně jako dřív — přepínač jazyka se nekreslí, výběr otázek
+    se nezužuje. Hlídá `npm run test:jazyky` (v `predeploy`).
+  - **Otázky:** překlady v D1 tabulce `question_i18n` (migrace `2026-12-09-preklady.sql`), server
+    je přes `?lang=` vrací u otázky, odhalení i karty. **Mezinárodní večer bere jen otázky přeložené
+    do VŠECH zapnutých jazyků** (`podminkaPrekladu`), jinak by hráči dostali různé otázky. Index
+    odpovědi je společný, takže **distraktory musí v překladu držet pořadí**. Večer založený PŘED
+    zapnutím jazyků má otázky jen česky.
+  - **Pilot: 300 otázek** (200 živý kvíz = 5 večerů, 100 rychlá hra), bez „Jazyk & slova“, Česka
+    jen 4 z 200 (`scripts/i18n/vyber-pilot.js`). Zdroj `data/i18n/{lang}.json` je TAJNÝ (nenahrává
+    se na web, hlídá `test:offline`); veřejné jsou jen `data/rychla-hra.{lang}.json` a `data/fondy.{lang}.json`.
+    Postup: `_zdroj` → překladatelé do `_casti` → recenze rodilým mluvčím (opravy do `_casti`)
+    → `npm run i18n:sluc` → `npm run i18n:rychla` → `npm run db:preklady`.
+  - **Recenze (zprávy v `docs/i18n-recenze/`):** jazyk 9/10 ve všech pěti, vtipy 7/10 (de a en
+    předtím ~4–5). **Hlavní vada překladu: doslovně převzaté úvodní formule českých hlášek**
+    („Punkt für dich, fair erkämpft“, „Right in the middle“) — v jiném jazyce zní jako strojový
+    překlad. České hlášky tu šablonu mají taky; při psaní nových pro překlad ji nepoužívat.
+  - **Překladatelé našli ~25 chyb v ČESKÉM zdroji** (333 vs. 313 let Filipín, Toleranční patent,
+    Tokaj/UNESCO, Cannes 1939, hlášky reagující na neexistující možnosti…), seznam v
+    `docs/vicejazycnost.md`. **NEOPRAVENO v češtině.**
+  - **UI:** `i18n.js` (`T(cs)`, `N(n,a,b,c)`, klíčem je český text), slovníky `i18n/ui-{lang}.js`
+    (273 klíčů), `npm run i18n:klice` hlásí chybějící. Čas večera je 20:00 v Praze, cizinec ho vidí
+    v místním čase. Jazyk: `?lang=` > `localStorage kz_jazyk` > jazyk prohlížeče.
+  - **Past: paralelní agenti sdílející scratchpad si přepisovali pomocné `merge.js`** — každý agent
+    musí mít vlastní podsložku. **Past: heredoc v Bashi znovu spolkl `\/` v regexu** (test-offline).
+
 - **2026-12-09 — KOMPARZ OPRAVEN: věrohodná náhoda odpovědí a strop i pro mlčícího člověka.**
   Hráč: *„oprav ty chyby komparzu a nasaď“* (obě nalezené simulací, zápis níž).
   - **Náhoda:** odpovědi komparzu (síla, trefa, čas, špatná volba) jdou přes `kostka()` =

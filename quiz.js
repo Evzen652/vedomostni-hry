@@ -116,6 +116,27 @@
   const pick = a => Array.isArray(a) ? a[Math.floor(Math.random()*a.length)] : a;
   function resolveQuip(quip, band){ if(quip==null) return null; if(typeof quip==="string") return quip; return quip[band] ?? quip.default ?? Object.values(quip)[0]; }
   function say(t){ hostBubble.textContent = t||""; hostBubble.style.display = t ? "" : "none"; }
+  // Vícejazyčnost (2026-12-09, docs/vicejazycnost.md): T/N/ZKJazyk dává i18n.js, který je
+  // v hra.html načtený před quiz.js. Obalené jsou jen texty, které vidí hráč v režimu živého
+  // kvízu (rychlá hra a její výsledek); česky T() vrací vstup beze změny.
+  const jazyk = () => (window.ZKJazyk ? ZKJazyk.jazyk() : "cs");
+  // Název země u otázky v jazyce hráče; bez otázkové země (rychlá hra) vybraný COUNTRY.
+  const zemeOtazky = q => q.country ? (window.ZKJazyk ? ZKJazyk.zeme(q.cc, q.country) : q.country) : COUNTRY;
+  const sekceOtazky = q => q.section ? T(q.section) : "";
+  // Soubor dat v jazyce hráče (data/x.{lang}.json); chybí-li, česká verze (data/x.json).
+  function nactiJazykove(zaklad, prazdno){
+    const cesky = () => fetch("data/" + zaklad + ".json").then(r=>r.ok?r.json():prazdno).catch(()=>prazdno);
+    const l = jazyk();
+    if(l === "cs") return cesky();
+    return fetch("data/" + zaklad + "." + l + ".json").then(r=>r.ok?r.json():Promise.reject()).catch(cesky);
+  }
+  // Hlášky hostitele (fondy.json) — při změně jazyka se načtou znovu.
+  async function zajistiFondy(){
+    if(!data || data.fondyLang === jazyk()) return;
+    const l = jazyk();
+    const f = await nactiJazykove("fondy", null);
+    if(f){ data.fondy = f; data.fondyLang = l; }
+  }
 
   // aktivní hráč / pásmo (v sólu jediný „hráč")
   function cur(){ return S.players[S.turn] || {name:"Ty", band:S.band, color:COLORS[0], score:0}; }
@@ -372,8 +393,8 @@
   function timeoutReveal(q){
     if(S.answered) return; S.answered=true;
     zapisDoRozboru(q, null, false, false);
-    const quipText=pick((data.fondy&&data.fondy.timeout)||["Čas vypršel!"]);
-    say(quipText); if(S.voice) speakTTS("Čas vypršel! "+quipText);
+    const quipText=pick((data.fondy&&data.fondy.timeout)||[T("Čas vypršel!")]);
+    say(quipText); if(S.voice) speakTTS(T("Čas vypršel!")+" "+quipText);
     revealPic();
     const box=body.querySelector("#qz-box");
     // Stejně jako answer(): možnosti zůstanou, jen se zvýrazní správná (čas vypršel, nikdo
@@ -382,12 +403,12 @@
     box.querySelectorAll(".qz-a").forEach(btn => {
       const i = +btn.dataset.i; btn.disabled = true;
       btn.classList.add("locked");
-      if(i===correctIdx){ btn.classList.add("ok"); oznac(btn, "Správně"); }
+      if(i===correctIdx){ btn.classList.add("ok"); oznac(btn, T("Správně")); }
       else oznac(btn, "");
     });
     const allowSteal = S.mode==="party" && S.steal && S.players.length>1;
     box.insertAdjacentHTML("beforeend", `
-      <div class="qz-quipbox"><div class="qz-hl">čas</div><div class="qz-ht">„${esc(quipText)}“</div></div>
+      <div class="qz-quipbox"><div class="qz-hl">${T("čas")}</div><div class="qz-ht">${T("„{text}“", {text: esc(quipText)})}</div></div>
       ${allowSteal ? stealHtml(q, "__timeout__") : frowHtml(q)}`);
     if(allowSteal) wireSteal(q, "__timeout__"); else wireFrow(q);
     presunPodObrazek(box);
@@ -401,8 +422,14 @@
       csVoice = vs.find(v=>/^cs/i.test(v.lang)) || vs.find(v=>/czech|česk|cesk/i.test(v.name)) || null; };
     p(); speechSynthesis.onvoiceschanged = p;
   }
+  // Hlas mluví jazykem hráče (ZKJazyk.locale()); česky beze změny (csVoice).
+  function hlasPro(loc){
+    if(/^cs/i.test(loc)) return csVoice;
+    const l2 = loc.slice(0,2).toLowerCase();
+    return speechSynthesis.getVoices().find(v=>String(v.lang).toLowerCase().startsWith(l2)) || null;
+  }
   function speakTTS(t){ if(!S.voice || !t || !("speechSynthesis" in window)) return;
-    try { speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t)); u.lang="cs-CZ"; if(csVoice) u.voice=csVoice; u.rate=1; speechSynthesis.speak(u); } catch(e){} }
+    try { speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t)); const loc=(window.ZKJazyk && ZKJazyk.locale()) || "cs-CZ"; u.lang=loc; const hlas=hlasPro(loc); if(hlas) u.voice=hlas; u.rate=1; speechSynthesis.speak(u); } catch(e){} }
   function stopTTS(){ try { if("speechSynthesis" in window) speechSynthesis.cancel(); } catch(e){} }
   function speakCurrent(q){ if(!S.voice) return; const parts=[]; if(S.mode==="party") parts.push(cur().name+" je na tahu.");
     parts.push(q.question); const qq=resolveQuip(q.quip_question, bandOf()); if(qq) parts.push(qq); speakTTS(parts.join(" ")); }
@@ -543,11 +570,11 @@
   async function ensureData(){
     if(data) return;
     const [fondy, index] = await Promise.all([
-      fetch("data/fondy.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
+      nactiJazykove("fondy", {}),
       fetch("data/questions-index.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
     ]);
     // data.questions = aktuálně vybraný fond; cardsById = karty vybrané země
-    data = { qByCc:{}, index, cardsByCc:{}, cardsById:{}, questions:[], fondy };
+    data = { qByCc:{}, index, cardsByCc:{}, cardsById:{}, questions:[], fondy, fondyLang: jazyk() };
     // Záchranná síť: bez indexu by dlaždice hlásily u všech zemí „Brzy otázky" a do hry
     // by se nedalo dostat vůbec. Radši pomalý start než mrtvá appka — a `validate`
     // hlídá, aby index existoval a seděl, takže sem se to za normálního běhu nedostane.
@@ -558,7 +585,7 @@
     }
     initVoices();
     // hostitel: logo
-    const im = new Image(); im.onload = () => { hostAv.innerHTML=""; const el=document.createElement("img"); el.src="assets/logo.jpg"; hostAv.appendChild(el); }; im.src="assets/logo.jpg";
+    const im = new Image(); im.onload = () => { hostAv.innerHTML=""; const el=document.createElement("img"); el.src="assets/logo.jpg"; el.alt=T("Hostitel — sova"); hostAv.appendChild(el); }; im.src="assets/logo.jpg";
   }
   // Země přidané 2026-08-15 bez importu z Hricka — pro ně `data/cards/{cc}.json`
   // nikdy neexistoval a neexistovat nemusí (appka na to bere ohled, jsou to jen
@@ -650,6 +677,9 @@
   // rozcestníku, kde by o výzvě ani o obnově nevěděl.
   function open(){ ensureData().then(()=>{
     document.body.style.overflow="hidden"; root.classList.remove("qz-hidden");
+    // Texty natvrdo v hra.html (česky) se přeloží tady — HTML samo T() neumí.
+    if(closeBtn){ closeBtn.title = T("Domů"); closeBtn.setAttribute("aria-label", T("Domů")); }
+    if(hostBubble.textContent.trim() === "Vítej, cestovateli! Chystám ti mapu…") say(T("Vítej, cestovateli! Chystám ti mapu…"));
     const _p = new URLSearchParams(location.search);
     // ŽIVÝ KVÍZ (2026-11-05): když je zapnutý (kviz.js, AKTIVNI), appka JE kvíz a ostatní
     // vstupy (výzva, souboj, turnaj pro partu) se schovají. Projde jen obnova PINu z e-mailu.
@@ -896,7 +926,7 @@
   // HVĚZDA SEM NEPATŘÍ (hráč ji tu 2026-09-07 výslovně nechtěl) — je od praporku
   // nahoře, který drží celkové skóre; tady jde o přírůstek, ne o skóre.
   function pointsLabel(n){
-    return `<b>+${n}</b> ${plur(n,"bod","body","bodů")}`;
+    return N(n, "<b>+{n}</b> bod", "<b>+{n}</b> body", "<b>+{n}</b> bodů");
   }
   // pásmový fond otázek (kids -> q.kids, puberťáci -> !kids && difficulty<=2, dospělí -> !kids)
   // POZOR: `data.questions` je fond UŽ ZÚŽENÝ výběrem země a tématu (applyPool), ne celý
@@ -952,9 +982,9 @@
     if(text) s.textContent = text; else s.remove();
   }
   function diffHtml(q){
-    if(q.kids) return `<span class="qz-diff qz-diff-kids" title="Otázka z dětského fondu"><i>Pro děti</i></span>`;
-    const d = q.difficulty||1, lbl = DIFF_LABEL[d]||"Těžká";
-    return `<span class="qz-diff" title="Obtížnost: ${lbl}">${ICO_STAR_DIFF.repeat(d)}<i>${lbl}</i></span>`;
+    if(q.kids) return `<span class="qz-diff qz-diff-kids" title="${T("Otázka z dětského fondu")}"><i>${T("Pro děti")}</i></span>`;
+    const d = q.difficulty||1, lbl = T(DIFF_LABEL[d]||"Těžká");
+    return `<span class="qz-diff" title="${T("Obtížnost: {lbl}", {lbl})}">${ICO_STAR_DIFF.repeat(d)}<i>${lbl}</i></span>`;
   }
   // nabídka „kolik otázek" — pevné kotvy 10/15/20, jen pokud se do fondu vejdou;
   // je-li fond menší než nejmenší kotva, nabídne se aspoň celý fond
@@ -1476,7 +1506,7 @@
     // U karty se přepíše jen nadpis (.t), jinak by zmizel obrázek i volba pásma.
     // Karta je div, `disabled` ji nezablokuje — dvojklik by hru rozjel dvakrát.
     if(btn && btn.dataset.busy) return;
-    if(btn){ btn.dataset.busy = "1"; btn.disabled = true; (btn.querySelector(".t") || btn).textContent = "Chystám otázky…"; }
+    if(btn){ btn.dataset.busy = "1"; btn.disabled = true; (btn.querySelector(".t") || btn).textContent = T("Chystám otázky…"); }
     if(window.ZKKviz && ZKKviz.aktivni) return rychlaHraKviz();
     const ccs = shuffle(Object.keys(COUNTRY_BY_CC).filter(cc => pocetProCc(cc) > 0)).slice(0, RYCHLA_ZEMI);
     S.pickMode = "solo";
@@ -1498,7 +1528,16 @@
   // Hráč, který hraje víckrát, dostává nejdřív otázky, které ještě neviděl.
   const RYCHLA_VIDENE = "zk_rychla_videne";
   async function rychlaHraKviz(){
-    if(!data.rychla) data.rychla = await fetch("data/rychla-hra.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
+    // Jiný jazyk než čeština: otázky z data/rychla-hra.{lang}.json (stejný formát), a když
+    // soubor chybí, česká verze. Výběr se drží podle jazyka, ať přepnutí natáhne nový.
+    if(!data.rychla || data.rychlaLang !== jazyk()){
+      const l = jazyk();
+      const cesky = () => fetch("data/rychla-hra.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
+      data.rychla = l === "cs" ? await cesky()
+        : await fetch("data/rychla-hra." + l + ".json").then(r=>r.ok?r.json():Promise.reject()).catch(cesky);
+      data.rychlaLang = l;
+    }
+    await zajistiFondy();
     if(!data.konflikty) data.konflikty = await fetch("data/konflikty.json").then(r=>r.ok?r.json():{}).catch(()=>({}));
     let videne = [];
     try { videne = JSON.parse(localStorage.getItem(RYCHLA_VIDENE) || "[]"); } catch(e){}
@@ -1507,7 +1546,7 @@
     if(pool.length < RYCHLA_OTAZEK){ pool = data.rychla; videne = []; }   // vše viděno → nové kolo
     if(!pool.length) return close();
     data.questions = pool; data.cardsById = {};
-    COUNTRY = "Celý svět"; FLAG = "";
+    COUNTRY = T("Celý svět"); FLAG = "";
     S.pickMode = "solo"; S.sel = { section: "__all__" };
     S.band = "dospeli"; S.bandTouched = true;
     S.qLimit = RYCHLA_OTAZEK; S.qLimitTouched = true;
@@ -1830,7 +1869,7 @@
     return `<div class="qz-picwrap">${ramHtml(q, odlozit)}<div class="qz-extra" id="qz-extra"></div></div>`;
   }
   function ramHtml(q, odlozit){
-    const country = esc(q.country||COUNTRY), section = esc(q.section||"");
+    const country = esc(zemeOtazky(q)), section = esc(sekceOtazky(q));
     const zdroj = `${odlozit ? "data-src" : "src"}="img/${esc(q.id)}.jpg"`;
     return `<div class="qz-picframe" id="qz-pic">
       <img class="qz-picbg" id="qz-pic-bg" ${zdroj} alt="" aria-hidden="true">
@@ -1914,7 +1953,7 @@
           <button class="qz-rotbtn" id="qz-rot" type="button">Otoč obrazovku</button></div>`;
     }
     return `<div class="qz-top">
-      <span class="qz-progress">Otázka ${n}/${total}</span>
+      <span class="qz-progress">${T("Otázka {n}/{total}", {n, total})}</span>
       <span style="margin-left:auto;display:flex;gap:8px;align-items:center">
         ${S.school?"":`<span class="qz-scorepill" id="qz-scorepill">${scorePillHtml()}</span>`}
       </span></div>`;
@@ -1937,7 +1976,7 @@
     const q=qCurrent(), b=bandOf();
     const total = S.mode==="party" ? S.totalRounds*S.players.length : S.order.length;
     const n = S.mode==="party" ? (S.qServed+1) : (S.idx+1);
-    say(q.quip_question ? "„"+resolveQuip(q.quip_question,b)+"“" : "Tak schválně…");
+    say(q.quip_question ? T("„{text}“", {text: resolveQuip(q.quip_question,b)}) : T("Tak schválně…"));
     const answers = shuffle([q.answer, ...(q.distractors||[])]);
     // Zamíchané pořadí si držíme, aby `answer()`/`timeoutReveal()` uměly zvýraznit správnou
     // a vybranou možnost PŘÍMO v seznamu (jako online), místo aby čtyři odpovědi nahradily
@@ -1948,7 +1987,7 @@
       ${topHtml(n,total)}
       <div class="qz-box" id="qz-box">
         <div class="qz-timerbar" id="qz-timerbar" style="display:none"><div></div></div>
-        <div class="qz-meta">${esc(q.country||COUNTRY)} · ${esc(q.section||"")} · ${diffHtml(q)}${S.mode==="party"?` · <b style="color:${cur().color}">${esc(cur().name)}</b> na tahu`:""}</div>
+        <div class="qz-meta">${esc(zemeOtazky(q))} · ${esc(sekceOtazky(q))} · ${diffHtml(q)}${S.mode==="party"?` · <b style="color:${cur().color}">${esc(cur().name)}</b> na tahu`:""}</div>
         <div class="qz-q">${esc(q.question)}</div>
         ${ansHtml}
       </div>
@@ -1973,11 +2012,11 @@
   const VERDIKT_ZALOHA = { correct: "Správně!", wrong: "Tentokrát vedle.", gold: "Zlatá odpověď!" };
   function verdikt(druh){
     const fond = data && data.fondy && data.fondy["verdict_" + druh];
-    return (Array.isArray(fond) && fond.length) ? pick(fond) : VERDIKT_ZALOHA[druh];
+    return (Array.isArray(fond) && fond.length) ? pick(fond) : T(VERDIKT_ZALOHA[druh]);
   }
 
   // popisek tlačítka „Více o…" — 6. pád je v datech (pole `about`), česky se odvodit nedá
-  function moreLabel(q){ return q.about ? `Více o ${q.about}` : "Více o tom"; }
+  function moreLabel(q){ return q.about ? T("Více o {about}", {about: q.about}) : T("Více o tom"); }
   // „Konec" jen na SKUTEČNĚ poslední otázce. V párty se postup neřídí S.idx (ten se
   // po sólu neresetuje a nese cizí hodnotu), ale počtem odehraných otázek qServed
   // proti totalRounds×hráči — jinak párty ukazovala „Konec" pod každou odpovědí.
@@ -1985,10 +2024,10 @@
   // `//` nebere jako komentář a vykreslí se hráči do patičky karty (stalo se, commit 0195a4a).
   function frowHtml(q){
     return `<div class="qz-frow">
-      <div class="qz-expl">${esc(q.explanation||"")} ${(SHOW_SOURCE_LINK && q.source_url)?`<a href="${esc(q.source_url)}" target="_blank" rel="noopener">${ICO_LINK} zdroj</a>`:""}</div>
+      <div class="qz-expl">${esc(q.explanation||"")} ${(SHOW_SOURCE_LINK && q.source_url)?`<a href="${esc(q.source_url)}" target="_blank" rel="noopener">${ICO_LINK} ${T("zdroj")}</a>`:""}</div>
       <div class="qz-fbtns">
         ${(q.source_card||q.more_fact)?`<button class="qz-more" id="qz-more">${esc(moreLabel(q))} <span class="qz-more-ico">💡</span></button>`:""}
-        <button class="qz-next" id="qz-next">${(S.mode==="party" ? S.qServed+1<S.totalRounds*S.players.length : S.idx+1<S.order.length)?"Další otázka":"Konec"} ${handArrowSvg(false)}</button>
+        <button class="qz-next" id="qz-next">${(S.mode==="party" ? S.qServed+1<S.totalRounds*S.players.length : S.idx+1<S.order.length)?T("Další otázka"):T("Konec")} ${handArrowSvg(false)}</button>
       </div>
     </div>`;
   }
@@ -2094,15 +2133,15 @@
       // odznak zůstal tealovým kolečkem a zelený/červený text v něm měl kontrast
       // 1,45:1, tedy fakticky neviditelný. Správnost pak nesla JEN barva rámečku.
       btn.classList.add("locked");
-      if(i===correctIdx){ btn.classList.add("ok"); oznac(btn, "Správně"); }
-      else if(i===pickIdx){ btn.classList.add("bad"); oznac(btn, "Tvůj tip"); }
+      if(i===correctIdx){ btn.classList.add("ok"); oznac(btn, T("Správně")); }
+      else if(i===pickIdx){ btn.classList.add("bad"); oznac(btn, T("Tvůj tip")); }
       else oznac(btn, "");
     });
     const allowSteal = S.mode==="party" && S.steal && !correct && !gold && S.players.length>1;
     box.insertAdjacentHTML("beforeend", `
       <div class="qz-quipbox">
-        <div class="qz-ht">„${esc(quipText||"")}“</div>
-        ${(gold||gained)?`<div class="qz-hl points">${gold?`${ICO_STAR} zlatá odpověď${gained?` · ${pointsLabel(gained)}`:""}`:pointsLabel(gained)}</div>`:""}
+        <div class="qz-ht">${T("„{text}“", {text: esc(quipText||"")})}</div>
+        ${(gold||gained)?`<div class="qz-hl points">${gold?`${ICO_STAR} ${T("zlatá odpověď")}${gained?` · ${pointsLabel(gained)}`:""}`:pointsLabel(gained)}</div>`:""}
       </div>
       ${allowSteal ? stealHtml(q, choice) : frowHtml(q)}`);
     if(allowSteal) wireSteal(q, choice); else wireFrow(q);
@@ -2162,13 +2201,13 @@
     ov.innerHTML = `<div class="qz-cardbox">
       <div class="qz-cardbody">
         <h3>${esc(c.headline||c.country||"")}</h3>
-        ${c.fact?`<p>${esc(c.fact)} ${(SHOW_SOURCE_LINK && c.source_url)?`<a href="${esc(c.source_url)}" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600;text-decoration:none">${ICO_LINK} zdroj</a>`:""}</p>`:""}
+        ${c.fact?`<p>${esc(c.fact)} ${(SHOW_SOURCE_LINK && c.source_url)?`<a href="${esc(c.source_url)}" target="_blank" rel="noopener" style="color:var(--teal);font-weight:600;text-decoration:none">${ICO_LINK} ${T("zdroj")}</a>`:""}</p>`:""}
         ${c.voice?`<p class="qz-cardvoice">${esc(c.voice)}</p>`:""}
-        <button class="qz-cardclose">Zpět ke hře</button>
+        <button class="qz-cardclose">${T("Zpět ke hře")}</button>
       </div>
     </div>`;
     document.getElementById("qz-shell").appendChild(ov);
-    say("Tady je zdroj té šílenosti, co jsi právě přečetl.");
+    say(T("Tady je zdroj té šílenosti z otázky."));
     ov.addEventListener("click", e=>{ if(e.target===ov) ov.remove(); });
     ov.querySelector(".qz-cardclose").addEventListener("click", ()=>ov.remove());
   }
@@ -2194,7 +2233,7 @@
     if(!zaznamy.length) return "";
     const najdi = id => S.order.find(x=>x && x.id===id) || (data && data.questions.find(x=>x.id===id));
     const party = S.mode==="party";
-    const tipLabel = party ? "Tip" : (S.school ? "Tip třídy" : "Tvůj tip");
+    const tipLabel = party ? T("Tip") : (S.school ? T("Tip třídy") : T("Tvůj tip"));
     let trefy=0;
     const karty = zaznamy.map((e,i)=>{
       const q = najdi(e.id); if(!q) return "";
@@ -2204,22 +2243,22 @@
       const stitky =
         (hrac ? `<span class="zk-tag soft"><i class="zk-tagdot" style="background:${esc(hrac.color)}"></i>${esc(hrac.name)}</span>` : "") +
         `<span class="zk-tag ok">✓ ${esc(q.answer)}</span>` +
-        (e.pick==null ? `<span class="zk-tag miss">Čas vypršel</span>`
-          : !e.ok ? `<span class="zk-tag ${e.gold?"gold":"miss"}">${e.gold?"Zlatá odpověď":tipLabel}: ${esc(e.pick)}</span>` : "");
+        (e.pick==null ? `<span class="zk-tag miss">${T("Čas vypršel")}</span>`
+          : !e.ok ? `<span class="zk-tag ${e.gold?"gold":"miss"}">${T("{stitek}: {tip}", {stitek: e.gold?T("Zlatá odpověď"):tipLabel, tip: esc(e.pick)})}</span>` : "");
       return `<article class="zk-rev ${stav}">
         <div class="zk-revpic"><img src="img/${esc(q.id)}.jpg" alt="" loading="lazy" onerror="this.remove()">
-          <span class="zk-revno" aria-label="${e.ok?"Správně":"Špatně"}">${e.ok?"✓":"✕"}</span></div>
+          <span class="zk-revno" aria-label="${e.ok?T("Správně"):T("Špatně")}">${e.ok?"✓":"✕"}</span></div>
         <div class="zk-revtxt">
           <p class="zk-revq"><span class="zk-revn">${i+1}.</span> ${esc(q.question)}</p>
           <div class="zk-revtags">${stitky}</div>
-          ${q.explanation?`<details class="zk-revwhy"><summary>Proč?</summary><p>${esc(q.explanation)}</p></details>`:""}
+          ${q.explanation?`<details class="zk-revwhy"><summary>${T("Proč?")}</summary><p>${esc(q.explanation)}</p></details>`:""}
         </div></article>`;
     }).join("");
     // Souhrn v párty neříká „x z y správně" — mísí se v něm tahy všech hráčů a pořadí
     // podle bodů je hned nad tím. Stačí, kolik otázek u stolu padlo.
     const souhrn = party ? `${zaznamy.length} ${plur(zaznamy.length,"otázka","otázky","otázek")}`
-                         : `${trefy} z ${zaznamy.length} správně`;
-    return `<section class="zk-revlist"><h3>Rozbor <span class="zk-revsum">${souhrn}</span></h3>${karty}</section>`;
+                         : T("{trefy} z {n} správně", {trefy, n: zaznamy.length});
+    return `<section class="zk-revlist"><h3>${T("Rozbor")} <span class="zk-revsum">${souhrn}</span></h3>${karty}</section>`;
   }
 
   function endCeremony(){
@@ -2258,10 +2297,10 @@
   // Bez minulého času s rodem — appka pohlaví hráče nezná.
   function hlaskaVysledku(spravne, n){
     const p = n ? spravne / n : 0;
-    if (p >= 0.9) return pick(["Skoro všechno! Tohle je výkon na zarámování.", "Glóbus smeká. Tady už není co dodat."]);
-    if (p >= 0.7) return pick(["Pěkná výprava. Pár zastávek ještě čeká na objevení.", "Silný výkon. Mapa světa má z tebe radost."]);
-    if (p >= 0.4) return pick(["Půl na půl. Svět je velký a otázky zlomyslné.", "Slušný základ. Příště to bude ještě lepší."]);
-    return pick(["Svět je plný překvapení. Tak co, ještě jednou?", "Tohle byla zahřívací výprava. Další kolo?"]);
+    if (p >= 0.9) return T(pick(["Skoro všechno! Tohle je výkon na zarámování.", "Glóbus smeká. Tady už není co dodat."]));
+    if (p >= 0.7) return T(pick(["Pěkná výprava. Pár zastávek ještě čeká na objevení.", "Silný výkon. Mapa světa má z tebe radost."]));
+    if (p >= 0.4) return T(pick(["Půl na půl. Svět je velký a otázky zlomyslné.", "Slušný základ. Příště to bude ještě lepší."]));
+    return T(pick(["Svět je plný překvapení. Tak co, ještě jednou?", "Tohle byla zahřívací výprava. Další kolo?"]));
   }
 
   function endGame(){
@@ -2296,11 +2335,11 @@
     const kviz = window.ZKKviz && ZKKviz.aktivni;
     const pristi = kviz && ZKKviz.pristi ? ZKKviz.pristi() : null;
     const kvizBox = !kviz ? "" : `<div class="qz-vyzvabox">
-        <div class="qz-vyzvah">${pristi ? "Příští kvíz: " + esc(pristi.kdy) : "Naostro se hraje každý týden"}</div>
+        <div class="qz-vyzvah">${pristi ? T("Příští kvíz: {kdy}", {kdy: esc(pristi.kdy)}) : T("Naostro se hraje každý týden")}</div>
         <p class="qz-vyzvap">${pristi && pristi.prihlasen
-          ? "Na večer máš místo. Čtyři kola, živé pořadí a na konci vítěz."
-          : "Čtyři kola po deseti otázkách, živé pořadí a na konci vítěz. Přihláška zabere pár vteřin."}</p>
-        ${pristi && pristi.prihlasen ? "" : `<button class="qz-next qz-vyzvapos" id="qz-nakviz">Přihlásit se na večer ${handArrowSvg(false)}</button>`}
+          ? T("Na večer máš místo. Čtyři kola, živé pořadí a na konci vítěz.")
+          : T("Čtyři kola po deseti otázkách, živé pořadí a na konci vítěz. Přihláška zabere pár vteřin.")}</p>
+        ${pristi && pristi.prihlasen ? "" : `<button class="qz-next qz-vyzvapos" id="qz-nakviz">${T("Přihlásit se na večer")} ${handArrowSvg(false)}</button>`}
       </div>`;
     // Ve škole se výzva nenabízí — hraje celá třída u tabule, ne jeden člověk.
     const vyzvaBox = kviz ? kvizBox : S.school ? "" : `<div class="qz-vyzvabox">
@@ -2312,14 +2351,14 @@
       </div>`;
     body.innerHTML = `<div class="qz-screen qz-end">
       <img class="qz-endimg" src="assets/end-solo.jpg" alt="" onerror="this.style.display='none'">
-      <h2>Výprava dokončena!</h2>
-      <div class="qz-endscore">${S.school?"Třída: ":""}<b>${spravne} z ${n}</b> správně</div>
-      <p class="qz-endbody">${ICO_STAR} ${score} ${plur(score,"bod","body","bodů")} z ${max} možných</p>
+      <h2>${T("Výprava dokončena!")}</h2>
+      <div class="qz-endscore">${S.school?"Třída: ":""}${T("<b>{spravne} z {n}</b> správně", {spravne, n})}</div>
+      <p class="qz-endbody">${ICO_STAR} ${N(score, "{n} bod z {max} možných", "{n} body z {max} možných", "{n} bodů z {max} možných", {max})}</p>
       ${srovnani}
       ${vyzvaBox}
       <div class="qz-endrow">
-        <button class="qz-go" id="qz-again">Hrát znovu ${handArrowSvg(false)}</button>
-        <button class="qz-chip" id="qz-home">Domů ${handArrowSvg(false)}</button>
+        <button class="qz-go" id="qz-again">${T("Hrát znovu")} ${handArrowSvg(false)}</button>
+        <button class="qz-chip" id="qz-home">${T("Domů")} ${handArrowSvg(false)}</button>
       </div>
       ${rozborHtml()}
     </div>`;

@@ -1,6 +1,7 @@
 import { correctIndex, json, fail } from '../../../../_lib/game.js';
 import { currentUser } from '../../../../_lib/auth.js';
 import { kvizZRadku, casy } from '../../../../_lib/kviz.js';
+import { jazykPozadavku, preloz } from '../../../../_lib/jazyky.js';
 import { doplnKomparz, doplnOdpovedi } from '../../../../_lib/kviz-komparz.js';
 
 /**
@@ -25,9 +26,9 @@ export async function onRequestGet({ params, request, env }) {
   await doplnKomparz(env, k, now);
   await doplnOdpovedi(env, k, now, n);
 
-  const q = await env.DB.prepare(
+  const q = await preloz(env, await env.DB.prepare(
     'SELECT answer, quip_correct, quip_wrong, explanation, more_fact, about FROM questions WHERE id = ?')
-    .bind(k.question_ids[n]).first();
+    .bind(k.question_ids[n]).first(), k.question_ids[n], jazykPozadavku(request, env));
   if (!q) return fail('otázka nenalezena', 404);
 
   const st = await env.DB.prepare(

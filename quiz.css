@@ -1723,6 +1723,16 @@
    řádkování 1.65 a mezera mezi nimi; od karty pak 34 px (hranice skupiny). */
 .kz-domu .qz-modesub { margin: -14px 0 0; max-width: 34em; line-height: 1.65; }
 .kz-domu .qz-modesub.kz-terminy { margin: 12px 0 34px; }
+/* Přepínač jazyka (i18n 2026-12-09) v horním menu úvodu, vedle pilulky profilu. Kreslí se jen
+   při víc zapnutých jazycích. Tichý jako odkazy menu, bez rámečku; aktivní jazyk má jemný
+   podklad. Šest názvů se na desktopu zalomí v pravém rohu, na telefonu jde menu do toku. */
+.kz-jazyky { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; max-width: 300px; }
+.qz-topmenu .kz-jazyky button { padding: 5px 9px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.qz-topmenu .kz-jazyky button[aria-pressed="true"] { color: var(--teal); background: rgba(47,125,120,.1); font-weight: 750; }
+@media (max-width: 767px) {
+  .kz-jazyky { justify-content: center; max-width: 100%; }
+  .qz-topmenu .kz-jazyky button { font-size: 13px; padding: 5px 8px; }
+}
 .kz-karta { position: relative; z-index: 1; width: min(520px, 100%); box-sizing: border-box;
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 18px; box-shadow: 0 4px 0 #e3d5b8;
   padding: 26px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
