@@ -81,6 +81,23 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-11 — NASAZENO: kolo vlastním tempem, upozornění, push (bez klíčů), opravy komparzu
+  a person. `master` = `d9a907d`, nasazení `c3fcc25c`.** Hráč: „Ano, nasaď“.
+  - Pořadí: migrace `2026-12-09-vlastni-tempo`, `-push`, `-preklady` (jen CREATE) → `d1-sync.sql`
+    (184 INSERTů, bez DROP/DELETE, i 43 opravených českých otázek) → `master` fast-forward
+    a push → `npm run deploy`. **Před i po: 5 lidí, 47 účtů, 4 594 otázek, nedělní
+    `k202612132000` 15→16 přihlášených (jeden se přihlásil mezitím).**
+  - Ověřeno na `cestokviz.cz`: `kviz.js`, `quiz.css`, `sw.js`, `i18n.js` bajtově shodné s `dist`,
+    `/api/kviz` vrací `jazyky: ["cs"]` (vícejazyčnost na produkci vypnutá, `KVIZ_JAZYKY` nenastaveno)
+    a `push_klic: null`, `/api/kviz/dev` i `/api/push/dev` 404, `data/i18n` a `data/questions`
+    jen SPA fallback, `/api/leaderboard` 401.
+  - **Oznámení se zavřenou appkou zatím NEJEDOU** — chybí klíče VAPID a nasazený `push-worker`
+    (docs/oznameni.md, dělá hráč). Appka bez nich nabízí jen upozornění v otevřené stránce.
+  - **Neověřeno: registrace service workeru.** Vestavěný prohlížeč ji odmítá s „unknown error
+    occurred when fetching the script“ — stejně i na `cestokviz-test`, přitom `sw.js` vrací 200,
+    `application/javascript` a prochází `node --check`. Nejspíš omezení panelu; ověřit v Chromu.
+  - Neděle 13. 12. je první ostrý večer s koly vlastním tempem.
+
 - **2026-12-10 — ZÁTĚŽOVÝ TEST NA CLOUDFLARU: 100 hráčů bez chyby, ale test VYČERPAL DENNÍ
   LIMIT ČTENÍ D1 ZA CELÝ ÚČET A NA ~40 MIN SHODIL PRODUKCI.** Hráč: „je potřeba to otestovat“
   → „Ano, založ“. Testovací projekt `cestokviz-test.pages.dev` s vlastní D1 `zemekviz-test`
