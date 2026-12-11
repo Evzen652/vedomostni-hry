@@ -119,6 +119,8 @@ export async function onRequestDelete({ request, env }) {
     // ostatním by se jinak přepsalo jejich umístění.
     env.DB.prepare('DELETE FROM kviz_hraci WHERE user_id = ? AND kviz_id IN (SELECT id FROM kvizy WHERE starts_at > ?)')
       .bind(me.id, ted),
+    // Odběry oznámení (web push, 2026-12-09): adresa zařízení je osobní údaj.
+    env.DB.prepare('DELETE FROM push_odbery WHERE user_id = ?').bind(me.id),
   ]);
 
   // Co se doopravdy smazalo, se vrací SCHVÁLNĚ. Není to ozdoba: bez toho se ta část

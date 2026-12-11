@@ -10,6 +10,9 @@
 // na konci pořadí a kartu. Správnou odpověď simulace zná z data/questions.
 // Vypisuje průběh po otázkách, pořadí v přestávkách, konečné výsledky a kolik požadavků
 // večer stál. Hlídá i to hlavní: titul večera musí mít člověk, ne komparz.
+// Od 2026-12-09 jde kolo vlastním tempem (functions/_lib/kviz.js → okno()). Hráči tohohle
+// skriptu dál chodí otázku po otázce podle starých slotů: ty se do okna kola vejdou, server
+// je bere jako pomalé hráče. Statistika „X z Y“ u odhalení je až po konci kola.
 const fs = require('fs');
 const path = require('path');
 const B = process.env.KVIZ_API || 'http://localhost:8788/api';

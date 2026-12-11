@@ -74,7 +74,10 @@ Jazyky: `cs` (zdroj), `sk`, `pl`, `de`, `en`, `es`.
 9. **Nepřeložitelné vyřadit**, ne ohýbat: `{"vyrazeno": "důvod"}`.
 10. **Žádný text nezačíná malým písmenem** (pravidlo appky).
 
-## Chyby v ČESKÉM zdroji, které našli překladatelé (k opravě v data/questions)
+## Chyby v ČESKÉM zdroji, které našli překladatelé — OPRAVENO 9. 12.
+
+Opraveno v `data/questions` (43 otázek, včetně nálezů ze zpráv recenzí). U Dacie se upravila i otázka
+v překladech. Na produkci to dorazí s `db:sync --remote`. Seznam zůstává jako záznam:
 
 - `ph-q-spanelsko`: hláška říká 313 let španělské vlády, 1565–1898 je 333.
 - `dk-a-panenske-ostrovy`: quip_wrong jmenuje Bahamy a Kajmany, které mezi možnostmi nejsou
@@ -116,7 +119,7 @@ Jazyky: `cs` (zdroj), `sk`, `pl`, `de`, `en`, `es`.
   rychlá hra `data/rychla-hra.{lang}.json` (100 otázek).
 - Ověřeno v prohlížeči: zkušební večer (2 kola × 3) v angličtině a němčině — úvod, čekárna, otázka, odhalení,
   vyhlášení, karta; rychlá hra ve španělštině; čeština beze změny. Testy: test:offline 1086, test:jazyky 13.
-- ZBÝVÁ před nasazením: rozhodnutí hráče, opravy českého zdroje (seznam výše), lidská kontrola sporných míst
+- ZBÝVÁ před nasazením: rozhodnutí hráče, lidská kontrola sporných míst
   ze zpráv recenzí, přeložit víc otázek (200 kvízových = 5 večerů), chybové hlášky serveru jsou česky,
   úvodní bublina „Vítej, cestovateli! Chystám ti mapu…“ je při načítání krátce česky.
   Při nasazení: migrace `2026-12-09-preklady.sql` --remote, nahrát `data/d1-preklady.sql` --remote,

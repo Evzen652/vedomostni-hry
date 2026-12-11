@@ -145,15 +145,15 @@
   "difficulty": 3,
   "type": "choice",
   "question": "O co přišel Miguel de Cervantes v bitvě u Lepanta?",
-  "answer": "O levou ruku",
+  "answer": "O hybnost levé ruky",
   "distractors": [
    "O zrak na obě oči",
    "O sluch",
    "O pravou nohu"
   ],
-  "quip_correct": "Trefa do černého, suše a bez dramatu — ztratil ruku v bitvě, byl zajat piráty, skončil jako výběrčí daní. Na Don Quijota si přišel řekněme v klidu.",
+  "quip_correct": "Trefa do černého, suše a bez dramatu — levou rukou už nepohnul, byl zajat piráty, skončil jako výběrčí daní. Na Dona Quijota si přišel řekněme v klidu.",
   "quip_wrong": "Vedle — Cervantes přišel v bitvě o něco jiného.",
-  "explanation": "Miguel de Cervantes byl v bitvě u Lepanta těžce raněn do hrudi a přišel o levou ruku; později napsal Dona Quijota.",
+  "explanation": "Miguel de Cervantes byl v bitvě u Lepanta těžce raněn do hrudi a do levé ruky, která mu už zůstala ochrnutá — odtud přezdívka „mrzák od Lepanta“. Později napsal Dona Quijota.",
   "source_url": "https://cs.wikipedia.org/wiki/Miguel_de_Cervantes",
   "source_card": "es-lide-cervantes",
   "image_prompt": "Fotorealistický dobový portrét španělského spisovatele 16. století s okružím a brkem, teplé světlo svíčky, 16:9",
@@ -790,7 +790,7 @@
   "quip_correct": "Bez váhání — ve čtyřiceti stupních se prostě nepracuje. Španělé to pochopili jako první a nazvali to siesta.",
   "quip_wrong": "Skoro, ale siesta vznikla z pragmatismu, ne ze zákona.",
   "explanation": "Siesta původně umožňovala zemědělcům přečkat nejteplejší část dne. Pracovní den pak pokračoval pozdě odpoledne a večer — odtud pozdní večeře, pozdní restaurace, pozdní vše.",
-  "about": "spanelske kulture",
+  "about": "španělské kultuře",
   "image_prompt": "A painterly watercolor illustration of a quiet sun-drenched Spanish plaza at midday, vintage travel journal style",
   "irony_prompt": "A hammock fills the frame swaying gently between two shady trees in a courtyard, a person napping peacefully while the harsh midday sun blazes just beyond the shade. Smaller and subordinate: shuttered windows all along the street; a wilting flower in full sun nearby; a cat also napping underneath. MOOD: peaceful, drowsy."
  },
@@ -955,9 +955,9 @@
    "Je to tradice z doby, kdy se bojovalo s plachtami z lodí",
    "Toreador ji nese jako symbol krve Krista — je to náboženský rituál"
   ],
-  "quip_correct": "Červená je jen pro publikum - býk vidí černobíle a reaguje na pohyb, ne na barvu.",
+  "quip_correct": "Červená je jen pro publikum — býk ji od zelené skoro nerozezná a reaguje na pohyb, ne na barvu.",
   "quip_wrong": "Vedle — býk na červenou barvu vůbec nereaguje, dráždí ho něco jiného.",
-  "explanation": "Skot je dichromat — rozlišuje modrou a žlutou, ale červenou a zelenou vidí jako odstíny šedé. Červená muleta maskuje krev a poskvrny, aby publikum nebylo šokováno. Býka provokuje výhradně rychlý pohyb látky.",
+  "explanation": "Skot je dichromat — rozlišuje modrou a žlutou, ale červenou od zelené skoro nerozezná. Červená muleta maskuje krev a poskvrny, aby publikum nebylo šokováno. Býka provokuje výhradně rychlý pohyb látky.",
   "about": "koride",
   "image_prompt": "A painterly watercolor illustration of a red matador's cape swirling in the wind, vintage travel journal style",
   "irony_prompt": "A red cape fills the frame billowing dramatically in a sunlit arena, a bull charging directly at its movement, completely indifferent to a matching red flag hanging still and ignored nearby. Smaller and subordinate: a toreador's confident stance; dust kicked up from the charge; cheering spectators in the stands. MOOD: dramatic, tense, not graphic."
@@ -979,7 +979,7 @@
   "quip_correct": "Trefa vedená bez váhání — Franco posunul čas, aby byl synchronní s Berlínem. Berlín ten plán nakonec zahodil, Španělé dodnes žijí s jeho výsledkem.",
   "quip_wrong": "Netrefeno — za španělským časovým pásmem stojí temnější historie.",
   "explanation": "Tento posun způsobuje, že slunce ve Španělsku vychází a zapadá hodinu 'pozdě' oproti geografické poloze. Odborníci tvrdí, že chronická spánková deprivace Španělů (průměrně o 53 minut méně spánku než zbytek EU) má původ právě tady.",
-  "about": "spanelske historii",
+  "about": "španělské historii",
   "image_prompt": "A painterly watercolor illustration of a clock and a Spanish landscape at sunset, vintage travel journal style",
   "irony_prompt": "A large clock tower fills the frame with its hands being forcibly wound forward by an unseen hand reaching from off-frame, while the sun outside still sits low exactly where an earlier hour would say. Smaller and subordinate: a map showing neighboring countries' clocks still unchanged; startled pigeons scattering; a calendar page fluttering. MOOD: quietly unsettling, wry, not graphic."
  },

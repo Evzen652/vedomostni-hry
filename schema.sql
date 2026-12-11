@@ -8,6 +8,9 @@
 DROP TABLE IF EXISTS question_i18n;
 DROP TABLE IF EXISTS login_links;
 DROP TABLE IF EXISTS user_identities;
+DROP TABLE IF EXISTS push_odeslano;
+DROP TABLE IF EXISTS push_odbery;
+DROP TABLE IF EXISTS kviz_otevreno;
 DROP TABLE IF EXISTS kviz_pouzite;
 DROP TABLE IF EXISTS kviz_odpovedi;
 DROP TABLE IF EXISTS kviz_hraci;
@@ -427,6 +430,17 @@ CREATE TABLE kviz_odpovedi (
 );
 CREATE INDEX idx_kviz_odp_q ON kviz_odpovedi(kviz_id, q_index);
 
+-- Kolo vlastním tempem (2026-12-09, migrations/2026-12-09-vlastni-tempo.sql): kdy si hráč
+-- otázku otevřel. Stopky běží od tohohle okamžiku; INSERT OR IGNORE = opakované načtení
+-- čas nevynuluje.
+CREATE TABLE kviz_otevreno (
+  kviz_id     TEXT NOT NULL,
+  user_id     TEXT NOT NULL,
+  q_index     INTEGER NOT NULL,
+  otevreno_at INTEGER NOT NULL,
+  PRIMARY KEY (kviz_id, user_id, q_index)
+);
+
 -- Otázka, která jednou padla v kvízu, se do dalšího nevrací (a později se uvolní do archivu).
 CREATE TABLE kviz_pouzite (
   question_id TEXT PRIMARY KEY,
@@ -475,4 +489,31 @@ CREATE TABLE question_i18n (
   more_fact    TEXT,
   about        TEXT,
   PRIMARY KEY (id, lang)
+);
+
+-- Oznámení ze serveru, tzv. web push (2026-12-09). JEN PŘIDÁVÁ, nic nemaže.
+-- Hráč povolí oznámení → prohlížeč dá adresu zařízení (endpoint) a dva klíče; server na ni
+-- 15 minut před večerem a při startu pošle zašifrované oznámení (functions/_lib/webpush.js).
+--
+
+-- Odběry. Endpoint je adresa u push služby prohlížeče (Google, Mozilla, Apple) a je jedinečná
+-- pro zařízení. `lang` = jazyk appky, ve kterém se oznámení napíše.
+CREATE TABLE IF NOT EXISTS push_odbery (
+  endpoint   TEXT PRIMARY KEY,
+  user_id    TEXT NOT NULL,
+  p256dh     TEXT NOT NULL,
+  auth       TEXT NOT NULL,
+  lang       TEXT NOT NULL DEFAULT 'cs',
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_push_user ON push_odbery(user_id);
+
+-- Co už odešlo. Řádek se zapíše PŘED odesláním (INSERT OR IGNORE = zámek), takže dvě
+-- souběžná spuštění budíku nepošlou totéž dvakrát a rozesílka po dávkách ví, kde pokračovat.
+CREATE TABLE IF NOT EXISTS push_odeslano (
+  kviz_id     TEXT NOT NULL,
+  druh        TEXT NOT NULL,
+  endpoint    TEXT NOT NULL,
+  odeslano_at INTEGER NOT NULL,
+  PRIMARY KEY (kviz_id, druh, endpoint)
 );

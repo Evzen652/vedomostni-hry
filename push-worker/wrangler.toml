@@ -1,0 +1,22 @@
+# Služba s budíkem pro oznámení Cestokvízu (web push, 2026-12-09). Postup: docs/oznameni.md.
+#   cd push-worker
+#   npx wrangler deploy
+#   npx wrangler secret put VAPID_PRIVATE      (stejný pár jako u Pages, npm run push:klice)
+name = "cestokviz-push"
+main = "index.js"
+compatibility_date = "2026-08-24"
+
+# Každou minutu. Bezplatný plán dovolí cron i tady; jedno spuštění pošle nejvýš DAVKA oznámení.
+[triggers]
+crons = ["* * * * *"]
+
+# Táž databáze jako appka (wrangler.toml v kořeni).
+[[d1_databases]]
+binding = "DB"
+database_name = "zemekviz"
+database_id = "70ea7dcf-aec5-4145-959b-d4753acfed35"
+
+[vars]
+# Veřejný klíč VAPID není tajemství. Doplní se po `npm run push:klice` (stejný jako u Pages).
+VAPID_PUBLIC = ""
+VAPID_SUBJECT = "mailto:ahoj@cestokviz.cz"

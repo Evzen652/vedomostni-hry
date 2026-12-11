@@ -117,14 +117,14 @@
   "difficulty": 1,
   "kids": false,
   "type": "choice",
-  "question": "Podle kterého portugalského města se jmenuje sladké víno zvané portské?",
+  "question": "Z kterého portugalského přístavu se odjakživa vyváží sladké víno z údolí řeky Douro, které po něm dostalo jméno?",
   "answer": "Porto",
   "distractors": [
    "Lisabon",
    "Faro",
-   "Coimbra"
+   "Setúbal"
   ],
-  "quip_correct": "Jasně, Porto. Aspoň se u něčeho ten název nemusí složitě vymýšlet.",
+  "quip_correct": "Jasně, Porto — víno si vzalo jméno po přístavu, odkud odplouvalo do světa.",
   "quip_wrong": "Tohle město to nebylo. Portské se jmenuje po přístavu Porto, odkud se odjakživa vyváželo do světa.",
   "explanation": "Portské se ale ve skutečnosti nesmí vyrábět v samotném Portu — hrozny se pěstují v údolí řeky Douro o desítky kilometrů dál, do Porta se jen odváželo k vyzrání a exportu.",
   "about": "portském víně",
@@ -433,7 +433,7 @@
    "Chobotnice sušená na slunci"
   ],
   "quip_correct": "Recept na tresku na každý den v roce — Portugalci to slibují s naprostou vážností.",
-  "quip_wrong": "Tahle ryba se na portugalských talířích moc neobjevuje - hlavní roli tam odjakživa hraje sušená treska.",
+  "quip_wrong": "Krevety i chobotnice Portugalci jedí rádi, ale stovky receptů mají na něco jiného — na sušenou solenou tresku.",
   "explanation": "Treska se loví hlavně v severním Atlantiku u Norska nebo Newfoundlandu, do Portugalska se odedávna dováží už usolená a sušená kvůli dlouhé trvanlivosti na moři.",
   "about": "bacalhau",
   "image_prompt": "Fotorealistický snímek tradičního portugalského pokrmu z bacalhau se sušenou treskou, bramborami a vejcem na talíři, 16:9",

@@ -380,7 +380,7 @@
    "Barvy vylosovali šlechtici na hostině, každý z nich tahal jednu stuhu",
    "Vlajku ušili z kusů dvou sousedních praporů, které vévoda ukořistil v bitvě"
   ],
-  "quip_correct": "Legenda spojila krev z bitvy s čistotou pod páskem – drsný začátek pro barvy, co skončily i na dresech fotbalistů.",
+  "quip_correct": "Legenda spojila krev z bitvy s jediným bílým pruhem pod opaskem – drsný začátek pro barvy, co skončily i na dresech fotbalistů.",
   "quip_wrong": "Žádné losování ani malování západu slunce — pověst je o dost krvavější, doslova.",
   "explanation": "Podle legendy patřil plášť vévodovi Leopoldovi V. a příběh se váže ke třetí křížové výpravě koncem 12. století.",
   "about": "pověsti o vzniku rakouské vlajky"
@@ -928,7 +928,7 @@
   ],
   "quip_correct": "Rajčata a sýr sirene se do vlajkových barev trefily čirou náhodou, ne plánem.",
   "quip_wrong": "Pěkný nápad, ale za těmi barvami žádný plán nestál.",
-  "explanation": "Šopský salát z rajčat, okurek, paprik a strouhaného sýra sirene je od 50. let 20. století bulharským národním jídlem a jeho červeno-bílé barvy náhodou připomínají bulharskou vlajku.",
+  "explanation": "Šopský salát z rajčat, okurek, paprik a strouhaného sýra sirene je od 50. let 20. století bulharským národním jídlem a jeho barvy připomínají bulharskou vlajku. Podle některých zdrojů ho tehdy vymysleli pro státní cestovní kancelář Balkanturist, takže jak velká náhoda to byla, je dodnes předmětem sporů.",
   "about": "šopském salátu"
  },
  {
@@ -2043,9 +2043,9 @@
    "Čočku",
    "Rajčata"
   ],
-  "quip_correct": "Nejdřív lidem něco zakázat a potom se divit, že to chtějí. Marketing na úrovni krále.",
+  "quip_correct": "Nechat pole hlídat, aby lidi uvěřili, že jde o poklad. Marketing na úrovni krále.",
   "quip_wrong": "Jiná plodina tehdy Prusko nespasila. Hlíza, kterou lidé zprvu nechtěli ani ochutnat, byla ta pravá.",
-  "explanation": "Podle legendy nechal pole hlídat vojáky, protože zakázané prý chutná líp, a sedláci je začali tajně krást a sázet u sebe doma.",
+  "explanation": "Podle legendy nechal pole hlídat vojáky, aby to vypadalo jako cenná plodina — a sedláci je začali tajně krást a sázet u sebe doma.",
   "about": "Fridrichově příkazu k pěstování plodin",
   "more_fact": "Na hrobě Fridricha II. v Postupimi leží dodnes brambory, které tam nosí návštěvníci. Za života dostal přezdívku Alter Fritz, tedy Starý Fricek."
  },
@@ -2756,7 +2756,7 @@
   "quip_correct": "Trefa vedená bez váhání — Franco posunul čas, aby byl synchronní s Berlínem. Berlín ten plán nakonec zahodil, Španělé dodnes žijí s jeho výsledkem.",
   "quip_wrong": "Netrefeno — za španělským časovým pásmem stojí temnější historie.",
   "explanation": "Tento posun způsobuje, že slunce ve Španělsku vychází a zapadá hodinu 'pozdě' oproti geografické poloze. Odborníci tvrdí, že chronická spánková deprivace Španělů (průměrně o 53 minut méně spánku než zbytek EU) má původ právě tady.",
-  "about": "spanelske historii"
+  "about": "španělské historii"
  },
  {
   "id": "es-a-jazyk",
@@ -2908,7 +2908,7 @@
   "quip_correct": "Bez váhání — ve čtyřiceti stupních se prostě nepracuje. Španělé to pochopili jako první a nazvali to siesta.",
   "quip_wrong": "Skoro, ale siesta vznikla z pragmatismu, ne ze zákona.",
   "explanation": "Siesta původně umožňovala zemědělcům přečkat nejteplejší část dne. Pracovní den pak pokračoval pozdě odpoledne a večer — odtud pozdní večeře, pozdní restaurace, pozdní vše.",
-  "about": "spanelske kulture"
+  "about": "španělské kultuře"
  },
  {
   "id": "fi-a-aland",
@@ -3629,7 +3629,7 @@
   ],
   "quip_correct": "Bod pro tebe, zcela po právu. Národní pokrm Británie vznikl v Glasgow z indického receptu a konzervované rajčatové polévky — identity jsou složité věci.",
   "quip_wrong": "Půvabná představa, ale mylná — indický palác zapomeň, tenhle hit vznikl mnohem blíž, v obyčejné restauraci.",
-  "explanation": "Britský ministr zahraničí Robin Cook prohlásil v roce 2001 Chicken Tikka Masalu za symbol moderní Británie — ukázku toho, jak země přijímá a přetváří zahraniční vlivy. V Británii je dnes více indických restaurací než ve většině indických měst.",
+  "explanation": "Britský ministr zahraničí Robin Cook prohlásil v roce 2001 Chicken Tikka Masalu za symbol moderní Británie — ukázku toho, jak země přijímá a přetváří zahraniční vlivy.",
   "about": "původu pokrmu Chicken Tikka Masala"
  },
  {
@@ -4881,7 +4881,7 @@
    "Během deseti sekund celé město",
    "Postupně během deseti let"
   ],
-  "quip_correct": "Rovnou do bodu — ráno normální den, večer metr popelu. Pompeje stačilo pohřbít, aby se konzervátor na 1 500 let postaral sám.",
+  "quip_correct": "Rovnou do bodu — ráno normální den, večer metr popelu. Pompeje stačilo pohřbít a o konzervaci na 1 700 let se postaral popel sám.",
   "quip_wrong": "Za trochu se to minulo — centimetr za rok ani deset sekund. Pompeje měly čas na útěk, ale ne tolik, kolik si někteří mysleli.",
   "explanation": "Při erupci Vesuvu roku 79 zasypával sopečný spad Pompeje rychlostí asi 15 centimetrů za hodinu.",
   "about": "zániku Pompejí"
@@ -6530,11 +6530,11 @@
   "difficulty": 3,
   "type": "choice",
   "question": "Jak se souhrnně označují ozbrojené konflikty mezi britskou korunou a maorskými kmeny v letech 1845-1872 o půdu?",
-  "answer": "Novozélandské války (Land Wars)",
+  "answer": "Novozélandské války",
   "distractors": [
-   "Maorská revoluce (Māori Rising)",
-   "Války o Waitangi (Treaty Wars)",
-   "Jižní povstání (Southern Revolt)"
+   "Maorská revoluce",
+   "Války o Waitangi",
+   "Jižní povstání"
   ],
   "quip_correct": "Konflikt starý přes sto padesát let, jehož důsledky se řeší v novozélandské politice dodnes.",
   "quip_wrong": "Ne, ale i tak šlo o desítky let bojů, které se v tehdejších novinách rozhodně nezamlčovaly.",
@@ -7183,7 +7183,7 @@
    "23. března 1940"
   ],
   "quip_correct": "Bod pro tebe, žádná náhoda. 14. srpna 1947 — jeden den před Indií; Pákistán si vzal nezávislost s náskokem.",
-  "quip_wrong": "Nebylo to ono, i když sis věřil — 4. července slaví jiná země; Pákistán má svůj den o měsíc dřív a jinde, 14. srpna.",
+  "quip_wrong": "Nebylo to ono — 4. července slaví nezávislost Američané. Pákistán má svůj den o víc než měsíc později, 14. srpna.",
   "explanation": "Pákistán se stal nezávislým státem 14. srpna 1947, výsledkem boje Muhammada Ali Jinnaha a Muslimské ligy.",
   "about": "vzniku Pákistánu"
  },
@@ -7240,7 +7240,7 @@
    "Horníci ze slezských dolů"
   ],
   "quip_correct": "Tenhle detail zná málokdo, ty ano. Svébytný kroj, dřevěné domy a muzika o ovcích. Szymanowski i Kilar přijeli jako turisté a odjeli jako skladatelé.",
-  "quip_wrong": "Správný kraj hor, špatné povolání.",
+  "quip_wrong": "Ani rybáři od Baltu, ani kočovní obchodníci, ani horníci — Górale jsou horalé a pastevci z Podhalí.",
   "explanation": "V Podhalí pod Tatrami žijí Górale — horalé se svébytným krojem, dřevěnou architekturou a temperamentní muzikou o životě pastevců.",
   "about": "Góralech a Podhalí"
  },
@@ -7449,7 +7449,7 @@
    "Chobotnice sušená na slunci"
   ],
   "quip_correct": "Recept na tresku na každý den v roce — Portugalci to slibují s naprostou vážností.",
-  "quip_wrong": "Tahle ryba se na portugalských talířích moc neobjevuje - hlavní roli tam odjakživa hraje sušená treska.",
+  "quip_wrong": "Krevety i chobotnice Portugalci jedí rádi, ale stovky receptů mají na něco jiného — na sušenou solenou tresku.",
   "explanation": "Treska se loví hlavně v severním Atlantiku u Norska nebo Newfoundlandu, do Portugalska se odedávna dováží už usolená a sušená kvůli dlouhé trvanlivosti na moři.",
   "about": "bacalhau"
  },
@@ -7866,8 +7866,8 @@
    "Mir",
    "Sojuz 1"
   ],
-  "quip_correct": "Bod pro tebe, čistě — Kovová koule s anténami, velká jako pláž — a Amerika kvůli ní hned začala horečně počítat vlastní rakety.",
-  "quip_wrong": "Skoro, ale ne tak, jak sis myslel — Vostok vozil lidi, Mir byla stanice a Sojuz přišel až později — první píp na oběžné dráze patřil jinému jménu.",
+  "quip_correct": "Bod pro tebe, čistě — kovová koule s anténami, velká jako plážový míč, a Amerika kvůli ní hned začala horečně počítat vlastní rakety.",
+  "quip_wrong": "Skoro, ale ne — Vostok vozil lidi, Mir byla stanice a Sojuz přišel až později. První píp na oběžné dráze patřil jinému jménu.",
   "explanation": "Sputnik 1 vážil jen 83,6 kilogramu a obletěl Zemi jednou za 96 minut; jeho pravidelné pípání šlo zachytit i na obyčejném rádiu, což po celém světě vyvolalo takzvaný sputnikový šok.",
   "about": "Sputniku 1"
  },
@@ -9418,7 +9418,7 @@
   "section": "Historie",
   "difficulty": 2,
   "type": "choice",
-  "question": "Kdy skončil jihoafrický systém apartheidu?",
+  "question": "Jak skončil jihoafrický systém apartheidu?",
   "answer": "Prvními svobodnými volbami pro všechny rasy v roce 1994",
   "distractors": [
    "Násilnou občanskou válkou mezi armádou a odbojem v 80. letech",
@@ -9426,7 +9426,7 @@
    "Nikdy oficiálně neskončil, jen se postupně zmírňoval"
   ],
   "quip_correct": "Přes čtyřicet let zákonné segregace skončilo u volební urny, ne ve válce — a to bylo to skutečné překvapení.",
-  "quip_wrong": "Mimo tentokrát – konec apartheidu přišel jinou cestou, než jsi čekal.",
+  "quip_wrong": "Mimo tentokrát – konec apartheidu nepřinesla válka ani zásah zvenčí, ale volby.",
   "explanation": "Apartheid byl jihoafrický systém zákonné rasové segregace, který trval od roku 1948 do prvních svobodných voleb pro všechny rasy v roce 1994.",
   "about": "apartheidu a jeho konci"
  },

@@ -282,16 +282,16 @@
   "section": "Jídlo",
   "difficulty": 1,
   "type": "choice",
-  "question": "Z jakého masa musí být podle rakouského zákona pravý Wiener Schnitzel?",
+  "question": "Z jakého masa musí být podle rakouského potravinového kodexu pravý Wiener Schnitzel?",
   "answer": "Z telecího",
   "distractors": [
    "Z vepřového",
    "Z kuřecího",
    "Z hovězího"
   ],
-  "quip_correct": "Bod pro tebe, a fér vydobytý — telecí, a jedině telecí. Název Wiener Schnitzel zákon hlídá stejně přísně jako zeměpisný původ šampaňského.",
-  "quip_wrong": "Tentokrát mimo — chutná to dobře, ale zákon by to schnitzlem nenazval.",
-  "explanation": "Rakouský zákon stanovuje, že pravý „Wiener Schnitzel“ musí být vždy z telecího masa; pokud je řízek vepřový, musí se prodávat pod jiným názvem.",
+  "quip_correct": "Bod pro tebe, a fér vydobytý — telecí, a jedině telecí. Název Wiener Schnitzel se hlídá stejně přísně jako zeměpisný původ šampaňského.",
+  "quip_wrong": "Tentokrát mimo — chutná to dobře, ale pravým vídeňským řízkem by se to nazvat nesmělo.",
+  "explanation": "Rakouský potravinový kodex (Codex Alimentarius Austriacus) stanovuje, že pravý „Wiener Schnitzel“ musí být vždy z telecího masa; pokud je řízek vepřový, musí se prodávat pod jiným názvem.",
   "source_url": "https://en.wikipedia.org/wiki/Wiener_schnitzel",
   "source_card": "at-jidlo-wiener-schnitzel",
   "image_prompt": "Fotorealistický snímek křupavého telecího řízku Wiener Schnitzel na talíři s citronem a bramborovým salátem, teplé restaurační osvětlení, 16:9",
@@ -1433,7 +1433,7 @@
    "Barvy vylosovali šlechtici na hostině, každý z nich tahal jednu stuhu",
    "Vlajku ušili z kusů dvou sousedních praporů, které vévoda ukořistil v bitvě"
   ],
-  "quip_correct": "Legenda spojila krev z bitvy s čistotou pod páskem – drsný začátek pro barvy, co skončily i na dresech fotbalistů.",
+  "quip_correct": "Legenda spojila krev z bitvy s jediným bílým pruhem pod opaskem – drsný začátek pro barvy, co skončily i na dresech fotbalistů.",
   "quip_wrong": "Žádné losování ani malování západu slunce — pověst je o dost krvavější, doslova.",
   "explanation": "Podle legendy patřil plášť vévodovi Leopoldovi V. a příběh se váže ke třetí křížové výpravě koncem 12. století.",
   "source_url": "https://cs.wikipedia.org/wiki/Vlajka_Rakouska",
@@ -1568,7 +1568,7 @@
    "Souostroví Svalbard",
    "Severní země"
   ],
-  "quip_correct": "Přesně tak. Země bez moře poslala námořníky na sever a ti se vrátili s ostrovy pro císaře. Rakouská logika.",
+  "quip_correct": "Přesně tak. Monarchie, ze které dnes zbyla vnitrozemská alpská republika, poslala námořníky na sever a ti se vrátili s ostrovy pro císaře.",
   "quip_wrong": "Svalbard, Sibiřské ostrovy i Severní zemi si zapsali jiní – rakouští polárníci pojmenovali svůj úlovek po šéfovi.",
   "explanation": "Loď Tegetthoff zamrzla v ledu a skoro dva roky driftovala; posádka ji nakonec opustila a do bezpečí se probojovala se saněmi a čluny.",
   "about": "rakousko-uherské polární výpravě",

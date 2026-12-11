@@ -74,6 +74,7 @@
     <h2>Živý kvíz</h2>
     <p>Když se přihlásíš do živého kvízu, ukládáme k tvému profilu účast v daném večeru, tvé odpovědi s časem odpovědi, body a pořadí. Pořadí s přezdívkami vidí ostatní hráči téhož večera a vítěze ukazujeme na úvodní stránce do dalšího kvízu.</p>
     <p>Když přijdeš z odkazu s označením (třeba z naší reklamy na Facebooku), uložíme si i to označení, abychom věděli, odkud hráči chodí. Na Facebook ani nikam jinam o tobě nic neposíláme a měřicí kód Facebooku na webu nemáme.</p>
+    <p>Když si zapneš upozornění, prohlížeč nám dá adresu tvého zařízení u své služby pro oznámení (u Chromu Google, u Firefoxu Mozilla, u iPhonu Apple) a dva klíče k šifrování. Uložíme je k profilu spolu s jazykem appky a pošleme na ně oznámení 15 minut před večerem, na který máš místo, a při jeho startu. Obsah oznámení je zašifrovaný, takže ho ta služba nepřečte. Upozornění vypneš v nastavení prohlížeče nebo telefonu; adresa se pak při dalším odeslání sama smaže.</p>
 
     <h2>Turnaj pro partu bez profilu</h2>
     <p>Kdo dostane pozvánku do turnaje pro partu, může hrát i bez profilu. V tom případě ukládáme jen to, co turnaj potřebuje:</p>
@@ -100,6 +101,7 @@
       <li>Cloudflare, Inc. — provozuje server a databázi, na kterých hra běží. Databáze je umístěná v Evropě. Cloudflare je americká společnost; předávání údajů se řídí standardními smluvními doložkami EU.</li>
       <li>Resend, Inc. — doručuje e-maily s přihlašovacím odkazem a s odkazem na obnovu PINu. Dostane jen adresu a samotný odkaz, a to jen tehdy, když o něj požádáš. Předávání se řídí stejnými doložkami.</li>
       <li>Google Ireland Limited — ověřuje tvou totožnost, když se rozhodneš přihlásit přes Google. Google se tím dozví o přihlášení do Cestokvízu a zachází s tím podle svých vlastních zásad. Když Google nepoužiješ, nedozví se nic.</li>
+      <li>Služba pro oznámení tvého prohlížeče (Google, Mozilla nebo Apple) — doručuje upozornění na kvíz, jen když si je zapneš. Dostane adresu zařízení a zašifrovanou zprávu, kterou nepřečte.</li>
     </ul>
 
     <h2>Jak dlouho údaje držíme</h2>
@@ -110,11 +112,12 @@
       <li>Nedohraná hra — po 48 hodinách se uzavře a vyhodnotí podle bodů.</li>
       <li>IP adresa ze zakládání profilu — hodinu. Maže se automaticky s provozem hry, v praxi hned po uplynutí té hodiny.</li>
       <li>Přihlášení v prohlížeči — 90 dní, pak je potřeba přihlásit se znovu.</li>
+      <li>Adresa zařízení pro upozornění — dokud upozornění nevypneš nebo nesmažeš profil.</li>
       <li>Turnaj pro partu — 30 dní po jeho konci, i se jmény a odpověďmi hráčů bez profilu. Maže se automaticky s provozem hry.</li>
     </ul>
 
     <h2>Smazání profilu</h2>
-    <p>Profil smažeš přímo ve hře: klepni na svou přezdívku vpravo nahoře a otevře se Můj profil. Přezdívka i e-mail zmizí, z nadcházejících živých kvízů tě odhlásíme, PIN i propojení s Googlem přestanou fungovat a všechna přihlášení se okamžitě zruší. Smažeme rating, odeslané i přijaté výzvy a seznam otázek, které znáš.</p>
+    <p>Profil smažeš přímo ve hře: klepni na svou přezdívku vpravo nahoře a otevře se Můj profil. Přezdívka i e-mail zmizí, z nadcházejících živých kvízů tě odhlásíme, PIN i propojení s Googlem přestanou fungovat a všechna přihlášení se okamžitě zruší. Smažeme rating, odeslané i přijaté výzvy, seznam otázek, které znáš, a adresy zařízení pro upozornění.</p>
     <p>Odehrané hry a výsledky odehraných večerů kvízu zůstanou, ale už nebudou spojené s tebou — ostatní u nich uvidí „Smazaného hráče“. Jinak bychom ostatním hráčům mazali jejich vlastní historii. Podrobně to popisujeme na stránce <a href="smazani-uctu">Smazání profilu</a>.</p>
 
     <h2>Tvoje práva</h2>
@@ -127,7 +130,8 @@
       <li><code>zk_online_token</code> — Přihlášení k profilu.</li>
       <li><code>kz_chci_hrat</code> — Záměr hrát kvíz, abychom tě po přihlášení rovnou zapsali. Platí hodinu.</li>
       <li><code>kz_po_prihlaseni</code> — Že ses znovu přihlašuješ kvůli smazání profilu, abychom tě pak vrátili do profilu. Platí 30 minut.</li>
-      <li><code>ck_zdroj</code> — Označení odkazu, přes který vedla cesta k nám. Jen do zavření okna.</li>
+      <li><code>kz_upozorneni_vyp</code> — Že jsou v tomhle zařízení vypnutá upozornění na kvíz.</li>
+      <li><code>ck_zdroj</code> —Označení odkazu, přes který vedla cesta k nám. Jen do zavření okna.</li>
       <li><code>zk_seen</code> — Že se v tomhle prohlížeči už někdo přihlásil, abychom příště nabídli přihlášení místo registrace.</li>
       <li><code>zk_daily_done</code> — Den, kdy byla dohraná denní pětka.</li>
       <li><code>zk_parta_…</code> — Přihlášení hráče bez profilu do konkrétního turnaje pro partu.</li>

@@ -6,6 +6,9 @@
 // POZOR: lokální wrangler není produkce (jiný stroj, D1 je tu SQLite na disku).
 // Výsledek říká, jestli logika drží pod souběhem a kolik požadavků večer stojí,
 // ne kolik přesně unese Cloudflare.
+// Od 2026-12-09 jde kolo vlastním tempem (functions/_lib/kviz.js → okno()). Hráči tohohle
+// skriptu dál chodí otázku po otázce podle starých slotů: ty se do okna kola vejdou, server
+// je bere jako pomalé hráče. Statistika „X z Y“ u odhalení je až po konci kola.
 const B = process.env.KVIZ_API || 'http://localhost:8788/api';
 const N = +(process.argv[2] || 150), KOL = +(process.argv[3] || 1), NA_KOLO = +(process.argv[4] || 5);
 

@@ -7,3 +7,7 @@ ALLOW_DEV_SECRET=1
 # Přihlášení přes Google (docs/prihlaseni.md). Bez nich appka tlačítko Googlu neukáže.
 # GOOGLE_CLIENT_ID=
 # GOOGLE_CLIENT_SECRET=
+# Oznámení ze serveru (web push, docs/oznameni.md). Vyrob: npm run push:klice
+# VAPID_PUBLIC=
+# VAPID_PRIVATE=
+# VAPID_SUBJECT=mailto:ahoj@cestokviz.cz

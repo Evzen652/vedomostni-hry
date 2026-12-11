@@ -81,6 +81,157 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-10 — ZÁTĚŽOVÝ TEST NA CLOUDFLARU: 100 hráčů bez chyby, ale test VYČERPAL DENNÍ
+  LIMIT ČTENÍ D1 ZA CELÝ ÚČET A NA ~40 MIN SHODIL PRODUKCI.** Hráč: „je potřeba to otestovat“
+  → „Ano, založ“. Testovací projekt `cestokviz-test.pages.dev` s vlastní D1 `zemekviz-test`
+  (id `e9bffca1-9de8-42f4-9500-46a98f826c55`, EEUR), secrets `SESSION_SECRET` a
+  `ALLOW_DEV_SECRET`. Nasazuje se z `.ilustrace/test-nasazeni/` (vlastní `wrangler.toml`
+  s testovací D1 — NIKDY `npm run deploy`, ten míří na produkci). Skript `scripts/zatez-tempo.js`
+  (kolo vlastním tempem, jen proti localhostu nebo `cestokviz-test`).
+  - **NEJDŮLEŽITĚJŠÍ: bezplatný D1 má limit 5 milionů přečtených řádků DENNĚ ZA CELÝ ÚČET**, ne
+    za databázi. Testovací databáze žere tentýž limit jako produkce. Po ~6 během (do 200 hráčů)
+    hlásila D1 „exceeded D1's free tier daily row read limit“ a **`cestokviz.cz/api/kviz` vracel
+    500** až do půlnoci UTC (statika a rychlá hra fungovaly, večer žádný neběžel).
+    **Zátěžové testy jen s rozmyslem a ideálně těsně po půlnoci UTC; měř `wrangler d1 insights`.**
+  - **Viník (`d1 insights`): `SELECT MAX(q_index) … user_id LIKE 'komparz-%'`** v `doplnOdpovedi`
+    — každé odhalení/pořadí/karta/GET /kviz četlo všechny odpovědi večera (5,3 milionu řádků
+    za testy). **I ostrý večer se 100 lidmi by limit vyčerpal uprostřed hry.** Teď MAX přes
+    primární klíč u posledního z komparzu (`ORDER BY user_id`) a paměť `dopocitano` ve workeru.
+  - **Druhý nález: přetížení D1** („D1 DB is overloaded. Too many resources consumed within a
+    10 second window“) při 50 hráčích — způsobil ho rozbor kola, který po kole stahoval znovu
+    odhalení všech 10 otázek (50 × 10 naráz). Úspěšnost teď vrací `/poradi` (`uspesnost`, jen
+    právě skončené kolo) a rozbor odhalení nestahuje znovu.
+  - **Výsledky:** 50 i 100 hráčů (2 kola × 10) **bez jediné chyby**, p95 odezvy do 0,65 s,
+    ~92 požadavků na hráče za 4kolový večer. 200 hráčů (ještě se starým dotazem) chyby 500 —
+    hlavně kvůli vyčerpanému limitu, strop po opravě NEZMĚŘEN.
+  - **Měřený běh 11. 12. na opravené verzi (100 hráčů, 2 kola × 10, komparz): 0 chyb, p95 do
+    0,84 s, titul člověk, za hodinu přečteno 295 512 řádků** (`d1 insights --time-period 1h`;
+    pozor, přepínač je `--time-period`, ne `--timePeriod`). Starý dotaz `LIKE 'komparz-%'` už
+    mezi dotazy není. Nejvíc čte `/poradi` (okno RANK nad celým večerem, ~600 řádků na volání)
+    a výběr odpovědí lidí pro strop komparzu. Obojí roste s počtem odpovědí, takže večer o
+    4 kolech odhadem ~0,9 milionu řádků = **~18 % denního limitu na 100 hráčů**; při 200 hráčích
+    roste zhruba čtvercově (víc volání × víc řádků), tedy k limitu. Kdyby kvíz rostl, zmenšit
+    čtení `/poradi` (např. předpočítané skóre za kolo) dřív než shánět placený plán.
+  - **Hodiny tohoto počítače jdou o 132 s napřed** proti Cloudflaru. Appka se řídí serverovým
+    časem (`ted()`), zátěžový skript taky — jinak hráči chodili pro otázky před začátkem kola.
+
+- **2026-12-10 — KOMPARZ: „SPRÁVNĚ, ALE POMALEJI“ místo vynulování, když by předběhl člověka.
+  NENASAZENO.** Na zkušebním večeru měl člověk po 1. kole 106 bodů a všech 18 falešných hráčů
+  nulu: každá jejich správná odpověď (100–200 b) by ho přetáhla, takže se počítala jako špatná.
+  Hráč: „Ano, uprav“. Teď `doplnOdpovedi` takovou odpověď nechá správnou, srazí body pod
+  nejlepšího člověka (náhodně v pásmu od 100 do „těsně pod“) a dopočítá k nim čas; jen když se
+  pod něj nevejde ani základ 100, je dál špatně. Titul pořád vždycky člověk.
+  - `test:komparz` 19 (+3): slabý člověk při ostrém tempu 30 s → komparz má aspoň tři nenulové
+    a je pod ním. **Ověřeno mutací** (stará logika → samé nuly → test spadne). Past: při tempu
+    4 s komparz sbírá málo bodů sám od sebe a test starou chybu NEROZLIŠÍ — proto 30 s.
+  - **Past lokálního prostředí: zkušební večery `kdev…` si natrvalo zabírají otázky
+    (`kviz_pouzite`)** a s lokálně zapnutými jazyky smí kvíz brát jen 200 přeložených. Po
+    desítkách testů vrací `/api/kviz/dev` 503 „není dost nepoužitých otázek“. Uvolní to
+    `npx wrangler d1 execute zemekviz --local --command "DELETE FROM kviz_pouzite WHERE kviz_id LIKE 'kdev%'"`.
+  - Testy, které nechají zkušební večer běžet do budoucna, rozbíjí `test:kviz`/`test:komparz`
+    (vidí cizí „nejbližší“ večer) — každý nový scénář musí večer nechat doběhnout.
+  - **Tentýž den ale stejná úprava způsobila SHLUK pod vedoucím** (521, 520, 518, 518, 515, 514,
+    513…): všech pět person (babička, táta, studentka, hospodský kvízař, puberťák) to nezávisle
+    označilo za nastrčené. **Každý z komparzu má teď VLASTNÍ strop 60–97 % nejlepšího člověka**
+    (`horni` v `doplnOdpovedi`); jen když se pod něj nevejde ani základ 100, platí nouzově
+    společný. `test:komparz` hlídá, že do 5 % pod vedoucím jsou nejvýš tři z komparzu.
+- **2026-12-10 — ŽIVÝ KVÍZ: OPRAVY PODLE PĚTI PERSON. NENASAZENO.** Hráč: „udělej kontrolu více
+  hráčů a 5 person, co jim tam ještě vadí nebo je zametené“ → „Ano, oprav je“.
+  - **Vteřiny na otázku číslem** vedle proužku (`#kz-sec`, posledních 5 s korálově). Proužek
+    sám neříkal, jestli ubíhá čas otázky, nebo kola.
+  - **„Odesílám…“** pod odpověďmi, než server odpoví (lidé klikali znovu).
+  - **Telefon:** glóbus u otázky jen 120 px vysoký (všechny čtyři odpovědi bez scrollu) a po
+    odpovědi se stránka sama posune, aby bylo vidět „Další otázka“ (dřív 80 scrollů za večer).
+  - **Rozbor kola ukazuje „Trefilo 12 % hráčů“.** Odhalení stažené během kola úspěšnost nemá,
+    proto se po kole stáhne znovu (nejvýš 10 požadavků na hráče za přestávku).
+  - **Odhalená odpověď zůstává vlevo** (`.qz-play .qz-ans .qz-a.locked`), dřív jednořádkové
+    uskočily na střed. Platí i pro offline a online hru.
+  - **Druhé kolo téhož dne (hráč: „udělej to dle svého uvážení“):**
+    - **Každý hráč má otázky kola v JINÉM POŘADÍ** (`poradiKola` v `kviz.js`, hash id kvízu +
+      přezdívky + kola, mulberry32). Proti „trojka je C“ od kamaráda, který dohrál dřív.
+      Pořadí je stálé (po obnovení stránky stejné), server ho nezná. „Otázka 3/10“, „Dokončit
+      kolo“ i čísla v rozboru jdou podle hráčova pořadí. Napovídání to ztíží, nezruší.
+    - **Vypínač upozornění** pod textem upozornění („Vypnout upozornění“ / „Zapnout upozornění“),
+      `localStorage kz_upozorneni_vyp` (doplněno do `soukromi.html`). Vypne zvonek, vibraci,
+      oznámení i odběr ze serveru (`DELETE /push/odber` + `unsubscribe`).
+    - **Karta úvodu u běžícího večera** říká „Běží 2. kolo“ / „Přestávka, 3. kolo začne za 2:10“
+      / „Vyhlašujeme výsledky“ místo „Začínáme“ (`stavVecera`).
+    - `test:offline` 1 115 (+8, ověřeno mutací), `test:kviz` 45.
+  - Otevřené, vědomě nechané na hráči: nepřiznaný komparz (rozhodnutí z 2026-11-09), váha
+    bonusu za rychlost, vysvětlení opakující odpověď (obsahová práce).
+  - **Lokální server padá i v Terminal panelu**, když běží simulace s 8 hráči a prohlížeč
+    naráz — zátěž celého večera po změně na vlastní tempo NEOVĚŘENA.
+
+- **2026-12-09 — OZNÁMENÍ ZE SERVERU (web push): 15 min před večerem a při startu, i se zavřenou
+  appkou. NENASAZENO.** Hráč: *„a jde posílat i notifikaci?“* → *„Ano, postav to“*. Postup
+  nasazení a limity: [docs/oznameni.md](docs/oznameni.md).
+  - **Bez knihovny, přes WebCrypto** (`functions/_lib/webpush.js`): šifrování RFC 8291
+    (aes128gcm) a podpis VAPID. npm `web-push` v Workers nejde (chce Node crypto).
+  - **Budík je samostatný Worker `push-worker/`** (cron každou minutu, táž D1), protože Pages
+    nic podle času nespustí. Logika je sdílená v `functions/_lib/push-rozesilka.js`.
+  - **Jen hráčům přihlášeným do večera**, komparz nikdy. Okna 15–5 min před a 0–5 min po startu,
+    po dávkách 30 (bezplatný Worker smí 50 požadavků ven na spuštění). `push_odeslano` se zapisuje
+    PŘED odesláním = zámek proti dvojímu poslání; 404/410 od push služby smaže odběr.
+  - **Odběr** `POST /api/push/odber` jen přihlášený, endpoint jen https (lokálně i http://localhost
+    kvůli testu), nejvýš 5 zařízení na profil, jazyk se ukládá a oznámení jde v 6 jazycích.
+    Smazání profilu maže i odběry; zásady (`soukromi.html`) doplněné.
+  - **Klíče VAPID se nesmí měnit**, dokud existují odběry (`npm run push:klice`, soukromý jako
+    secret v Pages i ve Workeru). Bez klíčů appka nabízí jen upozornění v otevřené stránce.
+  - **`npm run test:push` 21 kontrol:** oznámení rozšifruje NEZÁVISLÁ implementace (HKDF ručně přes
+    HMAC), podpis VAPID ověřen veřejným klíčem, a proti dev serveru falešná push služba přijme,
+    ověří a rozšifruje skutečný požadavek. Část bez serveru je v `predeploy`.
+  - **NEOVĚŘENO se skutečnou push službou Googlu/Apple** — lokálně se service worker neregistruje
+    a vestavěný prohlížeč má oznámení zakázaná. Ověří se až na `cestokviz.cz` s telefonem.
+  - **Past (znovu): heredoc v Bashi** udělal z `\\0` skutečný znak NUL ve zdrojáku testu.
+    `test:kviz` padá, když jiný test nechá zkušební večer v budoucnu — test oznámení proto
+    zakládá večery, které hned skončí.
+
+- **2026-12-09 — ŽIVÝ KVÍZ: KOLO VLASTNÍM TEMPEM, PŘESTÁVKA PEVNĚ KONCEM KOLA. NENASAZENO.**
+  Hráč po prvním ostrém večeru: *„čekám strašně dlouho, když vím správnou odpověď“* a *„projel
+  bych otázky svým tempem a pak bych klidně počkal“*; k přestávce *„ať to má jednotný postup“*.
+  Ruší „kvíz řídí hodiny otázku po otázce“ (2026-11-05) a nahrazuje zamítnutí z 2026-12-08:
+  tehdy se mělo čekat na nejpomalejšího PO KAŽDÉ OTÁZCE, teď se čeká jednou za kolo a s pevným stropem.
+  - **Kolo má pevné okno = na_kolo × (limit + odhalení)**, tedy 7 min při 30 s + 12 s. Délka večera
+    i sloupce `kvizy` se nemění, už založené kvízy (i dnešní středeční) jedou s novým kódem bez úprav.
+    `functions/_lib/kviz.js`: `okno()`, `kolo()`, `koloOtazky()`, `lhuta()`; `casy()` zrušeno.
+    Kopie v klientu `casKola()` v `kviz.js` — mění se obě.
+  - **Stopky běží od chvíle, kdy si hráč otázku otevřel** — nová tabulka `kviz_otevreno`
+    (migrace `2026-12-09-vlastni-tempo.sql`, jen CREATE; **na produkci před nasazením kódu**,
+    jinak q/odpověď spadnou). Lhůta = limit, nejdéle do konce kola. Odpověď bez otevření 409.
+  - **Odpověď hned vrací odhalení** (`odhaleniOtazky()` sdílí POST odpoved i GET odhaleni).
+    Odhalení jinak dostane jen ten, komu u otázky vypršel čas; ostatní (i nepřihlášení) až po konci
+    kola. **Statistika „Správně X z Y“ je až po konci kola**, pořadí taky (beze změny).
+    Daň: kdo dohrál, může pomalejšímu napovědět — hraje se o slávu, viz 2026-11-05.
+  - **Komparz odpovídá až po konci kola** (`koloOtazky().do`); strop „pod nejlepším člověkem“ beze změny.
+  - **Klient:** po odpovědi „Další otázka“ / „Dokončit kolo“, v liště „Kolo končí za m:ss“; kdo
+    dojede dřív, vidí „N. kolo máš za sebou · X z Y správně · Přestávka s pořadím začne za“.
+    Konec kola přeruší cokoli (i otevřenou kartu „Více o…“). Obnovení stránky pokračuje podle
+    `GET /kviz → hotove` (zodpovězené + otázky s vypršeným časem). Pravidla a čekárna přepsané.
+  - **Testy:** `test:kviz` přepsán na nový průběh (45 kontrol), `test:komparz` 16, `test:offline`
+    1 086, `i18n:klice` 0 chybí (10 nových textů přeloženo do 5 jazyků, 7 zastaralých pryč).
+    Ověřeno v prohlížeči celým zkušebním večerem s komparzem (2 kola × 3): okamžité odhalení,
+    vypršení času, obrazovka „kolo hotovo“, přestávka s pořadím a rozborem, obnovení uprostřed
+    kola, vyhlášení; sken malých písmen 0.
+  - **Upozornění (body c a d téže zpětné vazby, hráč: „Ano, přidej“):** `upozorni()` v `kviz.js` =
+    zvonek (dva tóny přes Web Audio, žádný soubor), vibrace, blikající titulek skryté záložky
+    a systémové oznámení, když je stránka na pozadí. Zvoní: minuta před startem, start večera,
+    konec přestávky a — pro toho, kdo kolo dohrál dřív — začátek přestávky / vyhlášení. Kdo je
+    zrovna v otázce, při konci kola nezvoní (dívá se). Řádek `upozorneniHtml()` v čekárně,
+    přestávce, „kolo hotovo“ a u přihlášky nabídne „Upozornit mě, až to začne“ (žádost
+    o povolení oznámení + zkušební zvonek); po povolení / při zákazu jen věta.
+    - **Oznámení jde přes `registration.showNotification`**, protože Android Chrome `new Notification`
+      nepustí; `sw.js` má `notificationclick` (vrátí hráče do appky). **Zvuk prohlížeč pustí až po
+      gestu** — kontext se odemyká prvním klikem kamkoli na stránce.
+    - **Jen s OTEVŘENOU stránkou.** Zavřenou appku (zamčený telefon) by probudilo jen push ze
+      serveru (VAPID + Worker s časovačem, Pages cron neumí) — NEPOSTAVENO. Skrytou záložku smí
+      prohlížeč brzdit až na 1× za minutu, takže oznámení může přijít o chvíli později. iPhone
+      oznámení ukáže jen u appky přidané na plochu (iOS 16.4+), vibraci nemá vůbec.
+    - Ověřeno v prohlížeči (zvonek 2 tóny + vibrace na konci přestávky, záložní věta při zakázaných
+      oznámeních). Varianta s tlačítkem a samotné systémové oznámení ověřené NEJSOU — vestavěný
+      prohlížeč má oznámení zakázaná. `test:offline` 1 098 (+12, ověřeno mutací).
+  - **Při nasazení pozor:** pracovní větev nese i nenasazené jazyky (`KVIZ_JAZYKY` na produkci
+    nenastavovat) a opravy 43 českých otázek (`db:sync --remote`).
+
 - **2026-12-09 — KVÍZ VE VÍCE JAZYCÍCH (sk, pl, de, en, es): JEDEN SPOLEČNÝ VEČER PRO VŠECHNY,
   každý hráč vidí tytéž otázky ve svém jazyce. NENASAZENO (hráč: „nenasazuj zatím na ostrý web“).**
   Podrobnosti, stav a pravidla pro překladatele: [docs/vicejazycnost.md](docs/vicejazycnost.md).
@@ -103,7 +254,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     překlad. České hlášky tu šablonu mají taky; při psaní nových pro překlad ji nepoužívat.
   - **Překladatelé našli ~25 chyb v ČESKÉM zdroji** (333 vs. 313 let Filipín, Toleranční patent,
     Tokaj/UNESCO, Cannes 1939, hlášky reagující na neexistující možnosti…), seznam v
-    `docs/vicejazycnost.md`. **NEOPRAVENO v češtině.**
+    `docs/vicejazycnost.md`. **Opraveno týž den v 43 otázkách** (i nálezy recenzentů: Rakousko-Uhersko „bez moře“,
+    Dacia „pojmenovaná Renaultem“, Pompeje 1 700 let, Fridrich nic nezakázal, Codex místo zákona u řízku…);
+    lokálně v D1, **na produkci až s `db:sync --remote` při nasazení**. Překlady to měly opravené už dřív.
   - **UI:** `i18n.js` (`T(cs)`, `N(n,a,b,c)`, klíčem je český text), slovníky `i18n/ui-{lang}.js`
     (273 klíčů), `npm run i18n:klice` hlásí chybějící. Čas večera je 20:00 v Praze, cizinec ho vidí
     v místním čase. Jazyk: `?lang=` > `localStorage kz_jazyk` > jazyk prohlížeče.

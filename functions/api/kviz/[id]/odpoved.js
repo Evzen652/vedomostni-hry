@@ -1,13 +1,18 @@
 import { correctIndex, score, json, fail } from '../../../_lib/game.js';
 import { currentUser } from '../../../_lib/auth.js';
-import { kvizZRadku, casy, TOLERANCE_MS } from '../../../_lib/kviz.js';
+import { kvizZRadku, lhuta, odhaleniOtazky, TOLERANCE_MS } from '../../../_lib/kviz.js';
+import { jazykPozadavku } from '../../../_lib/jazyky.js';
 
 /**
  * POST /api/kviz/:id/odpoved  { n, pick }
  *
- * Čas se měří na serveru od OTEVŘENÍ otázky (casy().otevreno), ne od jejího vyžádání.
- * Odpověď NEŘÍKÁ, jestli byla správná — to se dozví všichni naráz při odhalení.
- * Jinak by si to hráč, který odpověděl, mohl hned poslat ostatním.
+ * KOLO VLASTNÍM TEMPEM (2026-12-09): čas se měří na serveru od chvíle, kdy si hráč otázku
+ * otevřel (`kviz_otevreno`), a odpověď mu HNED vrátí odhalení — správnou odpověď, hlášku,
+ * vysvětlení a body. Dřív se správnost dozvěděli všichni naráz po uzávěrce; teď by se tím
+ * jen čekalo naprázdno. Kdo už dohrál, může pomalejšímu napovědět — hraje se o slávu,
+ * takže je to nepříjemnost, ne problém (zápis 2026-11-05).
+ *
+ * Odpověď na otázku, kterou si hráč neotevřel, se odmítá (409): bez otevření není od čeho měřit.
  */
 export async function onRequestPost({ params, request, env }) {
   const me = await currentUser(request, env);
@@ -26,12 +31,13 @@ export async function onRequestPost({ params, request, env }) {
     .bind(k.id, me.id).first();
   if (!hrac) return fail('do kvízu nejsi přihlášený', 403);
 
-  const c = casy(k, n);
+  const ot = await env.DB.prepare(
+    'SELECT otevreno_at FROM kviz_otevreno WHERE kviz_id = ? AND user_id = ? AND q_index = ?').bind(k.id, me.id, n).first();
+  if (!ot) return fail('otázka ještě nebyla otevřená', 409);
   const now = Date.now();
-  if (now < c.otevreno) return fail('otázka ještě není otevřená', 425);
-  if (now > c.uzaverka + TOLERANCE_MS) return fail('čas na odpověď vypršel', 410);
+  if (now > lhuta(k, n, ot.otevreno_at) + TOLERANCE_MS) return fail('čas na odpověď vypršel', 410);
 
-  const ms = Math.max(0, now - c.otevreno);
+  const ms = Math.min(k.limit_s * 1000, Math.max(0, now - ot.otevreno_at));
   const correct = pick === correctIndex(k.orders[n]);
   const points = score(correct, ms, k.limit_s);
 
@@ -47,5 +53,6 @@ export async function onRequestPost({ params, request, env }) {
     env.DB.prepare('UPDATE questions SET served = served + 1, hit = hit + ? WHERE id = ?')
       .bind(correct ? 1 : 0, k.question_ids[n]),
   ]);
-  return json({ prijato: true, ms });
+  const a = await odhaleniOtazky(env, k, n, me.id, jazykPozadavku(request, env), now);
+  return json({ prijato: true, ms, ...a });
 }

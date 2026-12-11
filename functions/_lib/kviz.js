@@ -3,9 +3,10 @@
  * Rozhodnutí a jejich důvody: CLAUDE.md, zápis 2026-11-05.
  *
  * KVÍZ ŘÍDÍ HODINY, NE DOTAZOVÁNÍ. Celý průběh večera je čistá funkce `starts_at`
- * a čtyř délek uložených u kvízu (`casy()`), takže klient nepotřebuje se serveru
+ * a čtyř délek uložených u kvízu (`kolo()`), takže klient nepotřebuje se serveru
  * neustále ptát, co se děje — spočítá si to sám a server se ptá jen ve chvíli, kdy
- * něco potřebuje (otázku, odhalení, pořadí). Vychází to ~125 požadavků na hráče
+ * něco potřebuje (otázku, odpověď, pořadí). Uvnitř kola jde hráč vlastním tempem
+ * (od 2026-12-09, viz okno()). Vychází to ~125 požadavků na hráče
  * za večer. Dotazování po 2 s, jako má živý duel, by sto hráčů za jediný večer
  * přetáhlo přes denní limit 100 000 požadavků bezplatného Cloudflare.
  *
@@ -14,8 +15,8 @@
  * (`k202611081900`), takže dva souběžné požadavky nezaloží dva kvízy — vyhraje
  * `INSERT OR IGNORE` a otázky si zapíše jen ten, kdo kvíz opravdu založil.
  */
-import { shuffledOrder } from './game.js';
-import { podminkaPrekladu } from './jazyky.js';
+import { shuffledOrder, correctIndex } from './game.js';
+import { podminkaPrekladu, preloz } from './jazyky.js';
 import { bezKonfliktu, REZERVA } from './pool.js';
 import { RYCHLA_HRA } from './rychla-hra.js';
 
@@ -68,28 +69,42 @@ export function prahaNaUtc(y, m, d, h, min) {
   return t;
 }
 
+/**
+ * KOLO VLASTNÍM TEMPEM (2026-12-09, hráč: „projel bych otázky svým tempem a pak bych klidně
+ * počkal“). Dřív šla otázka za otázkou podle společných hodin (30 s + 12 s odhalení), takže
+ * kdo odpověděl za pět vteřin, čekal naprázdno. Teď má KOLO pevné okno a uvnitř něj si hráč
+ * otázky otevírá sám; stopky každé otázky běží od chvíle, kdy si ji otevřel (`kviz_otevreno`),
+ * a odpověď se mu ukáže hned. Přestávka začíná pevně koncem okna (hráč: „ať to má jednotný
+ * postup“), ne až dojedou všichni.
+ *
+ * Okno = na_kolo × (limit + odhalení), tedy stejná délka jako dřív — večer trvá pořád stejně
+ * a už založené kvízy (sloupce v DB) se nemusí měnit.
+ */
+export function okno(k) { return k.na_kolo * (k.limit_s + k.odhaleni_s) * 1000; }
+
 /** Délka celého večera v ms. */
 export function delka(k) {
-  const naOtazku = (k.limit_s + k.odhaleni_s) * 1000;
-  return k.kol * k.na_kolo * naOtazku + (k.kol - 1) * k.prestavka_s * 1000;
+  return k.kol * okno(k) + (k.kol - 1) * k.prestavka_s * 1000;
 }
 
-/** Časy n-té otázky (0 … kol*na_kolo-1). */
-export function casy(k, n) {
-  const naOtazku = (k.limit_s + k.odhaleni_s) * 1000;
-  const kolo = Math.floor(n / k.na_kolo), i = n % k.na_kolo;
-  const otevreno = k.starts_at + kolo * (k.na_kolo * naOtazku + k.prestavka_s * 1000) + i * naOtazku;
-  const uzaverka = otevreno + k.limit_s * 1000;
-  return { otevreno, uzaverka, odhaleni_od: uzaverka + TOLERANCE_MS, odhaleni_do: uzaverka + k.odhaleni_s * 1000 };
+/** Okno i-tého kola (0 … kol-1): od kdy jde otevírat otázky a kdy kolo končí. */
+export function kolo(k, i) {
+  const od = k.starts_at + i * (okno(k) + k.prestavka_s * 1000);
+  return { od, do: od + okno(k) };
 }
 
-/** Kolik kol je k danému okamžiku celých za námi (odhalená poslední otázka kola). */
+/** Okno kola, do kterého patří n-tá otázka. */
+export const koloOtazky = (k, n) => kolo(k, Math.floor(n / k.na_kolo));
+
+/** Do kdy smí hráč odpovědět na otázku otevřenou v `otevreno_at`: limit, nejdéle do konce kola. */
+export function lhuta(k, n, otevreno_at) {
+  return Math.min(otevreno_at + k.limit_s * 1000, koloOtazky(k, n).do);
+}
+
+/** Kolik kol je k danému okamžiku celých za námi. */
 export function hotovaKola(k, now) {
   let n = 0;
-  for (let kolo = 0; kolo < k.kol; kolo++) {
-    const posledni = casy(k, (kolo + 1) * k.na_kolo - 1);
-    if (now >= posledni.odhaleni_od) n = kolo + 1;
-  }
+  for (let i = 0; i < k.kol; i++) if (now >= kolo(k, i).do) n = i + 1;
   return n;
 }
 
@@ -224,5 +239,44 @@ export function verejny(k) {
     id: k.id, starts_at: k.starts_at, konec_at: k.konec_at, kol: k.kol, na_kolo: k.na_kolo,
     limit_s: k.limit_s, odhaleni_s: k.odhaleni_s, prestavka_s: k.prestavka_s,
     pocet_otazek: k.question_ids.length, charita: k.charita,
+  };
+}
+
+/**
+ * Odhalení n-té otázky pro hráče `meId` (nebo bez hráče): správná odpověď, hlášky,
+ * vysvětlení a jeho výsledek. Sdílí ho odpověď (hráč ho dostane hned, 2026-12-09)
+ * a GET odhaleni/:n. Statistika „Správně X z Y“ je jen po konci kola — dřív by
+ * počítala hráče, kteří na otázku teprve přijdou, a skákala by.
+ */
+export async function odhaleniOtazky(env, k, n, meId, lang, now = Date.now()) {
+  const q = await preloz(env, await env.DB.prepare(
+    'SELECT answer, quip_correct, quip_wrong, explanation, more_fact, about FROM questions WHERE id = ?')
+    .bind(k.question_ids[n]).first(), k.question_ids[n], lang);
+  if (!q) return null;
+  let odpovedelo = null, trefilo = null, hracu = null;
+  if (now >= kolo(k, Math.floor(n / k.na_kolo)).do) {
+    const st = await env.DB.prepare(
+      `SELECT COUNT(*) AS odpovedelo, COALESCE(SUM(correct), 0) AS trefilo
+         FROM kviz_odpovedi WHERE kviz_id = ? AND q_index = ?`).bind(k.id, n).first();
+    odpovedelo = st.odpovedelo; trefilo = st.trefilo;
+    hracu = (await env.DB.prepare('SELECT COUNT(*) AS n FROM kviz_hraci WHERE kviz_id = ?').bind(k.id).first()).n;
+  }
+  let ja = null;
+  if (meId) {
+    const h = await env.DB.prepare('SELECT score FROM kviz_hraci WHERE kviz_id = ? AND user_id = ?')
+      .bind(k.id, meId).first();
+    if (h) {
+      const o = await env.DB.prepare(
+        'SELECT pick, correct, points, ms FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ? AND q_index = ?')
+        .bind(k.id, meId, n).first();
+      ja = { pick: o ? o.pick : null, correct: !!(o && o.correct), points: o ? o.points : 0,
+             ms: o ? o.ms : null, score: h.score };
+    }
+  }
+  return {
+    n, correct_index: correctIndex(k.orders[n]), correct_answer: q.answer,
+    quip_correct: q.quip_correct, quip_wrong: q.quip_wrong,
+    explanation: q.explanation, more_fact: q.more_fact, about: q.about,
+    odpovedelo, trefilo, hracu, ja, server_now: now,
   };
 }

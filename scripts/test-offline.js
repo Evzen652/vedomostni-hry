@@ -654,6 +654,31 @@ function jazykovyKontextKvizu(jazyk) {
   return { T: ctx.window.T, N: ctx.window.N, ZKJazyk: Z, cesky: () => Z.jazyk() === "cs" };
 }
 
+// Kolo vlastním tempem a upozornění (2026-12-09). Hráč: „nic mě neupozornilo, že hra začíná…
+// že je další kolo“. Hlídá se, že začátek večera, konec kola i konec přestávky zvoní, že se
+// dá zapnout oznámení a že klik na oznámení vrátí hráče do appky (sw.js).
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  const telo = jmeno => { const i = k.indexOf("function " + jmeno + "("); return i < 0 ? "" : k.slice(i, k.indexOf("\n  function ", i + 10)); };
+  kontrola(/upozorni\(T\("Kvíz začíná!"\)/.test(telo("cekarna")), "kviz.js: čekárna neupozorní na začátek kvízu");
+  kontrola(/upozorni\(T\("\{kolo\}\. kolo začíná!"/.test(telo("prestavka")), "kviz.js: konec přestávky neupozorní na další kolo");
+  kontrola(/upozorni\(posledni \? T\("Vyhlášení!"\)/.test(telo("koloHotovo")), "kviz.js: konec kola neupozorní na přestávku / vyhlášení");
+  for (const f of ["cekarna", "prestavka", "koloHotovo"]) {
+    kontrola(telo(f).includes("upozorneniHtml()") && telo(f).includes("zapojUpozorneni()"), "kviz.js: " + f + " nenabízí zapnutí upozornění");
+  }
+  kontrola(/navigator\.vibrate/.test(k) && /createOscillator/.test(k), "kviz.js: upozornění nemá vibraci nebo zvonek");
+  kontrola(/showNotification/.test(k), "kviz.js: oznámení nejde přes service worker (Android Chrome new Notification nepustí)");
+  kontrola(/addEventListener\("notificationclick"/.test(fs.readFileSync("sw.js", "utf8")), "sw.js: kliknutí na oznámení nevrátí hráče do appky");
+  kontrola(/function casKola\(k, i\)/.test(k) && !/function casy\(/.test(k), "kviz.js: chybí casKola() (kopie serverového kolo()) nebo se vrátilo casy()");
+  kontrola(/"Dokončit kolo"/.test(k) && /function koloHotovo\(/.test(k), "kviz.js: kolo vlastním tempem nemá „Dokončit kolo“ / obrazovku hotového kola");
+  // Oznámení ze serveru (web push): appka se přihlásí k odběru, sw.js oznámení ukáže,
+  // služba s budíkem se na web nenahrává (je to samostatný Worker).
+  const sw = fs.readFileSync("sw.js", "utf8");
+  kontrola(/pushManager\.subscribe\(/.test(k) && /req\("\/push\/odber"/.test(k), "kviz.js: appka se nepřihlásí k odběru oznámení ze serveru");
+  kontrola(/addEventListener\("push"/.test(sw) && /showNotification\(/.test(sw), "sw.js: oznámení ze serveru (push) se neukáže");
+  kontrola(!/push-worker/.test(fs.readFileSync(path.join("scripts", "build-public.js"), "utf8")), "build-public.js: služba s budíkem (push-worker) se nesmí nahrávat na web");
+}
+
 // Odkaz „Nebo přezdívka a PIN“ v kvízu je schovaný (hráč 2026-11-09) přepínačem PIN_ODKAZ.
 // Hlídá se: přepínač je vypnutý, odkaz se kreslí JEN přes něj, a záložní formulář s PINem
 // (když chybí e-mail i Google) zůstal — jinak by se při výpadku obou nešlo přihlásit.
@@ -857,7 +882,7 @@ function jazykovyKontextKvizu(jazyk) {
   kontrola(!/Tip odeslán/.test(tip) && /say\(""\)/.test(tip), "kviz.js: po tipu mluví horní bublina i řádek pod odpověďmi");
   kontrola(/zapisRozbor\(q\.n, q, null\)/.test(telo("kresliOtazku")) && /zapisRozbor\(a\.n, null, a\)/.test(odhaleni),
     "kviz.js: otázky a odhalení se během kola nesbírají do rozboru");
-  kontrola(/id="kz-rozbor"/.test(telo("prestavka")) && /ukazRozbor\(kolo\)/.test(telo("prestavka")), "kviz.js: přestávka nekreslí rozbor kola");
+  kontrola(/id="kz-rozbor"/.test(telo("prestavka")) && /ukazRozbor\(kolo, poradiP\)/.test(telo("prestavka")), "kviz.js: přestávka nekreslí rozbor kola");
   kontrola(/id="kz-rozbor"/.test(telo("konec")) && /ukazRozbor\(/.test(telo("konec")), "kviz.js: vyhlášení nekreslí rozbor posledního kola");
 
   const esc = funkce("esc", {}, SRC_KVIZ), velke = funkce("velke", {}, SRC_KVIZ);
@@ -1591,8 +1616,15 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
 {
   const lib = (f) => bezKomentaru(fs.readFileSync(path.join(process.cwd(), "functions", ...f.split("/")), "utf8"));
   const KZ = lib("_lib/kviz-komparz.js");
-  kontrola(/trefa && ted \+ body >= strop\) \{ trefa = false; body = 0; \}/.test(KZ),
+  // Od 2026-12-10 má každý z komparzu vlastní strop (60–97 % nejlepšího člověka, nouzově
+  // společný). Oba jsou ostře pod člověkem, takže pojistka platí dál.
+  kontrola(/Math\.floor\(strop \* \(0\.6 \+ 0\.37 \*/.test(KZ) && /ted === 0 && BASE_POINTS >= horni\) horni = strop;/.test(KZ) &&
+    /if \(ted \+ body >= horni\) \{ trefa = false; body = 0; \}/.test(KZ),
     "komparz: chybí pojistka, že falešný hráč nikdy nedožene nejlepšího skutečného");
+  // Denní limit čtení D1 je za CELÝ účet (2026-12-10: zátěžový test ho vyčerpal a shodil produkci).
+  // MAX přes LIKE 'komparz-%' četl při každém volání všechny odpovědi večera.
+  kontrola(!/MAX\(q_index\)[^;]*LIKE 'komparz-%'/.test(KZ) && /const dopocitano = new Map\(\)/.test(KZ),
+    "komparz: zjišťování dopočítaných otázek zase čte celý večer (LIKE místo primárního klíče) nebo chybí paměť");
   kontrola(/export const KOMPARZ_VECERU = 4;/.test(KZ), "komparz: není omezený na první 4 večery");
   kontrola(/is_bot, created_at\)/.test(KZ) && /'dospeli', 1,/.test(KZ), "komparz: účty nemají is_bot = 1 (šlo by se jimi přihlásit)");
   for (const [f, co] of [["api/kviz/index.js", "doplnKomparz"], ["api/kviz/index.js", "doplnOdpovedi"],
@@ -1602,6 +1634,48 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(/h\.zdroj = 'komparz', h\.prihlasen_at\) AS poradi/.test(lib("_lib/kviz.js")),
     "pořadí: při shodě bodů není skutečný hráč před komparzem");
   kontrola(!/pridavek|PRIDAVEK/.test(bezKomentaru(SRC_KVIZ)), "kviz.js: zase přičítá počet v prohlížeči (komparz je na serveru)");
+}
+
+
+// ŽIVÝ KVÍZ — nálezy person 2026-12-10: vteřiny číslem, „Odesílám…“, posun k „Další otázka“
+// na telefonu, úspěšnost v rozboru, zarovnání odhalené odpovědi, menší glóbus na telefonu.
+{
+  const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  kontrola(/id="kz-sec"/.test(SRC_KVIZ) && /sec\.textContent = Math\.max\(0, Math\.ceil\(zbyva \/ 1000\)\)/.test(SRC_KVIZ),
+    "kvíz: u otázky chybí odpočet vteřin číslem");
+  kontrola(/zamkni\(T\("Odesílám…"\)\)/.test(SRC_KVIZ), "kvíz: po kliknutí chybí stav „Odesílám…“");
+  kontrola(/max-width: 767px\)"\)\.matches[\s\S]{0,300}scrollIntoView\(\{ block: "end"/.test(SRC_KVIZ),
+    "kvíz: na telefonu se po odpovědi neposune k „Další otázka“");
+  kontrola(/var u = uspesnost && uspesnost\[n\]/.test(SRC_KVIZ) && !/vezmi\("\/odhaleni\/"\)\]\)[\s\S]{0,40}maA/.test(SRC_KVIZ) && /T\("Trefilo \{p\} % hráčů"/.test(SRC_KVIZ),
+    "kvíz: rozbor neukazuje úspěšnost otázky");
+  kontrola(/\.qz-play \.qz-ans \.qz-a\.locked \{[^}]*align-items: flex-start/.test(css),
+    "odhalená odpověď skáče na střed (.qz-a.locked bez align-items: flex-start)");
+  kontrola(/\.kz-play \.qz-picframe:not\(\.revealed\) \{[^}]*height: 120px/.test(css),
+    "kvíz: glóbus u otázky na telefonu není zmenšený");
+}
+
+
+// ŽIVÝ KVÍZ — dle vlastního uvážení 2026-12-10: jiné pořadí otázek pro každého hráče (proti
+// napovídání „trojka je C“), vypínač upozornění a stav běžícího večera místo „Začínáme“.
+{
+  const K = { id: "k202612132000", na_kolo: 10, pocet_otazek: 40 };
+  const poradi = (nick, i) => funkce("poradiKola", { K, data: { ja: nick } }, SRC_KVIZ)(i);
+  const a = poradi("Eva", 1), a2 = poradi("Eva", 1), b = poradi("Pepa", 1);
+  kontrola(a.slice().sort((x, y) => x - y).join() === "10,11,12,13,14,15,16,17,18,19",
+    "poradiKola: kolo nemá přesně své otázky", a.join());
+  kontrola(a.join() === a2.join(), "poradiKola: pořadí není pro hráče stálé (po obnovení stránky by se změnilo)");
+  kontrola(a.join() !== b.join(), "poradiKola: dva hráči mají stejné pořadí otázek");
+  let stejne = 0;
+  for (let i = 0; i < 20; i++) { const x = poradi("Hrac" + i, 0), y = poradi("Hrac" + (i + 20), 0); if (x[0] === y[0]) stejne++; }
+  kontrola(stejne <= 8, "poradiKola: první otázka se u různých hráčů shoduje příliš často (" + stejne + " z 20)");
+  kontrola(/function hrajKolo\(i\) \{\s*var ns = poradiKola\(i\)/.test(SRC_KVIZ), "hrajKolo: nejde podle hráčova pořadí");
+  kontrola(/function upozorni\(nadpis, text\) \{\s*if \(vypnuto\(\)\) return;/.test(SRC_KVIZ) &&
+    /odberHotov \|\| vypnuto\(\)/.test(SRC_KVIZ) && /id="kz-upozorneni-vyp"/.test(SRC_KVIZ) && /zrusOdber\(\)/.test(SRC_KVIZ),
+    "upozornění: chybí vypínač nebo ho zvonek/odběr nerespektuje");
+  kontrola(fs.readFileSync(path.join(process.cwd(), "soukromi.html"), "utf8").includes("kz_upozorneni_vyp"),
+    "soukromi.html: chybí klíč kz_upozorneni_vyp");
+  kontrola(!/T\("Začínáme"\)/.test(SRC_KVIZ.slice(SRC_KVIZ.indexOf("function stavVecera"), SRC_KVIZ.indexOf("function odpocetText"))) &&
+    /esc\(stavVecera\(k\)\)/.test(SRC_KVIZ), "úvod: u běžícího večera se neukazuje stav kola");
 }
 
 console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"

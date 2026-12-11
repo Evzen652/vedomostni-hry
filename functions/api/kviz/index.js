@@ -1,6 +1,6 @@
 import { json } from '../../_lib/game.js';
 import { currentUser } from '../../_lib/auth.js';
-import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, casy, TERMINY } from '../../_lib/kviz.js';
+import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, lhuta, TERMINY } from '../../_lib/kviz.js';
 import { doplnKomparz, doplnOdpovedi } from '../../_lib/kviz-komparz.js';
 import { zapnute } from '../../_lib/jazyky.js';
 
@@ -9,7 +9,7 @@ import { zapnute } from '../../_lib/jazyky.js';
  * a pravidelné termíny. Přihlášení je nepovinné (úvodní strana se ukazuje i bez profilu).
  *
  * `server_now` je tu kvůli hodinám: klient si z něj spočítá posun svých hodin a celý
- * večer pak řídí podle serverového času (kviz.js → casy()).
+ * večer pak řídí podle serverového času (kviz.js → kolo()).
  */
 export async function onRequestGet({ request, env }) {
   const now = Date.now();
@@ -25,14 +25,21 @@ export async function onRequestGet({ request, env }) {
       .bind(k.id, me.id).first() : null;
     kviz = { ...verejny(k), pocet_hracu: pocet, prihlasen: !!ja };
     if (ja) {
-      // Skóre pro hráče, který se vrátil do běžícího kvízu (obnovení stránky). Jen z otázek,
-      // které už prošly odhalením — jinak by skóre prozradilo, jestli tip u otevřené otázky sedí.
-      let odhaleno = 0;
-      while (odhaleno < k.question_ids.length && casy(k, odhaleno).odhaleni_od <= now) odhaleno++;
+      // Skóre a postup hráče, který se vrátil do běžícího kvízu (obnovení stránky). Od kola
+      // vlastním tempem (2026-12-09) vidí výsledek každé odpovědi hned, takže skóre je celé.
+      // `hotove` = otázky, na které odpověděl nebo jim vypršel čas: klient podle nich ví,
+      // kde v kole pokračovat.
       const s = await env.DB.prepare(
-        'SELECT COALESCE(SUM(points), 0) AS s FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ? AND q_index < ?')
-        .bind(k.id, me.id, odhaleno).first();
+        'SELECT COALESCE(SUM(points), 0) AS s FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ?')
+        .bind(k.id, me.id).first();
       kviz.moje_skore = s.s;
+      const hotove = new Set((await env.DB.prepare(
+        'SELECT q_index FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ?').bind(k.id, me.id).all()).results.map(r => r.q_index));
+      for (const r of (await env.DB.prepare(
+        'SELECT q_index, otevreno_at FROM kviz_otevreno WHERE kviz_id = ? AND user_id = ?').bind(k.id, me.id).all()).results) {
+        if (now > lhuta(k, r.q_index, r.otevreno_at)) hotove.add(r.q_index);
+      }
+      kviz.hotove = [...hotove].sort((a, b) => a - b);
     }
   }
 
@@ -54,5 +61,8 @@ export async function onRequestGet({ request, env }) {
   };
   return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY, prihlaseni,
     // Zapnuté jazyky (KVIZ_JAZYKY). Jen „cs“ = klient přepínač jazyka vůbec neukáže.
-    jazyky: zapnute(env) });
+    jazyky: zapnute(env),
+    // Veřejný klíč VAPID pro odběr oznámení ze serveru (web push, 2026-12-09). Bez klíčů null
+    // a appka nabídne jen upozornění v otevřené stránce.
+    push_klic: env.VAPID_PUBLIC && env.VAPID_PRIVATE ? env.VAPID_PUBLIC : null });
 }

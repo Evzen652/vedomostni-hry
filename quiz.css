@@ -1922,6 +1922,9 @@
   color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
 .kz-cekarna .kz-pocet { margin-top: 18px; font-size: 15px; }
 .kz-cekarna .kz-fakta { margin-top: 30px; flex-direction: column; gap: 8px; }
+/* Upozornění na začátek kola (2026-12-09): samostatná skupina, proto větší odstup než text nad ní. */
+.kz-upozorneni { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.kz-upozorneni .kz-tichy { margin: 0; max-width: 440px; }
 .kz-wrap .qz-standings { margin: 0 auto; }
 .kz-wrap #kz-poradi { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .kz-wrap > .kz-odpocet { margin-top: 30px; }
@@ -1998,4 +2001,25 @@
 @media (max-width: 520px) {
   .kz-karta { padding: 22px 16px 20px; }
   .kz-datum { font-size: 21px; }
+}
+
+/* Po odhalení zůstává text odpovědi vlevo jako před ním (2026-12-10). .qz-a.locked je sloupec
+   se štítkem nad textem a align-items: center ho stavěl doprostřed — jednořádkové odpovědi
+   uskočily na střed, víceřádkové zůstaly vlevo. Platí pro kvíz, offline hru i online. */
+.qz-play .qz-ans .qz-a.locked { align-items: flex-start; justify-content: center; }
+
+/* Vteřiny na otázku i číslem vedle proužku (2026-12-10, persony): proužek sám neříkal,
+   jestli ubíhá čas otázky, nebo celého kola („Kolo končí za…“ je hned nad ním). */
+.kz-casrow { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.kz-casrow .qz-timerbar { flex: 1; margin-bottom: 0; }
+.kz-sec { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink);
+  min-width: 3.1em; text-align: right; }
+.kz-sec.malo { color: var(--coral); }
+
+/* Telefon: glóbus u otázky menší, ať jsou všechny čtyři odpovědi vidět bez scrollování
+   (persony 2026-12-10: odpověď D byla pod okrajem a scrollovalo se během běžícího času).
+   Po odhalení má rám dál poměr ilustrace. Jen kvíz, offline hra beze změny. */
+@media (max-width: 767px) {
+  .kz-play .qz-picframe:not(.revealed) { aspect-ratio: auto; height: 120px; }
+  .kz-play .qz-box { margin-top: 16px; }
 }

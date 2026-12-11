@@ -161,6 +161,29 @@ function sitNejdriv(e) {
   })());
 }
 
+// Oznámení ze serveru (web push, 2026-12-09, functions/_lib/push-rozesilka.js): přijde
+// zašifrované, prohlížeč ho rozšifruje a tady se jen ukáže. Prohlížeče vyžadují, aby každá
+// zpráva push skončila viditelným oznámením — jinak oprávnění odeberou.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Cestokvíz", {
+    body: d.body || "", icon: "/assets/icon-192.png", badge: "/assets/icon-192.png",
+    tag: d.tag || "cestokviz", renotify: true, data: { url: d.url || "/hra" },
+  }));
+});
+
+// Kliknutí na oznámení (ze serveru i z kviz.js → oznameni): vrátí hráče do otevřené appky,
+// a když žádná otevřená není, otevře ji.
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || "/hra";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((okna) => {
+    for (const o of okna) if ("focus" in o) return o.focus();
+    return self.clients.openWindow ? self.clients.openWindow(url) : null;
+  }));
+});
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;

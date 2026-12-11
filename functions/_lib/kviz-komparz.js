@@ -1,5 +1,5 @@
-import { correctIndex, score } from './game.js';
-import { casy } from './kviz.js';
+import { correctIndex, score, BASE_POINTS, BONUS_MAX } from './game.js';
+import { koloOtazky } from './kviz.js';
 
 /**
  * KOMPARZ — FALEŠNÍ HRÁČI PRVNÍCH VEČERŮ (2026-11-09, hráč vědomě: „ať je to věrohodné…
@@ -16,7 +16,7 @@ import { casy } from './kviz.js';
  *
  * Všechno je DETERMINISTICKÉ (hash z id kvízu, hráče a otázky), takže souběžná volání
  * vyrobí totéž a INSERT OR IGNORE nic nezdvojí. Odpovědi komparzu se dopočítávají až po
- * UZÁVĚRCE otázky (odhaleni_od), kdy už jsou odpovědi skutečných hráčů hotové.
+ * KONCI KOLA (2026-12-09: kolo jde vlastním tempem), kdy už jsou odpovědi skutečných hráčů hotové.
  *
  * Zapnuto pro prvních KOMPARZ_VECERU skutečných večerů (počítají se skončené kvízy,
  * vývojové `kdev…` ne). Vypnutí hned = KOMPARZ_VECERU = 0. Účty komparzu mají `is_bot = 1`,
@@ -104,22 +104,34 @@ export async function doplnKomparz(env, k, now = Date.now()) {
 }
 
 /**
- * Dopočítá odpovědi komparzu na všechny otázky, které jsou k `now` po uzávěrce (nejvýš do
+ * Dopočítá odpovědi komparzu na všechny otázky, jejichž kolo k `now` skončilo (nejvýš do
  * `doN`). Volá se z odhalení, pořadí, karty a z „minulého kvízu“ v GET /kviz.
  */
+// Kam už je komparz dopočítaný, podle id kvízu. Paměť jednoho běžícího workeru (2026-12-10):
+// na konci kola volá odhalení, pořadí i kartu většina hráčů naráz a každé volání se dřív ptalo
+// databáze znovu, i když nebylo co dělat. Stav jen roste, takže stará hodnota nic nepokazí —
+// nanejvýš se zeptá znovu jiný worker.
+const dopocitano = new Map();
+
 export async function doplnOdpovedi(env, k, now = Date.now(), doN = Infinity) {
   if (!k) return;
   let posledni = -1;
-  while (posledni + 1 < k.question_ids.length && posledni + 1 <= doN && casy(k, posledni + 1).odhaleni_od <= now) posledni++;
+  while (posledni + 1 < k.question_ids.length && posledni + 1 <= doN && koloOtazky(k, posledni + 1).do <= now) posledni++;
   if (posledni < 0) return;
+  if ((dopocitano.get(k.id) ?? -1) >= posledni) return;
   const hraci = (await env.DB.prepare(
-    "SELECT user_id FROM kviz_hraci WHERE kviz_id = ? AND user_id LIKE 'komparz-%'").bind(k.id).all()).results
+    "SELECT user_id FROM kviz_hraci WHERE kviz_id = ? AND user_id LIKE 'komparz-%' ORDER BY user_id").bind(k.id).all()).results
     .map(r => r.user_id);
-  if (!hraci.length) return;
+  if (!hraci.length) { dopocitano.set(k.id, posledni); return; }
+  // Kam je komparz dopočítaný, se čte u POSLEDNÍHO z nich přes primární klíč (2026-12-10).
+  // Dřív MAX přes `user_id LIKE 'komparz-%'`, což pokaždé přečetlo všechny odpovědi večera:
+  // zátěžový test na Cloudflaru tak vyčerpal denní limit čtení D1 (5 milionů řádků) za celý
+  // účet a shodil i produkci. Odpovědi se zapisují po otázkách a poslední z komparzu u každé
+  // otázky až po ostatních, takže jeho maximum je bezpečná spodní hranice za všechny.
   const hotovo = (await env.DB.prepare(
-    "SELECT MAX(q_index) AS m FROM kviz_odpovedi WHERE kviz_id = ? AND user_id LIKE 'komparz-%'").bind(k.id).first()).m;
+    'SELECT MAX(q_index) AS m FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ?').bind(k.id, hraci[hraci.length - 1]).first()).m;
   const od = hotovo == null ? 0 : hotovo + 1;
-  if (od > posledni) return;
+  if (od > posledni) { dopocitano.set(k.id, hotovo); return; }
 
   // Průběžné skóre všech hráčů před první dopočítávanou otázkou.
   const skore = {};
@@ -158,10 +170,33 @@ export async function doplnOdpovedi(env, k, now = Date.now(), doN = Infinity) {
       const p = mez(sila + (pasma[k.question_ids[n]] === 'starsi' ? 0.12 : -0.04), 0.1, 0.92);
       let trefa = kostka(k.id + u + ':' + n) < p;
       const x = kostka(u + ':' + n + ':ms');
-      const ms = Math.round((trefa ? 2500 : 4000) + Math.pow(x, 1.4) * (k.limit_s * 1000 * 0.82));
+      let ms = Math.round((trefa ? 2500 : 4000) + Math.pow(x, 1.4) * (k.limit_s * 1000 * 0.82));
       let body = score(trefa, ms, k.limit_s);
       const ted = skore[u] || 0;
-      if (trefa && ted + body >= strop) { trefa = false; body = 0; }  // nikdy před nejlepšího člověka
+      // Každý z komparzu má VLASTNÍ strop, 60–97 % nejlepšího člověka (2026-12-10). Se společným
+      // stropem se všichni nahrnuli těsně pod vedoucího (521, 520, 518, 518, 515…) a pořadí
+      // vypadalo nastrčeně — persony to poznaly všechny. Takhle se drží každý ve své výšce.
+      // Nouzově platí strop společný jen pro PRVNÍ body (ted 0): na začátku večera se pod vlastní
+      // strop nevejde ani základ 100 a celý komparz by měl nuly. Později už ne — kdo jednou skončil
+      // těsně pod vedoucím, nouzový strop by ho tam držel napořád (ověřeno: 355, 355, 353 proti 357).
+      let horni = strop === Infinity ? Infinity : Math.floor(strop * (0.6 + 0.37 * kostka(k.id + u + ':strop')));
+      if (horni !== Infinity && ted === 0 && BASE_POINTS >= horni) horni = strop;
+      if (trefa && ted + body >= horni) {
+        // Nikdy před nejlepšího člověka. Dřív se taková odpověď prostě počítala jako špatná,
+        // takže když lidé měli málo bodů, měl celý komparz v přestávce nuly (2026-12-09,
+        // zkušební večer: člověk 106, osmnáct falešných hráčů 0). Teď je to „správně, ale
+        // pomaleji“: body se srazí pod nejlepšího člověka, když se tam vejde aspoň základ,
+        // a rozprostřou se, ať nemají všichni totéž. Jinak jako dřív špatně.
+        const volno = horni - ted - 1 - BASE_POINTS;   // kolik bonusu se ještě vejde
+        if (volno >= 0) {
+          const limitMs = k.limit_s * 1000;
+          const cil = BASE_POINTS + Math.floor(kostka(u + ':' + n + ':pod') * (Math.min(volno, BONUS_MAX) + 1));
+          ms = Math.min(limitMs - 1, Math.round(limitMs - (cil - BASE_POINTS) / BONUS_MAX * limitMs));
+          body = score(true, ms, k.limit_s);
+          while (ted + body >= horni && ms < limitMs - 1) { ms = Math.min(limitMs - 1, ms + Math.ceil(limitMs / BONUS_MAX)); body = score(true, ms, k.limit_s); }
+          if (ted + body >= horni) { trefa = false; body = 0; }
+        } else { trefa = false; body = 0; }
+      }
       skore[u] = ted + body;
       const pick = trefa ? spravna : spatna[Math.floor(kostka(u + ':' + n + ':pick') * 3)];
       st.push(env.DB.prepare(
@@ -176,4 +211,5 @@ export async function doplnOdpovedi(env, k, now = Date.now(), doN = Infinity) {
        score   = (SELECT COALESCE(SUM(points), 0)  FROM kviz_odpovedi o WHERE o.kviz_id = kviz_hraci.kviz_id AND o.user_id = kviz_hraci.user_id),
        spravne = (SELECT COALESCE(SUM(correct), 0) FROM kviz_odpovedi o WHERE o.kviz_id = kviz_hraci.kviz_id AND o.user_id = kviz_hraci.user_id)
      WHERE kviz_id = ? AND user_id LIKE 'komparz-%'`).bind(k.id).run();
+  dopocitano.set(k.id, posledni);
 }
