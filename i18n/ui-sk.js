@@ -426,7 +426,7 @@ window.ZKJazyk.pridej("sk", {
  "Stejných deset otázek na tebe čeká tady:": "Rovnakých desať otázok na teba čaká tu:",
  "Svět je velký. Zítra ho zkusíme znovu.": "Svet je veľký. Zajtra ho skúsime znova.",
  "Ulož si výsledek": "Ulož si výsledok",
- "Vítejte u Cestokvízu! Každý den nových deset otázek o světě.": "Vitajte pri Cestokvíze! Každý deň nových desať otázok o svete.",
+ "Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost.": "Vitajte pri Cestokvíze! Pas nepotrebujete, stačí zvedavosť.",
  "Zatím tu není nikdo s přezdívkou.": "Zatiaľ tu nie je nikto s prezývkou.",
  "Zkopírovat výsledek jako text": "Skopírovať výsledok ako text",
  "{t} z {n}": "{t} z {n}",
@@ -446,7 +446,7 @@ window.ZKJazyk.pridej("sk", {
  "S profilem ti zůstanou i dny v řadě.": "S profilom ti zostanú aj dni v rade.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Lepší výsledok než {k} z {n} ďalšieho hráča","few":"Lepší výsledok než {k} z {n} ďalších hráčov","other":"Lepší výsledok než {k} z {n} ďalších hráčov"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Na každú otázku je <b>{n} sekúnd</b> a bežia, až keď si ju otvoríš. Medzi otázkami si pokojne daj čaj, len to stihni do polnoci."},
- "Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?": "Vieš, kde leží Fidži, čím sa platí v Mongolsku a čo sa je na raňajky v Istanbule?",
+ "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "Baví ťa cestovanie a spoznávanie nových krajín? Každý deň pre teba máme desať nových otázok o svete.",
  "Dnešních {n} otázek": "Dnešných {n} otázok",
  "Přihlásit se": "Prihlásiť sa",
 });

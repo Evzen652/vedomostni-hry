@@ -1985,7 +1985,7 @@
 .dn-vcera .kz-stitek { margin: 0; text-align: left; }
 .dn-vitez { margin: 4px 0 6px; font-size: 21px; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
 @media (min-width: 720px) { .dn-vcera { width: min(720px, 100%); padding: 14px 30px; } .dn-vcera img { width: 112px; height: 112px; } }
-.dn-domu .qz-modesub { margin-bottom: 34px; }
+.dn-domu .qz-modesub { margin-bottom: 34px; text-wrap: balance; }
 @media (max-width: 767px) { .dn-domu .qz-modesub { margin-bottom: 8px; } }
 /* Úvod na počítači (hráč 13. 12.: „vypadá divně, minimálně na PC“): glóbus je vidět CELÝ a nadpis
    je v jeho středu (dřív ho karta uřízla v půlce), pilulka s profilem sedí u pravého okraje okna
@@ -1995,7 +1995,7 @@
   .dn-domu .qz-titlewrap { height: 250px; margin-bottom: 12px; }
   .dn-domu .qz-titlewrap h2 { margin: 0; font-size: 52px; }
   .dn-domu .qz-globebg { width: 250px; height: 250px; transform: translate(-50%, -50%); }
-  .dn-domu .qz-modesub { margin: 0 0 20px; font-size: 18px; }
+  .dn-domu .qz-modesub { margin: 0 0 20px; font-size: 18px; max-width: none; }
   .dn-domu .kz-karta { width: min(840px, 100%); padding: 32px 40px 32px 32px; gap: 40px; }
   .dn-domu .kz-hero { width: 290px; height: 290px; border-radius: 20px; }
   .dn-domu .kz-stitek { font-size: 14px; }

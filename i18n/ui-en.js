@@ -390,7 +390,7 @@ window.ZKJazyk.pridej("en", {
  "Stejných deset otázek na tebe čeká tady:": "The same ten questions are waiting for you here:",
  "Svět je velký. Zítra ho zkusíme znovu.": "It's a big world. We'll try it again tomorrow.",
  "Ulož si výsledek": "Save your result",
- "Vítejte u Cestokvízu! Každý den nových deset otázek o světě.": "Welcome to Cestokvíz! Ten new questions about the world every day.",
+ "Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost.": "Welcome to Cestokvíz! No passport needed, just curiosity.",
  "Zatím tu není nikdo s přezdívkou.": "Nobody with a nickname here yet.",
  "Zkopírovat výsledek jako text": "Copy the result as text",
  "{t} z {n}": "{t} of {n}",
@@ -410,7 +410,7 @@ window.ZKJazyk.pridej("en", {
  "S profilem ti zůstanou i dny v řadě.": "With a profile you keep your streak too.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Better than {k} of {n} other player","other":"Better than {k} of {n} other players"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"You get <b>{n} seconds</b> per question, counted from when you open it. Have a cup of tea in between, just finish before midnight."},
- "Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?": "Do you know where Fiji is, what people pay with in Mongolia and what's for breakfast in Istanbul?",
+ "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "Love travelling and discovering new countries? Every day we have ten new questions about the world for you.",
  "Dnešních {n} otázek": "Today's {n} questions",
  "Přihlásit se": "Sign in",
 });

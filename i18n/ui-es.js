@@ -336,7 +336,7 @@ window.ZKJazyk.pridej("es", {
  "Stejných deset otázek na tebe čeká tady:": "Las mismas diez preguntas te esperan aquí:",
  "Svět je velký. Zítra ho zkusíme znovu.": "El mundo es grande. Mañana lo intentamos otra vez.",
  "Ulož si výsledek": "Guarda tu resultado",
- "Vítejte u Cestokvízu! Každý den nových deset otázek o světě.": "¡Bienvenidos a Cestokvíz! Cada día, diez preguntas nuevas sobre el mundo.",
+ "Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost.": "¡Bienvenidos a Cestokvíz! No hace falta pasaporte, basta con la curiosidad.",
  "Zatím tu není nikdo s přezdívkou.": "Todavía no hay nadie con apodo.",
  "Zkopírovat výsledek jako text": "Copiar el resultado como texto",
  "{t} z {n}": "{t} de {n}",
@@ -356,7 +356,7 @@ window.ZKJazyk.pridej("es", {
  "S profilem ti zůstanou i dny v řadě.": "Con perfil conservas también tu racha.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Mejor que {k} de {n} jugador más","other":"Mejor que {k} de {n} jugadores más"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Tienes <b>{n} segundos</b> por pregunta, desde que la abres. Entre una y otra puedes tomarte un té, pero acaba antes de medianoche."},
- "Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?": "¿Sabes dónde está Fiyi, con qué se paga en Mongolia y qué se desayuna en Estambul?",
+ "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "¿Te gusta viajar y descubrir países nuevos? Cada día tenemos para ti diez preguntas nuevas sobre el mundo.",
  "Dnešních {n} otázek": "Las {n} preguntas de hoy",
  "Přihlásit se": "Iniciar sesión",
 });

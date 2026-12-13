@@ -1935,7 +1935,7 @@ window.ZKKviz = (function () {
 
   function domuDenni() {
     var d = data.denni, h = d.hrac, dohrano = h && h.dohrano, rozehrano = h && !dohrano && h.hotove.length > 0;
-    say(dohrano ? T("Dnešek máš za sebou. Zítra je tu nová desítka.") : T("Vítejte u Cestokvízu! Každý den nových deset otázek o světě."));
+    say(dohrano ? T("Dnešek máš za sebou. Zítra je tu nová desítka.") : T("Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost."));
     var jazyky = ZKJazyk.dostupne();
     var prepinac = jazyky.length > 1
       ? '<span class="kz-jazyky" role="group" aria-label="' + T("Jazyk") + '">' + jazyky.map(function (l) {
@@ -1955,8 +1955,8 @@ window.ZKKviz = (function () {
       (prepinac || data.ja ? '<nav class="qz-topmenu" aria-label="' + T("Profil") + '">' + prepinac +
         (data.ja ? '<button class="qz-topme" id="kz-profil" title="' + T("Můj profil") + '">' + esc(data.ja) + "</button>" : "") + "</nav>" : "") +
       '<div class="qz-titlewrap"><div class="qz-globebg" id="qz-globebg"></div><h2>Cestokvíz</h2></div>' +
-      (data.ja || dohrano ? "" :
-        '<p class="qz-modesub">' + T("Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?") + "</p>") +
+      (dohrano ? "" :
+        '<p class="qz-modesub">' + T("Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.") + "</p>") +
       '<section class="kz-karta"><img class="kz-hero" src="assets/kviz-hero.jpg" alt="" onerror="this.remove()"><div class="kz-obsah">' +
         // MÁLO TEXTU (hráč 13. 12.: „je tam strašně moc textu“): datum, nadpis a tlačítko.
         // Limit, půlnoc, přezdívka a vítěz jsou v pravidlech a u výsledku.

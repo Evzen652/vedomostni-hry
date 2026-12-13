@@ -336,7 +336,7 @@ window.ZKJazyk.pridej("de", {
  "Stejných deset otázek na tebe čeká tady:": "Dieselben zehn Fragen warten hier auf dich:",
  "Svět je velký. Zítra ho zkusíme znovu.": "Die Welt ist groß. Morgen versuchen wir es noch einmal.",
  "Ulož si výsledek": "Ergebnis speichern",
- "Vítejte u Cestokvízu! Každý den nových deset otázek o světě.": "Willkommen bei Cestokvíz! Jeden Tag zehn neue Fragen über die Welt.",
+ "Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost.": "Willkommen bei Cestokvíz! Kein Reisepass nötig, Neugier genügt.",
  "Zatím tu není nikdo s přezdívkou.": "Noch steht hier niemand mit Spitznamen.",
  "Zkopírovat výsledek jako text": "Ergebnis als Text kopieren",
  "{t} z {n}": "{t} von {n}",
@@ -356,7 +356,7 @@ window.ZKJazyk.pridej("de", {
  "S profilem ti zůstanou i dny v řadě.": "Mit Profil bleibt auch deine Serie erhalten.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Besser als {k} von {n} anderen","other":"Besser als {k} von {n} anderen"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Für jede Frage hast du <b>{n} Sekunden</b>, und sie laufen erst, wenn du sie öffnest. Zwischendurch ist Zeit für einen Tee, nur bis Mitternacht solltest du fertig sein."},
- "Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?": "Weißt du, wo Fidschi liegt, womit man in der Mongolei bezahlt und was es in Istanbul zum Frühstück gibt?",
+ "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "Reist du gern und lernst neue Länder kennen? Jeden Tag haben wir zehn neue Fragen über die Welt für dich.",
  "Dnešních {n} otázek": "Die {n} Fragen von heute",
  "Přihlásit se": "Anmelden",
 });

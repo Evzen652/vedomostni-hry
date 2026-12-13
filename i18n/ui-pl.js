@@ -336,7 +336,7 @@ window.ZKJazyk.pridej("pl", {
  "Stejných deset otázek na tebe čeká tady:": "Te same dziesięć pytań czeka na ciebie tutaj:",
  "Svět je velký. Zítra ho zkusíme znovu.": "Świat jest duży. Jutro spróbujemy znowu.",
  "Ulož si výsledek": "Zapisz swój wynik",
- "Vítejte u Cestokvízu! Každý den nových deset otázek o světě.": "Witajcie w Cestokvízie! Codziennie dziesięć nowych pytań o świecie.",
+ "Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost.": "Witajcie w Cestokvízie! Paszport niepotrzebny, wystarczy ciekawość.",
  "Zatím tu není nikdo s přezdívkou.": "Na razie nie ma tu nikogo z pseudonimem.",
  "Zkopírovat výsledek jako text": "Skopiuj wynik jako tekst",
  "{t} z {n}": "{t} z {n}",
@@ -356,7 +356,7 @@ window.ZKJazyk.pridej("pl", {
  "S profilem ti zůstanou i dny v řadě.": "Z profilem zachowasz też dni z rzędu.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Wynik lepszy niż u {k} z {n} innego gracza","few":"Wynik lepszy niż u {k} z {n} innych graczy","many":"Wynik lepszy niż u {k} z {n} innych graczy","other":"Wynik lepszy niż u {k} z {n} innych graczy"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Na każde pytanie masz <b>{n} sekund</b>, liczonych od jego otwarcia. Między pytaniami spokojnie napij się herbaty, byle zdążyć do północy."},
- "Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?": "Wiesz, gdzie leży Fidżi, czym płaci się w Mongolii i co je się na śniadanie w Stambule?",
+ "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "Lubisz podróże i odkrywanie nowych krajów? Codziennie mamy dla ciebie dziesięć nowych pytań o świecie.",
  "Dnešních {n} otázek": "Dzisiejsze {n} pytań",
  "Přihlásit se": "Zaloguj się",
 });

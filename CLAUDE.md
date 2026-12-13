@@ -84,7 +84,8 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 - **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE.** Hráč: „je tam strašně moc textu“,
   k jazykům „to tam zatím vůbec nedávej“. Na kartě je jen datum, „Dnešních 10 otázek“, Hrát
   a Přihlásit se (i „Asi 5 minut, bez přihlášení“ hráč zrušil jako zbytečné); limit, půlnoc a vítěz patří do pravidel a k výsledku. Nic dalšího tam nepřidávat
-  (hlídá `test:offline`). `KVIZ_JAZYKY` je vypnuté na produkci i v lokálním `.dev.vars`.
+  (hlídá `test:offline`). Pod nadpisem je jedna věta na přání hráče (cestování + „každý den deset nových otázek“),
+  vidí ji i přihlášený. `KVIZ_JAZYKY` je vypnuté na produkci i v lokálním `.dev.vars`.
 - **2026-12-13 — VÍTĚZ DNE a pořadí JEN S PŘEZDÍVKOU. NASAZENO (`4189c30`, nasazení `38442077`).** Hráč: „přihlášení musí být vždycky, protože
   následující den sdělujeme vítěze“. Dohodnuto: hrát jde dál bez přihlášení, ale vyhrát a být v pořadí
   jen s profilem; výzva přijde až po desáté otázce („Teď by to bylo 2. místo. Přihlas se do půlnoci“).
