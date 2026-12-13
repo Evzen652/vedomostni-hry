@@ -408,7 +408,7 @@ window.ZKJazyk.pridej("en", {
  "S profilem ti zůstanou i dny v řadě.": "With a profile you keep your streak too.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Better than {k} of {n} other player","other":"Better than {k} of {n} other players"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"You get <b>{n} seconds</b> per question, counted from when you open it. Have a cup of tea in between, just finish before midnight."},
- "Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek, od finské sauny po tureckou kávu.": "Itchy feet, but still in your slippers?<br>Every day we have ten new illustrated questions, from Finnish saunas to Turkish coffee.",
+ "Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek. Vízum nechceme, kufr nevážíme.": "Itchy feet, but still in your slippers?<br>Every day we have ten new illustrated questions. No visa needed, and we won't weigh your suitcase.",
  "Dnešních {n} otázek": "Today's {n} questions",
  "Přihlásit se": "Sign in",
 });

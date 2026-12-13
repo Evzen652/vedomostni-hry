@@ -354,7 +354,7 @@ window.ZKJazyk.pridej("es", {
  "S profilem ti zůstanou i dny v řadě.": "Con perfil conservas también tu racha.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Mejor que {k} de {n} jugador más","other":"Mejor que {k} de {n} jugadores más"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Tienes <b>{n} segundos</b> por pregunta, desde que la abres. Entre una y otra puedes tomarte un té, pero acaba antes de medianoche."},
- "Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek, od finské sauny po tureckou kávu.": "¿Alma viajera, pero en zapatillas de casa?<br>Cada día, diez preguntas nuevas e ilustradas, de la sauna finlandesa al café turco.",
+ "Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek. Vízum nechceme, kufr nevážíme.": "¿Alma viajera, pero en zapatillas de casa?<br>Cada día, diez preguntas nuevas e ilustradas. No pedimos visado ni pesamos la maleta.",
  "Dnešních {n} otázek": "Las {n} preguntas de hoy",
  "Přihlásit se": "Iniciar sesión",
 });
