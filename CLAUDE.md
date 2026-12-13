@@ -81,6 +81,17 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — NASAZENO: opravy po zkušebním večeru. `master` = `3b68377`, nasazení `66654dfe`.**
+  Hráč: „Ano, oprav a nasaď“. Odehrál jsem zkrácený večer na testovacím webu a našel tři věci:
+  - **„X z Y správně“ po kole počítalo po obnovení stránky jen zbytek kola** (rozbor v paměti zmizí).
+    `GET /kviz` nově vrací i `trefene`, klient z nich počet doplní. Body byly správně vždycky.
+  - **Po posledním kole** se mluví o vyhlášení, ne o přestávce a dalším kole (`stav.posledni`).
+  - **Tvar možností prozrazoval odpověď:** u 26 otázek měla odpověď jiné uvozovky než distraktory
+    a u 31 spojovník místo pomlčky. Sjednoceno. **Při psaní a úpravách distraktorů držet stejnou
+    typografii jako odpověď** (kontrola v nástrojích na to zatím není). Bobík je prasátko
+    a vysvětlení u vánočky už neodporuje odpovědi.
+  - Obsah šel přes `db:sync` (4 594 otázek, 5 lidí, 47 účtů a 18 přihlášených beze změny).
+    `test:kviz` 47, `test:komparz` 20.
 - **2026-12-11 — NASAZENO: kolo vlastním tempem, upozornění, push (bez klíčů), opravy komparzu
   a person. `master` = `d9a907d`, nasazení `c3fcc25c`.** Hráč: „Ano, nasaď“.
   - Pořadí: migrace `2026-12-09-vlastni-tempo`, `-push`, `-preklady` (jen CREATE) → `d1-sync.sql`
