@@ -2432,5 +2432,173 @@
   "about": "galicijštině",
   "more_fact": "Galicijština má výraz morriña pro zvláštní steskání po domově, jehož příbuzným je portugalské saudade. Galicijci ho znají hlavně z dob, kdy za prací odcházeli do ciziny.",
   "irony_prompt": "Two rain-soaked fishing boats, one with a blue hull and one with a green hull, bound bow to bow by a single thick rope, fill the frame, and the pair of boats dominates the frame, rocking side by side on a foggy green Atlantic bay. Smaller and subordinate: a stone granary on stilts on a green hill, a gull in a tiny raincoat, a scallop shell on a rock. MOOD: misty, cosy, wry."
+ },
+ {
+  "id": "es-x-ostrov-na-pul-roku",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se dvakrát do roka děje s neobydleným Bažantím ostrovem v pohraniční řece Bidasoa?",
+  "answer": "Vymění si ho Španělsko s Francií",
+  "distractors": [
+   "Zmizí pod hladinou i s pomníkem",
+   "Vypustí se na něj stovky bažantů",
+   "Obsadí ho na týden rybáři z Irunu"
+  ],
+  "quip_correct": "Přesně. Střídavá péče, která funguje přes tři a půl století.",
+  "quip_wrong": "To by se tam aspoň něco dělo. Ostrov přitom jen tiše mění správce.",
+  "explanation": "Od února do července ho spravují Španělé, od srpna do ledna Francouzi. Společné vlastnictví zavedl Pyrenejský mír z roku 1659, který se podepsal právě tady.",
+  "about": "Bažantím ostrově",
+  "more_fact": "V červnu 1660 se tu sešly oba královské dvory a španělská princezna Marie Tereza odtud přešla do Francie k ženichovi Ludvíku XIV. Běžně se na ostrov nesmí, vstup mají hlavně zahradníci a námořníci.",
+  "irony_prompt": "A tiny green tree-covered river island sitting on a big silver serving tray dominates the frame, two polite naval officers on opposite riverbanks stretching their arms over the water to pass it to each other. Smaller and subordinate: a pheasant in the middle of it packing a suitcase, a gardener with shears asleep in a boat, gentle green hills. MOOD: polite, absurd, spring-like."
+ },
+ {
+  "id": "es-x-more-z-plastu",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co udělalo s místním klimatem obří moře skleníků kolem andaluské Almeríe?",
+  "answer": "Podle vědců oblast ochladilo",
+  "distractors": [
+   "Přineslo jí monzunové deště",
+   "Zvedlo teplotu o deset stupňů",
+   "Zastavilo tam vítr od moře"
+  ],
+  "quip_correct": "Ano. Skleník, který chladí. Fyzika má občas smysl pro humor.",
+  "quip_wrong": "Logicky by skleník měl spíš hřát. Jenže tady hraje hlavní roli jeho střecha.",
+  "explanation": "Světlé plastové střechy odrážejí sluneční záření zpátky k obloze. Výzkum tu od 80. let naměřil pokles zhruba o 0,3 stupně za desetiletí.",
+  "about": "sklenících u Almeríe",
+  "more_fact": "Bílá skvrna z plastu je dobře vidět i z oběžné dráhy. Pěstuje se pod ní zelenina pro velkou část Evropy. Stinnou stránkou jsou tvrdé podmínky dělníků, protože uvnitř bývá až 50 stupňů.",
+  "irony_prompt": "An endless sea of shining white greenhouse roofs rolling like waves down to the real blue sea dominates the frame, a big sun above it shielding its eyes and shivering in a woolly scarf. Smaller and subordinate: a red pepper surfing on a white plastic wave, a tomato in sunglasses, a goat on a dry brown hill. MOOD: dazzling, playful, ironic."
+ },
+ {
+  "id": "es-x-agent-dvou-panu",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co za druhé světové války získal dvojitý agent Juan Pujol, krycím jménem Garbo?",
+  "answer": "Vyznamenání od Němců i od Britů",
+  "distractors": [
+   "Vlastní banku placenou Američany",
+   "Ponorku jako dar od Mussoliniho",
+   "Čestné občanství Moskvy a Tokia"
+  ],
+  "quip_correct": "Přesně. Zaměstnanec měsíce ve dvou konkurenčních firmách najednou.",
+  "quip_wrong": "Jemu by kdekdo uvěřil leccos, tohle ale ve sbírce přece jen neměl.",
+  "explanation": "Berlín mu udělil Železný kříž, Londýn Řád britského impéria. Němci přitom platili síť 27 agentů, které si Pujol do jednoho vymyslel.",
+  "about": "agentovi Garbo",
+  "more_fact": "Hlášení o Británii zpočátku skládal v Lisabonu z turistického průvodce a jízdních řádů. V roce 1944 pomohl Němce přesvědčit, že hlavní vylodění přijde u Calais, a ne v Normandii.",
+  "irony_prompt": "A mysterious gentleman in a trench coat and hat, his face in shadow, seen from the front with his coat wide open to show two shiny round medals, one pinned on each side, fills the frame. Smaller and subordinate: a row of empty hats and coats on a rack behind him like an invisible crew, a small suitcase, a cat with a false moustache. MOOD: sly, noir, humorous."
+ },
+ {
+  "id": "es-x-obal-od-mistra",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který umělec navrhl v roce 1969 logo lízátek Chupa Chups?",
+  "answer": "Salvador Dalí",
+  "distractors": [
+   "Pablo Picasso",
+   "Joan Miró",
+   "Antoni Tàpies"
+  ],
+  "quip_correct": "Jasně. Jediné jeho dílo, u kterého se olizování výslovně doporučuje.",
+  "quip_wrong": "Slavné jméno sedí, jen tenhle pán sladkosti přenechal kolegovi.",
+  "explanation": "Surrealista tehdy už dávno patřil k nejslavnějším malířům světa. Lízátka s jeho žlutým květem se dnes prodávají ve více než 150 zemích.",
+  "about": "lízátkách Chupa Chups",
+  "more_fact": "Firmu založil Enric Bernat, který předtím pracoval v podniku na jablečné zavařeniny. Název vznikl ze slovesa chupar, česky cucat, a první lízátka měla dřevěnou tyčinku.",
+  "irony_prompt": "A gigantic round glossy lollipop on a stick, its wrapper plain bright yellow and red petals with a smooth bare centre, melting softly over the edge of a table like wax, fills the frame. Smaller and subordinate: an anonymous painter seen from behind with a palette and the tips of an upturned moustache showing on both sides, ants carrying the stick, a snail licking a sugar puddle. MOOD: surreal, sweet, colourful."
+ },
+ {
+  "id": "es-x-pravidlo-klubu",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Podle jakého pravidla si vybírá fotbalisty klub Athletic Bilbao?",
+  "answer": "Musí mít vazbu na Baskicko",
+  "distractors": [
+   "Musí mít maturitu z latiny",
+   "Musí mluvit třemi jazyky",
+   "Nesmí mít víc než třicet let"
+  ],
+  "quip_correct": "Trefa. Zatímco jinde rozhodují miliony, tady napřed rodný list.",
+  "quip_wrong": "To by byl hezký výběr, v Bilbau ale koukají hlavně do mapy.",
+  "explanation": "Hráč se tu musel narodit, nebo fotbalově vyrůst. Baskickem se přitom myslí i Navarra a kousek jižní Francie.",
+  "about": "klubu Athletic Bilbao",
+  "more_fact": "I s tímhle omezením se klub od založení ligy v roce 1929 udržel mezi elitou, stejně jako už jen Real Madrid a Barcelona. Hráčům se přezdívá lvi podle stadionu, který nese jméno svatého Mamése.",
+  "irony_prompt": "A huge friendly lion in a plain red and white striped shirt with completely bare stripes, standing like a strict doorman with folded paws at the gate of a football ground, fills the frame, carefully sniffing a nervous player. Smaller and subordinate: an old man in a black Basque beret nodding in approval, a football with a tiny beret, green rainy hills. MOOD: proud, funny, cosy."
+ },
+ {
+  "id": "es-x-jmeno-z-nouze",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Komu se ve Španělsku v minulosti dávalo příjmení Expósito?",
+  "answer": "Odloženým dětem z nalezinců",
+  "distractors": [
+   "Dětem narozeným na lodích",
+   "Pokřtěným židovským rodinám",
+   "Propuštěným galejníkům"
+  ],
+  "quip_correct": "Ano. Příjmení umí vyprávět příběh, i když by si ho nositel radši nechal pro sebe.",
+  "quip_wrong": "Osud by to byl taky pohnutý, jenže tohle jméno ukazuje ke dveřím jiného domu.",
+  "explanation": "Základem je latinské expositus, tedy „vystavený“ či „odložený venku“. Původ si tak člověk nesl v dokladech celý život.",
+  "about": "příjmení Expósito",
+  "more_fact": "Kvůli nálepce původu dovolilo Španělsko v roce 1921 změnit si právě tohle jméno snáz než jiná. Italskou obdobou je Esposito, jedno z nejrozšířenějších příjmení v zemi, hlavně kolem Neapole.",
+  "irony_prompt": "A warm glowing lantern above a heavy wooden door with a small round wicker basket and a soft blanket on the stone step dominates the frame, the door just opening and kind hands reaching out. Smaller and subordinate: a gentle cat keeping watch beside the basket, cobblestones in moonlight, one star in the sky. MOOD: tender, quiet, hopeful."
+ },
+ {
+  "id": "es-x-kousek-z-utesu",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč jsou v Galicii tak drahou pochoutkou percebes, korýši přisedlí ke skalám?",
+  "answer": "Sbírají se na útesech mezi vlnami",
+  "distractors": [
+   "Dorůstají jedlé velikosti sto let",
+   "Loví se jen o lednovém úplňku",
+   "Krmí se bílým vínem ze zdejších sklepů"
+  ],
+  "quip_correct": "Správně. V ceně je mořská sůl, adrenalin a mokré ponožky sběrače.",
+  "quip_wrong": "To by cenu vysvětlilo taky, ale skutečný důvod se měří na metry. Výšky vlny.",
+  "explanation": "Česky se jim říká svijonožci a žijí tam, kde do skal bije Atlantik. Sběrači je odsekávají v krátkých pauzách mezi vlnami, často jištění lanem.",
+  "about": "percebes",
+  "more_fact": "Ve středověku se věřilo, že se z příbuzných svijonožců líhnou husy bernešky. Leckde se proto tyhle husy směly jíst i v půstu, protože se nepočítaly za maso.",
+  "irony_prompt": "A clump of stubby finger-shaped stalks, dark and leathery with hard pointed pale tips like tiny dinosaur toes, clinging to a wet rock, fills the frame, a brave collector on a rope stretching one hand towards them while an enormous wave curls above his head. Smaller and subordinate: a waiter on the cliff holding an empty silver plate, a seagull in a lifebuoy, a lemon slice. MOOD: thrilling, salty, comic."
+ },
+ {
+  "id": "es-x-zapomenuta-valka",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč bylo andaluské městečko Huéscar 172 let ve válce s Dánskem?",
+  "answer": "Na uzavření míru se prostě zapomnělo",
+  "distractors": [
+   "Dánsko odmítalo vrátit ukradený zvon",
+   "Mírová smlouva se potopila i s lodí",
+   "Starosta tak chtěl získat vlastní armádu"
+  ],
+  "quip_correct": "Přesně. Válku vyhlásit zvládne každý, ale kdo to má pak pořád hlídat.",
+  "quip_wrong": "Na pořádnou zápletku to zní líp, skutečnost je mnohem roztržitější.",
+  "explanation": "Radnice ji vyhlásila roku 1809, když Dánsko, spojenec Napoleona, zadrželo španělské vojáky. Na listinu narazil až místní historik v roce 1981.",
+  "about": "válce Huéscaru s Dánskem",
+  "more_fact": "Mír slavnostně stvrdili 11. listopadu 1981 starosta a dánský velvyslanec a část hostů dorazila převlečená za Vikingy. Za celou dobu se nikomu nic nestalo a partnerským městem Huéscaru je dnes Kolding.",
+  "irony_prompt": "A sleepy village guard in a faded Napoleonic uniform covered in cobwebs, snoring on a chair with a sunflower growing out of his rusty cannon, dominates the frame. Smaller and subordinate: a friendly Viking in a costume helmet tapping him on the shoulder with a bouquet, a goat wearing a tricorn hat, a white sunlit Andalusian village. MOOD: drowsy, absurd, friendly."
  }
 ]

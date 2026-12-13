@@ -1889,5 +1889,173 @@
   "about": "akvavitu",
   "more_fact": "Akvavit se tradičně kořenil semínky kmínu a kopru, a v Norsku ho lidé nejčastěji pijí vychlazený k vánočnímu jídlu fårikål nebo lutefisk.",
   "irony_prompt": "A single row of wooden barrels fills the frame, stacked in the hold of an old cargo ship, their surfaces completely bare with no marks of any kind. Smaller and subordinate: a coiled thick rope nearby, a porthole letting in a shaft of ocean light, gentle creaking shadows. MOOD: salty, weathered, quietly whimsical."
+ },
+ {
+  "id": "no-x-mesto-ve-stinu",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Do údolí s městem Rjukan půl roku nedosáhne slunce. Co si tam v roce 2013 pořídili na úbočí hory?",
+  "answer": "Obří otočná zrcadla",
+  "distractors": [
+   "Umělé slunce z výbojek",
+   "Skleněný tunel na vrchol",
+   "Balon s reflektorem"
+  ],
+  "quip_correct": "Přesně. Když slunce nechce k hoře, hora mu nastaví zrcadlo.",
+  "quip_wrong": "Moc elektřiny. Rjukan šel na to levněji a slunce prostě odrazil jako míček.",
+  "explanation": "Tři zrcadla řízená počítačem se natáčejí za sluncem a posílají paprsky na náměstí. Prosadil je umělec Martin Andersen, kterému zimní šero vadilo.",
+  "about": "zrcadlech v Rjukanu",
+  "more_fact": "Se slunečním zrcadlem počítal už zakladatel města Sam Eyde v roce 1913, jenže na něj tehdejší technika nestačila. Na světlo se proto dlouho jezdilo lanovkou nahoru na hřeben.",
+  "irony_prompt": "One enormous shining square mirror on a snowy mountainside dominates the frame, throwing a single warm golden beam down into a dark blue valley, where a whole crowd of Norwegians in wool sweaters squeezes into the one small bright patch on the town square with deckchairs and sunglasses. Smaller and subordinate: a reindeer stretching one leg into the light, a man rubbing sunscreen on his nose, a jealous snowman in the shade. MOOD: cozy, triumphant, funny."
+ },
+ {
+  "id": "no-x-navsteva-z-hlubin",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co měla na těle běluha, která v dubnu 2019 připlula k rybářům na severu Norska a podezírali ji ze špionáže?",
+  "answer": "Postroj s držákem na kameru",
+  "distractors": [
+   "Obojek s mikrofonem a anténou",
+   "Čip ve tvaru rudé hvězdy",
+   "Pytel s vodotěsnou mapou"
+  ],
+  "quip_correct": "Ano. Agent v utajení, který si k nepřátelům připlul pro rybu a pohlazení.",
+  "quip_wrong": "To by byl scénář pro Bonda. Skutečnost byla o chlup střízlivější, ale na titulky stačila.",
+  "explanation": "Na přezce stálo anglicky „Vybavení Petrohrad“. Norové zvíře pokřtili Hvaldimir, spojili norské slovo pro velrybu hval s křestním jménem ruského prezidenta.",
+  "about": "běluze Hvaldimirovi",
+  "more_fact": "Hvaldimir byl na lidi zvyklý a léta se zdržoval u norských přístavů a lososích farem. Na konci srpna 2024 ho našli mrtvého u Stavangeru, podle pitvy za to zřejmě mohla bakteriální infekce.",
+  "irony_prompt": "One friendly white beluga whale with a smiling face fills the frame, popping out of cold grey-blue water beside a small red fishing boat, wearing a simple brown strap harness and a tiny detective hat tilted over one eye. Smaller and subordinate: a bearded fisherman with warm mittens offering it a herring, a seagull pretending to look elsewhere, a second fisherman scratching his head. MOOD: conspiratorial, friendly, crisp."
+ },
+ {
+  "id": "no-x-spolucestujici-s-lyzemi",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za ropné krize roku 1973 se v Norsku nesmělo o víkendu řídit auto. Jak se na lyže vydal král Olav V.?",
+  "answer": "Příměstskou dráhou mezi lidmi",
+  "distractors": [
+   "Na saních tažených soby",
+   "Na kole s lyžemi přes řídítka",
+   "Služebním vrtulníkem armády"
+  ],
+  "quip_correct": "Správně. Trůn byl tentokrát z koženky a musel se o něj dělit.",
+  "quip_wrong": "Efektní vjezd, ale Olav to vzal jako každý druhý Nor v neděli: s lyžemi do plného vagonu.",
+  "explanation": "Jel tratí Holmenkollbanen s lyžemi a se psem. Řídit mohl, ale chtěl jít příkladem. Na dochované fotografii má v ruce jízdenku.",
+  "about": "Olavu V.",
+  "more_fact": "Olav byl sportovec i bez kolejí. Jako korunní princ získal roku 1928 v Amsterodamu olympijské zlato v jachtingu a skákal na lyžích ze slavného můstku Holmenkollen.",
+  "irony_prompt": "One elderly king in a simple blue anorak and knitted cap with a small golden crown perched on top fills the frame, sitting upright on a crowded wooden train bench with long wooden skis between his knees and a fluffy dog at his feet. Smaller and subordinate: a shy young woman beside him staring only at the dog, a conductor bowing too deeply, snowy fir trees flying past the window. MOOD: modest, warm, amused."
+ },
+ {
+  "id": "no-x-krvava-jarni-cetba",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co Norové tradičně čtou na horských chatách o Velikonocích?",
+  "answer": "Detektivky",
+  "distractors": [
+   "Vikingské ságy",
+   "Atlasy ptáků",
+   "Milostné romány"
+  ],
+  "quip_correct": "Ano. Zajíček nese vajíčka, inspektor odnáší pachatele.",
+  "quip_wrong": "Příliš klidné. Norské Velikonoce si žádají aspoň jednu mrtvolu na kapitolu.",
+  "explanation": "Zvyk se odvozuje z roku 1923, kdy reklama na nový román vyšla na titulní straně novin a vypadala jako zpráva, že v noci vykradli vlak do Bergenu.",
+  "about": "velikonočních detektivkách",
+  "more_fact": "Říká se jim påskekrim a před svátky zaplaví knihkupectví i televizi. Norská mlékárna Tine tiskne krátké kreslené záhady dokonce na krabice s mlékem, začala s tím v roce 1997.",
+  "irony_prompt": "One plump Easter rabbit in a detective's long coat fills the frame, crouching on the snowy porch of a wooden mountain cabin and inspecting a broken painted egg with a huge magnifying glass. Smaller and subordinate: a family in knitted sweaters peering nervously over the tops of thick closed-looking novels with plain covers, a trail of suspicious paw prints in the snow, a chick with its wings raised in surrender. MOOD: suspenseful, cozy, playful."
+ },
+ {
+  "id": "no-x-knihovna-pro-vnoucata",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Margaret Atwoodová předala v Oslu roku 2015 rukopis, který si nikdo nesmí přečíst. Na co text čeká?",
+  "answer": "Až na papír doroste les, do roku 2114",
+  "distractors": [
+   "Až autorka zemře a uplyne 70 let",
+   "Až ho rozluští počítač bez pomoci lidí",
+   "Až Norsko vstoupí do Evropské unie"
+  ],
+  "quip_correct": "Přesně. Konečně nakladatelství, které autory s termínem nehoní.",
+  "quip_wrong": "I to by mohlo trvat, ale tady se čeká na něco, co se každý rok o kousek zvětší.",
+  "explanation": "Skotská umělkyně Katie Patersonová nechala u Osla vysadit tisíc smrků. Každý rok přibude jeden rukopis a za sto let z nich vznikne sbírka knih.",
+  "about": "Knihovně budoucnosti",
+  "more_fact": "Rukopisy leží v Tiché místnosti osloské knihovny Deichman, obložené dřevem ze stromů, které musely ustoupit výsadbě. Přispěli také Han Kang nebo Karl Ove Knausgård. Atwoodová prozradila jen název: Scribbler Moon.",
+  "irony_prompt": "One tiny young spruce tree in a vast Norwegian forest clearing fills the frame in close-up, wearing round reading glasses and surrounded by a patient queue of people sitting on chairs waiting for it to grow. Smaller and subordinate: a closed wooden box tied with ribbon at its roots, an old man who has fallen asleep with a long white beard, a squirrel with a watering can. MOOD: patient, tender, whimsical."
+ },
+ {
+  "id": "no-x-vitez-ktery-neodesel",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč Bjørn Dæhlie v Naganu 1998 po vítězství na 10 km zůstal asi dvacet minut stát v cíli?",
+  "answer": "Čekal na posledního, lyžaře z Keni",
+  "distractors": [
+   "Čekal na výsledek dopingové zkoušky",
+   "Čekal na krále, který měl zpoždění",
+   "Čekal na cílovou fotografii vítězů"
+  ],
+  "quip_correct": "Správně. Zlato neuteče, ale dobré vychování by mohlo.",
+  "quip_wrong": "Kdepak úřady. Dæhlie mrzl dobrovolně a kvůli někomu, kdo sníh znal teprve krátce.",
+  "explanation": "Philip Boit dojel jako poslední z těch, kdo závod dokončili, a vítěz ho v cíli objal. Pořadatelé kvůli tomu museli posunout předávání medailí.",
+  "about": "Dæhliem a Boitovi",
+  "more_fact": "Boit byl původně běžec a první Keňan na zimních olympijských hrách. Když se mu pár týdnů po závodě narodil syn, pojmenoval ho Daehlie. S norským šampionem zůstali přáteli.",
+  "irony_prompt": "Two cross-country skiers hugging at a snowy finish line dominate the frame, both seen from the side with faces hidden in plain wool hats and scarves, the winner already half covered by snow and icicles from waiting so long. Smaller and subordinate: an impatient official tapping his foot beside an empty podium with a bare surface, a thermos of steaming tea, a snowman who also stayed to cheer. MOOD: touching, frosty, smiling."
+ },
+ {
+  "id": "no-x-divoky-zapad-na-severu",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jaký byl večírek, o kterém Nor řekne, že byl „helt texas“, doslova „úplný Texas“?",
+  "answer": "Divoký a bláznivý",
+  "distractors": [
+   "Nudný a nekonečný",
+   "Okázalý a předražený",
+   "Horký a vydýchaný"
+  ],
+  "quip_correct": "Ano. Houston, máme problém, a v Oslu se tomu tak i říká.",
+  "quip_wrong": "Texas si vybudoval jinou pověst. Mysli na lítačky saloonu, ne na klimatizaci.",
+  "explanation": "Vtiskly to do jazyka hlavně westerny s přestřelkami a rvačkami. Říká se to o situaci, která se vymkla z rukou, ne o konkrétním člověku.",
+  "about": "norském Texasu",
+  "more_fact": "Skuteční Texasané o svém norském významu dlouho netušili, než o něm roku 2015 napsal časopis Texas Monthly. V tisku tak mluvil fotbalový trenér o zápase i rybář o nečekaném úlovku mečouna.",
+  "irony_prompt": "One very polite Norwegian in a traditional patterned sweater fills the frame, riding a bucking moose like a rodeo cowboy across a tidy living room, hat in the air and a wildly happy face. Smaller and subordinate: a grandmother calmly holding her coffee cup above the chaos, a chandelier caught on an antler, a tumbleweed rolling past the fireplace. MOOD: wild, exuberant, comic."
+ },
+ {
+  "id": "no-x-horici-naklad",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co v lednu 2013 hořelo v norském tunelu Brattli tak, že ho na týdny vyřadilo z provozu?",
+  "answer": "Kamion hnědého sýra",
+  "distractors": [
+   "Cisterna rybího tuku",
+   "Autobus plný lyžařů",
+   "Vlak sušených tresek"
+  ],
+  "quip_correct": "Ano. Největší fondue v dějinách, a nikdo si nevzal chleba.",
+  "quip_wrong": "Norsky to zní věrohodně, jenže hasiči tehdy bojovali s něčím, co se normálně krájí na chleba.",
+  "explanation": "Shořelo 27 tun kozího brunostu. Je v něm tolik tuku a cukru, že podle policisty Vigga Berga hoří skoro jako benzin, když se dost rozpálí.",
+  "about": "hnědém sýru",
+  "more_fact": "Přísně vzato to ani sýr není: vaří se ze syrovátky, smetany a mléka, dokud cukr nezkaramelizuje. Smetanu do něj roku 1863 přidala děvečka Anne Hov a pomohla tím celému údolí z bídy. V 87 letech za to dostala královskou medaili.",
+  "irony_prompt": "One giant block of caramel brown cheese, shaped like a brick with melting dripping edges, fills the frame as it sits blazing on the back of a small delivery lorry at the mouth of a rocky mountain tunnel. Smaller and subordinate: a firefighter calmly holding out a slice of bread on a long fork, a goat on the rock looking deeply offended, a snowy fjord behind. The lorry is seen exactly side-on and painted one plain solid colour. MOOD: absurd, warm, cheerful."
  }
 ]

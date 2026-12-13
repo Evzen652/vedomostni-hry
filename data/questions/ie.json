@@ -1867,5 +1867,173 @@
   "about": "sean-nósu",
   "more_fact": "Styl přežil hlavně v odlehlých irsky mluvících oblastech zvaných Gaeltacht a dodnes se pro něj pořádají vlastní soutěže na hudebních festivalech.",
   "irony_prompt": "A single figure fills the frame in close-up profile, eyes closed, mouth open mid-note, one hand resting gently against their own ear in the traditional listening gesture. Smaller and subordinate: a plain wooden chair beneath them, empty of any instrument; a soft window light from one side; a quiet audience blurred in the background. MOOD: intimate, soulful, hushed."
+ },
+ {
+  "id": "ie-x-sever-je-jih",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kde leží Malin Head, nejsevernější mys irské pevniny?",
+  "answer": "V Irské republice, v hrabství Donegal",
+  "distractors": [
+   "V Severním Irsku, v hrabství Antrim",
+   "V Severním Irsku, kousek od města Derry",
+   "Na ostrůvku, který patří ke Skotsku"
+  ],
+  "quip_correct": "Nejsevernější místo ostrova je tedy na jihu. Zeměpis v Irsku taky umí vtipy.",
+  "quip_wrong": "Název Severní Irsko svádí, jenže nejdál na sever se dostala ta druhá země. Kartografové pili whiskey.",
+  "explanation": "Donegal vybíhá na severozápadě výš než celé Severní Irsko a se zbytkem republiky ho spojuje jen úzký pruh země.",
+  "about": "mysu Malin Head",
+  "more_fact": "Z mysu je dodnes vidět obří název země vyskládaný z kamenů. Za druhé světové války upozorňoval piloty, že letí nad neutrálním Irskem. Podobných nápisů vzniklo podél pobřeží několik desítek.",
+  "irony_prompt": "A giant brass compass with a smooth plain face and a wildly confused spinning needle dominates the frame, standing upright on a stormy green headland while a sheep in a yellow raincoat points the wrong way.\nSmaller and subordinate: a lost hiker turning an empty sheet of paper upside down, waves crashing on dark rocks, a tiny stone watchtower.\nMOOD: windy, absurd, cheerful."
+ },
+ {
+  "id": "ie-x-zahrada-ve-skale",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím udivuje botaniky holá vápencová krajina Burren na západě Irska?",
+  "answer": "Polární květiny rostou vedle středomořských",
+  "distractors": [
+   "Všechny květiny tu kvetou výhradně v noci",
+   "Neroste tu vůbec nic kromě jediného mechu",
+   "Květiny tu nemají kořeny a živí se jen mlhou"
+  ],
+  "quip_correct": "Botanická obdoba dovolené, kde si jeden balí svetr a druhý plavky. Oba měli pravdu.",
+  "quip_wrong": "Z dálky to vypadá jako měsíc, ale sehni se. V puklinách se tísní sousedé, kteří se jinde nepotkají.",
+  "explanation": "Vápenec přes léto nasaje teplo a v zimě ho vydává, takže přežijí i teplomilné orchideje. Horské druhy tu nejspíš zůstaly po době ledové.",
+  "about": "krajině Burren",
+  "more_fact": "Pestrost drží při životě i krávy. Místní je ženou na kopce na zimu, ne na léto jako v Alpách. Spasou tam trávu, která by jinak na jaře květiny udusila, a na léto se vracejí dolů.",
+  "irony_prompt": "A cracked grey limestone slab fills the frame, and from one crevice grow side by side a shivering blue alpine flower wrapped in a tiny knitted scarf and a relaxed orchid wearing sunglasses.\nSmaller and subordinate: a cow peering down at them politely, a snail carrying a little umbrella, the Atlantic shining behind the hills.\nMOOD: whimsical, crisp, friendly."
+ },
+ {
+  "id": "ie-x-poskozeny-most",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co vyryl matematik William Rowan Hamilton v roce 1843 kapesním nožem do dublinského mostu?",
+  "answer": "Vzorec, který ho právě napadl",
+  "distractors": [
+   "Protest proti zvýšení mýtného",
+   "Srdce s iniciálami své manželky",
+   "Výšku povodně, kterou předpověděl"
+  ],
+  "quip_correct": "Jediný vandal, kterému za poničený most postavili památník. Záleží, co tam napíšeš.",
+  "quip_wrong": "Manželka šla zrovna vedle něj, ale srdce to nebylo. Dostala jen výhled na muže, který ryje do zdi.",
+  "explanation": "Na procházce podél kanálu ho napadlo pravidlo pro kvaterniony, čísla složená ze čtyř částí. Hledal je řadu let a bál se, že myšlenku zapomene.",
+  "about": "Williamu Rowanu Hamiltonovi",
+  "more_fact": "Původní rytinu dávno smazal čas, připomíná ji ale deska a každý rok 16. října k mostu putují matematici. Kvaterniony se dnes používají k výpočtu otáčení, třeba v počítačových hrách a při řízení družic.",
+  "irony_prompt": "An ecstatic Victorian gentleman in a top hat scratching at a smooth bare stone bridge with a tiny pocket knife fills the frame, sparks and little spinning cubes flying out around him.\nSmaller and subordinate: his patient wife in a bonnet rolling her eyes, a duck family stopped on the canal to watch, a policeman arriving with raised eyebrows.\nMOOD: ecstatic, eccentric, warm."
+ },
+ {
+  "id": "ie-x-jina-barva-svatku",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Která barva se se svatým Patrikem oficiálně spojovala v 18. století, než ji vytlačila zelená?",
+  "answer": "Modrá",
+  "distractors": [
+   "Fialová",
+   "Oranžová",
+   "Žlutá"
+  ],
+  "quip_correct": "Správně. Představ si ty řeky a piva obarvená na modro. Svět měl štěstí.",
+  "quip_wrong": "Tu by v Irsku nesli těžce, některé barvy tu mají vlastní politický program. Hledej spíš na obloze.",
+  "explanation": "Světlou „patrikovskou“ modř dostal do vínku Řád svatého Patrika založený v roce 1783. Zelená převládla spolu s hnutím za nezávislost.",
+  "about": "patrikovské modři",
+  "more_fact": "Modrá z Irska úplně nezmizela. Zlatá harfa na modrém poli tvoří prezidentskou vlajku i státní znak a modré roucho nosí sbor v dublinské katedrále svatého Patrika.",
+  "irony_prompt": "A jolly bearded saint in a bright sky-blue robe and tall bishop's hat dominates the frame, standing embarrassed in the middle of a parade where absolutely everyone else is dressed in vivid green.\nSmaller and subordinate: a small green-clad child offering him a bucket of green paint, a blue-dyed sheep hiding behind him, a brass band mid-note.\nMOOD: festive, awkward, merry."
+ },
+ {
+  "id": "ie-x-kdo-byl-prvni",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za vynálezce kterého klavírního žánru, který proslavil až Chopin, se považuje Dubliňan John Field?",
+  "answer": "Nokturna",
+  "distractors": [
+   "Mazurky",
+   "Polonézy",
+   "Balady"
+  ],
+  "quip_correct": "Field vymyslel, Chopin zinkasoval. Dějiny umění v jedné větě.",
+  "quip_wrong": "S tou má Dublin pramálo společného. Field skládal pro chvíli, kdy už ostatní dávno spí.",
+  "explanation": "Jeho snivé skladby s klidným doprovodem levé ruky vycházely od roku 1812. Chopin podle nich napsal jednadvacet vlastních.",
+  "about": "Johnu Fieldovi",
+  "more_fact": "Z Dublinu odešel jako dítě učit se k Muziovi Clementimu do Londýna a s ním pak procestoval Evropu. V Rusku se zamiloval do tamních salonů a zůstal. Zemřel v Moskvě roku 1837, kde má i hrob.",
+  "irony_prompt": "A dreamy curly-haired pianist in a nightcap and tailcoat playing a grand piano under a huge glowing full moon fills the frame, while the moon itself yawns contentedly.\nSmaller and subordinate: a pale elegant young man hiding behind a curtain and taking careful notes with his ears cupped, an owl as a page turner, a snowy onion-domed skyline in the window.\nMOOD: dreamy, moonlit, sly."
+ },
+ {
+  "id": "ie-x-sazka-dvou-sousedu",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak přišel ke jménu dostih steeplechase, jehož první známý závod se jel roku 1752 v hrabství Cork?",
+  "answer": "Jezdci mířili ke kostelní věži",
+  "distractors": [
+   "Vyhrál ho kůň, který se jmenoval Steeple",
+   "Jel se jen v den místní pouti",
+   "Konal se u vesnice Steeple"
+  ],
+  "quip_correct": "Navigace osmnáctého století: vidíš věž, jeď k ní. Ploty a potoky jsou tvůj problém.",
+  "quip_wrong": "Kůň ani vesnice toho jména v tom nefigurují. Stačilo zvednout hlavu a podívat se přes ploty.",
+  "explanation": "Anglicky steeple je kostelní věž. Dva pánové se vsadili a hnali se přes pole z Buttevantu do Doneraile, asi sedm kilometrů.",
+  "about": "steeplechase",
+  "more_fact": "Z koní se jméno přeneslo i na běžce. V atletickém závodě na tři kilometry dodnes stojí v cestě pevné překážky a vodní příkop, vzpomínka na ploty a potoky irského venkova.",
+  "irony_prompt": "Two wild-eyed 18th-century gentlemen on horseback leaping a stone wall side by side fill the frame, wigs flying off, both straining towards a slender church tower in the misty distance.\nSmaller and subordinate: a startled farmer dropping his pitchfork, a barrel of wine waiting as the prize, a hen riding along on one horse's rump.\nMOOD: reckless, muddy, hilarious."
+ },
+ {
+  "id": "ie-x-osamely-kapitan",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Slovo bojkot se zrodilo v roce 1880 v irském hrabství Mayo. Z čeho vzniklo?",
+  "answer": "Z příjmení nenáviděného správce statků",
+  "distractors": [
+   "Z irského výrazu pro zavřené dveře",
+   "Z názvu hospody, kde se domluvila stávka",
+   "Z příjmení vůdce vzbouřených nájemců"
+  ],
+  "quip_correct": "Nikdo s ním nepromluvil, a přitom jeho jméno zná celý svět. Slávu si představoval jinak.",
+  "quip_wrong": "Vůdce nájemců i hospoda měli smůlu. Nesmrtelnost získal ten, komu nikdo neprodal ani chleba.",
+  "explanation": "Kapitán Charles Boycott odmítl po špatné úrodě snížit nájmy. Místní s ním přestali mluvit, pracovat pro něj i obchodovat.",
+  "about": "kapitánu Boycottovi",
+  "more_fact": "Sklizeň mu nakonec přijelo zachránit několik desítek dobrovolníků a hlídalo je asi devět set vojáků. Jeho jméno jako běžné slovo převzaly noviny během pár týdnů a pak i desítky jazyků.",
+  "irony_prompt": "A red-faced Victorian land agent with huge whiskers fills the frame, clumsily digging potatoes all alone in an endless muddy field, while a whole village stands behind the hedge with backs firmly turned.\nSmaller and subordinate: his own dog turning its back as well, a row of bored soldiers guarding one single turnip, rain clouds only above him.\nMOOD: lonely, ironic, muddy."
+ },
+ {
+  "id": "ie-x-svatecni-talir-z-ameriky",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Doma jedli Irové se zelím slaninu. Proč ji vystěhovalci v New Yorku vyměnili za nasolené hovězí?",
+  "answer": "Hovězí tam bylo dostupnější než doma",
+  "distractors": [
+   "Vepřové ve městě zakázali hygienici",
+   "Hovězí jim předepsal newyorský biskup",
+   "Slanina se při plavbě oceánem vždy zkazila"
+  ],
+  "quip_correct": "Prastará irská tradice, vymyšlená v New Yorku o dva bloky dál u řezníka.",
+  "quip_wrong": "Biskup ani hygienik do hrnce nemluvili. Rozhodla peněženka, jako obvykle.",
+  "explanation": "Nasolené hovězí kupovali vystěhovalci nejspíš hlavně u židovských řezníků v sousedství. Chutnalo podobně jako slanina z domova.",
+  "about": "nasoleném hovězím",
+  "more_fact": "V Americe se bez něj svátek svatého Patrika neobejde, v Irsku by na něj ale host často čekal marně. Tam zůstala doma slanina se zelím, protože hovězí bylo pro chudší rodiny dlouho spíš luxus.",
+  "irony_prompt": "A thick rectangular slab of rosy salted beef, sliced into flat even slices on a bed of cabbage wedges, dominates the frame, wearing a crooked green top hat and a false red beard like an impostor.\nSmaller and subordinate: an offended rasher of bacon standing with crossed arms, two neighbouring butchers shaking hands over a fence, brick tenement houses behind.\nMOOD: cheeky, hearty, warm."
  }
 ]

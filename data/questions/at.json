@@ -2427,5 +2427,173 @@
   "about": "Adolfu Loosovi",
   "more_fact": "Jeho dům na Michaelerplatz vypadal tak strohý, že mu Vídeňané přezdívali „dům bez obočí“ kvůli oknům bez ozdobných říms. Císař František Josef prý dokonce přestal používat dveře na té straně Hofburgu.",
   "irony_prompt": "A stern architect's silhouette standing next to a plain white cube-shaped house with smooth blank walls and perfectly bare windows fills the frame, triumphantly holding up a tiny frilly decorative cornice between two fingers like something smelly, about to drop it in a bin. Smaller and subordinate: a pile of discarded golden garlands and plaster curls heaped in the bin, a horrified neighboring house covered in swirling decorations, a pigeon sitting on the smooth roof. MOOD: smug, minimalist, sarcastic."
+ },
+ {
+  "id": "at-x-udoli-za-horami",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co je zvláštního na cestě autem do rakouského údolí Kleinwalsertal?",
+  "answer": "Vede tam jen silnice z Německa",
+  "distractors": [
+   "Vede tam jen tunel ze Švýcarska",
+   "Smí se tam jen v sudé hodiny",
+   "Auta tam musí vyvézt lanovka"
+  ],
+  "quip_correct": "Správně. Domů přes cizinu, a to si ještě v Alpách říkají, že mají pořádek.",
+  "quip_wrong": "Znělo by to alpsky, ale skutečnost je prostší. Stačí se podívat, kdo bydlí na otevřeném konci údolí.",
+  "explanation": "Od zbytku Vorarlberska ho dělí hory bez silnice. Od roku 1891 proto patřil k německému celnímu území a platilo se tu markami.",
+  "about": "Kleinwalsertalu",
+  "more_fact": "Údolí ve středověku osídlili Walserové, horalé z dnešního švýcarského kantonu Wallis. Podobný osud má tyrolská obec Jungholz: s Rakouskem ji spojuje jediný bod na vrcholu hory a autem se tam jede také přes Německo.",
+  "irony_prompt": "One small confused red car dominates the frame, stopped nose to nose with a colossal wall of snowy Alpine peaks that blocks the road completely, while its Austrian driver in a feathered hat scratches his head and looks at a tiny village glowing just behind the mountains. Smaller and subordinate: a cow pointing the other way with its hoof, a goat casually hopping over the ridge, a long winding detour road in the distance. MOOD: puzzled, cheerful, alpine."
+ },
+ {
+  "id": "at-x-jarni-promena-parku",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co se na jaře děje s loukou, lavičkami a pěšinami kolem štýrského Zeleného jezera (Grüner See)?",
+  "answer": "Ocitnou se pod hladinou",
+  "distractors": [
+   "Zmizí pod lavinou bahna",
+   "Zarostou obřími lekníny",
+   "Obsadí je hejna plameňáků"
+  ],
+  "quip_correct": "Ano. Jediný park, kde si na lavičku sedá pstruh.",
+  "quip_wrong": "Dramatické, ale rakouská příroda je pořádkumilovnější. Prostě park na pár týdnů napustí.",
+  "explanation": "Voda z tajícího sněhu v pohoří Hochschwab jezero výrazně zvětší. Na podzim a v zimě z něj naopak zbývá jen mělká tůň.",
+  "about": "Zeleném jezeře",
+  "more_fact": "Zatopené lavičky a můstky lákaly potápěče z celého světa. Nápor ale křehkému místu neprospíval, a tak obec od roku 2016 potápění i všechny ostatní vodní sporty na jezeře zakázala.",
+  "irony_prompt": "One wooden park bench standing on a flowery meadow completely under crystal clear emerald water fills the frame, with a dignified large trout resting on it like a pensioner enjoying the view. Smaller and subordinate: a small footbridge with fish strolling across, a surprised hiker peering down from the surface, a floating straw hat. MOOD: serene, surreal, playful."
+ },
+ {
+  "id": "at-x-prekvapeni-v-rakvi",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Když roku 1820 převáželi ostatky skladatele Josepha Haydna do Eisenstadtu, zjistili, že něco chybí. Co?",
+  "answer": "Hlava",
+  "distractors": [
+   "Srdce",
+   "Pravá ruka",
+   "Levá noha"
+  ],
+  "quip_correct": "Bohužel ano. Fanoušci dnes chtějí podpis, tehdy mířili výš.",
+  "quip_wrong": "Srdce se zvlášť pohřbívalo Habsburkům. Skladatele potkali sběratelé s jiným zájmem.",
+  "explanation": "Lebku si krátce po pohřbu roku 1809 opatřili stoupenci frenologie, kteří z jejího tvaru chtěli vyčíst hudební nadání. K tělu se vrátila až roku 1954.",
+  "about": "Haydnově lebce",
+  "more_fact": "Když kníže Esterházy žádal lebku zpět, pachatelé mu podstrčili cizí. Tu pak z hrobky nikdo neodstranil, takže v ní dnes leží lebky dvě: skladatelova a neznámého dvojníka.",
+  "irony_prompt": "One elegant white powdered 18th century wig resting alone on a velvet cushion dominates the frame, conducting an invisible orchestra with a floating baton, with an empty lace collar beneath it. Smaller and subordinate: two guilty gentlemen in top hats tiptoeing away with a round hat box, a violin leaning on a chair, a puzzled prince lifting his monocle. MOOD: mysterious, theatrical, darkly amusing."
+ },
+ {
+  "id": "at-x-posledni-vule-autora",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím spisovatel Thomas Bernhard v závěti z roku 1989 naposledy popudil rodné Rakousko?",
+  "answer": "Zakázal tam vydávat a hrát svá díla",
+  "distractors": [
+   "Odkázal všechny honoráře Německu",
+   "Přikázal spálit všechny své rukopisy",
+   "Nařídil pohřbít se mimo Rakousko"
+  ],
+  "quip_correct": "Přesně. Uražená poslední replika, po které už nikdo nemohl nic namítnout.",
+  "quip_wrong": "Bernhard se uměl urazit důkladněji. Místo peněz či popela si vzal zpátky rovnou sám sebe.",
+  "explanation": "Zákaz měl platit po celou dobu autorských práv. Dědicové ho později zmírnili a Bernhard se na rakouská jeviště vrátil.",
+  "about": "Thomasi Bernhardovi",
+  "more_fact": "Pár měsíců před smrtí vyvolala ve Vídni skandál jeho hra Náměstí Hrdinů, která Rakušanům vyčítala, jak zacházejí s nacistickou minulostí. Protestovali politici i lidé před Burgtheatrem.",
+  "irony_prompt": "One grand theatre stage with heavy red velvet curtains tied shut by an enormous iron padlock and chain dominates the frame, and a stubborn thin hand reaches out through the gap holding the key and dropping it into a glass of wine. Smaller and subordinate: a row of offended opera-goers in evening dress, a lone actor waiting with a skull prop, a cat sleeping on the prompter's box. MOOD: defiant, sardonic, theatrical."
+ },
+ {
+  "id": "at-x-ostuda-v-landskrone",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který soupeř porazil rakouské fotbalisty v září 1990 hned ve svém prvním soutěžním zápase vůbec?",
+  "answer": "Faerské ostrovy",
+  "distractors": [
+   "Lichtenštejnsko",
+   "San Marino",
+   "Andorra"
+  ],
+  "quip_correct": "Ano. Desetitisíce ovcí mohly slavit, jen je neměl kdo hlídat.",
+  "quip_wrong": "Také maličký, ale tenhle soupeř musel připlout z větší dálky a na vlastní trávník si nemohl pozvat nikoho.",
+  "explanation": "Zápas kvalifikace na Euro 1992 skončil 1:0. Hrálo se ve švédské Landskroně, protože domácí neměli travnaté hřiště podle předpisů.",
+  "about": "porážce v Landskroně",
+  "more_fact": "Gólman vítězů Jens Martin Knudsen chytal v bílé pletené čepici s bambulí a proslavil ji po celé Evropě. Rakouský trenér Josef Hickersberger den po zápase rezignoval.",
+  "irony_prompt": "One giant fluffy sheep wearing a white knitted bobble hat fills the frame, standing triumphantly with one hoof on a leather football in front of an empty goal. Smaller and subordinate: a group of exhausted footballers in plain single-colour shirts sitting in the mud, a coach packing his suitcase, a fishing boat waiting on the shore, with no flags anywhere. MOOD: triumphant, absurd, windy."
+ },
+ {
+  "id": "at-x-prezdivka-pro-sousedy",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Rakušané posměšně říkají Němcům „Piefke“. Kým byl skutečný pan Piefke, se kterým se to slovo spojuje?",
+  "answer": "Pruským vojenským kapelníkem",
+  "distractors": [
+   "Berlínským výrobcem párků a uzenin",
+   "Bavorským výběrčím mýtného",
+   "Saským učitelem tělocviku"
+  ],
+  "quip_correct": "Správně. Napíše chytlavý pochod a sousedé mu to neodpustí ani po staletí.",
+  "quip_wrong": "Párky by mu Vídeň odpustila. Tenhle muž si ale dovolil oslavit rakouskou porážku s dechovkou.",
+  "explanation": "Johann Gottfried Piefke složil Královéhradecký pochod na počest pruského vítězství nad Rakouskem v roce 1866.",
+  "about": "slově Piefke",
+  "more_fact": "V roce 2009 dostal skladatel v dolnorakouském Gänserndorfu vlastní pomník. Vztah obou národů si vzal na paškál i televizní seriál Piefke-Saga o německých turistech v tyrolské vsi, který vyvolal pořádné pobouření.",
+  "irony_prompt": "One pompous Prussian military bandmaster with an enormous curled moustache and a spiked helmet fills the frame, blowing a gigantic brass tuba so loudly that it flips the hats off everyone around. Smaller and subordinate: a Viennese gentleman pressing cream cakes to his ears, a coffee cup cracking, a dachshund howling along. MOOD: pompous, noisy, teasing."
+ },
+ {
+  "id": "at-x-bonbon-s-poslanim",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč vypadal první dávkovač vídeňských bonbonů PEZ jako zapalovač?",
+  "answer": "Měl kuřákům nahradit cigaretu",
+  "distractors": [
+   "Vyráběla ho továrna na zbraně",
+   "Měl oklamat celníky na hranici",
+   "Hodil se do vojenské uniformy"
+  ],
+  "quip_correct": "Ano. Sběratelská vášeň dětí začala jako odvykací kúra jejich tatínků.",
+  "quip_wrong": "Tak dobrodružné to nebylo. Pan Haas chtěl jen, aby lidé místo dýmu vypouštěli mátu.",
+  "explanation": "Eduard Haas prodával od roku 1927 mátové pastilky pro dospělé. Jméno složil z prvního, prostředního a posledního písmene slova Pfefferminz.",
+  "about": "bonbonech PEZ",
+  "more_fact": "Dávkovač se objevil koncem 40. let. Postavičky s hlavou, která při nabídnutí bonbonu zakloní krk, přišly až v 50. letech, když firma v Americe přesedlala z kuřáků na děti a z máty na ovocné příchutě.",
+  "irony_prompt": "One slim rectangular pocket lighter-shaped dispenser fills the frame, flipped open by an elegant 1940s gentleman in a hat, but instead of a flame a neat small brick-shaped white mint pops out, and his friend leans in with a cigarette looking deeply disappointed. Smaller and subordinate: an abandoned ashtray full of mints, a lady fanning fresh air, a pigeon stealing a pastille. MOOD: elegant, minty, ironic."
+ },
+ {
+  "id": "at-x-zazrak-ve-worglu",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Tyrolské městečko Wörgl si roku 1932 vydalo vlastní peníze a rozhýbalo obchod. Co je nutilo rychle obíhat?",
+  "answer": "Každý měsíc ztrácely hodnotu",
+  "distractors": [
+   "Platily jen do západu slunce",
+   "Vyráběly se z tvrdého sýra",
+   "Daly se vyměnit jen za pivo"
+  ],
+  "quip_correct": "Přesně. Dnes tomu říkáme inflace a nikdo za to starostu nechválí.",
+  "quip_wrong": "Lákavá měna, ale nouze za krize byla vážnější. Pomohl jednoduchý trik s kalendářem.",
+  "explanation": "Kdo si poukázku nechal, musel na ni každý měsíc dolepit známku za jedno procento hodnoty. Vyplatilo se tedy utrácet a město mělo na opravy.",
+  "about": "wörglských penězích",
+  "more_fact": "Nezaměstnanost ve městě během pokusu klesla, zatímco jinde v Rakousku rostla, a zájem o stejný systém projevily desítky dalších obcí. Centrální banka si ale hájila výhradní právo na vydávání peněz a roku 1933 bylo po všem.",
+  "irony_prompt": "One plain banknote with a blank face and tiny running legs fills the frame, sprinting through a 1930s Tyrolean town and melting at the edges like ice cream while a baker, a cobbler and a mayor race to hand it on. Smaller and subordinate: a brand-new stone bridge behind, a stern banker in a top hat blowing a whistle, a dachshund chasing the note. MOOD: brisk, inventive, comical."
  }
 ]

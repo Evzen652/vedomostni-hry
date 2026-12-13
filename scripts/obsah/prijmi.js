@@ -10,6 +10,8 @@
  *   node scripts/obsah/prijmi.js --zapis          — zapíše čisté země do data/questions/<cc>.json
  *   node scripts/obsah/prijmi.js --zapis --jen=pl,ua   — jen vyjmenované země (ostatní ještě běží)
  *   node scripts/obsah/prijmi.js --vse            — vypíše VŠECHNA varování (jinak prvních 6 na zemi)
+ *   --pocet=8      — kolik otázek má dodávka na zemi mít (výchozí 40)
+ *   --bez-deti     — dětská otázka (kids) je chyba (dávka pro denní desítku)
  *
  * Pracovní složka `.obsah/` je gitignorovaná: `nove/` (dodávky agentů), `hotovo/` (už zapsané),
  * `kontext/` (výpisy existujících otázek). Viz README.md vedle tohoto souboru.
@@ -22,12 +24,14 @@ const PRACE = path.join(KOREN, ".obsah");
 const NOVE = path.join(PRACE, "nove");
 const HOTOVO = path.join(PRACE, "hotovo");
 const QDIR = path.join(KOREN, "data", "questions");
-const POCET = 40;                                  // přesně tolik otázek na dodávku
 
 const argv = process.argv.slice(2);
 const zapis = argv.includes("--zapis");
 const vse = argv.includes("--vse");
 const jenArg = argv.find(a => a.startsWith("--jen="));
+const pocetArg = argv.find(a => a.startsWith("--pocet="));
+const POCET = pocetArg ? Number(pocetArg.slice(8)) : 40;   // přesně tolik otázek na dodávku
+const BEZ_DETI = argv.includes("--bez-deti");
 const JEN = jenArg ? new Set(jenArg.slice(6).split(",")) : null;
 
 const SEKCE = ["Místa", "Příroda", "Lidé", "Kultura & tradice", "Umění", "Sport",
@@ -104,6 +108,9 @@ for (const f of soubory.filter(f => ZEME.has(f.replace(/\.json$/, "")))) {
     // Agenti kopírovali z kontextu příznak serverového fondu — nová otázka ho NESMÍ mít.
     if (q.online_only) chyby.push(`${kde}: online_only — to je jen PŮVODNÍ serverový fond, nová otázka ho mít nesmí`);
 
+    if (BEZ_DETI && q.kids) chyby.push(`${kde}: dětská otázka v dávce bez dětí`);
+    if (![1, 2, 3].includes(q.difficulty)) chyby.push(`${kde}: difficulty je ${q.difficulty}`);
+
     if (!Array.isArray(q.distractors) || q.distractors.length !== 3)
       chyby.push(`${kde}: distractors není pole tří možností`);
     else if (q.distractors.some(d => d === q.answer)) chyby.push(`${kde}: distraktor je shodný s odpovědí`);
@@ -125,8 +132,8 @@ for (const f of soubory.filter(f => ZEME.has(f.replace(/\.json$/, "")))) {
 
     // odpověď vyčnívající délkou = nápověda zdarma
     const dl = (q.distractors || []).map(d => String(d).length);
-    if (dl.length && String(q.answer || "").length > Math.max(...dl) * 2)
-      varovani.push(`${kde}: odpověď je výrazně delší než distraktory`);
+    if (dl.length && String(q.answer || "").length > Math.max(...dl) * 1.3)
+      varovani.push(`${kde}: odpověď je delší než všechny distraktory (víc než 1,3×)`);
 
     const mf = String(q.more_fact || "");
     if (mf && (mf.length < 110 || mf.length > 240))

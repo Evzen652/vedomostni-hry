@@ -1843,5 +1843,173 @@
   "about": "firmě Kongó Gumi",
   "more_fact": "Japonsko má podniků starších než tři sta let přes tisíc, víc než zbytek světa dohromady. Nástupce se často vybíral podle schopností a do rodiny se přiženil nebo se rovnou adoptoval, takže rod pokračoval i bez pokrevního syna.",
   "irony_prompt": "A vast wooden temple roof under construction fills the frame, its interlocking beams joined without a single nail, with carpenters in indigo work clothes climbing a scaffolding of bamboo poles. Smaller and subordinate: a row of hand planes and chisels laid out on a mat with bare wooden handles; wood shavings curled into a thick drift on the ground; an ancient gnarled pine growing beside the building. MOOD: timeless, meticulous, quietly proud."
+ },
+ {
+  "id": "jp-x-najemnik-v-patem-patre",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo obývá páté až sedmé patro kancelářské budovy Gate Tower v japonské Ósace?",
+  "answer": "Dálnice, která domem projíždí skrz",
+  "distractors": [
+   "Vlak, který má uvnitř konečnou stanici",
+   "Včely, které opylují střešní zahradu",
+   "Roboti, kteří tam třídí balíky"
+  ],
+  "quip_correct": "Přesně. Nájemník jezdí nepřetržitě, ale na schůzi domu se neukáže.",
+  "quip_wrong": "To by se aspoň dalo navštívit výtahem. Tady výtah ta tři patra radši přeskočí.",
+  "explanation": "Výtah jede ze čtvrtého patra rovnou do osmého. Silnice stojí na vlastních pilířích vedle domu, budovy se vůbec nedotýká a tubus kolem ní tlumí hluk i otřesy.",
+  "about": "budově Gate Tower",
+  "more_fact": "Majitelé pozemku chtěli stavět, jenže město tu už mělo naplánovanou silnici. Vyjednávali zhruba pět let, až vznikl kompromis. Japonsko kvůli podobným případům v roce 1989 upravilo zákony, aby dům a dálnice směly sdílet jedno místo.",
+  "irony_prompt": "One round modern office tower fills the frame, with a curved elevated highway running straight through a hole in its middle floors, while small cars stream in on one side and out on the other. Smaller and subordinate: an office worker one floor above calmly sipping tea as his desk lamp trembles, a pigeon waiting politely to cross, a startled driver peeking out of his car at the desks. MOOD: absurd, calm, sunny."
+ },
+ {
+  "id": "jp-x-ptaci-na-krizovatce",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "K čemu vrány v japonském městě Sendai využívají auta čekající na červenou?",
+  "answer": "K louskání vlašských ořechů",
+  "distractors": [
+   "K ohřívání studených nohou",
+   "K plašení konkurenčních holubů",
+   "K cestování mezi čtvrtěmi"
+  ],
+  "quip_correct": "Správně. Louskáček o váze jedné tuny a zadarmo, stačí počkat na zelenou.",
+  "quip_wrong": "Na takové pohodlí vrána nehraje. Z auta ji zajímají jen kola a jejich hmotnost.",
+  "explanation": "Vrána při červené položí ořech na přechod, ustoupí na chodník a pro jádro si dojde, až auta zase stojí. Když kolo ořech míjí, klidně ho posune.",
+  "about": "vránách ze Sendaie",
+  "more_fact": "Podle japonských badatelů se zvyk objevil roku 1975 u místní autoškoly, kde auta jezdila pomalu a předvídatelně, a odtud se šířil po okolí. U amerických vran v Kalifornii se při podobném výzkumu nic takového neprokázalo.",
+  "irony_prompt": "One clever glossy black crow fills the frame, standing on a striped road crossing and placing a round brown walnut precisely in front of the front wheel of a waiting small car, with the concentration of a jeweller. Smaller and subordinate: a second crow on the kerb with a napkin tied round its neck, a baffled driver leaning over the steering wheel, a few cracked nutshells. MOOD: clever, cheeky, autumnal."
+ },
+ {
+  "id": "jp-x-rozkaz-z-knihkupectvi",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Voják Hiró Onoda se na filipínském ostrově skrýval ještě v roce 1974. Kdo ho přiměl složit zbraň?",
+  "answer": "Jeho bývalý velitel, tehdy už knihkupec",
+  "distractors": [
+   "Japonský císař, a to osobním dopisem",
+   "Americký generál, který ostrov kdysi dobyl",
+   "Filipínský farář, u kterého si kradl rýži"
+  ],
+  "quip_correct": "Ano. Válka skončila, až když si nadřízený zavřel krám a koupil letenku.",
+  "quip_wrong": "Na cizí přesvědčování neslyšel téměř třicet let. Platil pro něj jediný služební postup.",
+  "explanation": "Letáky i dopisy od rodiny považoval za nepřátelský trik. Major Taniguči mu proto přivezl do džungle rozkaz, že veškerá bojová činnost končí.",
+  "about": "Hiróu Onodovi",
+  "more_fact": "Objevil ho mladý dobrodruh Norio Suzuki, který vyrazil hledat „poručíka Onodu, pandu a sněžného muže, v tomto pořadí“. Onoda se pak odstěhoval do Brazílie chovat dobytek a v Japonsku založil tábor pro mládež.",
+  "irony_prompt": "A dignified elderly Japanese bookseller in a cardigan and glasses dominates the frame, standing upright in a dense green jungle clearing and holding a plain closed book under his arm, while a pair of wary eyes looks out from the huge leaves in front of him. Smaller and subordinate: a travel bag resting on a tree root, a tropical bird watching from a branch, a pair of worn old boots. MOOD: quiet, strange, reconciled."
+ },
+ {
+  "id": "jp-x-host-z-dalekeho-severu",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo v 80. letech přesvědčoval Japonce, aby si na suši dávali syrového lososa?",
+  "answer": "Norové, kteří měli přebytek ryb z farem",
+  "distractors": [
+   "Kanaďané, kteří hledali odbyt pro svůj lov",
+   "Skotové, kteří ho vyměňovali za whisky",
+   "Rusové, kteří ho vozili ze Sibiře"
+  ],
+  "quip_correct": "Trefa. Jako vysvětlovat Italům pizzu, a ono to vyšlo.",
+  "quip_wrong": "Losos by odtamtud byl taky, jenže trpělivost obcházet tokijské obchodníky měl někdo jiný.",
+  "explanation": "Místní lososi mívali parazity, a tak se jedli jen tepelně upravení. Obchodníci zprvu odpovídali, že syrového lososa Japonci prostě nejedí.",
+  "about": "lososu na suši",
+  "more_fact": "Kampaň se jmenovala Project Japan a ochutnávky pořádalo i norské velvyslanectví v Tokiu. Trvalo roky, než se nápad ujal. V polovině 90. let už byl syrový losos v Japonsku mnohem běžnější.",
+  "irony_prompt": "A small oblong pillow-shaped block of white rice topped with a thick glossy orange slice of salmon fills the frame, and the salmon slice wears a tiny knitted Nordic wool hat and lies there like a proud tourist. Smaller and subordinate: a cheerful Norwegian fisherman in a yellow raincoat bowing deeply, a sceptical Japanese chef with folded arms, a wedge of ginger. MOOD: cheeky, proud, fresh."
+ },
+ {
+  "id": "jp-x-dve-zasuvky",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč má východ Japonska v zásuvkách jinou frekvenci proudu než západ?",
+  "answer": "Tokio koupilo stroje v Německu, Ósaka v USA",
+  "distractors": [
+   "Východ brzdí zemětřesení, západ jede naplno",
+   "Západ přešel na vyšší po válce kvůli továrnám",
+   "Šógun kdysi zakázal oběma půlkám spolupráci"
+  ],
+  "quip_correct": "Správně. Jeden nákup v 19. století a technici to řeší dodnes.",
+  "quip_wrong": "Mnohem prostší. Dvě města nakupovala každé samo a nikoho nenapadlo si zavolat.",
+  "explanation": "Tokijská elektrárna vzala generátor 50 Hz od AEG, ósacká 60 Hz od General Electric. Hranice dnes vede zhruba podél řeky Fudži.",
+  "about": "dvou frekvencích v Japonsku",
+  "more_fact": "Po zemětřesení v roce 2011 se to vymstilo: v Tokiu se střídavě vypínal proud, ačkoli západ měl elektřiny dost. Přes hranici jí totiž převodní stanice uměly poslat jen málo. Sjednotit obě sítě by bylo příliš drahé.",
+  "irony_prompt": "One bewildered Japanese electrician fills the frame, standing with one foot on each bank of a narrow river and holding two thick cables whose plugs have completely different shapes and refuse to fit together. Smaller and subordinate: a steaming green iron generator on the left bank, a red iron generator on the right bank, a rice cooker waiting between them with its lid open. MOOD: exasperated, comic, electric."
+ },
+ {
+  "id": "jp-x-hlas-prisery",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak vznikl řev Godzilly pro první film z roku 1954?",
+  "answer": "Kožená rukavice jela po strunách kontrabasu",
+  "distractors": [
+   "Zpomalený řev lva zesílili dlouhou plechovou rourou",
+   "Parní lokomotivu nahráli v dlouhém tunelu",
+   "Zápasník sumo zařval do prázdného sudu"
+  ],
+  "quip_correct": "Ano. Tokio srovnal se zemí smyčcový nástroj bez smyčce.",
+  "quip_wrong": "Zvířecí hlasy zvukaři opravdu zkoušeli, ale žádné nebylo dost strašidelné. Pomohl orchestr.",
+  "explanation": "Nápad měl skladatel Akira Ifukube, autor filmové hudby. Struny se povolily, rukavice natřela pryskyřicí a nahrávka se pak ještě upravila.",
+  "about": "řevu Godzilly",
+  "more_fact": "Tvůrci amerického filmu z roku 2014 zkusili stejný postup s rukavicí a kontrabasem. Původní zvuk ale pro moderní kina s mnoha reproduktory nestačil, a tak si museli vymyslet vlastní cestu.",
+  "irony_prompt": "A serious Japanese composer in a 1950s suit dominates the frame, dragging one thick leather glove down the strings of a huge double bass, while the enormous dark shadow the instrument casts on the wall has the shape of a roaring giant lizard. Smaller and subordinate: a sound engineer hiding under the table, tiny cardboard houses shaking on the floor, a cup of tea rippling. MOOD: dramatic, playful, spooky."
+ },
+ {
+  "id": "jp-x-dva-na-druhem-miste",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Japonští tyčkaři Nišida a Óe odmítli roku 1936 bojovat mezi sebou o stříbro. Co udělali s medailemi, když se vrátili domů?",
+  "answer": "Rozřízli je a spojili půlky dohromady",
+  "distractors": [
+   "Zakopali je společně pod třešní",
+   "Vyměňovali si je každý rok na Nový rok",
+   "Hodili je do moře z paluby lodi"
+  ],
+  "quip_correct": "Přesně. Klenotník dostal zakázku, jakou olympijský výbor v ceníku nemá.",
+  "quip_wrong": "Poetické, ale dva kamarádi to vyřešili technicky: pilkou a návštěvou klenotníka.",
+  "explanation": "Oba měli z Berlína stejný výkon a další rozskok odmítli, a tak vedení výpravy určilo Nišidovi stříbro a Óemu bronz. Každý si pak nechal medaili napůl stříbrnou a napůl bronzovou.",
+  "about": "medailích přátelství",
+  "more_fact": "Pro Nišidu to bylo už druhé olympijské stříbro, první přivezl z Los Angeles v roce 1932. Skákat nepřestal: na Asijských hrách v roce 1951 vybojoval ve 41 letech ještě bronz.",
+  "irony_prompt": "One large round medal, its left half shiny silver and its right half warm bronze with a visible wavy seam down the middle, fills the frame, held up together by two grinning young Japanese pole vaulters in plain white singlets who lean cheek to cheek behind it. Smaller and subordinate: an elderly jeweller with a tiny saw wiping his forehead, two long vaulting poles crossed behind them, a puzzled judge scratching his head. The medal surface is smooth and plain. MOOD: friendly, proud, funny."
+ },
+ {
+  "id": "jp-x-barva-na-semaforu",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč Japonci říkají zelené na semaforu „modrá“?",
+  "answer": "Staré slovo ao platilo pro obě barvy",
+  "distractors": [
+   "Zelená je v japonštině slovo pro smůlu",
+   "První semafory dovezli s modrým sklem",
+   "Modrá je barva japonské dopravní policie"
+  ],
+  "quip_correct": "Trefa. Barvoslepý tu není řidič, ale slovník.",
+  "quip_wrong": "S pověrou ani s dovozem to nesouvisí. Vinu nese jazyk, který dlouho šetřil slovy.",
+  "explanation": "Samostatné slovo midori pro zelenou se prosadilo až později. Vláda to roku 1973 vyřešila šalamounsky: semafor má svítit co nejmodřejší zelenou.",
+  "about": "modré na semaforu",
+  "more_fact": "Na významu zelené pro volno se státy dohodly ve vídeňské úmluvě o dopravních značkách. Japonsko ji nepodepsalo a zůstalo u svého kompromisu. Mnohé jeho semafory proto opravdu svítí nápadně do tyrkysova.",
+  "irony_prompt": "One big traffic light with a glowing turquoise lamp at the bottom dominates the frame, and a Japanese painter on a ladder is holding two paint pots beside it, one green and one blue, scratching his head in doubt. Smaller and subordinate: a patient queue of small cars, a frog and a bluebird sitting side by side on top of the light, a dripping brush. MOOD: puzzled, colourful, light-hearted."
  }
 ]

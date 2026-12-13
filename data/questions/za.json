@@ -1804,5 +1804,173 @@
   "about": "zulštině",
   "more_fact": "Patří spolu s xhoštinou do skupiny nguniských jazyků a jejich mluvčí si navzájem z velké části rozumějí. Rozdíl mezi nimi bývá přirovnáván k rozdílu mezi češtinou a slovenštinou.",
   "irony_prompt": "A crowded market square dominates the frame where dozens of people talk animatedly, and above the crowd their conversations rise as coloured ribbons of sound, one single colour clearly outnumbering all the others and weaving through the whole scene. Smaller and subordinate: a quiet glass office tower at the edge of the square trailing one thin ribbon of a different colour; a woman selling fruit from a crate; a minibus pulling away. MOOD: lively, layered, everyday."
+ },
+ {
+  "id": "za-x-rana-v-poledne",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč se v Kapském Městě už od roku 1806 v pravé poledne střílí z děla?",
+  "answer": "Aby si lodě mohly seřídit hodiny",
+  "distractors": [
+   "Aby paviáni utekli z pekařství",
+   "Aby dělníci v dolech šli na oběd",
+   "Aby se uctil konec búrské války"
+  ],
+  "quip_correct": "Ano. Budík, který zvládne probudit celý záliv.",
+  "quip_wrong": "Užitečný vedlejší účinek, ale rána patřila těm, kdo bez přesného času nevěděli, kde na moři jsou.",
+  "explanation": "Z přesného času námořníci počítali zeměpisnou délku. Kanony odlité roku 1794 patří k nejstarším na světě, které se pořád pravidelně používají.",
+  "about": "poledním dělu",
+  "more_fact": "Od roku 1864 odpaluje dělo elektrický signál z observatoře. V červnu 1895 spustil výstřel omylem pavouk, který se zapletl do relé, a Kapské Město tak mělo poledne už v půl jedenácté.",
+  "irony_prompt": "One big old black naval cannon on a green hill above a blue bay fills the frame, firing a perfectly round puff of white smoke, while a ship's captain far below leaps out of his hammock and grabs his pocket watch with its back turned to us. Smaller and subordinate: pigeons with wings pressed over their ears, a gunner calmly eating a sandwich, a flat-topped mountain behind. MOOD: loud, punctual, jolly."
+ },
+ {
+  "id": "za-x-brouk-a-planetarium",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Vědci vzali jihoafrické brouky vrubouny do planetária v Johannesburgu. Podle čeho v noci valí kuličku rovně?",
+  "answer": "Podle Mléčné dráhy",
+  "distractors": [
+   "Podle Jižního kříže",
+   "Podle Polárky",
+   "Podle Marsu"
+  ],
+  "quip_correct": "Správně. Galaxie o stovkách miliard hvězd a nejvěrnější fanoušek tlačí trus.",
+  "quip_wrong": "Jednotlivý bod na nebi mu nestačí. Brouk s kuličkou hnoje sleduje něco mnohem většího.",
+  "explanation": "Když jim promítli jen osmnáct nejjasnějších hvězd, brouci bloudili. Šlo o první zvíře, u kterého se taková orientace podle galaxie prokázala.",
+  "about": "vrubounech",
+  "more_fact": "Rovná cesta je pro brouka otázkou zisku: u hromady čekají zloději, kteří by mu kuličku rádi vzali. S černou čepičkou na hlavě mu cesta z arény trvala dvě minuty, při úplňku jen 21 vteřin.",
+  "irony_prompt": "One determined shiny black dung beetle standing on its front legs and pushing a huge round brown ball with its hind legs fills the frame, gazing up in rapture at a dazzling band of the Milky Way across the African night sky. Smaller and subordinate: a second beetle wearing a tiny black cap and walking in circles, an astronomer lying on his belly in the grass, a sleepy meerkat. MOOD: cosmic, humble, funny."
+ },
+ {
+  "id": "za-x-rodak-z-bloemfonteinu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který slavný spisovatel se narodil roku 1892 v Bloemfonteinu, přestože si ho každý spojuje s Anglií?",
+  "answer": "J. R. R. Tolkien",
+  "distractors": [
+   "Arthur Conan Doyle",
+   "George Orwell",
+   "A. A. Milne"
+  ],
+  "quip_correct": "Ano. Cesta tam a zase zpátky začala v Africe, ne v Kraji.",
+  "quip_wrong": "Ten má taky rodiště jinde, než by člověk čekal, nebo úplně obyčejné. Hledej někoho s chlupatýma nohama v rukopisu.",
+  "explanation": "Otec tu řídil banku. Ve třech letech odjel chlapec s matkou na návštěvu do Anglie, otec mezitím v Africe zemřel a rodina se už nevrátila.",
+  "about": "Tolkienově dětství v Africe",
+  "more_fact": "Jako batole ho na zahradě kousla tarantule a chůva mu podle rodinného vyprávění jed vysála. Čtenáři v tom hledají původ obřích pavouků z jeho knih, autor sám ale tvrdil, že strach z pavouků nemá.",
+  "irony_prompt": "One curious toddler in a white Victorian dress and sun hat fills the frame, crouching in a dusty South African garden and offering a biscuit to an enormous hairy tarantula as if they were old friends. Smaller and subordinate: a round green door in a termite mound, a horrified nanny running with her apron flying, a small gold ring glinting in the sand. MOOD: magical, sunny, ominous."
+ },
+ {
+  "id": "za-x-kralovna-z-limpopa",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč podle pověsti i obávaný zulský král Šaka nechal na pokoji kmen královny Modjadji?",
+  "answer": "Věřilo se, že ovládá déšť",
+  "distractors": [
+   "Věřilo se, že umí zastavit slunce",
+   "Věřilo se, že krotí všechny lvy",
+   "Věřilo se, že vidí budoucnost"
+  ],
+  "quip_correct": "Přesně. S někým, kdo má v ruce počasí, se válčí špatně.",
+  "quip_wrong": "I to by zabralo, ale na suchém severu země je jedna moc cennější než všechny ostatní.",
+  "explanation": "Dešťová královna vládne lidu Balobedu v provincii Limpopo a trůn se dědí z matky na dceru. Kolem jejího sídla je vyprahlo, zahrada s cykasy ale bují.",
+  "about": "dešťové královně",
+  "more_fact": "Královna má podle tradice „manželky“. Nejde o lásku, ale o diplomacii: ženy od svých rodin přicházejí ke dvoru jako služebnice a stvrzují tím věrnost. Příběh prý inspiroval Haggardův román Ona.",
+  "irony_prompt": "One majestic African queen in a leopard-skin cloak and beads dominates the frame, calmly raising one finger while a single obedient dark rain cloud pours only over her lush green cycad garden. Smaller and subordinate: a mighty warrior with a shield tiptoeing away under a big leaf, cracked dry land all around, a happy frog under the shower. MOOD: majestic, mysterious, wry."
+ },
+ {
+  "id": "za-x-zpevak-z-detroitu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co o sobě neúspěšný písničkář Sixto Rodriguez z Detroitu nevěděl až do 90. let?",
+  "answer": "Že je hvězdou v Jihoafrické republice",
+  "distractors": [
+   "Že omylem složil jihoafrickou hymnu",
+   "Že dědí důl na diamanty v Kimberley",
+   "Že je příbuzným Nelsona Mandely z otcovy strany"
+  ],
+  "quip_correct": "Ano. Sláva dorazila se zpožděním pětadvaceti let a bez honoráře.",
+  "quip_wrong": "Skoro tak neuvěřitelné jako pravda. Ta se týkala desek, které si doma nikdo nekoupil.",
+  "explanation": "Jeho alba ze 70. let v USA propadla, v izolované zemi apartheidu ale kolovala na kazetách. Fanoušci ho měli za mrtvého, dokud se na jejich web neozvala jeho dcera.",
+  "about": "Sixtu Rodriguezovi",
+  "more_fact": "V roce 1998 za fanoušky konečně přijel a odehrál šest koncertů pro tisíce lidí. Příběh vypráví dokument Pátrání po Sugar Manovi, který získal Oscara. Jeho popularitu tam přirovnávali k Elvisovi.",
+  "irony_prompt": "One modest lean man with long black hair, dark glasses and a worn guitar case fills the frame, opening an ordinary shabby door of his snowy Detroit house and finding a sunlit roaring African stadium crowd on the other side, with no flags anywhere. Smaller and subordinate: a snow shovel in his hand, a black record with a plain centre rolling past his feet, a puzzled cat on the doorstep. MOOD: astonished, warm, dreamy."
+ },
+ {
+  "id": "za-x-maraton-s-prekazkou",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Len Taunyane běžel roku 1904 olympijský maraton v St. Louis a skončil devátý. Co ho zdrželo?",
+  "answer": "Pes, který ho zahnal z trati",
+  "distractors": [
+   "Vlak, který mu zavřel cestu",
+   "Policista, který ho zatkl",
+   "Farmář, který ho pozval na oběd"
+  ],
+  "quip_correct": "Přesně. Zbytečný kilometr a půl, a to v osobním rekordu.",
+  "quip_wrong": "Na tomhle maratonu by to nikoho nepřekvapilo. Skutečný viník měl ale čtyři nohy a zuby.",
+  "explanation": "Honička ho stála asi míli navíc. S krajanem Janem Mashianim byli prvními černými Afričany na olympiádě a do USA přijeli kvůli výstavě o búrské válce.",
+  "about": "olympijském maratonu 1904",
+  "more_fact": "Běželo se ve vedru a prachu a pití bylo skoro jen na jednom místě. První do cíle doběhl Fred Lorz, který část trati jel autem. Vítěz Thomas Hicks zase cestou dostával od trenérů strychnin s brandy.",
+  "irony_prompt": "One lean Black South African runner from 1904 in a plain white shirt and knee-length shorts fills the frame, sprinting at incredible speed through a cornfield far away from the road with a furious scruffy dog at his heels. Smaller and subordinate: other exhausted runners plodding along a dusty road in the distance, an old motor car with a runner lounging inside, a surprised scarecrow. MOOD: frantic, dusty, comical."
+ },
+ {
+  "id": "za-x-slib-bez-terminu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jihoafričan ti anglicky slíbí, že něco udělá „just now“. Kdy to nejspíš bude?",
+  "answer": "Někdy později, kdo ví kdy",
+  "distractors": [
+   "Okamžitě, ještě než domluví",
+   "Zítra ráno hned po svítání",
+   "Nikdy, je to zdvořilé ne"
+  ],
+  "quip_correct": "Trefa. Čeští řemeslníci tenhle výraz znají taky, jen v překladu.",
+  "quip_wrong": "Učebnice angličtiny by možná souhlasila, jihoafrický kalendář ne. Ten je pružnější.",
+  "explanation": "Rychlejší je „now now“, to znamená za chvíli, během pár minut. Vzniklo podle zdvojeného „nou-nou“ z afrikánštiny.",
+  "about": "jihoafrickém „just now“",
+  "more_fact": "Jak dlouho „just now“ trvá, se neshodnou ani místní: odhady jdou od pěti minut po několik hodin. Britům a Američanům přitom stejná slova říkají, že se něco stalo právě teď nebo před okamžikem.",
+  "irony_prompt": "One relaxed South African handyman in shorts snoozing in a hammock fills the frame, a hammer in his hand and spiders already weaving webs between his toolbox and his toes, next to a half-finished crooked wooden fence. Smaller and subordinate: a waiting lady who has grown a vine around her chair, a tortoise overtaking a snail, a cup of tea with a mushroom in it. MOOD: lazy, sunny, teasing."
+ },
+ {
+  "id": "za-x-pochoutka-z-township",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Pouliční pochoutka z jihoafrických předměstí se jmenuje „walkie talkies“. Co si v ní dáš?",
+  "answer": "Kuřecí pařáty a hlavy",
+  "distractors": [
+   "Ovčí kopyta a jazyky",
+   "Smažené kobylky a cvrčky",
+   "Hovězí oháňku a uši"
+  ],
+  "quip_correct": "Ano. Jedna část chodila, druhá mluvila, marketing hotový.",
+  "quip_wrong": "Logika sedí skoro dokonale, jen je to menší a peří to. Co na dvorku chodí a pořád něco povídá?",
+  "explanation": "Název je slovní hříčka: pařáty chodí, zobáky povídají. Prodávají se grilované nebo smažené a často se k nim jí pap, hustá kukuřičná kaše.",
+  "about": "jihoafrických walkie talkies",
+  "more_fact": "Stejný smysl pro humor má i „smiley“, vařená ovčí hlava. Jméno dostala podle úšklebku, který se zvířeti při vaření udělá. V kapské čtvrti Langa ji prodavačky nejdřív opalují rozžhaveným železem.",
+  "irony_prompt": "One cheeky live rooster fills the frame, strutting on long yellow feet down a sunny township street and chatting loudly into a small plain hand-held radio with an antenna. Smaller and subordinate: a three-legged iron pot steaming over a fire, a round white mound of thick smooth maize porridge on a tin plate, a hen gossiping into her own radio. MOOD: cheeky, smoky, lively."
  }
 ]

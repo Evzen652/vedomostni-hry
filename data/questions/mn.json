@@ -1874,5 +1874,173 @@
   "about": "mongolské demokratické revoluci",
   "more_fact": "Vůdcem protestů byl fyzik Sanžásürengín Zorig, kterému se dodnes říká otec demokracie. Socha s jeho podobou stojí v centru Ulánbátaru nedaleko hlavního náměstí.",
   "irony_prompt": "A pair of tall heavy wooden doors fills the frame swinging wide open with cold morning light flooding through onto an empty stone square. Smaller and subordinate: a neatly folded felt blanket left on the frozen flagstones; a thermos standing beside it; a single pair of footprints leading away through fresh snow. MOOD: hopeful, quiet, resolute."
+ },
+ {
+  "id": "mn-x-hercuv-nakup",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co v roce 2015 souhlasil vrátit Mongolsku americký herec Nicolas Cage?",
+  "answer": "Dinosauří lebku koupenou v aukci",
+  "distractors": [
+   "Čingischánův meč půjčený na film",
+   "Sochu Buddhy koupenou na trhu",
+   "Kožich sněžného levharta z dražby"
+  ],
+  "quip_correct": "Přesně. I u nákupu za čtvrt milionu dolarů se vyplatí schovat účtenku.",
+  "quip_wrong": "Mladší a menší zboží. Herec měl doma něco, co se naposledy zakouslo před miliony let.",
+  "explanation": "Patřila tarbosaurovi, příbuznému tyranosaura. Z Mongolska se zkameněliny vyvážet nesmějí a na celnici ji přihlásili jako kusy kamene.",
+  "about": "lebce tarbosaura",
+  "more_fact": "Herec za ni v roce 2007 dal 276 tisíc dolarů a podle tisku přitom přeplatil Leonarda DiCapria. S úřady spolupracoval a z ničeho ho neobvinily. Na jménu zvířete se vědci neshodnou, část z nich ho řadí přímo k rodu Tyrannosaurus.",
+  "irony_prompt": "One huge toothy dinosaur skull fills the frame, sitting in a tiny airline seat with the belt fastened and looking out of the window with excitement, as if flying home after a long stay abroad. Smaller and subordinate: a customs officer peeking from behind with a raised eyebrow, a small brush and a pile of desert sand on the folding table, a nervous passenger in the next seat. MOOD: homesick, comic, grand."
+ },
+ {
+  "id": "mn-x-priliv-slechty",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které příjmení si Mongolové zvolili tak hojně, že to po návratu příjmení způsobilo zmatek?",
+  "answer": "Bordžigin, jméno Čingischánova rodu",
+  "distractors": [
+   "Tenger, jméno starého boha modrých nebes",
+   "Altaj, jméno nejvyššího pohoří",
+   "Sumija, jméno šampiona v zápase"
+  ],
+  "quip_correct": "Správně. Národ, kde se ke slavnému předkovi hlásí i pošťák.",
+  "quip_wrong": "Skromnější volba, než jakou Mongolové udělali. Když už si předka vybírat, tak pořádného.",
+  "explanation": "Rodová jména zakázali ve 20. letech komunisté a mnoho rodin na to své zapomnělo. Zákon z roku 1997 je zavedl zpátky a každý si směl vybrat.",
+  "about": "mongolských příjmeních",
+  "more_fact": "Někteří popustili fantazii. Jediný mongolský kosmonaut Gürragčaa se stal panem Vesmírem, ředitel školy si vybral jméno Kočovník. Stará jména přitom nebývala jen lichotivá, existoval třeba rod Sedmi opilců.",
+  "irony_prompt": "One modest round-faced clerk in a cardigan dominates the frame, gazing into a tall mirror in which his reflection wears a magnificent fur-trimmed Mongol khan's armour and a heroic moustache. Smaller and subordinate: a long queue of neighbours behind him all trying on the same golden helmet, a bored horse waiting at the door, a sheep wearing a tiny crown. MOOD: proud, silly, warm."
+ },
+ {
+  "id": "mn-x-slzy-v-gobi",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak mongolští pastevci obměkčí velbloudici, která odmítá své mládě?",
+  "answer": "Hrají jí a zpívají, dokud ho nepřijme",
+  "distractors": [
+   "Zavážou jí oči a přivedou jí cizí mládě",
+   "Nechají je spolu přes noc v jurtě u ohně",
+   "Natřou mládě solí a medem z horských včel"
+  ],
+  "quip_correct": "Trefa. Rodinná terapie, po které publikum pláče a má dva hrby.",
+  "quip_wrong": "Prakticky uvažováno, ale velbloudice nechce řešení. Chce koncert.",
+  "explanation": "Obřad se koná za soumraku s koňskými houslemi nebo flétnou a nápěv se mění podle její nálady. UNESCO ho v roce 2015 zapsalo mezi ohrožené dědictví.",
+  "about": "zpěvu velbloudicím",
+  "more_fact": "Příběh takového usmíření zachytil film Příběh plačícího velblouda, natočený s rodinou pastevců v Gobi. Velbloudici v něm opravdu tečou slzy. V roce 2005 byl nominován na Oscara za nejlepší dokument.",
+  "irony_prompt": "One shaggy two-humped mother camel fills the frame with a single big tear rolling down her cheek, deeply moved, while a small white camel calf leans against her leg. Smaller and subordinate: an old Mongolian musician in a blue robe playing a horse-head fiddle with closed eyes, a herdswoman singing with a hand on the camel's neck, a pink evening sky over the dunes. MOOD: tender, musical, moving."
+ },
+ {
+  "id": "mn-x-pomnik-kapele",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Které britské kapele postavili fanoušci pomník v centru Ulánbátaru?",
+  "answer": "Beatles",
+  "distractors": [
+   "Pink Floyd",
+   "Queen",
+   "Led Zeppelin"
+  ],
+  "quip_correct": "Ano. Z Liverpoolu do stepi, a bez jediné zastávky na koncert.",
+  "quip_wrong": "Taky by si ho zasloužili, jenže v mongolských paneláčích se po nocích zpívalo něco jiného.",
+  "explanation": "Na zadní straně sedí na schodech mladík s kytarou. Připomíná mládež, která se scházela mezi domy a hrála zakázané západní písničky.",
+  "about": "pomníku Beatles",
+  "more_fact": "Na přední straně stojí čtyři muzikanti z bronzu a Paul McCartney je bosý jako na obalu desky Abbey Road. Když v roce 2017 pomník ohrozil spor o pozemek, přišli ho lidé bránit protestem.",
+  "irony_prompt": "One young Mongolian man in flared 1970s trousers dominates the frame, sitting on concrete apartment stairs and strumming a guitar with complete devotion, while four long-haired musicians' shadows dance on the wall behind him. Smaller and subordinate: a horse listening through the open door with its head tilted, an old neighbour tapping his slipper, a big green apple on the step. MOOD: rebellious, nostalgic, joyful."
+ },
+ {
+  "id": "mn-x-posledni-v-cili",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co čeká na slavnosti Naadam na koně, který v závodě dvouletků doběhne úplně poslední?",
+  "answer": "Zazpívají mu píseň pro štěstí",
+  "distractors": [
+   "Ostříhají mu hřívu pro výstrahu",
+   "Vymění ho za dvě tučné ovce",
+   "Pošlou ho tahat vůz s vodou"
+  ],
+  "quip_correct": "Přesně. Jediný sport, kde se vyplatí přijít včas i úplně pozdě.",
+  "quip_wrong": "Na to jsou Mongolové na koně moc hodní. Mladému závodníkovi se chyby odpouštějí nahlas.",
+  "explanation": "Říká se mu bajan chodód, „plný žaludek“. Závod měří asi 16 kilometrů a lidé mu přejí, aby příští rok vyhrál.",
+  "about": "posledním koni na Naadamu",
+  "more_fact": "Pocty čekají i na ty vepředu: nejlepších pět koní v každé kategorii získá společný titul „airagová pětka“ a vítěznému jezdci se říká vůdce deseti tisíc. Slaví se tedy oba konce startovního pole.",
+  "irony_prompt": "One plump exhausted young chestnut horse fills the frame, trotting in last with its tongue out and a blissful smile, while a whole crowd of people in bright robes sings to it with arms wide open. Smaller and subordinate: the sleek winning horse in the background looking slightly jealous, a child rider hugging the horse's neck, a tuft of grass still hanging from its mouth. MOOD: kind, festive, funny."
+ },
+ {
+  "id": "mn-x-slovo-v-titulu",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Titul dalajlamy je napůl mongolský. Co znamená slovo dalaj?",
+  "answer": "Oceán",
+  "distractors": [
+   "Vrchol",
+   "Světlo",
+   "Učitel"
+  ],
+  "quip_correct": "Správně. Od lidí, kteří to k nejbližší pláži mají stovky kilometrů.",
+  "quip_wrong": "Do Himálaje by to sedělo líp. Autoři titulu ale mysleli na něco hodně mokrého.",
+  "explanation": "Titul udělil v roce 1578 mongolský vládce Altan chán tibetskému mnichovi Sönam Gjamccho. Tibetské gjamccho znamená totéž.",
+  "about": "titulu dalajlamy",
+  "more_fact": "První nositel titulu se počítá jako třetí dalajlama. Dva předchůdci ho totiž dostali až zpětně, dávno po smrti. Mongolští vládci měli slovo v oblibě už dřív, existoval i „oceánský chán“.",
+  "irony_prompt": "One astonished Mongolian rider on a small sturdy horse fills the frame, standing in the middle of the endless dry steppe as a single gigantic blue sea wave curls gently over his head like a canopy. Smaller and subordinate: a camel wearing a swimming ring, a monk in a dark red robe dipping one toe, a fish looking around the grass in confusion. MOOD: vast, dreamy, amused."
+ },
+ {
+  "id": "mn-x-jedla-mena",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která potravina sloužila mongolským kočovníkům ještě ve 20. století místo peněz?",
+  "answer": "Čaj slisovaný do cihel",
+  "distractors": [
+   "Sůl svázaná v kožených měšcích",
+   "Tvaroh navlečený na šňůrách",
+   "Cukr litý do tvaru podkovy"
+  ],
+  "quip_correct": "Ano. Měna, která při inflaci zalitá vodou aspoň zahřeje.",
+  "quip_wrong": "Do sedlové brašny by se to vešlo, ale obchodníci z Číny vozili něco, co se pije.",
+  "explanation": "Cihly byly trvanlivé, dobře se vezly a měly rýhy, takže šlo odlomit drobné. Kočovníci jim dávali přednost před mincemi.",
+  "about": "čajových cihlách",
+  "more_fact": "Ovce se v Mongolsku dala pořídit za 12 až 15 cihel, velbloud v Tibetu jich stál přes sto. Cena rostla s kvalitou listů i se vzdáleností od Číny. Na Sibiři se čajem platilo až do druhé světové války.",
+  "irony_prompt": "A hard flat rectangular brick of dark pressed tea leaves with smooth plain faces fills the frame, held up proudly by a Mongolian herder like a gold bar, with one corner already broken off and steeping in a steaming bowl. Smaller and subordinate: a sheep waiting calmly to be exchanged, a merchant counting a stack of identical dark bricks, a leather purse leaking tea leaves. MOOD: thrifty, warm, ironic."
+ },
+ {
+  "id": "mn-x-neporazena-princezna",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co musel podle Marka Pola dokázat muž, který chtěl za ženu mongolskou princeznu Chutulun?",
+  "answer": "Porazit ji v zápase",
+  "distractors": [
+   "Rozluštit její hádanku",
+   "Předjet ji na koni do cíle",
+   "Ulovit jí bílého orla"
+  ],
+  "quip_correct": "Přesně. Seznamka, ze které se odjíždělo bez nevěsty a pěšky.",
+  "quip_wrong": "Tohle by ještě šlo. Skutečná podmínka znamenala modřiny a ztrátu stáda.",
+  "explanation": "Kdo prohrál, odevzdal jí koně, které před zápasem vsadil. Prohráli prý všichni a princezně tak narostlo obrovské stádo.",
+  "about": "princezně Chutulun",
+  "more_fact": "Byla Čingischánovou prapravnučkou a s otcem Kajduem jezdila do bitev. Považuje se za předobraz Turandot. V opeře ovšem nápadníci neskládají soupeřku na lopatky, ale luští tři hádanky.",
+  "irony_prompt": "One strong smiling Mongol princess in a splendid red robe and boots fills the frame, effortlessly holding a large bewildered prince upside down above her head. Smaller and subordinate: a huge herd of horses grazing behind her, a queue of nervous suitors quietly tiptoeing away, her father on a throne peacefully eating an apple. MOOD: triumphant, bold, funny."
  }
 ]

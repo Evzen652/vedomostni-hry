@@ -1898,5 +1898,173 @@
   "about": "Katipunanu",
   "more_fact": "Členové Katipunanu používali tajná hesla a symboly, aby se poznali mezi sebou, a při přijímání nových členů skládali přísahu podepsanou vlastní krví.",
   "irony_prompt": "A folded red cloth bearing a plain sun emblem fills the frame tucked half-hidden beneath a wooden floorboard, catching a sliver of light. Smaller and subordinate: a small dagger wrapped in a strip of cloth resting beside it; a stub of candle nearly burned out; a loose floorboard nail lying on the ground. MOOD: secretive, tense, revolutionary."
+ },
+ {
+  "id": "ph-x-palac-z-kokosu",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo v roce 1981 odmítl přespat v manilském Kokosovém paláci, protože mu připadal příliš honosný?",
+  "answer": "Papež Jan Pavel II.",
+  "distractors": [
+   "Matka Tereza z Kalkaty",
+   "Britská královna Alžběta II.",
+   "Indická premiérka Gándhíová"
+  ],
+  "quip_correct": "Ano. Imelda Marcosová nabídla palác z ořechů a dostala decentní lekci o skromnosti.",
+  "quip_wrong": "Tam pozvánka nemířila. Host, který pohrdl lustrem ze skořápek, nosil bílou a přiletěl z Říma.",
+  "explanation": "Nechala ho postavit první dáma Imelda Marcosová. Papež noc v přepychu odmítl s ohledem na chudobu v zemi, později tu bydleli třeba Brooke Shieldsová nebo Muammar Kaddáfí.",
+  "about": "Kokosovém paláci",
+  "more_fact": "Střecha napodobuje široký filipínský klobouk salakot, lustr je ze 101 kokosových skořápek a jídelní stůl zdobí asi 40 000 jejich drobných úlomků. V letech po roce 2011 tu úřadoval i viceprezident země.",
+  "irony_prompt": "A gleaming octagonal palace built like a giant halved coconut dominates the frame, with a roof shaped like a wide woven sun hat and a glittering chandelier of coconut shells visible through the open doors, while a small pair of simple worn sandals walks away from it along the path, leaving only footprints. Smaller and subordinate: a butler holding an untouched pillow, a monkey lounging in the guest bed, one coconut rolling down the steps. MOOD: lavish, humble, gently mocking."
+ },
+ {
+  "id": "ph-x-poklad-rybare",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Rybář z Palawanu vylovil z obří zévy perlu vážící 34 kilogramů. Kde ji pak deset let měl?",
+  "answer": "Pod postelí, pro štěstí",
+  "distractors": [
+   "V kurníku, pod slepicemi",
+   "V bance, jako záruku půjčky",
+   "Na lodi, místo kotvy"
+  ],
+  "quip_correct": "Přesně. Investiční strategie, při které se majetek hlavně nesmí nakopnout malíčkem.",
+  "quip_wrong": "Praktické řešení, ale rybář ji bral jako talisman a talisman má člověk nejradši na dosah peřiny.",
+  "explanation": "O její možné ceně neměl tušení. V roce 2016 se stěhoval, svěřil ji příbuzné z turistického úřadu a ta ji nechala vystavit na radnici v Puerto Princese.",
+  "about": "obří perle z Palawanu",
+  "more_fact": "Rybáři na ni narazili náhodou: kotva jejich lodi uvízla za zévu, když se schovávali před bouří. Na kulatou perličku do náušnice zapomeň, je to nepravidelný bílý balvan dlouhý 67 centimetrů.",
+  "irony_prompt": "One enormous lumpy creamy-white pearl, as big as a pillow and irregular like a melted boulder, fills the frame, squeezed under a creaking little wooden bed on which a Filipino fisherman with warm brown skin and black hair sleeps blissfully. Smaller and subordinate: a cat curled against the pearl for a pillow, a broom leaning on it, a small crab peeking from a slipper. MOOD: cozy, oblivious, whimsical."
+ },
+ {
+  "id": "ph-x-zasilka-pro-vezne",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Chemička María Orosa vymyslela výživné prášky, které za války pomáhaly hladovějícím vězňům. Jak je odbojáři pašovali do táborů?",
+  "answer": "V dutých bambusových tyčích",
+  "distractors": [
+   "V podrážkách vojenských bot",
+   "V rybách určených pro kuchyni",
+   "Ve svíčkách pro táborovou kapli"
+  ],
+  "quip_correct": "Ano. Nejdůležitější stavební materiál války vypadal jako obyčejné lešení.",
+  "quip_wrong": "Nápadité, jenže stráže by si toho všimly. Tesaře s nákladem tyčí nikdo neřešil.",
+  "explanation": "Tesaři tyče vyvrtali a naplnili sójovým práškem Soyalac a moučkou z rýžových otrub. Putovaly mimo jiné do tábora na manilské univerzitě Santo Tomas.",
+  "about": "Maríi Orose",
+  "more_fact": "Orose se připisuje i banánový kečup: dovážený rajčatový byl drahý, a tak sáhla po domácím ovoci. Zahynula v únoru 1945 při bojích o Manilu, ze které odmítla odejít, protože nechtěla opustit své místo.",
+  "irony_prompt": "One thick green bamboo pole fills the frame diagonally, split open at the end to reveal that it is hollow and packed with fine golden powder, held by the careful hands of a Filipino carpenter with warm brown skin and a straw hat. Smaller and subordinate: a bundle of innocent-looking poles on his shoulder, a pile of round yellow soybeans, a small bird keeping watch on the fence. MOOD: quiet, clever, hopeful."
+ },
+ {
+  "id": "ph-x-mse-pred-svitanim",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se filipínské předvánoční mše Simbang Gabi slouží už kolem čtvrté hodiny ráno?",
+  "answer": "Aby je rolníci stihli před prací na poli",
+  "distractors": [
+   "Aby lidé v kostele viděli Betlémskou hvězdu",
+   "Aby začínaly ve stejnou chvíli jako v Římě",
+   "Aby se vyhnuly odpoledním tajfunům"
+  ],
+  "quip_correct": "Správně. Advent, ve kterém se nejdřív modlí, pak sází rýže a teprve potom svítá.",
+  "quip_wrong": "Poetické, ale důvod je přízemní doslova. Rýže na kazatele nečeká.",
+  "explanation": "Kompromis pochází ze španělských dob, kdy lidé vycházeli na pole ještě za tmy. Mší je devět za sebou, od 16. do 24. prosince.",
+  "about": "mších Simbang Gabi",
+  "more_fact": "Kdo vydrží vstát všech devětkrát, tomu se podle lidové víry splní přání. Po mši se před kostelem snídá: rýžové koláče bibingka a fialové válečky puto bumbong, k tomu horká čokoláda nebo zázvorový čaj.",
+  "irony_prompt": "A sleepy Filipino farmer with warm brown skin, a wide straw hat and a hoe over his shoulder fills the frame, yawning enormously in the front pew of a candlelit church while his equally sleepy water buffalo rests its chin on the pew beside him. Smaller and subordinate: a glowing star-shaped paper lantern, a rooster still snoring on the windowsill, a steaming round rice cake on a leaf. MOOD: drowsy, warm, festive."
+ },
+ {
+  "id": "ph-x-ukryt-v-pisku",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč kněz Diego Cera nechal bambus na slavné varhany v Las Piñas celé měsíce zahrabaný v písku na pláži?",
+  "answer": "Aby ho ochránil před hmyzem",
+  "distractors": [
+   "Aby ho ukryl před piráty a zloději",
+   "Aby se ohnul do tvaru píšťal",
+   "Aby dostal tmavě hnědou barvu"
+  ],
+  "quip_correct": "Trefa. Nejdřív dovolená u moře, pak dvě stě let práce v kostele.",
+  "quip_wrong": "Kdepak, největší nepřítel bambusových varhan má šest nohou a chuť na dřevo.",
+  "explanation": "Co ve slaném písku vydrželo, šlo do nástroje. Z 1 031 píšťal je 902 bambusových, zbytek kovový, a varhany byly hotové roku 1824.",
+  "about": "bambusových varhanách",
+  "more_fact": "Cera sáhl po bambusu místo drahého kovu. Byl v Las Piñas farářem od roku 1795 do roku 1830 a stavbou nástroje strávil osm let. Město dnes kolem varhan pořádá každoroční hudební festival.",
+  "irony_prompt": "A grand church pipe organ made entirely of golden bamboo tubes of different heights dominates the frame, standing half buried in a sunny tropical beach while a friar in a brown robe shovels sand around it like a child building a castle. Smaller and subordinate: a frustrated beetle pushing in vain against one pipe, a starfish on the keyboard, a crab pulling an organ stop. MOOD: sunny, inventive, playful."
+ },
+ {
+  "id": "ph-x-ranni-souboj",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Boxerský zápas Aliho s Frazierem v Manile roku 1975 začal nezvykle už dopoledne. Proč?",
+  "answer": "Aby se hodil americkým divákům",
+  "distractors": [
+   "Aby se stihl před polední mší",
+   "Aby se vyhnul zákazu vycházení",
+   "Aby ušetřil za osvětlení haly"
+  ],
+  "quip_correct": "Ano. Na Filipínách dopolední káva, v Americe večerní program a v ringu sauna.",
+  "quip_wrong": "Manila do toho moc nemluvila. Hodiny v ringu nařídily peníze z druhé strany Pacifiku.",
+  "explanation": "V USA byl díky časovému posunu předchozí večer a zápas běžel za vstupné ve stovkách sálů. V přeplněné hale přitom bylo podle odhadů přes 40 °C.",
+  "about": "zápasu Thrilla in Manila",
+  "more_fact": "Frazierův trenér ukončil boj před patnáctým kolem. Hned vedle haly pak v Quezon City vyrostlo první vícepatrové nákupní centrum v zemi a dostalo jméno po vítězi: Ali Mall.",
+  "irony_prompt": "One pair of huge red leather boxing gloves with smooth plain sides fills the frame, hanging over the ropes of a boxing ring and sweating large drops in blazing morning sunlight, with a fried egg sizzling on top of one of them. Smaller and subordinate: a rooster crowing on the corner post, a row of spectators in pyjamas holding coffee cups, a melting block of ice in a bucket. MOOD: scorching, dramatic, comic."
+ },
+ {
+  "id": "ph-x-slovo-z-konce-sveta",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Americké „boondocks“ čili zapadákov si vojáci přivezli z Filipín. Co znamená původní tagalské slovo „bundok“?",
+  "answer": "Hora",
+  "distractors": [
+   "Bažina",
+   "Džungle",
+   "Vesnice"
+  ],
+  "quip_correct": "Přesně. Z krásného výhledu se cestou přes oceán stalo místo, kde končí silnice.",
+  "quip_wrong": "Taky by tam autobus nejezdil, jenže vojáky trápilo hlavně to, že se musí nahoru.",
+  "explanation": "Slovo se uchytilo za americké správy ostrovů po roce 1898. Vojáci jím mysleli nepřístupný kraj a angličtina mu pak přidala množné -s.",
+  "about": "slově boondocks",
+  "more_fact": "Američtí důstojníci se tagalštinu poctivě učili: už roku 1905 vydal jeden z nich její gramatiku i se slovníčkem. Do obecné angličtiny se výraz rozšířil později a dnes z něj zbylo i kratší „boonies“.",
+  "irony_prompt": "One very steep green jungle mountain fills the frame, with a lost, exhausted soldier in an old khaki uniform clinging near its top and looking around in despair, finding nothing but more mountains. Smaller and subordinate: a relaxed local Filipino boy with warm brown skin overtaking him with a basket of mangoes, a goat staring at him, a road that simply stops at the foot of the slope. MOOD: lost, humid, amused."
+ },
+ {
+  "id": "ph-x-vcela-drive",
+  "cc": "ph",
+  "country": "Filipíny",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Filipínský řetězec Jollibee proslul smaženým kuřetem a burgery. S čím ale v roce 1975 jeho zakladatel začínal?",
+  "answer": "Se zmrzlinou",
+  "distractors": [
+   "S medovými koláčky",
+   "S ovocnými džusy",
+   "S praženou kávou"
+  ],
+  "quip_correct": "Ano. Hosté chtěli něco teplého a kopeček vanilky prohrál s karbanátkem.",
+  "quip_wrong": "Na včelu v logu by to sedělo, ale první pult byl o hodně studenější.",
+  "explanation": "Tony Tan Caktiong měl zmrzlinárny značky Magnolia. Když na přání zákazníků přidal teplá jídla, prodávala se líp, a tak je roku 1978 předělal na rychlé občerstvení.",
+  "about": "řetězci Jollibee",
+  "more_fact": "Jako maskota si rodina vybrala usměvavou červenou včelu. Domácí řetězec pak na Filipínách dokázal předběhnout i McDonald's a pobočky si otevřel také v zahraničí, třeba ve Spojených státech.",
+  "irony_prompt": "One towering waffle cone with three round smooth scoops of pastel ice cream fills the frame, and a golden crispy fried chicken drumstick is climbing over the top scoop like a triumphant mountaineer, pushing the cherry off. Smaller and subordinate: a round flat burger bun waiting below in a queue, a real honeybee watching with interest, a puddle of melted vanilla. MOOD: cheeky, sunny, triumphant."
  }
 ]

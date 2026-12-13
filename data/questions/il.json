@@ -1936,5 +1936,173 @@
   "about": "válce o Jom kipur",
   "more_fact": "Konflikt nakonec vedl k dlouhým mírovým jednáním, jejichž výsledkem byla o několik let později mírová smlouva mezi Izraelem a Egyptem.",
   "irony_prompt": "A quiet empty street stretches under a low golden evening sky, completely still and deserted, filling the frame. Smaller and subordinate: a single bicycle leaning against a wall, a distant streetlight just switching on. MOOD: tense, solemn, quiet."
+ },
+ {
+  "id": "il-x-ranni-odemykani",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo už po staletí opatruje klíč od chrámu Božího hrobu v Jeruzalémě?",
+  "answer": "Muslimská rodina",
+  "distractors": [
+   "Arménští mniši",
+   "Františkánský řád",
+   "Řecký patriarcha"
+  ],
+  "quip_correct": "Když se domácí nedohodnou, kdo bude mít klíče, svěří je sousedovi. Funguje to i v paneláku.",
+  "quip_wrong": "Ti uvnitř opravdu jsou, a právě proto ho nemají. Ostatní by jim to nikdy neodpustili.",
+  "explanation": "Klíč střeží rodina Džúda a dveře jím otevírá jiná muslimská rodina, Nusajbové. Křesťanské církve, které se o chrám dělí, tak nemají důvod se přít.",
+  "about": "chrámu Božího hrobu",
+  "more_fact": "Pod oknem nad vchodem stojí od 18. století obyčejný dřevěný žebřík. Odnést ho smí jen se souhlasem všech církví, které chrám spravují, a tak si tam dál v klidu překáží.",
+  "irony_prompt": "An enormous old iron key almost as tall as a man dominates the frame, carried solemnly on the shoulder of a dignified Palestinian gentleman in a suit walking towards a great wooden church door at dawn.\nSmaller and subordinate: monks in black, brown and purple robes waiting with folded arms, a small wooden ladder on a ledge above the door, a sleepy cat on the step.\nMOOD: dignified, patient, quietly amused."
+ },
+ {
+  "id": "il-x-dira-na-plazi",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se na březích Mrtvého moře otevírají tisíce propadlin, které pohlcují i silnice?",
+  "answer": "Sladká voda tam rozpouští podzemní sůl",
+  "distractors": [
+   "Bortí se tam chodby opuštěných dolů",
+   "Propaluje se tam vzhůru horké magma",
+   "Podhrabaly je tam kolonie pouštních myší"
+  ],
+  "quip_correct": "Přesně tak. Přírodní wellness, kde se občas propadne i parkoviště.",
+  "quip_wrong": "Magma ani hlodavci v tom nejedou. Stačí, když se pod pláží rozpustí to, na čem stojí.",
+  "explanation": "Hladina klesá zhruba o metr ročně. Na místo slané vody se pod břehy tlačí sladká, vymývá v soli dutiny a jejich stropy se pak zhroutí.",
+  "about": "propadlinách u Mrtvého moře",
+  "more_fact": "Moře mizí hlavně proto, že vodu z Jordánu odeberou lidé dřív, než k němu doteče, a odpařuje ji i těžba minerálů. Kvůli propadlinám musela zavřít oblíbená pláž a letovisko v Ejn Gedi.",
+  "irony_prompt": "A perfectly round gaping hole in a white salty beach dominates the frame, with a sun lounger and its astonished sunbathing owner teetering on the very edge, cocktail still in hand.\nSmaller and subordinate: a date palm leaning into the hole, a camel taking one careful step back, calm pale-blue water behind.\nMOOD: startled, sunny, darkly comic."
+ },
+ {
+  "id": "il-x-zdvorile-odmitnuti",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jakou nabídku z Izraele zdvořile odmítl Albert Einstein v listopadu 1952?",
+  "answer": "Stát se prezidentem",
+  "distractors": [
+   "Vést tajnou službu",
+   "Složit státní hymnu",
+   "Řídit národní banku"
+  ],
+  "quip_correct": "Kdo by chtěl klást věnce, když může v klidu přemýšlet o vesmíru a nečesat se.",
+  "quip_wrong": "Na banku ani špiony by mu nikdo nesáhl. Nabídka mířila mnohem výš a vyžadovala by kravatu.",
+  "explanation": "Přišla po smrti prvního prezidenta Chaima Weizmanna. Einstein odepsal, že ho dojala, ale chybí mu vlohy i zkušenosti pro jednání s lidmi.",
+  "about": "Einsteinově odmítnutí",
+  "more_fact": "Kdyby kývl, musel by se v třiasedmdesáti přestěhovat z Ameriky a přijmout izraelské občanství. Prezidentem se nakonec stal Jicchak Ben Cvi a v úřadu zůstal až do své smrti roku 1963.",
+  "irony_prompt": "A wild-haired elderly scientist in a baggy cardigan fills the frame, gently pushing away a magnificent oversized golden armchair that a line of hopeful officials is trying to slide under him.\nSmaller and subordinate: a violin resting on a pile of closed books, a pair of mismatched slippers, a cat already asleep in the golden chair.\nMOOD: modest, warm, humorous."
+ },
+ {
+  "id": "il-x-pomala-jizda",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč v mnoha izraelských domech a hotelech jezdí výtah v sobotu sám a staví v každém patře?",
+  "answer": "Aby nikdo nemusel zmáčknout tlačítko",
+  "distractors": [
+   "Aby ho technici mohli v klidu vyzkoušet",
+   "Aby se o víkendu šetřilo elektřinou",
+   "Aby se sousedé aspoň jednou týdně potkali"
+  ],
+  "quip_correct": "Nejpomalejší jízda světa ve jménu odpočinku. Schody by byly rychlejší, ale ty jsou práce.",
+  "quip_wrong": "Elektřiny naopak spolkne víc a technici mají volno. Jde o prst, který má taky sváteční den.",
+  "explanation": "O šabatu se podle židovského práva nepracuje a zapínat elektrické obvody se počítá k zakázaným činnostem. Výtah proto jezdí podle programu.",
+  "about": "šabatovém výtahu",
+  "more_fact": "Od roku 2001 musí mít v Izraeli takový režim nové obytné domy s více výtahy. Shoda o něm ale nepanuje, v roce 2009 skupina vlivných ultraortodoxních rabínů používání šabatových výtahů odmítla.",
+  "irony_prompt": "An open elevator packed with a festively dressed Jewish family fills the frame, everyone keeping their hands demonstratively behind their backs, a toddler's outstretched finger being gently held by grandmother.\nSmaller and subordinate: a braided golden loaf under a cloth, a snail overtaking them on the staircase beside, a bored potted palm.\nMOOD: patient, cosy, playful."
+ },
+ {
+  "id": "il-x-daleka-cesta-souboru",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě vznikla v roce 1917 Habima, dnešní izraelské národní divadlo?",
+  "answer": "V Moskvě",
+  "distractors": [
+   "V Berlíně",
+   "V Londýně",
+   "V New Yorku"
+  ],
+  "quip_correct": "Hebrejské divadlo v roce revoluce a v jazyce, kterému publikum sotva rozumělo. Co by se mohlo pokazit.",
+  "quip_wrong": "Tam by to měli jednodušší. Herci si ale vybrali město, kde zrovna vypukla revoluce.",
+  "explanation": "Soubor vedl Jevgenij Vachtangov, žák slavného Stanislavského. Hrálo se od začátku hebrejsky a roku 1931 se herci usadili v Tel Avivu.",
+  "about": "divadle Habima",
+  "more_fact": "Proslavil ho Dybuk, hra o duši mrtvého milence, která vstoupí do těla nevěsty. Premiéru měl v Moskvě roku 1922 a soubor ho pak s herečkou Hannou Rovinou v hlavní roli hrál desítky let.",
+  "irony_prompt": "A whole theatre stage with red velvet curtains mounted on a sledge dominates the frame, pulled by costumed actors out of deep snow with onion domes behind and straight onto a sunny beach with palm trees.\nSmaller and subordinate: a ghostly bride waving from the stage, an actor taking off his fur hat and wiping his forehead, a camel in the front row.\nMOOD: theatrical, adventurous, bittersweet."
+ },
+ {
+  "id": "il-x-skupina-bez-souperu",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Izrael vyhrál kvalifikační skupinu na mistrovství světa ve fotbale 1958. Proč ho FIFA přesto poslala do baráže?",
+  "answer": "Neodehrál ani jeden zápas",
+  "distractors": [
+   "Nasadil hráče bez registrace",
+   "Měl stejně bodů jako Turecko",
+   "Odmítl hrát na cizím hřišti"
+  ],
+  "quip_correct": "Neporažený, bez obdržené branky a taky bez jediného výkopu. Dokonalá bilance.",
+  "quip_wrong": "Papíry i body byly v naprostém pořádku. Háček byl v tom, že soupeře nikdo neviděl.",
+  "explanation": "Soupeři proti němu z politických důvodů nenastoupili. FIFA ale nechtěla na turnaj pustit tým bez boje a vylosovala mu Wales, který dvakrát vyhrál 2:0.",
+  "about": "kvalifikaci na mistrovství světa 1958",
+  "more_fact": "Wales, který byl ve své skupině až druhý, dostal šanci jen díky losu a využil ji dokonale. Na šampionátu ve Švédsku došel až do čtvrtfinále, kde ho vyřadil jediným gólem sedmnáctiletý Pelé.",
+  "irony_prompt": "A lone footballer in a plain solid blue shirt standing proudly on a winner's podium in the middle of a completely empty pitch fills the frame, not a speck of mud on him, the ball still wrapped in ribbon.\nSmaller and subordinate: an empty opposing goal with a spider's web in it, a referee checking his bare wrist, a red dragon peeking over the fence.\nMOOD: deadpan, absurd, quiet."
+ },
+ {
+  "id": "il-x-slovo-do-zasuvky",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Odkud si moderní hebrejština vzala slovo chašmal, kterým označuje elektřinu?",
+  "answer": "Z biblického vidění proroka Ezechiela",
+  "distractors": [
+   "Z příjmení stavitele první elektrárny",
+   "Z arabského výrazu pro letní bouřku",
+   "Ze zkratky názvu telavivských závodů"
+  ],
+  "quip_correct": "Prorok viděl zářící zjevení, dnes je to na faktuře. Pokrok má svou poezii.",
+  "quip_wrong": "Elektrárna přišla až dlouho po slově. To čekalo v knize přes dva tisíce let, než někdo vynašel zásuvku.",
+  "explanation": "Ezechiel tak popsal záři kolem božského vozu a přesný význam nikdo nezná. Řecký překlad Bible zvolil slovo élektron, tedy jantar.",
+  "about": "hebrejském slově pro elektřinu",
+  "more_fact": "Nový význam mu dal v 19. století básník Jehuda Leib Gordon. Naše elektřina má přitom stejný rodokmen, taky pochází z řeckého jména jantaru, který po tření přitahuje drobné předměty.",
+  "irony_prompt": "An awestruck bearded ancient prophet in flowing robes fills the frame, kneeling before a blazing radiant vision in the clouds that turns out to be one gigantic glowing light bulb.\nSmaller and subordinate: a sheep plugged into nothing yet its wool standing on end, a drop of golden amber on a rock, a desert bush with tiny glowing buds.\nMOOD: awestruck, luminous, witty."
+ },
+ {
+  "id": "il-x-hlasy-ve-skale",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak dělníci krále Chizkijáše zhruba před 2 700 lety prorazili pod Jeruzalémem vodní tunel?",
+  "answer": "Kopali z obou konců proti sobě",
+  "distractors": [
+   "Lámali skálu ohněm a octem",
+   "Spouštěli se řadou svislých šachet",
+   "Rozšířili chodbu starých hrobek"
+  ],
+  "quip_correct": "Bez kompasu, bez laseru, a potkali se. Dnešní silničáři by rádi věděli jak.",
+  "quip_wrong": "Šachty ani ocet v tom nebyly. Byla v tom odvaha, kladivo a naděje, že ti druzí jdou správným směrem.",
+  "explanation": "Podle nápisu, který v tunelu zůstal, se party na posledních metrech naváděly voláním přes skálu. Voda měla město zásobovat při obléhání.",
+  "about": "Chizkijášově tunelu",
+  "more_fact": "Chodba měří přes pět set metrů, ačkoli vzdušnou čarou by stačilo zhruba tři sta. Nápis v ní roku 1880 objevili chlapci, kteří si tam hráli ve vodě. Dnes je vystavený v Istanbulu.",
+  "irony_prompt": "Two bearded ancient stonecutters breaking through a rock wall from opposite sides at the same moment fill the frame, staring at each other nose to nose through the hole, oil lamps glowing, water already trickling round their feet.\nSmaller and subordinate: one of them cupping a hand to his ear, a frog waiting in the stream, a wobbly zigzag passage behind.\nMOOD: triumphant, surprised, warm."
  }
 ]

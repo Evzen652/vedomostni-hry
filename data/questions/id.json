@@ -1915,5 +1915,173 @@
   "about": "dalangovi",
   "more_fact": "Představení s dobrým dalangem může snadno trvat celou noc až do rána, aniž by se jedinkrát přerušilo.",
   "irony_prompt": "A puppeteer's silhouette sits cross-legged behind a glowing white screen, both arms raised holding two shadow puppets, filling the frame from behind the screen. Smaller and subordinate: a faint oil lamp glow, blurred musicians seated to the side. MOOD: mystical, theatrical, absorbing."
+ },
+ {
+  "id": "id-x-vitez-souteze",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím byl pozoruhodný architekt, který navrhl největší mešitu v Jakartě, obrovský Istiqlal?",
+  "answer": "Nebyl muslim, ale křesťan",
+  "distractors": [
+   "Byl od narození nevidomý",
+   "Bylo mu teprve devatenáct let",
+   "Živil se jako lodní kuchař"
+  ],
+  "quip_correct": "Správně. Porota zjevně posuzovala výkresy, ne křestní list.",
+  "quip_wrong": "Zrak i věk měl v pořádku a v kuchyni nepracoval. Překvapení bylo v tom, kam chodil v neděli.",
+  "explanation": "Soutěž vyhrál Friedrich Silaban, protestant z batacké rodiny ze Sumatry. Základní kámen se pokládal v roce 1961 a mešita se otevřela v roce 1978.",
+  "about": "mešitě Istiqlal",
+  "more_fact": "Hned vedle stojí katolická katedrála a obě stavby dnes spojuje podzemní chodba zvaná Tunel přátelství. O Vánocích mešita půjčuje své parkoviště věřícím, kteří jedou na mši k sousedům.",
+  "irony_prompt": "A gigantic gleaming white dome on slender columns dominates the frame, and on its very top a small smiling Indonesian architect in a 1960s suit polishes it with a handkerchief, a rolled blueprint tucked under his arm.\nSmaller and subordinate: twin lacy cathedral spires leaning in from across the street as if to say hello, a flock of white doves, a tiny bicycle parked below.\nMOOD: proud, friendly, bright."
+ },
+ {
+  "id": "id-x-nocni-podivana",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč svahy jávské sopky Ijen v noci září elektricky modře?",
+  "answer": "Hoří na nich sirné plyny",
+  "distractors": [
+   "Její láva je plná mědi",
+   "Pokrývají je svítící houby",
+   "Odráží se v nich svit měsíce"
+  ],
+  "quip_correct": "Vypadá to jako modrá láva, voní to jako zkažené vejce. Romantika na vlastní nebezpečí.",
+  "quip_wrong": "Měď, houby ani měsíc v tom nejsou. Stačilo by přičichnout, ale to se tam zrovna nedoporučuje.",
+  "explanation": "Horké plyny unikají puklinami a na vzduchu vzplanou. Hoří ve dne i v noci, jen se plameny v denním světle ztratí.",
+  "about": "sopce Ijen",
+  "more_fact": "V kráteru leží tyrkysové jezero, které patří k nejkyselejším na světě. Na jeho břehu horníci ručně lámou ztuhlou síru a v koších ji vynášejí nahoru na hranu kráteru.",
+  "irony_prompt": "A dark volcano slope at night with rivers of vivid electric-blue flames dominates the frame, and a hiker in a nose clip tries to toast a marshmallow over the blue fire.\nSmaller and subordinate: chunks of bright yellow sulphur like cheese, a turquoise crater lake steaming below, a goat backing away with a wrinkled nose.\nMOOD: eerie, dazzling, funny."
+ },
+ {
+  "id": "id-x-prazdna-kolonka",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč se u indonéského prezidenta Suharta obvykle neuvádí křestní jméno?",
+  "answer": "Suharto bylo celé jeho jméno",
+  "distractors": [
+   "Křestní jméno tajil před novináři",
+   "Křestní jména zakázali Nizozemci",
+   "Suharto byl jen titul, ne jméno"
+  ],
+  "quip_correct": "Jedno slovo a hotovo. Úspora inkoustu, ze které mají úředníci na celém světě vyrážku.",
+  "quip_wrong": "Nic netajil a Nizozemci v tom jsou nevinně. Kolonka zůstala prázdná, protože do ní nebylo co napsat.",
+  "explanation": "Mnoho Javánců, hlavně starších generací, dostalo jediné jméno a příjmení nemá. Jména se v Indonésii úředně na křestní a rodinné nedělí.",
+  "about": "indonéských jménech",
+  "more_fact": "Potíže začínají na letišti a v cizích formulářích, které chtějí obě kolonky vyplněné. Častým řešením je napsat totéž jméno dvakrát, takže se z člověka na papíře stane jeho vlastní jmenovec.",
+  "irony_prompt": "A puzzled airport clerk holding up two identical empty picture frames fills the frame, trying to fit one calm smiling Javanese man in a batik shirt and black cap into both of them at once.\nSmaller and subordinate: a rubber stamp hovering helplessly in mid-air, a plain brown suitcase with smooth bare sides, a queue of patient travellers.\nMOOD: baffled, gentle, comic."
+ },
+ {
+  "id": "id-x-zkouska-dospelosti",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co museli mladíci na ostrově Nias přeskočit, aby je vesnice uznala za dospělé?",
+  "answer": "Dvoumetrovou kamennou zeď",
+  "distractors": [
+   "Řadu stojících vodních buvolů",
+   "Příkop s nabroušeným bambusem",
+   "Hořící svatební loď náčelníka"
+  ],
+  "quip_correct": "Maturita bez učení, zato s doskokem na dlažbu. Opravný termín bolí.",
+  "quip_wrong": "Buvoli stáli opodál a jen kroutili hlavou. Překážka byla studená, tvrdá a nikam neuhnula.",
+  "explanation": "Skoku se říká fahombo a nejspíš vznikl jako výcvik bojovníků, kteří museli umět překonat hradby nepřátelské vesnice. Dnes ho mladíci předvádějí hlavně hostům.",
+  "about": "skoku fahombo",
+  "more_fact": "Skokan se odráží z malého kamene a dopadá na tvrdou zem, takže zranění nebývala vzácná. Výjev se skokanem se dostal i na starší indonéskou bankovku v hodnotě tisíc rupií.",
+  "irony_prompt": "A young Nias islander in a bright red and yellow vest soaring over a tall stone pyramid-like wall fills the frame, knees tucked, face frozen halfway between heroism and regret.\nSmaller and subordinate: a worried mother covering her eyes, a chicken attempting the same jump behind him, steep-roofed wooden houses along a stone street.\nMOOD: daring, proud, funny."
+ },
+ {
+  "id": "id-x-tanec-bez-kapely",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co při balijském tanci kecak nahrazuje hudební nástroje?",
+  "answer": "Sbor mužů volajících „čak“",
+  "distractors": [
+   "Dupot desítek bosých tanečnic",
+   "Vlny narážející na chrámovou zeď",
+   "Cvrlikání cikád chovaných v klecích"
+  ],
+  "quip_correct": "Orchestr, který se vejde do krku. Ušetří se za ladění i za stěhováky.",
+  "quip_wrong": "Moře ani cikády rytmus neudrží a tanečnice mají dost svého. Veškerou práci tu odvedou hlasivky.",
+  "explanation": "Desítky mužů sedí v kruzích a jejich překrývající se výkřiky tvoří složitý rytmus. V příběhu Rámájany představují opičí vojsko.",
+  "about": "tanci kecak",
+  "more_fact": "Dnešní podoba vznikla až ve 30. letech 20. století, kdy tanečník Wayan Limbak spolupracoval s německým malířem Walterem Spiesem. Vycházeli ze starého obřadu sanghyang, při kterém tančící upadali do transu.",
+  "irony_prompt": "A huge ring of bare-chested Balinese men in black-and-white checked sarongs, arms raised and mouths wide open in unison, dominates the frame, seated around a single flaming torch at dusk.\nSmaller and subordinate: an unemployed bronze gong sulking in a corner, a monkey in the front row joining in, a dancer in a golden headdress.\nMOOD: hypnotic, wild, joyful."
+ },
+ {
+  "id": "id-x-premiera-1938",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Pod jakým názvem hráli fotbalisté z území dnešní Indonésie na mistrovství světa 1938 jako první asijský tým?",
+  "answer": "Nizozemská východní Indie",
+  "distractors": [
+   "Spojené státy sundské",
+   "Království jávské a balijské",
+   "Malajská ostrovní federace"
+  ],
+  "quip_correct": "Dlouhý název, krátký turnaj. Cesta lodí trvala týdny, účinkování devadesát minut.",
+  "quip_wrong": "Zní to hezky, ale takový stát nikdy na trávník nevyběhl. Tehdy se tam vládlo z Haagu.",
+  "explanation": "Hrálo se rovnou vyřazovacím způsobem a tým hned napoprvé podlehl Maďarsku 0:6. Zápas hostila francouzská Remeš.",
+  "about": "indonéském fotbalu",
+  "more_fact": "Kapitán Achmad Nawir nastoupil k utkání v brýlích, což se na mistrovství světa skoro nevidí. Mimo hřiště to byl doktor, a titul měl shodou okolností i kapitán soupeře György Sárosi.",
+  "irony_prompt": "A slim 1930s Javanese football captain in round spectacles and a plain solid orange shirt fills the frame, solemnly polishing his glasses on the pitch while an old leather ball bounces off his head.\nSmaller and subordinate: a steamship puffing on the horizon, a goalkeeper slumped against the post with a sigh, plain empty wooden stands with no flags anywhere.\nMOOD: nostalgic, plucky, wry."
+ },
+ {
+  "id": "id-x-jmeno-na-plakat",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Tanečnice a údajná špionka Mata Hari si umělecké jméno přivezla z Jávy. Co v malajštině i indonéštině znamená?",
+  "answer": "Slunce",
+  "distractors": [
+   "Orchidej",
+   "Tygřice",
+   "Tajemství"
+  ],
+  "quip_correct": "Pro špionku nešťastná volba. Těžko se schováš, když se jmenuješ podle největší lampy na obloze.",
+  "quip_wrong": "K její pověsti by to sedělo líp, jenže jméno je mnohem jasnější. Doslova.",
+  "explanation": "Složené je ze slov oko a den, tedy oko dne. Ve skutečnosti se jmenovala Margaretha Zelleová a pocházela z nizozemského Leeuwardenu.",
+  "about": "jménu Mata Hari",
+  "more_fact": "Na Jávu ji přivedlo manželství s důstojníkem nizozemské koloniální armády, se kterým žila i ve městě Malang. V Paříži se pak od roku 1905 vydávala za exotickou tanečnici vychovanou v chrámu.",
+  "irony_prompt": "A glamorous 1900s dancer in a glittering jewelled headdress shaped like a blazing sun fills the frame, trying to tiptoe secretly through a dark alley while her own headdress floodlights everything around her.\nSmaller and subordinate: two detectives shading their eyes, a moth circling her head, a startled cat with a long shadow.\nMOOD: glamorous, cheeky, radiant."
+ },
+ {
+  "id": "id-x-vymena-za-muskat",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Roku 1667 získali Nizozemci od Angličanů muškátový ostrůvek Run. Kterého ostrova se za to vzdali?",
+  "answer": "Manhattanu",
+  "distractors": [
+   "Curaçaa",
+   "Mauricia",
+   "Svatého Martina"
+  ],
+  "quip_correct": "Obchod století, akorát pro tu druhou stranu. Na Runu dodnes nemají metro.",
+  "quip_wrong": "Ten si Nizozemci ještě dlouho nechali. Vzdali se ostrůvku, na kterém dnes stojí trochu dražší byty.",
+  "explanation": "Mír z Bredy potvrdil oběma stranám to, co už držely. Muškátový oříšek byl tehdy vzácný a drahý, kdežto Nový Amsterdam byl jen obchodní osada.",
+  "about": "ostrově Run",
+  "more_fact": "Run patří k souostroví Banda a měří jen asi tři kilometry. Byla to jedna z prvních anglických držav v Asii vůbec, hodnota ostrova ale klesla, když se muškátovník začal pěstovat i jinde ve světě.",
+  "irony_prompt": "A smug 17th-century Dutch merchant in a big lace collar dominates the frame, cuddling one single gigantic nutmeg like a baby while carelessly handing away a long narrow green island on a silver tray.\nSmaller and subordinate: an English gentleman hiding a grin behind his hat, a tiny palm-covered islet, a beaver peeking off the edge of the tray.\nMOOD: ironic, smug, colourful."
  }
 ]

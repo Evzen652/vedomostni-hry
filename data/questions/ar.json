@@ -2079,5 +2079,173 @@
   "about": "corralitu",
   "more_fact": "Lidé chodili před banky s hrnci a vařečkami a hlasitě bouchali v protestním „cacerolazo“. Slovo znamená „bouchání do hrnců“ a stalo se symbolem protestů v celé Latinské Americe.",
   "irony_prompt": "A small rustic wooden corral with a crooked gate fills the frame, and inside it a large pile of shiny gold coins sits sheepishly like cattle while a crowd of small coins waits outside pressed against the fence looking wistful. Smaller and subordinate: a cooking pot and a wooden ladle lying ready; a pigeon on the fence; a tumbleweed. MOOD: wry, sly, sunny."
+ },
+ {
+  "id": "ar-x-palac-podle-knihy",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Podle čeho architekt Mario Palanti rozvrhl patra kancelářského paláce Barolo v Buenos Aires?",
+  "answer": "Podle Dantovy Božské komedie",
+  "distractors": [
+   "Podle Vivaldiho Čtyř ročních dob",
+   "Podle dvanácti znamení zvěrokruhu",
+   "Podle Vernovy Cesty na Měsíc"
+  ],
+  "quip_correct": "Ano. Účtárna mezi peklem a nebem, konečně přesný popis kancelářské práce.",
+  "quip_wrong": "To by bylo moc mírumilovné. Tady se do práce stoupá z pekla a výtah to bere přes očistec.",
+  "explanation": "Přízemí znamená peklo, střední patra očistec a horní ráj. Výška 100 metrů odpovídá stovce zpěvů básně a úplně nahoře svítí maják.",
+  "about": "paláci Barolo",
+  "more_fact": "Palanti postavil nápadně podobnou věž i na druhém břehu Río de la Plata: Palacio Salvo v Montevideu. Barolo byl přes deset let nejvyšší budovou Buenos Aires, než ho v roce 1936 předběhl mrakodrap Kavanagh.",
+  "irony_prompt": "One tall ornate 1920s stone office tower fills the frame, its bottom floor glowing like a fiery cave and its top dissolving into golden clouds, while a tired clerk with a briefcase climbs the outside staircase from the flames towards the light. Smaller and subordinate: a small red imp holding the door open, a plump cherub leaning from the top balcony, a pigeon fanning itself. MOOD: grand, wry, warm."
+ },
+ {
+  "id": "ar-x-chemik-u-stolu",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Luis Leloir dostal v roce 1970 Nobelovu cenu za chemii. Který vynález z mládí mu Argentinci připisují také?",
+  "answer": "Růžovou omáčku z majonézy a kečupu",
+  "distractors": [
+   "Sifonovou láhev na domácí limonádu",
+   "Kovové brčko s filtrem na pití maté",
+   "Instantní kávu rozpustnou ve studené vodě"
+  ],
+  "quip_correct": "Přesně tak. Stockholm ocenil cukry, zbytek světa krevetový koktejl.",
+  "quip_wrong": "Kdepak, tohle se nepije. Budoucí laureát měl před sebou talíř krevet a hromadu kelímků s dochucovadly.",
+  "explanation": "Podle tradované historky ji namíchal ve 20. letech v golfovém klubu v Mar del Plata, protože ho nudily krevety s majonézou. Odtud jméno salsa golf.",
+  "about": "salsa golf",
+  "more_fact": "Nobelovu cenu získal za objev látek, s jejichž pomocí si tělo skládá složité cukry. Narodil se v Paříži argentinským rodičům, ale od dvou let žil v Buenos Aires a bádal tam i po návratu ze Stockholmu.",
+  "irony_prompt": "A shallow round bowl of smooth thick pink dipping cream with curled pink shrimps hooked over its rim fills the frame, and a tiny serious chemist in a white coat stands on the rim stirring it with a long glass rod as if it were a great discovery. Smaller and subordinate: a golf ball half sunk in the cream, a golf club used as a spoon, a seagull eyeing a shrimp. MOOD: playful, proud, sunny."
+ },
+ {
+  "id": "ar-x-lahve-u-krajnice",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč argentinští řidiči nechávají u silničních kapliček hromady lahví s vodou?",
+  "answer": "Pro lidovou světici, která zemřela žízní",
+  "distractors": [
+   "Pro toulavé koně, které tu napájejí cestáři",
+   "Pro hasiče, kteří v suchu hlídají step",
+   "Pro patrona deště, aby zavlažil vinice"
+  ],
+  "quip_correct": "Správně. Jediná hromada lahví u silnice, která je projevem zbožnosti.",
+  "quip_wrong": "Praktické, ale vedle. Ty lahve nikdo vypít nemá, adresátka má žízeň už od 19. století.",
+  "explanation": "Difunta Correa podle legendy šla pouští za odvedeným mužem a zahynula, její kojenec ale přežil. Hlavní svatyně stojí ve Vallecitu v provincii San Juan.",
+  "about": "Difuntě Correa",
+  "more_fact": "Katolická církev ji za svatou neuznává, poutníkům to ale nevadí. Nejvíc ji ctí řidiči kamionů a ve svatyni se vedle vody hromadí i poznávací značky aut a další dary za vyslyšené prosby.",
+  "irony_prompt": "A small roadside brick shrine shaped like a tiny house dominates the frame, almost completely buried under a glittering mountain of clear plastic water bottles with plain bare sides, while a burly Argentine truck driver with a moustache tenderly adds one more on the very top. Smaller and subordinate: a huge parked lorry waiting patiently, a thirsty dog looking hopefully at the pile, a lone cactus. MOOD: tender, dusty, gently funny."
+ },
+ {
+  "id": "ar-x-chram-na-avenide",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čeho postavila Marta Minujínová roku 1983 v Buenos Aires maketu řeckého Parthenonu?",
+  "answer": "Z knih, které zakázala vojenská diktatura",
+  "distractors": [
+   "Z bankovek, které znehodnotila inflace",
+   "Z pneumatik, které zbyly po závodech",
+   "Z konzerv, které nakoupila vojenská junta"
+  ],
+  "quip_correct": "Trefa. Cenzoři si netušíc našetřili na stavební materiál.",
+  "quip_wrong": "Inflace by sice materiálu dodala dost, ale tenhle chrám byl hlavně k přečtení.",
+  "explanation": "Kolem 25 000 svazků leželo zamčených ve sklepích. Dílo vzniklo na oslavu návratu demokracie a lidé si knihy nakonec směli rozebrat domů.",
+  "about": "Parthenonu z knih",
+  "more_fact": "V roce 2017 autorka chrám zopakovala ve velkém v německém Kasselu. Stál na náměstí, kde nacisté v roce 1933 pálili knihy, a svazky pro něj poslali lidé z celého světa.",
+  "irony_prompt": "A grand Greek temple built entirely of closed colorful books with smooth plain covers dominates the frame, one of its columns a wobbly stack from which a delighted old lady is pulling out a single volume. Smaller and subordinate: a man reading while leaning on the steps, a child carrying a pile taller than himself, a cat asleep on a fallen book. MOOD: liberating, festive, mischievous."
+ },
+ {
+  "id": "ar-x-kletba-na-stadionu",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co podle fotbalové legendy zakopali fanoušci Independiente na stadionu rivala, klubu Racing, aby ho prokleli?",
+  "answer": "Sedm černých koček",
+  "distractors": [
+   "Třináct rozbitých zrcadel",
+   "Dres propíchaný jehlami",
+   "Rakev s klubovou vlajkou"
+  ],
+  "quip_correct": "Ano. Taktika 4-4-2 je fajn, ale na okultní obranu nestačí.",
+  "quip_wrong": "Amatérská magie. Argentinská fotbalová nenávist pracuje se zvířaty a s přesným počtem.",
+  "explanation": "Mělo se to stát po roce 1967, kdy Racing vyhrál Interkontinentální pohár. Na další ligový titul pak čekal až do roku 2001.",
+  "about": "prokletí klubu Racing",
+  "more_fact": "Trenér Juan Carlos Lorenzo prý nechal trávník překopat a našlo se jen šest koster. Novináři připomínají, že pro celou historku chybí důkazy, fanouškům to ale na vyprávění nic nemění.",
+  "irony_prompt": "One enormous smug black cat sitting exactly on the centre spot of a football pitch fills the frame, calmly licking its paw while the ball rolls around it and refuses to go into the goal. Smaller and subordinate: a despairing groundsman with a spade beside freshly dug holes, a goalkeeper peeking from behind the net, a row of six more pairs of glowing eyes in the dark tunnel. MOOD: spooky, comical, superstitious."
+ },
+ {
+  "id": "ar-x-jmeno-ktere-slibuje",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jméno Argentina vzniklo z latinského slova pro surovinu, kterou tu Evropané marně doufali najít. Kterou?",
+  "answer": "Stříbro",
+  "distractors": [
+   "Zlato",
+   "Diamanty",
+   "Koření"
+  ],
+  "quip_correct": "Přesně. Název země jako reklamní slib, který nikdo nezkontroloval.",
+  "quip_wrong": "Také by se hodilo, ale chemici by protestovali. Napovídá značka prvku Ag.",
+  "explanation": "Argentum znamená stříbro. Tiskem jméno proslavila báseň La Argentina, kterou roku 1602 vydal kněz Martín del Barco Centenera.",
+  "about": "jménu Argentiny",
+  "more_fact": "Stejný omyl nese i řeka Río de la Plata, doslova „stříbrná řeka“. Je přitom hnědá od bahna a stříbro, o kterém si mořeplavci vyprávěli, pocházelo z vnitrozemí, daleko od jejího ústí.",
+  "irony_prompt": "One hopeful bearded Spanish conquistador in polished armour fills the frame, kneeling in a wide muddy brown river and holding up a gold-panning dish that contains nothing but a large unimpressed frog. Smaller and subordinate: an empty treasure chest floating away, a cow watching from the bank, a shipmate already yawning in a rowing boat. MOOD: hopeful, muddy, ironic."
+ },
+ {
+  "id": "ar-x-obed-devetadvacateho",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Argentinci 29. den v měsíci jedí bramborové noky. Co si přitom dávají pod talíř, aby měli štěstí?",
+  "answer": "Peníze",
+  "distractors": [
+   "Kukuřici",
+   "Podkovu",
+   "Bobkový list"
+  ],
+  "quip_correct": "Správně. Jediný spořicí produkt, který se podává s rajčatovou omáčkou.",
+  "quip_wrong": "Hezká pověra, ale jiná. Tady se před výplatou přivolává rovnou hotovost.",
+  "explanation": "Zvyk přišel s italskými přistěhovalci. Jedno vysvětlení je prosté: koncem měsíce docházela výplata a mouka s bramborami byly nejlevnější.",
+  "about": "nocích devětadvacátého",
+  "more_fact": "Slovem „ñoqui“ se v Argentině říká i zaměstnanci, hlavně ve státní správě, který je na výplatní listině, ale v práci se objeví až koncem měsíce. Stejně jako noky na talíři.",
+  "irony_prompt": "A deep round plate heaped with small plump oval ridged potato dumplings in red tomato cream fills the frame, tilting on a thick wad of plain green banknotes with blank faces stuffed underneath it, while a hungry man lifts the edge to peek whether the money has multiplied. Smaller and subordinate: a grandmother with a wooden spoon crossing her fingers, a cat with a paw on one stray note, an empty piggy bank. MOOD: cozy, hopeful, cheeky."
+ },
+ {
+  "id": "ar-x-cesta-prvni-damy",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kam nechali argentinští vojáci tajně odvézt nabalzamované tělo Evy Perónové, když svrhli jejího muže?",
+  "answer": "Na hřbitov v Miláně, pod cizím jménem",
+  "distractors": [
+   "Do kláštera ve Španělsku, pod cizím jménem",
+   "Na ostrov v Ohňové zemi, do vojenské pevnosti",
+   "Do krypty ve Vatikánu, se souhlasem papeže"
+  ],
+  "quip_correct": "Ano. Režim se bál mrtvé ženy víc než živé opozice.",
+  "quip_wrong": "Španělsko přišlo na řadu až později, když tělo vrátili vdovci v Madridu. Předtím čekalo jinde.",
+  "explanation": "Roku 1957 ji pohřbili jako italskou vdovu Marii Maggi. Generálové se obávali, že by se její hrob doma stal poutním místem peronistů.",
+  "about": "putování Evity",
+  "more_fact": "Tělo bylo exhumováno roku 1971 a předáno Juanu Perónovi do jeho madridského exilu. Do Argentiny se vrátilo až po jeho smrti v roce 1974 a dnes odpočívá v rodinné hrobce v Buenos Aires.",
+  "irony_prompt": "A single simple grey tombstone with a smooth completely bare face dominates the frame in a quiet misty Italian cemetery, with one fresh bouquet of white orchids laid before it and a long elegant shadow falling across the grass. Smaller and subordinate: tall dark cypresses, an old ship far away on the horizon, a single lit candle. MOOD: quiet, secretive, dignified."
  }
 ]

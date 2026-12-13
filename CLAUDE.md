@@ -81,6 +81,13 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — +400 TĚŽŠÍCH OTÁZEK, žádná dětská. Fond 6 212 → 6 612. NEHRAJÍ SE, dokud nemají ilustraci.**
+  50 zemí po 8 (bez cz, ru, hu, it, nl, kde je těžkých nejvíc), každá země 6× obtížnost 3 a 2× obtížnost 2,
+  id `<cc>-x-<slug>`. Zadání `scripts/obsah/ZADANI-TEZSI.md`, přejímka `prijmi.js --pocet=8 --bez-deti`.
+  - Na ilustraci teď čeká **2 018 otázek** (chybí klíč ke Gemini a kredit). `irony_prompt` mají všechny nové.
+  - **Po agentech projít duplicity MEZI zeměmi**, sami je nevidí: losos na suši byl v Japonsku i Norsku,
+    maraton Šizóa Kanakuriho v Japonsku i Švédsku. Přejímka hlídá jen jednu zemi.
+  - Limit WebSearch (200 dotazů) je společný pro všechny agenty jedné session; deset agentů ho vyčerpá.
 - **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE. NASAZENO (`e0cf2de`, nasazení `6e30d5e3`).** Hráč: „je tam strašně moc textu“,
   k jazykům „to tam zatím vůbec nedávej“. Na kartě je jen datum, „Dnešních 10 otázek“, Hrát
   a Přihlásit se (i „Asi 5 minut, bez přihlášení“ hráč zrušil jako zbytečné); limit, půlnoc a vítěz patří do pravidel a k výsledku. Nic dalšího tam nepřidávat

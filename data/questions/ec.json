@@ -1892,5 +1892,173 @@
   "about": "klubu Barcelona Sporting Club",
   "more_fact": "Jeho stadion Monumental v Guayaquilu pojme přes padesát tisíc lidí a patří k největším v Jižní Americe. Městský rival Emelec hraje ve vlastním stadionu jen pár kilometrů od něj.",
   "irony_prompt": "A weathered old man in a 1920s suit dominates the frame standing on a tropical riverside dock, holding a football under one arm and gazing back toward the horizon with obvious homesickness. Smaller and subordinate: a battered steamer trunk at his feet with a completely bare surface; a group of barefoot boys behind him already kicking a ball across the mud; a moored cargo boat with a plain blank hull. MOOD: nostalgic, warm, wistful."
+ },
+ {
+  "id": "ec-x-sud-na-plazi",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se doručuje pošta vhozená do starého sudu na galapážském ostrově Floreana?",
+  "answer": "Turisté ji cestou domů vezmou adresátům",
+  "distractors": [
+   "Jednou ročně ji vybere ekvádorské námořnictvo",
+   "Cvičení holubi ji přenesou na pevninu",
+   "Rybáři ji pustí v lahvích po proudu"
+  ],
+  "quip_correct": "Ano. Doba doručení záleží na tom, kdy má soused dovolenou.",
+  "quip_wrong": "Krásná představa, ale tahle pošta spoléhá na mnohem nespolehlivější druh: na výletníky.",
+  "explanation": "Návštěvník vhodí pohled bez známky a probere se ostatními. Když najde adresu blízko svého domova, vezme ji s sebou a nejlépe předá osobně.",
+  "about": "sudu na Floreaně",
+  "more_fact": "Sud tu stával už za velrybářů, kteří bývali na moři i několik let. Zprávy pro rodiny přebíraly lodě mířící domů do Evropy a Spojených států, takže doručení bylo věcí náhody a dobré vůle.",
+  "irony_prompt": "A weathered old wooden barrel on a short post, standing on a sunny volcanic beach and overflowing with blank cream envelopes and postcards, fills the frame, a cheerful sunburnt tourist buried in it headfirst up to the waist. Smaller and subordinate: a sea lion holding one plain envelope in its mouth, a giant tortoise setting off slowly with another on its shell, a sailing ship on the horizon. MOOD: sunny, carefree, playful."
+ },
+ {
+  "id": "ec-x-rozhodna-lekarka",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se ekvádorská lékařka Matilde Hidalgová roku 1924 zapsala do dějin Latinské Ameriky?",
+  "answer": "Jako první žena volila v národních volbách",
+  "distractors": [
+   "Jako první žena zasedla v nejvyšším soudu země",
+   "Jako první žena vystoupila na sopku Chimborazo",
+   "Jako první žena přeletěla vrcholky And"
+  ],
+  "quip_correct": "Přesně. Někdy stačí přečíst si ústavu pozorněji než ti, kdo ji hlídají.",
+  "quip_wrong": "I to by bylo odvážné, Hidalgové ale stačila tužka a pořádně přečtená ústava.",
+  "explanation": "Úředníkům připomněla, že ústava po voličích chce věk a gramotnost, ale o pohlaví mlčí. Námitky neuspěly a ve městě Machala hlasovala.",
+  "about": "Matilde Hidalgové",
+  "more_fact": "Byla také první Ekvádorkou s doktorátem z medicíny a první, která v zemi získala volenou funkci. K tomu psala básně. V roce 2019 ji Google připomněl obrázkem na své úvodní stránce.",
+  "irony_prompt": "A confident young Ecuadorian woman doctor with dark hair in a 1920s coat and hat, dropping a folded blank paper into a big wooden box, dominates the frame. Smaller and subordinate: three moustached officials behind the table clutching a thick closed book with a bare cover, a fallen top hat, a parrot applauding with its wings. MOOD: determined, bright, triumphant."
+ },
+ {
+  "id": "ec-x-placici-vdovy",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kdo jsou plačící vdovy, které 31. prosince v ekvádorských ulicích žadoní o drobné?",
+  "answer": "Muži převlečení za ženy",
+  "distractors": [
+   "Herečky z městských divadel",
+   "Řádové sestry v civilu",
+   "Učitelky sbírající na školu"
+  ],
+  "quip_correct": "Jasně. Slzy falešné, paruka nakřivo, kasička pravá.",
+  "quip_wrong": "Ty by plakaly mnohem přesvědčivěji a hlavně bez strniště.",
+  "explanation": "Naříkají nad starým rokem, tedy figurínou, která o půlnoci shoří. Kolemjdoucí baví tancem a přehnanými pózami a vybrané mince pomáhají zaplatit oslavu.",
+  "about": "silvestrovských vdovách",
+  "more_fact": "Figuríně se říká año viejo, starý rok, a průvod kolem ní připomíná pouliční divadlo. Nechybí v něm hudba a vedle vdov se objeví i další postavy, třeba plačky nebo čert.",
+  "irony_prompt": "A burly bearded man in a black lace dress, crooked wig and veil, sobbing theatrically into a huge handkerchief while holding out a tin can with a bare side, fills the frame on a sunny Andean street. Smaller and subordinate: a stuffed straw old-man figure slumped in a chair, a laughing driver with a coin, a dog in a tiny black veil. MOOD: hilarious, festive, warm."
+ },
+ {
+  "id": "ec-x-strazci-fasady",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co vykukuje z průčelí novogotické baziliky v Quitu místo obvyklých chrličů s příšerami?",
+  "answer": "Leguáni, želvy a pásovci",
+  "distractors": [
+   "Portréty tamních prezidentů",
+   "Hlavy španělských dobyvatelů",
+   "Andělé s panskými klobouky"
+  ],
+  "quip_correct": "Ano. Evropské obludy v té výšce nejspíš špatně dýchaly, tak nastoupila místní posila.",
+  "quip_wrong": "To by kolemjdoucím naháněla strach úplně jiná věc než architektura.",
+  "explanation": "Stavitelé nahradili evropské netvory zvířaty z Ekvádoru, od galapážských želv až po andské kondory.",
+  "about": "bazilice v Quitu",
+  "more_fact": "Podle místní legendy přijde konec světa, až bude bazilika úplně hotová. Oficiálně dokončená dosud není, takže pověrčiví mohou klidně spát. Návštěvníci mohou vystoupat až do jejích věží.",
+  "irony_prompt": "A big stone armadillo leaning out from a pointed gothic cathedral facade like a gargoyle, rainwater pouring from its surprised mouth, dominates the frame. Smaller and subordinate: a stone iguana and a stone tortoise peeking out on the ledge behind it, a pigeon taking a shower in the stream, misty green Andean mountains. MOOD: quirky, majestic, rainy-bright."
+ },
+ {
+  "id": "ec-x-slib-chodce",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jakou pouť podnikl olympijský vítěz v chůzi Jefferson Pérez, aby dodržel svůj slib?",
+  "answer": "Po svých z Quita do Cuency, 459 kilometrů",
+  "distractors": [
+   "Bosky na vrchol činné sopky Cotopaxi",
+   "Pozpátku přes celé historické jádro Quita",
+   "Podél rovníku od Pacifiku až k Amazonii"
+  ],
+  "quip_correct": "Přesně. Autobus jede taky, ale to by nebyl Pérez.",
+  "quip_wrong": "Bolelo by to taky, jen o dost kratší dobu.",
+  "explanation": "Vyšel od katedrály v hlavním městě, přes hory vystoupal do výšky kolem 4 800 metrů a skončil v rodné Cuence.",
+  "about": "Jeffersonu Pérezovi",
+  "more_fact": "K závodní chůzi se dostal náhodou. Měl před sebou školní zkoušku z tělocviku s pochodem, a tak ho bratr vzal na týden mezi svěřence trenéra Luise Muñoze. U sportu už zůstal.",
+  "irony_prompt": "A pair of enormously worn-out walking shoes with holes and steam rising from the soles fills the frame on a winding Andean mountain road, an exhausted walker seen from behind stretching his bare feet beside them. Smaller and subordinate: a llama overtaking him with a smirk, a snail with a tiny backpack, snowy volcanoes in the distance. MOOD: heroic, weary, funny."
+ },
+ {
+  "id": "ec-x-rano-po-oslave",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Na co si stěžuje Ekvádorec, který ráno zasténá, že má chuchaqui?",
+  "answer": "Na kocovinu",
+  "distractors": [
+   "Na spálená záda",
+   "Na ztrátu hlasu",
+   "Na horskou nemoc"
+  ],
+  "quip_correct": "Jo. Některým slovům člověk rozumí i bez slovníku, stačí se podívat mluvčímu do očí.",
+  "quip_wrong": "Příznaky si mohou být podobné, ale tuhle nemoc si člověk objedná sám, u baru.",
+  "explanation": "Slovo nejspíš pochází z kičuánštiny, kde popisovalo nevolnost po žvýkání listů koky. Španělština jinde používá většinou slovo resaca.",
+  "about": "slově chuchaqui",
+  "more_fact": "Existuje i „chuchaqui seco“, suchá kocovina. Dostaví se po probdělé noci bez jediné skleničky, takže na ni mají plné právo i čerství rodiče nebo noční hlídači.",
+  "irony_prompt": "A grumpy green parrot with a huge ice bag on its head, sitting slumped on the edge of a bed with half-closed eyes, fills the frame. Smaller and subordinate: a rooster crowing far too loudly at the window, a plain clay jug lying on its side, a single party streamer hanging from the parrot's tail. MOOD: groggy, comic, morning-bright."
+ },
+ {
+  "id": "ec-x-zbytky-v-nadobach",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co prozradily zbytky v pravěkých nádobách z naleziště Santa Ana v ekvádorské Amazonii?",
+  "answer": "Kakao se tam užívalo dřív než v Mexiku",
+  "distractors": [
+   "Kukuřičné pivo tam znali dřív než chléb",
+   "Brambory se tam smažily už před Inky",
+   "Káva se tam vařila dřív než v Etiopii"
+  ],
+  "quip_correct": "Přesně. Pět tisíc let neumyté nádobí a konečně to k něčemu bylo.",
+  "quip_wrong": "Archeologové by jásali taky, ale v nádobách našli něco sladšího. Vlastně hořkého.",
+  "explanation": "Nádoby staré přes pět tisíc let obsahovaly kakaový škrob, theobromin i stopy DNA kakaovníku. Ve Střední Americe jsou nejstarší doklady asi o 1 500 let mladší.",
+  "about": "nejstarším kakau",
+  "more_fact": "Lidé kultury Mayo-Chinchipe kakao nejspíš i pili, stopy se totiž našly také v nádobách s hubičkou ve tvaru třmenu. Samotný strom pochází z pralesů v povodí horní Amazonky.",
+  "irony_prompt": "A round ancient clay jug with a looped stirrup-shaped spout, thick dark brown liquid bubbling over its rim, dominates the frame in a jungle clearing, an archaeologist lying on his belly beside it and dreamily licking his lips. Smaller and subordinate: a monkey with a brown moustache of foam, a split oval cacao pod full of white seeds, a trowel used as a spoon. MOOD: delicious, curious, lush."
+ },
+ {
+  "id": "ec-x-jedina-rekvizita",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co podle vlastního výroku stačilo Josému Velascu Ibarrovi, aby se stal prezidentem Ekvádoru?",
+  "answer": "Jediný balkon",
+  "distractors": [
+   "Vlastní noviny",
+   "Dobrý krejčí",
+   "Bílý kůň"
+  ],
+  "quip_correct": "Správně. Program, rozpočet a ministři se vždycky nějak najdou, hlavně ať drží zábradlí.",
+  "quip_wrong": "I to by politikovi pomohlo, Velasco ale potřeboval hlavně být vidět a slyšet.",
+  "explanation": "Větou „Dejte mi balkon a budu prezidentem“ mířil na své řečnické umění. Do úřadu se dostal pětkrát, poprvé v roce 1934.",
+  "about": "Velascu Ibarrovi",
+  "more_fact": "Celé období dokončil jen jednou, v letech 1952 až 1956. Ze zbývajících čtyř prezidentství ho pokaždé odstranila armáda, naposledy v roce 1972. Vystudoval přitom práva a psal knihy.",
+  "irony_prompt": "A single ornate colonial balcony dominates the frame, a skinny elderly politician in a black suit and round glasses on it with one finger raised dramatically, leaning so far out that the railing bends. Smaller and subordinate: a tiny crowd below with hats in the air, a general on the street quietly sawing the balcony post, a pigeon covering its ears. MOOD: theatrical, satirical, sunny."
  }
 ]

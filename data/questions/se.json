@@ -2426,5 +2426,173 @@
   "about": "aplikaci Swish",
   "more_fact": "Podíl plateb hotovostí ve Švédsku klesl kolem deseti procent a centrální banka Riksbank řeší, jak zajistit přístup k hotovosti pro seniory při výpadku elektřiny.",
   "irony_prompt": "An oversized smartphone, its face glowing a plain turquoise colour, fills the frame, a cartoon gold coin flying out of it in a wide arc toward another tiny phone held in a tiny hand. Smaller and subordinate: a small market table with a pile of knitted mittens; an empty coin purse hanging from a hook; a street musician with a guitar. MOOD: playful, cheerful, wry."
+ },
+ {
+  "id": "se-x-koule-v-modelu",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co představuje kulatá stockholmská hala Globen v obřím modelu, který se táhne přes celé Švédsko?",
+  "answer": "Slunce",
+  "distractors": [
+   "Jupiter",
+   "Zemi",
+   "Měsíc"
+  ],
+  "quip_correct": "Správně. Jediné slunce, ve kterém se dá hrát hokej.",
+  "quip_wrong": "Málo sebevědomé. Stockholm si v tomhle modelu vzal rovnou hlavní roli a zbytek kolem něj obíhá.",
+  "explanation": "Model sluneční soustavy má měřítko 1 : 20 milionům. Země je v něm koule o průměru 65 centimetrů a stojí v přírodovědném muzeu necelých osm kilometrů od haly.",
+  "about": "švédském modelu sluneční soustavy",
+  "more_fact": "Dvanácticentimetrové Pluto najdeš až 300 kilometrů od Stockholmu v Delsbu. Úplně nejdál, asi 950 kilometrů severně v Kiruně, je vyznačené místo, kde začíná slábnout sluneční vítr.",
+  "irony_prompt": "One gigantic white spherical arena glowing like a blazing golden sun fills the frame above the rooftops of Stockholm, so bright that tiny Swedes lie around it on deck chairs in swimsuits. Smaller and subordinate: a professor pushing a small blue and green ball on a wheelbarrow along a forest road, a moose wearing sunglasses, a distant row of smaller plain coloured balls on the horizon. MOOD: cosmic, sunny, whimsical."
+ },
+ {
+  "id": "se-x-najemnik-ve-studni",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč lidé na švédském venkově dřív pouštěli do studny živého úhoře?",
+  "answer": "Aby v ní vyžíral hmyz a havěť",
+  "distractors": [
+   "Aby měli čerstvou rybu na Vánoce",
+   "Aby pohybem bránil zamrznutí vody",
+   "Aby hladinu hlídal před utopenci"
+  ],
+  "quip_correct": "Ano. Vodárenský technik na doživotí, a navíc bez odborů.",
+  "quip_wrong": "Hezká teorie, ale úhoř tam měl normální zaměstnání: uklízečku s plnou penzí.",
+  "explanation": "Nejslavnější takový úhoř bydlel ve studni v Branteviku. Podle místních ho tam roku 1859 hodil osmiletý Samuel Nilsson a zpráva o jeho smrti přišla až v srpnu 2014.",
+  "about": "úhoři z Branteviku",
+  "more_fact": "Věk 155 let stojí hlavně na vyprávění majitelů, vědci ho s jistotou potvrdit nedokázali. Ve stejné studni žil ještě druhý úhoř a ten byl podle zpráv naživu i v roce 2023.",
+  "irony_prompt": "One very old wrinkled eel with a long white beard fills the frame, peering grumpily out of a mossy round stone well with a tiny broom tucked under its fin. Smaller and subordinate: a Swedish boy in old-fashioned clothes leaning over the edge with a wooden bucket, a nervous beetle packing up its things on the rim, a red wooden cottage behind. MOOD: cosy, grumpy, charming."
+ },
+ {
+  "id": "se-x-pomsta-botanika",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Botanik Siegesbeck odsoudil Linného třídění rostlin jako nemravné. Jak se mu Linné odvděčil?",
+  "answer": "Pojmenoval po něm ošklivý plevel",
+  "distractors": [
+   "Vyzval ho na souboj pistolemi",
+   "Pojmenoval po něm jedovatou ropuchu",
+   "Poslal mu kytici masožravek"
+  ],
+  "quip_correct": "Přesně tak. Urážka, která se píše latinsky a nikdy nevadne.",
+  "quip_wrong": "Moc okaté. Linné byl vědec, a tak si to vyřídil s herbářem v ruce a navždy.",
+  "explanation": "Sigesbeckia je lepkavá bylina s nenápadnými kvítky. Kritikovi vadilo, že Linné rostliny řadí podle tyčinek a pestíků, tedy podle pohlavních orgánů.",
+  "about": "Linného sporu se Siegesbeckem",
+  "more_fact": "Hádka pokračovala semínky. Linné na sáček s touž rostlinou napsal „Cuculus ingratus“, nevděčná kukačka, a ten se nedopatřením dostal až k samotnému Siegesbeckovi.",
+  "irony_prompt": "One scraggly sticky weed with droopy leaves and tiny pathetic yellow flowers dominates the frame, presented on a velvet cushion by a smirking 18th century botanist in a powdered wig. Smaller and subordinate: an outraged rival scholar in a black coat with a fly stuck to his sleeve, a magnificent rose bush laughing behind them, a bumblebee politely turning away. MOOD: mischievous, elegant, petty."
+ },
+ {
+  "id": "se-x-slameny-obr",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co se od roku 1966 znovu a znovu stává obřímu slaměnému kozlovi, kterého na Vánoce staví v Gävle?",
+  "answer": "Někdo ho podpálí",
+  "distractors": [
+   "Odnese ho vichřice",
+   "Zavalí ho sníh",
+   "Spasou ho sobi"
+  ],
+  "quip_correct": "Trefa. Nejsledovanější svíčka švédských Vánoc.",
+  "quip_wrong": "Příroda je v tom nevinně. Kozla ohrožuje tvor se zápalkami a špatným smyslem pro tradici.",
+  "explanation": "Kozel shořel už asi třicetkrát. Roku 2001 ho zapálil americký turista, který to považoval za povolený místní zvyk, a strávil za to 18 dní ve vězení.",
+  "about": "kozlovi z Gävle",
+  "more_fact": "Roku 2005 po něm vandalové převlečení za Santu a perníkového panáčka vystřelili hořící šíp. A v roce 2023 ho pro změnu rozebrali ptáci: ve slámě totiž zbylo nezvykle mnoho zrní.",
+  "irony_prompt": "One towering Christmas goat made of golden straw tied with red ribbons fills the frame, glancing nervously sideways at a single tiny matchbox lying in the snow. Smaller and subordinate: a sleepy guard with a fire bucket and thermos, a man dressed as a gingerbread cookie tiptoeing behind a fir tree, a flock of jackdaws sharpening their beaks. MOOD: festive, nervous, funny."
+ },
+ {
+  "id": "se-x-francouzsky-genius",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V Göteborgu roku 1964 zaujaly kritiky obrazy neznámého Francouze Pierra Brassaua. Kdo je namaloval?",
+  "answer": "Šimpanz ze zoo v Boråsu",
+  "distractors": [
+   "Čtyřletá dcera galeristy",
+   "Vězeň odsouzený za padělky",
+   "Natěrač z loděnic v Göteborgu"
+  ],
+  "quip_correct": "Ano. Na rozdíl od kolegů aspoň nikdy nevysvětloval, co tím chtěl říct.",
+  "quip_wrong": "Blízko, ale autor měl k umění ještě bezprostřednější vztah. A mnohem delší ruce.",
+  "explanation": "Novinář Åke Axelsson si chtěl ověřit, jestli kritici poznají moderní umění. Jeden z nich napsal, že Pierre tvoří s jemností baletního tanečníka.",
+  "about": "Pierru Brassauovi",
+  "more_fact": "Po odhalení tentýž kritik trval na tom, že to stejně byl nejlepší obraz výstavy. Šimpanz, vlastním jménem Peter, se roku 1969 přestěhoval do zoo v anglickém Chesteru.",
+  "irony_prompt": "One self-important chimpanzee in a black beret and silk scarf fills the frame, stepping back from a wild colourful abstract canvas with a paintbrush raised and one eye closed like a great master. Smaller and subordinate: two art critics in tweed nodding with tears in their eyes, a palette with a half-eaten banana on it, a bored cleaning lady who understands everything. MOOD: snobbish, playful, colourful."
+ },
+ {
+  "id": "se-x-nejdelsi-maraton",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Japonec Šizó Kanakuri vyběhl na stockholmský maraton roku 1912 a doběhl až v roce 1967. Kam zmizel z trati?",
+  "answer": "Na zahradní oslavu, kde hasil žízeň",
+  "distractors": [
+   "Do přístavu, kde ho omylem naložili",
+   "Na nádraží, kde usnul v nákladním vlaku",
+   "Do lesa, kde sešel z cesty za losem"
+  ],
+  "quip_correct": "Správně. Občerstvovací stanice, ze které se vracel 54 let.",
+  "quip_wrong": "Dobrodružné, ale skutečnost byla společenštější a podával se při ní pomerančový džus.",
+  "explanation": "V úmorném vedru ho asi po 26 kilometrech přemohlo přehřátí. Za nedokončený závod se styděl, odjel domů bez ohlášení a Švédové ho vedli jako nezvěstného.",
+  "about": "nejdelším maratonu světa",
+  "more_fact": "Dokončit závod ho po letech pozvala švédská televize. Výsledný čas je 54 let, 8 měsíců a 6 dní. Běžec k němu poznamenal, že se cestou stihl oženit a dočkal se šesti dětí a deseti vnoučat.",
+  "irony_prompt": "One exhausted Japanese marathon runner in a plain white 1912 running outfit with no markings fills the frame, sunk blissfully in a wicker garden chair with a tall glass of orange juice, his shoes off and feet in a bucket. Smaller and subordinate: an elegant Swedish family at a garden table staring politely, other runners passing behind the hedge in a heat haze, a small dog guarding his shoes. MOOD: relieved, sunny, comical."
+ },
+ {
+  "id": "se-x-jmena-misto-kodu",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč má nábytek z IKEA jména jako Billy, a ne číselné kódy?",
+  "answer": "Zakladateli s dyslexií se pletla čísla",
+  "distractors": [
+   "Číselné kódy si patentoval konkurent",
+   "Jména losovali zákazníci v tombole",
+   "Švédský zákon chrání zboží jen se jménem"
+  ],
+  "quip_correct": "Ano. Z jedné slabosti vznikl slovník, který neumí vyslovit celý svět.",
+  "quip_wrong": "Úřady ani konkurence za to nemohly. Stačil jeden šéf, kterému se číslice v hlavě neudržely.",
+  "explanation": "Ingvar Kamprad si podstatná jména dokázal představit a zapamatovat, kódy ne. Knihovna Billy nese jméno zaměstnance firmy Billyho Likjedhala.",
+  "about": "jménech nábytku z IKEA",
+  "more_fact": "Pojmenování má řád: koberce dostávají jména dánských míst, postele norských a pohovky švédských. U knihoven se sahá po povoláních nebo po skandinávských chlapeckých jménech.",
+  "irony_prompt": "One tall plain wooden bookcase with a shy human smile and little wooden arms dominates the frame, shaking hands with a cheerful older Swedish carpenter as if being introduced at a party. Smaller and subordinate: an armchair and a rug waiting in line behind it to say hello, a confused man holding one leftover screw, a moose peeking through the window. MOOD: friendly, warm, whimsical."
+ },
+ {
+  "id": "se-x-letajici-kure",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ve švédském zapečeném kuřeti Flygande Jakob je slanina, smetana, arašídy a chilli omáčka. Které ovoce k tomu patří?",
+  "answer": "Banány",
+  "distractors": [
+   "Hrušky",
+   "Brusinky",
+   "Švestky"
+  ],
+  "quip_correct": "Přesně. Recept, který zní jako úklid lednice, a ona to je pravda.",
+  "quip_wrong": "To by dávalo smysl, a proto je to vedle. Sedmdesátá léta sahala po odvážnějších kombinacích.",
+  "explanation": "Jídlo spíchl ze zbytků roku 1976 Ove Jacobsson na sousedskou hostinu. Pracoval v letecké nákladní dopravě, proto „Létající Jakob“.",
+  "about": "Létajícím Jakobovi",
+  "more_fact": "Autorův soused Anders Tunberg pracoval v časopise Allt om Mat, a tak recept ještě téhož roku vyšel tiskem. Podává se horký z trouby, obvykle s rýží a salátem.",
+  "irony_prompt": "A deep rectangular baking dish filled with chunks of chicken, long curved peeled bananas, crispy bacon strips and round peanuts in bubbling cream fills the frame, soaring through the clouds on two small airplane wings. Smaller and subordinate: a cheerful 1970s man in flared trousers and pilot goggles riding on its edge with a wooden spoon, a seagull stealing a peanut, a puzzled rooster waving from the ground. MOOD: retro, daring, delicious."
  }
 ]

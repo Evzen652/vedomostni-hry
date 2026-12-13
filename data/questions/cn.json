@@ -1781,5 +1781,173 @@
   "about": "císařských úřednických zkouškách",
   "more_fact": "Úspěšnost u nejvyššího stupně se pohybovala kolem jednoho procenta a nebylo výjimečné skládat zkoušku znovu i po padesátce. Kóje byly tak těsné, že se v nich nedalo natáhnout ke spánku.",
   "irony_prompt": "A honeycomb of tiny brick examination cells fills the frame stacked in endless rows, one cramped candidate hunched inside each with a brush and a completely blank sheet of paper. Smaller and subordinate: a guard pacing the narrow alley between the rows; a grey-bearded old man squeezed into one cell like all the rest; a rolled sleeping mat wedged under a bench. MOOD: austere, gruelling, faintly absurd."
+ },
+ {
+  "id": "cn-x-stanice-v-kopcich",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kudy projíždí městská dráha v Čchung-čchingu na slavné stanici Li-c’-pa?",
+  "answer": "Středem obytného domu",
+  "distractors": [
+   "Střechou fotbalového stadionu",
+   "Klenbou starého chrámu",
+   "Skleněným tunelem v řece"
+  ],
+  "quip_correct": "Adresa: osmé patro, hned vedle nástupiště. Zaspat na vlak tu chce opravdu talent.",
+  "quip_wrong": "Na stadionu by vlak časem dal i gól. Tady ale jezdí lidem rovnou pod obývákem.",
+  "explanation": "Stanice zabírá šesté až osmé podlaží devatenáctipatrové budovy. Dům a trať se plánovaly společně, nikdo tedy hotový panelák neprovrtával.",
+  "about": "stanici Li-c’-pa",
+  "more_fact": "Čchung-čching leží v kopcích nad soutokem dvou řek, takže se tu staví nad sebe a silnice vedou i po střechách. Vlaky na téhle lince mají gumová kola a byty začínají až nad stanicí, v devátém patře.",
+  "irony_prompt": "A tall ordinary apartment building dominates the frame with a cheerful monorail train bursting straight out of its middle floors like a drawer being pulled open. Smaller and subordinate: a grandmother on a balcony above calmly watering flowers; laundry fluttering in the draught of the train; a sleepy man in slippers stepping directly from his door onto the train. MOOD: surreal, cheerful, bustling."
+ },
+ {
+  "id": "cn-x-navrat-jelena",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se do Číny vrátil jelen milu, který tam kolem roku 1900 vymizel?",
+  "answer": "Přivezli ho ze zámeckého parku v Anglii",
+  "distractors": [
+   "Vyšlechtili ho zpětně z příbuzného jelena siky",
+   "Našli poslední stádo v horách Tibetu",
+   "Přeběhl přes hranice z Mongolska"
+  ],
+  "quip_correct": "Jiný vévoda sbírá obrazy, tenhle sbíral jeleny. Vyplatilo se to celému druhu.",
+  "quip_wrong": "Zpětné šlechtění by trvalo věčnost. Stačil jeden vévoda s hodně velkou zahradou.",
+  "explanation": "Poslední čínské stádo žilo v císařské oboře u Pekingu. Vévoda z Bedfordu sehnal jeleny z evropských zoo a ve Woburnu je rozmnožil. Roku 1985 se vrátili domů.",
+  "about": "jelenu milu",
+  "more_fact": "Číňané mu říkají i „čtyři nepodobnosti“: má prý hlavu koně, kopyta krávy, ocas osla a parohy jelena, a přitom není ani jedno z nich. Evropě ho v 60. letech 19. století představil misionář Armand David.",
+  "irony_prompt": "A noble milu deer with backward-branching antlers, a long horse-like face and a tufted donkey tail dominates the frame, stepping down an airplane stairway wearing an English tweed cap and looking back at its homeland with emotion. Smaller and subordinate: a plain leather suitcase hanging from one antler; a porcelain teacup balanced on its back; reeds and a Chinese pavilion roof in the mist. MOOD: touching, stately, humorous."
+ },
+ {
+  "id": "cn-x-klic-k-leku",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kde našla vědkyně Tchu Jou-jou klíč k léku proti malárii, za který dostala Nobelovu cenu?",
+  "answer": "V receptáři starém přes 1600 let",
+  "distractors": [
+   "Ve vzorku půdy z golfového hřiště",
+   "V jedu mořského hada z Chaj-nanu",
+   "V zápiscích francouzského misionáře"
+  ],
+  "quip_correct": "Odborná literatura ze čtvrtého století. Tomu se říká důkladná rešerše.",
+  "quip_wrong": "Půda od golfového hřiště vedla k léku jiných laureátů z téhož roku. Tchu Jou-jou listovala v knihách.",
+  "explanation": "Lékař Ke Chung v něm radil namočit pelyněk do studené vody. Vědkyni došlo, že var účinnou látku ničí, a zkusila ji získat při nízké teplotě.",
+  "about": "vědkyni Tchu Jou-jou",
+  "more_fact": "Pátrání začalo roku 1967 jako tajný vojenský projekt číslo 523, protože malárie kosila vojáky ve vietnamské válce. Látka dostala jméno artemisinin a Tchu Jou-jou patřila k prvním, kdo výtažek vyzkoušeli na sobě.",
+  "irony_prompt": "An ancient closed book with smooth bare covers dominates the frame, opening just a crack so that fresh green feathery wormwood sprigs burst out of it and swat away a swarm of shocked mosquitoes. Smaller and subordinate: a pair of round laboratory glasses resting on a wooden bench; a glass flask of cool clear green liquid on ice; an old scholar's hat hanging on a microscope. MOOD: curious, triumphant, scholarly."
+ },
+ {
+  "id": "cn-x-nevhodny-darek",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč není dobrý nápad věnovat čínskému známému zelený klobouk?",
+  "answer": "Říká, že je mu partnerka nevěrná",
+  "distractors": [
+   "Říká, že mu přejete brzkou smrt",
+   "Říká, že po něm chcete zpět dluh",
+   "Říká, že ho máte za lakomce"
+  ],
+  "quip_correct": "Jediný klobouk, který se dá nosit, aniž by ho měl člověk na hlavě.",
+  "quip_wrong": "Smrt mezi čínskými dárky zastupují spíš hodiny. Klobouk míří rovnou do ložnice.",
+  "explanation": "„Nosit zelený klobouk“ je rčení o podváděném muži. Podle častého výkladu připomíná dobu, kdy zelené pokrývky hlavy nosili příbuzní prostitutek.",
+  "about": "zeleném klobouku v Číně",
+  "more_fact": "Pohrdlivý význam zná už literatura dynastie Ming, takže je starý několik století. Samotná zelená přitom smůlu nenosí, spojuje se s jarem a přírodou. Potíž nastává, teprve když se ocitne na hlavě.",
+  "irony_prompt": "A bright green felt hat in an open gift box dominates the frame, glowing innocently while the Chinese man who has just unwrapped it stares at it in frozen horror. Smaller and subordinate: the well-meaning tourist beaming proudly beside him; a wife in the background choking on her tea; a small dog hiding its eyes with its paws. MOOD: awkward, comic, tense."
+ },
+ {
+  "id": "cn-x-cervene-otisky",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo mohl za to, že jsou některé staré čínské obrazy doslova poseté červenými razítky?",
+  "answer": "Jejich majitelé a sběratelé",
+  "distractors": [
+   "Výběrčí daní z luxusního zboží",
+   "Mniši, kteří obrazům žehnali",
+   "Učedníci, kteří počítali dny práce"
+  ],
+  "quip_correct": "Jako kdyby měla Mona Lisa na čele razítko každého, kdo si ji kdy pověsil doma.",
+  "quip_wrong": "Daňový úřad by si razítko jistě dal říct. K obrazům se ale dřív dostali sběratelé.",
+  "explanation": "Pečeť vzkazovala: tohle je moje a líbí se mi to. Znalci dnes podle otisků sledují, čí rukama dílo během staletí prošlo.",
+  "about": "pečetích na čínských obrazech",
+  "more_fact": "Nejhorší byl císař Čchien-lung z 18. století: na oblíbená díla tiskl pečeti znovu a znovu a připisoval k nim vlastní básně. Dnešní Číňané si ho za to dobírají, na aukcích ale jeho otisk cenu zvedá.",
+  "irony_prompt": "An emperor in a yellow dragon robe dominates the frame, leaning over a delicate ink landscape of misty mountains with an enormous wooden stamp raised like a hammer, plain solid red squares already covering half the sky. Smaller and subordinate: a tiny painted fisherman in the landscape ducking for cover; a horrified court painter biting his sleeve; a bowl of thick red paste. MOOD: exuberant, mischievous, opulent."
+ },
+ {
+  "id": "cn-x-nahoda-v-nagoji",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jaká náhoda roku 1971 odstartovala „pingpongovou diplomacii“ mezi Čínou a USA?",
+  "answer": "Americký hráč nastoupil do čínského autobusu",
+  "distractors": [
+   "Čínský hráč omdlel a ošetřil ho americký lékař",
+   "Oba týmy dostaly omylem stejný hotelový pokoj",
+   "Trenéři si po zápase spletli kufry s pálkami"
+  ],
+  "quip_correct": "Diplomaté spolu přes dvacet let skoro nemluvili. Pak jednomu hráči ujel odvoz.",
+  "quip_wrong": "Lékař potřeba nebyl. Stačilo pár minut trapného ticha v plném autobuse.",
+  "explanation": "Glennu Cowanovi na mistrovství světa v Nagoji ujel odvoz. Mistr Čuang Ce-tung po dlouhém váhání vstal, podal mu ruku a dal mu obraz hor na hedvábí.",
+  "about": "pingpongové diplomacii",
+  "more_fact": "Čínští hráči měli nařízeno Američanům se vyhýbat, snímky z autobusu ale obletěly svět. Americký tým vzápětí dostal pozvání do Číny a v únoru 1972 přiletěl do Pekingu i prezident Nixon.",
+  "irony_prompt": "An open bus door dominates the frame with a long-haired young athlete in a plain headband frozen on the step, while a whole bus of athletes in plain red tracksuits stares at him in complete silence. Smaller and subordinate: one smiling player in the back row standing up and holding out a folded piece of silk; a ping-pong ball bouncing slowly down the aisle; the driver peeking in the mirror. MOOD: awkward, hopeful, comic."
+ },
+ {
+  "id": "cn-x-predek-omacky",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co nejspíš původně označovalo slovo z jihu Číny, ze kterého vznikl kečup?",
+  "answer": "Omáčku z kvašených ryb",
+  "distractors": [
+   "Šťávu z červeného ovoce",
+   "Sladký sirup ze švestek",
+   "Nálev na kyselou zeleninu"
+  ],
+  "quip_correct": "Kdo si polévá hranolky kečupem, zalévá je v podstatě rybou. Aspoň historicky.",
+  "quip_wrong": "Švestková omáčka v Číně taky existuje. Kečup má ale předky v sudu s nasolenými rybami.",
+  "explanation": "V hokkienštině znělo asi kê-tsiap. Angličtí obchodníci omáčku poznali v přístavech jihovýchodní Asie a vzali si domů chuť i slovo.",
+  "about": "původu kečupu",
+  "more_fact": "Angličané ji doma napodobovali, z čeho se dalo: v 18. století se kečup vařil z hub, vlašských ořechů nebo ústřic. Rajčata se v něm zabydlela až v 19. století v Americe a ryby z receptu časem zmizely.",
+  "irony_prompt": "A plain unmarked glass bottle of thick red sauce dominates the frame, looking into an old mirror and seeing its ancestor reflected there: a clay jar with small silvery salted fish poking their heads out. Smaller and subordinate: long thin golden fries gasping in surprise on a plate; a tomato fainting theatrically; a small sailing junk on the shelf. MOOD: astonished, witty, warm."
+ },
+ {
+  "id": "cn-x-kure-s-minulosti",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč muselo kuře kung-pao za kulturní revoluce změnit jméno?",
+  "answer": "Neslo titul císařského hodnostáře",
+  "distractors": [
+   "Znamenalo „hostina pro samé boháče“",
+   "Znělo jako jedna ruská nadávka",
+   "Připomínalo americkou základnu"
+  ],
+  "quip_correct": "Kuře s nevhodným původem. Chuť zůstala, kádrový posudek se musel přepsat.",
+  "quip_wrong": "Hostina pro boháče by prošla ještě hůř. Potíž ale dělal jeden dávno mrtvý guvernér.",
+  "explanation": "Kung-pao se říkalo Ting Pao-čenovi, guvernérovi Sečuánu z 19. století, podle jeho čestného titulu. Na čas se z pokrmu stalo jen obyčejné „pálivé kuře“.",
+  "about": "kuřeti kung-pao",
+  "more_fact": "Staré jméno se na lístky vrátilo v 80. letech. Do sečuánské verze patří kostky kuřete, arašídy, sušené chilli a mravenčivý sečuánský pepř, zatímco papriku, cibuli nebo mrkev přidávají kuchaři na Západě.",
+  "irony_prompt": "A wok full of small glossy cubes of chicken with whole peanuts and curled dried red chillies dominates the frame, the topmost cube wearing a tiny official's silk hat and trying to hide it under a plain worker's cap. Smaller and subordinate: a stern cook with folded arms inspecting it; a peanut whistling innocently; a pair of chopsticks pointing like an accusation. MOOD: ironic, spicy, conspiratorial."
  }
 ]

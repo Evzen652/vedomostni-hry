@@ -1827,5 +1827,173 @@
   "about": "káhirském derby",
   "more_fact": "Oba kluby mají dohromady přes patnáct titulů v africké klubové lize a jejich zápas pravidelně zastaví celou zemi. Al Ahly vznikl jako spolek studentů, kdežto druhý z nich založil belgický právník.",
   "irony_prompt": "Two rival football fans fill the frame face to face and nose to nose, one draped entirely in red, the other entirely in white, both bellowing at each other with total conviction, their clothing plain solid colour and completely unmarked. Smaller and subordinate: a referee standing between them with his hands raised and a passport in his pocket; two half-empty stands of blurred colour behind; a ball rolling away unnoticed. MOOD: heated, theatrical, comic."
+ },
+ {
+  "id": "eg-x-poust-bez-zajemce",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč si Egypt nedělá nárok na Bir Tawíl, kus pouště čtyřikrát větší než Praha?",
+  "answer": "Přišel by tím o nárok na území u moře",
+  "distractors": [
+   "Leží na něm miny z druhé světové války",
+   "Patří podle smlouvy beduínským kmenům",
+   "Prohrál ho kdysi se Súdánem v sázce"
+  ],
+  "quip_correct": "Přesně. Jediný pozemek, o který se sousedé přetahují tak, že ho vnucují tomu druhému.",
+  "quip_wrong": "Znělo by to dramaticky, ale za vším je obyčejná účetní úvaha nad mapou.",
+  "explanation": "Z koloniálních časů tu zbyly dvě hranice. Káhira uznává tu, která jí dává cennější Halaibský trojúhelník u Rudého moře, jenže s ní připadá Bir Tawíl Súdánu.",
+  "about": "území Bir Tawíl",
+  "more_fact": "Súdán se drží té druhé hranice, a tak ho nechce taky. Vzniklo jedno z posledních obyvatelných míst světa, na které si nedělá nárok žádný uznaný stát. Název znamená vysoká studna.",
+  "irony_prompt": "A lonely patch of golden desert tied up with a big gift ribbon, like an unwanted present, dominates the frame, two stubborn gentlemen in robes politely pushing it towards each other with their feet. Smaller and subordinate: a bored camel sitting exactly in the middle, one abandoned folding chair, a strip of blue sea far away. MOOD: absurd, dry, sunny."
+ },
+ {
+  "id": "eg-x-zlute-sklo",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak vzniklo žlutozelené sklo, které se nachází v písku pouště na západě Egypta?",
+  "answer": "Písek roztavil náraz vesmírného tělesa",
+  "distractors": [
+   "Písek spekly blesky z pravěkých bouří",
+   "Vytavili ho starověcí skláři z oáz u Nilu",
+   "Vychrlila ho sopka na dně dávného moře"
+  ],
+  "quip_correct": "Trefa. Sklárna bez komína, provoz pár vteřin a otevřeno jen jednou.",
+  "quip_wrong": "Rozumný tip, jen teplota by na to nestačila. Tady bylo potřeba přitopit shora.",
+  "explanation": "Stalo se to asi před 29 miliony let. Vědce o nárazu přesvědčily i minerály, které vznikají jen za obrovského tlaku.",
+  "about": "libyjském pouštním skle",
+  "more_fact": "Z tohoto skla je vybroušený i skarab v náprsním šperku z Tutanchamonovy hrobky. Dlouho se měl za obyčejný drahý kámen, než ho v roce 1998 prozkoumal italský mineralog Vincenzo de Michele.",
+  "irony_prompt": "A large glowing yellow-green chunk of translucent natural glass half buried in a golden dune fills the frame, a scarab beetle proudly standing on top and admiring its own reflection in it. Smaller and subordinate: a fiery streak across the sky, a fennec fox wearing sunglasses, a surprised camel. MOOD: magical, warm, curious."
+ },
+ {
+  "id": "eg-x-herec-u-stolu",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V čem kromě filmu patřil egyptský herec Omar Sharif, hvězda Doktora Živaga, ke světové špičce?",
+  "answer": "V karetním bridži",
+  "distractors": [
+   "Ve sportovním šermu",
+   "V potápění na nádech",
+   "V jízdě na velbloudu"
+  ],
+  "quip_correct": "Výborně. S takovým pohledem se soupeřům přes stůl muselo hrát opravdu těžko.",
+  "quip_wrong": "K jeho filmovým rolím by to sedělo, ale tahle vášeň se provozovala vsedě.",
+  "explanation": "Kdysi se řadil mezi padesát nejlepších hráčů světa a v roce 1964 reprezentoval svou zemi na bridžové olympiádě.",
+  "about": "Omaru Sharifovi",
+  "more_fact": "V roce 1967 založil Bridžový cirkus Omara Sharifa a s italskými mistry světa objížděl exhibice. Na jednu se přišel podívat i íránský šáh. Podílel se také na karetním sloupku pro Chicago Tribune.",
+  "irony_prompt": "A giant hand holding a fan of playing cards with plain pattern backs turned to the viewer dominates the frame, an anonymous elegant gentleman in a fur hat and tuxedo peeking over them, only his dark eyes visible. Smaller and subordinate: a camel at the same green table looking nervous, snowflakes falling on the desert outside, a tea glass on a brass tray. MOOD: suave, sly, glamorous."
+ },
+ {
+  "id": "eg-x-sedmy-den",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se podle tradice stane s egyptským miminkem sedmý den po narození?",
+  "answer": "Položí ho do síta a matka ho překračuje",
+  "distractors": [
+   "Vykoupou ho v Nilu za svitu měsíce v úplňku",
+   "Zváží ho na trhu a rozdají tolik datlí",
+   "Posadí ho na osla a obejdou s ním dům"
+  ],
+  "quip_correct": "Přesně. První společenská akce v životě a člověk ji celou proleží.",
+  "quip_wrong": "To by miminko nejspíš zaplakalo. Skutečný program je hlasitější, zato v suchu.",
+  "explanation": "Oslava se jmenuje sebú podle arabského slova pro sedmičku. Sedm kroků přes síto má dítě ochránit před uhrančivým pohledem.",
+  "about": "oslavě sedmého dne",
+  "more_fact": "Starší příbuzné u toho tlučou do kovového hmoždíře a dítěti hlasitě kladou na srdce, koho má v životě poslouchat. Slavnost pořádají muslimské i koptské rodiny.",
+  "irony_prompt": "A cute sleepy Egyptian baby wrapped in white lying in a big round decorated sieve dominates the frame, a smiling Egyptian mother with dark hair and an embroidered dress lifting her foot high to step over it. Smaller and subordinate: a grandmother banging a brass mortar with great energy, children with candles, a cat covering its ears. MOOD: joyful, noisy, tender."
+ },
+ {
+  "id": "eg-x-chybejici-nosy",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč tolika staroegyptským sochám někdo schválně urazil nos?",
+  "answer": "Aby duch uvnitř sochy nemohl dýchat",
+  "distractors": [
+   "Aby se vešly do nízkých skalních hrobek",
+   "Aby se nepodobaly bohům svých sousedů",
+   "Aby bylo poznat, že je vladař po smrti"
+  ],
+  "quip_correct": "Správně. Vražda sochy, motiv politický, zbraň dláto.",
+  "quip_wrong": "Prakticky uvažováno, jenže pachatelé mířili na něco mnohem méně hmotného.",
+  "explanation": "Socha podle Egypťanů mohla hostit ducha boha nebo zemřelého. Že nejde o náhodu, dokládají ploché reliéfy, kde nos sám neupadne, a přesto chybí.",
+  "about": "uražených nosech soch",
+  "more_fact": "Egyptolog Edward Bleiberg upozorňuje, že za ničením často stála politika: noví mocní tak přepisovali dějiny a oslabovali památku předchůdců. Když se dala socha oživit, dala se podle něj i zabít.",
+  "irony_prompt": "A huge offended sandstone statue of a pharaoh with its nose missing and a clean white bandage in its place dominates the frame, glaring sideways. Smaller and subordinate: a sheepish ancient Egyptian man hiding a chisel behind his back, a stone nose lying on a velvet cushion, a small ibis offering a handkerchief. MOOD: comic, dignified, sunlit."
+ },
+ {
+  "id": "eg-x-palka-jinak",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak drží pálku stolní tenista Ibrahím Hamadtou, egyptský paralympionik, který jako dítě přišel o obě paže?",
+  "answer": "V ústech",
+  "distractors": [
+   "Na čelence",
+   "Pod bradou",
+   "Mezi koleny"
+  ],
+  "quip_correct": "Přesně. Po tomhle už se výmluva na špatnou pálku uznávat nebude.",
+  "quip_wrong": "Nápad dobrý, jen by se s ním těžko hrál bekhend. Hamadtou má lepší řešení.",
+  "explanation": "O paže přišel v deseti letech při nehodě vlaku. Míček si na podání vyhazuje nohou.",
+  "about": "Ibrahímu Hamadtouovi",
+  "more_fact": "Naučit se tak hrát mu trvalo skoro rok. Ve vesnici se tehdy dal dělat jen fotbal a stolní tenis, a protože fotbal zvládal, vybral si druhý sport jako výzvu. Závodit začal v roce 2004.",
+  "irony_prompt": "A giant red table tennis bat and a white ball frozen in mid-air right above the net dominate the frame, the ball squashed by a tremendous hit and trailing a fiery swirl. Smaller and subordinate: an amazed referee seen from behind with his hat flying off, a cat watching the ball with huge eyes, palm trees behind a village yard. MOOD: energetic, inspiring, bright."
+ },
+ {
+  "id": "eg-x-cislice-ve-zprave",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč Egypťané do arabských zpráv psaných latinkou vkládají číslice, třeba 3 nebo 7 uprostřed slova?",
+  "answer": "Nahrazují písmena, která latinka nemá",
+  "distractors": [
+   "Označují, kolikrát se hláska opakuje",
+   "Šifrují text před zvědavými rodiči doma",
+   "Ukazují, jak nahlas se má slovo číst"
+  ],
+  "quip_correct": "Bod pro tebe. Matikář by plakal, češtinář taky, ale zpráva došla.",
+  "quip_wrong": "Vypadá to tak, ale nic tajného ani hlučného v tom není. Jen praktická nouze.",
+  "explanation": "Číslice jsou vybrané podle tvaru. Trojka připomíná zrcadlově obrácené arabské písmeno ajn, sedmička písmeno há.",
+  "about": "arabštině s číslicemi",
+  "more_fact": "V Egyptě se tomuhle zápisu říká franko a jinde v arabském světě třeba arabizi. Pomohl lidem v době, kdy telefony a počítače arabské písmo neuměly, a drží se i dnes, kdy už ho umějí.",
+  "irony_prompt": "A cheerful young Egyptian man with dark hair dominates the frame, hammering a big curvy wooden puzzle piece shaped like a bent hook into a gap in a row of plain wooden blocks, the piece fitting perfectly. Smaller and subordinate: a puzzled old scholar stroking his beard, a closed book with a bare cover, a scarab on a tiny skateboard. MOOD: cheeky, modern, sunny."
+ },
+ {
+  "id": "eg-x-zelena-placicka",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Z čeho Egypťané tradičně smaží svůj falafel, kterému říkají taamíja?",
+  "answer": "Z drcených bobů",
+  "distractors": [
+   "Z drcené cizrny",
+   "Z čočky a rýže",
+   "Z mletých datlí"
+  ],
+  "quip_correct": "Ano. A pozor, v Káhiře se o správném falafelu dá diskutovat déle než o politice.",
+  "quip_wrong": "Na to pozor, Egypťan by kvůli tomu dokázal zavolat i babičku.",
+  "explanation": "Těsto se míchá s koriandrem, petrželkou a další zelení, takže placička je uvnitř jasně zelená. V zemích Levanty se přitom dává přednost jiné luštěnině.",
+  "about": "egyptském falafelu",
+  "more_fact": "Pokrm nejspíš pochází právě z Egypta a písemné zmínky o něm jsou tu z 19. století. Oblíbený je natolik, že ho tamní McDonald’s nějakou dobu nabízel k snídani jako McFalafel.",
+  "irony_prompt": "A stack of small flat round fritters, golden-brown and crispy outside, the top one broken open to show a bright green soft crumbly inside, fills the frame on a brass plate. Beside it a proud cook in a white apron hugs a big green broad bean pod like a baby. Smaller and subordinate: a jealous yellow chickpea rolling away, sesame seeds in the air, a cat reaching up with one paw. MOOD: tasty, playful, warm."
  }
 ]

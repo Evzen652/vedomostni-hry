@@ -1846,5 +1846,173 @@
   "about": "hoře Tomanivi",
   "more_fact": "V okolních horských lesích žijí ptáci, kteří se nikde jinde nevyskytují, třeba drobný holub s růžovou hrudí. Vlhký mlžný les v téhle výšce zadržuje vodu a napájí řeky obou pobřeží ostrova.",
   "irony_prompt": "A single steep forested peak fills the frame wrapped in drifting mist, its slopes covered in dense mossy cloud forest with dripping ferns clinging to every branch. Smaller and subordinate: a narrow muddy trail switching back up the ridge; a small pink-breasted pigeon perched on a mossy limb; two hikers reduced to tiny silhouettes far below. MOOD: misty, cool, towering."
+ },
+ {
+  "id": "fj-x-stehovani-metropole",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč Britové v 19. století přestěhovali hlavní město Fidži z Levuky do Suvy?",
+  "answer": "Strmé svahy nedovolovaly městu růst",
+  "distractors": [
+   "Přístav zanesla bahnem rozvodněná řeka",
+   "Město srovnal se zemí výbuch sopky",
+   "Zátoku obsadila francouzská flotila"
+  ],
+  "quip_correct": "Správně. Když má město za zády skálu a před sebou moře, zbývá mu jen se stěhovat.",
+  "quip_wrong": "Sopka by to vyřešila rychleji. Levuku ale porazila obyčejná nouze o stavební pozemky.",
+  "explanation": "Vláda se úředně přestěhovala v roce 1882. Levuka se mezitím nezvětšila, a tak si zachovala ráz koloniálního přístavu.",
+  "about": "Levuce",
+  "more_fact": "V roce 2013 se Levuka stala první fidžijskou památkou na seznamu UNESCO. Vznikly tu i noviny Fiji Times, které poprvé vyšly v září 1869 a vycházejí dodnes.",
+  "irony_prompt": "A row of tiny colonial wooden houses squeezed absurdly tight between a towering green cliff and the sea dominates the frame, the last house hanging half over the water. Smaller and subordinate: a governor in a pith helmet carrying a rolled-up carpet to a rowing boat, a goat standing on a rooftop, a palm bent sideways by lack of space. MOOD: cramped, sunny, comical."
+ },
+ {
+  "id": "fj-x-nejmensi-hospodari",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co dělají fidžijští mravenci druhu Philidris nagasau podle vědců už asi tři miliony let?",
+  "answer": "Sázejí a hnojí rostliny",
+  "distractors": [
+   "Staví vory z listí a kůry",
+   "Tkají hnízda z pavučin",
+   "Chovají pavouky jako hlídače"
+  ],
+  "quip_correct": "Ano. Lidé na zemědělství přišli o pár milionů let později a ještě si za to dávají metály.",
+  "quip_wrong": "Pavouk jako hlídač by byl elegantní. Mravenci si ale místo stráže pořídili zahrádku.",
+  "explanation": "Semínka rostlin rodu Squamellaria strkají do prasklin v kůře stromů a klíčky hnojí vlastním trusem. Uvnitř dospělé rostliny pak bydlí.",
+  "about": "mravenčích zahradnících",
+  "more_fact": "Závislost je oboustranná: rostliny bez mravenců nevyklíčí tam, kde mají, a mravenci bez rostlin nemají kde žít. Popsali to roku 2016 botanici z Mnichova.",
+  "irony_prompt": "A single enormous ant dressed in a straw hat and suspenders fills the frame, proudly planting a seedling into a crack of tree bark with a tiny spade. Smaller and subordinate: a second ant pushing a wheelbarrow, a round bulbous plant with little doorways in its side, a caveman in the far distance staring at a seed in confusion. MOOD: industrious, proud, whimsical."
+ },
+ {
+  "id": "fj-x-nacelnik-v-cizi-uniforme",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Fidžijského náčelníka Lalu Sukunu odmítla za první světové války kvůli původu britská armáda. Kam vstoupil místo ní?",
+  "answer": "Do francouzské cizinecké legie",
+  "distractors": [
+   "K novozélandskému dělostřelectvu",
+   "Do australské námořní pěchoty",
+   "Do belgické královské jízdy"
+  ],
+  "quip_correct": "Přesně tam. Když nechce Londýn, Paříž se na původ neptá.",
+  "quip_wrong": "Novozélandští dělostřelci by byli blíž domovu. Sukuna ale studoval v Oxfordu a přes kanál to měl kousek.",
+  "explanation": "Domů se vrátil raněný a s francouzskou vojenskou medailí. Později dokončil Oxford, stal se právníkem a nejváženějším fidžijským státníkem.",
+  "about": "Lalovi Sukunovi",
+  "more_fact": "Na Fidži má Sukuna vlastní státní svátek na konci května. Vláda ho v roce 2010 zrušila a další kabinet ho po volbách od roku 2023 zase vrátil do kalendáře.",
+  "irony_prompt": "A tall dignified Fijian man with dark skin and a neat moustache, wearing a plain white kepi and a long blue coat over a traditional wrapped skirt, dominates the frame, standing at attention with calm pride. Smaller and subordinate: a university gown hanging on a palm tree, a closed suitcase with smooth bare sides, a parrot saluting. MOOD: dignified, warm, gently ironic."
+ },
+ {
+  "id": "fj-x-vysada-spriznenych",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Lidé ze dvou fidžijských oblastí spojených vztahem tauvu mají podle tradice zvláštní výsadu. Co si k sobě smějí dovolit?",
+  "answer": "Urážet se a brát si navzájem věci",
+  "distractors": [
+   "Uzavírat sňatky bez svolení rodičů",
+   "Volit si navzájem náčelníky",
+   "Lovit v cizí laguně bez sítí"
+  ],
+  "quip_correct": "Je to tak. Jinde by z toho byl soud, tady je to důkaz přátelství.",
+  "quip_wrong": "Svatba bez rodičů by byla proti tomuhle úplně spořádaná. Výsada je o dost drzejší.",
+  "explanation": "Obě skupiny odvozují původ od stejného duchovního předka. Slovo tauvu skládá výrazy pro přítele a pro zakladatele rodu.",
+  "about": "vztahu tauvu",
+  "more_fact": "Co funguje u misky kavy, na internetu skřípe. Fidžijský tisk řešil, že se lidé za urážky na sociálních sítích schovávají za tauvu, zatímco druhá strana vtip nepoznala.",
+  "irony_prompt": "A grinning Fijian man with brown skin and curly black hair fills the frame, cheerfully walking away from his neighbour's hut with a pig under one arm and a chair on his head. Smaller and subordinate: the neighbour laughing so hard he holds his belly, a chicken following the chair, a wooden bowl on a woven mat. MOOD: mischievous, friendly, sunny."
+ },
+ {
+  "id": "fj-x-pisen-isa-lei",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Při jaké příležitosti Fidžijci zpívají Isa Lei, svou nejznámější píseň?",
+  "answer": "Při loučení s odjíždějícími",
+  "distractors": [
+   "Při spouštění nových lodí na moře",
+   "Při křtu prvorozených dětí",
+   "Při sklizni cukrové třtiny"
+  ],
+  "quip_correct": "Ano. Dovolená končí a na letišti najednou všem něco spadne do oka.",
+  "quip_wrong": "Na křest je to moc smutné. Tahle píseň dojme hlavně ty, kdo už mají sbalený kufr.",
+  "explanation": "O původ se Fidži dlouhá léta přelo s Tongou. Nápěv přišel nejspíš z tonžské milostné písně, slova rozloučení jsou fidžijská.",
+  "about": "písni Isa Lei",
+  "more_fact": "Skladba uzavírá album A Meeting by the River, na kterém ji kytarista Ry Cooder nahrál s indickým hudebníkem V. M. Bhattem. V roce 1994 za něj dostali cenu Grammy.",
+  "irony_prompt": "A huge weeping ukulele with two big teary eyes fills the frame, waving a handkerchief from a tropical beach toward a departing boat. Smaller and subordinate: a sunburnt tourist sobbing on the deck, a row of Fijian singers with flower garlands, a crab wiping its eye with a claw. MOOD: bittersweet, tender, funny."
+ },
+ {
+  "id": "fj-x-penize-se-sedmickou",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Fidži vydalo v roce 2017 bankovku v nezvyklé hodnotě sedm dolarů. Proč zrovna sedm?",
+  "answer": "Na počest ragbyového týmu o sedmi hráčích",
+  "distractors": [
+   "Na památku sedmi největších ostrovů Fidži",
+   "Na počest sedmi zakládajících náčelníků",
+   "K sedmému výročí nové ústavy"
+  ],
+  "quip_correct": "Přesně. Jinde sportovci dostanou metál, tady se s nimi dá zaplatit nákup.",
+  "quip_wrong": "Sedm ostrovů by znělo důstojně. Fidži ale uctívá něco mnohem vážnějšího, totiž ragby.",
+  "explanation": "Na líci běží kapitán Osea Kolinisau a vedle něj sedí na písku anglický trenér Ben Ryan. Vyšly dva miliony kusů.",
+  "about": "sedmidolarové bankovce",
+  "more_fact": "Olympijské finále v Riu skončilo 43:7 proti Velké Británii, tedy proti zemi, která Fidži kdysi vládla. K bankovce přibyla i pamětní padesáticentová mince.",
+  "irony_prompt": "A giant oval rugby ball wearing a golden laurel wreath fills the frame, being carried on a velvet cushion like a king. Smaller and subordinate: exactly seven barefoot Fijian players in plain solid white shirts bowing in a row, a shopkeeper biting a plain gold coin, a coconut dressed as a referee. MOOD: triumphant, proud, silly."
+ },
+ {
+  "id": "fj-x-kral-s-matoucim-jmenem",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se ve fidžijštině správně čte jméno krále, které se píše Cakobau?",
+  "answer": "Thakombau",
+  "distractors": [
+   "Kakobau",
+   "Čakonbau",
+   "Sakoumbao"
+  ],
+  "quip_correct": "Výborně. Pravopis, který dokáže zmást každou letušku světa.",
+  "quip_wrong": "Kakobau si tipne skoro každý cizinec. Fidžijské C má ale s naším K společného pramálo.",
+  "explanation": "C se čte jako znělé anglické th a B jako mb. Zavedli to metodističtí misionáři, aby každé hlásce stačil jediný znak.",
+  "about": "fidžijském pravopisu",
+  "more_fact": "Stejná pravidla platí i na mapě. Město Nadi se čte Nandi a ostrov Beqa, odkud pocházejí chodci po ohni, se vyslovuje Mbenga. Cizinec to z cedule nepozná.",
+  "irony_prompt": "A bewildered parrot with a ruffled crest and its tongue tied in a big knot fills the frame, sitting on the shoulder of a calm Fijian king with brown skin, curly grey hair and a whale-tooth necklace. Smaller and subordinate: a sweating missionary in a black coat fanning himself, a cat covering its ears, a palm leaf on the ground. MOOD: confused, regal, cheerful."
+ },
+ {
+  "id": "fj-x-hostina-podle-mesice",
+  "cc": "fj",
+  "country": "Fidži",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Na co čekají Fidžijci v říjnu a listopadu v noci u moře podle fáze Měsíce, aby si nabrali vzácnou pochoutku?",
+  "answer": "Až vyplavou půlky mořských červů",
+  "distractors": [
+   "Až mořské okurky odhodí starou kůži",
+   "Až moře vyplaví vajíčka medúz",
+   "Až rozkvetou mořské řasy"
+  ],
+  "quip_correct": "Ano, a kdo zaspí, má po hostině. Kalendář tu drží v rukou červ.",
+  "quip_wrong": "Medúzí vajíčka by nikdo lopatkou nenabíral. Tahle lahůdka se vlní sama a přímo k hladině.",
+  "explanation": "Červ balolo žije v útesu. K hladině pošle jen zadní část plnou vajíček nebo spermatu, přední zůstane v korálech a doroste.",
+  "about": "červech balolo",
+  "more_fact": "Balolo se přezdívá kaviár Tichomoří. Peče se v listech, vaří do polévky, smaží v těstíčku nebo jí syrový. Tradiční fidžijský kalendář po něm dokonce pojmenoval měsíc.",
+  "irony_prompt": "A shimmering tangle of long thin noodle-like blue-green sea strands, shaped like a heap of spaghetti, fills the frame, scooped from the moonlit sea in a big woven basket by a delighted Fijian woman with brown skin and curly black hair. Smaller and subordinate: a full round moon wearing a napkin, a fish holding a fork, a boy yawning in a canoe. MOOD: magical, hungry, playful."
  }
 ]

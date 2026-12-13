@@ -2437,5 +2437,173 @@
   "about": "Jozefu Murgašovi",
   "more_fact": "Jeho patenty se týkaly ladění přístrojů na určité kmitočty, aby se různé vysílače navzájem nerušily. Bez laděných obvodů by dnešní rádio nefungovalo.",
   "irony_prompt": "A small village church with a tall thin wire antenna sprouting from its tower like a long hair fills the frame, bright rings of radio waves rippling into the sky, a tiny easel with a blank canvas leaning against the church wall. Smaller and subordinate: a parish garden; a curious cat on the roof; a flock of astonished birds.\nMOOD: curious, whimsical, inventive"
+ },
+ {
+  "id": "sk-x-rimane-pod-hradem",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Skála pod Trenčianským hradem nese římský nápis z roku 179. Odkud si ho turisté prohlížejí?",
+  "answer": "Z hotelu",
+  "distractors": [
+   "Z lanovky",
+   "Z lodi na Váhu",
+   "Ze sklepení hradu"
+  ],
+  "quip_correct": "Ano. Pokoj s výhledem na druhé století, snídaně v ceně.",
+  "quip_wrong": "Romantická představa, ale k legiím se tu chodí kolem recepce a po koberci.",
+  "explanation": "Hotel Elizabeth stojí těsně u skály a z ulice není nápis vidět. Vojáci druhé legie jím oslavili vítězství císařů a připsali, že jich tu bylo 855.",
+  "about": "římském nápisu v Trenčíně",
+  "more_fact": "Místo se v nápisu jmenuje Laugaricio a vytesat ho dal velitel Marcus Valerius Maximianus. Legie sem, daleko za Dunaj, dorazila při markomanských válkách za císaře Marka Aurelia.",
+  "irony_prompt": "One tired Roman legionary in full armour fills the frame, standing at an elegant hotel reception desk with a chisel in his belt and a muddy shield under his arm, waiting politely for his room key. Smaller and subordinate: a porter struggling with a bundle of spears, a steep bare castle cliff right behind the big window, a pair of muddy sandals on the red carpet. MOOD: courteous, anachronistic, funny."
+ },
+ {
+  "id": "sk-x-nalez-v-kameni",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co našli roku 1926 lamači travertinu v Gánovcích pod Tatrami?",
+  "answer": "Přírodní odlitek mozkovny neandertálce",
+  "distractors": [
+   "Zkamenělou tlamu jeskynního medvěda",
+   "Otisky bosých nohou lovců mamutů",
+   "Vejce pravěkého ptáka s celou skořápkou"
+  ],
+  "quip_correct": "Správně. Na Slovensku se i kameny umějí zamyslet.",
+  "quip_wrong": "Pravěk sedí, jen šlo o něco, co má člověk normálně schované v hlavě.",
+  "explanation": "Minerály z teplého pramene vyplnily lebku a zkameněly. Nález je starý asi 105 tisíc let a odborníci ho zprvu považovali za mozek mamuta nebo lesního slona.",
+  "about": "neandertálci z Gánovců",
+  "more_fact": "Kámen zachránil přírodovědec Jaroslav Petrbok a odvezl ho do Národního muzea v Praze. Že patřil neandertálci, rozpoznal z tvaru teprve o desítky let později antropolog Emanuel Vlček.",
+  "irony_prompt": "One large rounded cream-coloured stone with soft folds like a walnut fills the frame, held up in both hands by an astonished 1920s quarryman who compares it with his own head under his cap. Smaller and subordinate: a steaming warm spring bubbling in a crater, a curious ghostly Neanderthal tapping his forehead behind a rock, the jagged Tatra peaks in the distance. MOOD: curious, thoughtful, light-hearted."
+ },
+ {
+  "id": "sk-x-utek-z-kamcatky",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Móric Beňovský z Vrbového utekl z ruského vyhnanství na Kamčatce. Kde se pak podle svých pamětí stal králem?",
+  "answer": "Na Madagaskaru",
+  "distractors": [
+   "Na Filipínách",
+   "Na Nové Guineji",
+   "Na Cejlonu"
+  ],
+  "quip_correct": "Ano. Životopis, u kterého by personalista požádal o reference.",
+  "quip_wrong": "Plul přes půl světa, takže se dá splést snadno. Koruna na něj čekala až u afrických břehů.",
+  "explanation": "Roku 1771 se vzbouřenci na Kamčatce zmocnili lodi a odpluli na jih. Část svých příhod si Beňovský nejspíš vymyslel, kritici to namítají už od vydání pamětí v roce 1790.",
+  "about": "Móricu Beňovském",
+  "more_fact": "V Paříži poznal Benjamina Franklina a s jeho doporučením nabízel George Washingtonovi vlastní oddíly, marně. Roku 1786 ho na Madagaskaru zabili francouzští vojáci.",
+  "irony_prompt": "One flamboyant 18th century adventurer with a huge moustache fills the frame, sitting on a throne made of sea chests under a baobab tree with a wobbly golden crown, still wearing a thick Siberian fur coat in tropical heat. Smaller and subordinate: a ring-tailed lemur fanning him with a palm leaf, another lemur trying on his fur hat, a battered sailing ship in the turquoise bay. MOOD: swaggering, tropical, comical."
+ },
+ {
+  "id": "sk-x-krizek-na-cele",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Před štědrovečerní večeří udělá slovenská hospodyně podle tradice každému křížek na čelo. Čím?",
+  "answer": "Medem",
+  "distractors": [
+   "Popelem",
+   "Voskem",
+   "Mákem"
+  ],
+  "quip_correct": "Správně. Jediný večer v roce, kdy je lepivé čelo znak dobrého vychování.",
+  "quip_wrong": "Popel sem patří až po masopustu. Na Štědrý večer má být všechno sladké, včetně rodiny.",
+  "explanation": "Má přinést sladký život a zdraví. Někde do něj přidávají i česnek, který podle lidové víry odhání nemoci a zlé síly.",
+  "about": "slovenském Štědrém večeru",
+  "more_fact": "Česnekem dělali hospodáři křížky i na dveře, okna a vrata. Dobytek ve stáji dostal oplatku potřenou česnekem a první hvězdu, se kterou končil půst, ohlašovaly výstřely nebo zvony.",
+  "irony_prompt": "One rosy-cheeked Slovak grandmother in a folk headscarf fills the frame, drawing a glistening golden honey cross on the forehead of a big moustached man who squints up at the drip running down his nose. Smaller and subordinate: three children queuing with their hair held back, a bee in a tiny scarf hovering hopefully, a candlelit table with round white wafers. MOOD: cosy, sticky, loving."
+ },
+ {
+  "id": "sk-x-penize-na-zbojnika",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo zaplatil první slovenský celovečerní film, němého Jánošíka z roku 1921?",
+  "answer": "Slovenští vystěhovalci z Chicaga",
+  "distractors": [
+   "Ministerstvo národní osvěty z Prahy",
+   "Výrobci filmových kamer z Vídně",
+   "Uherští šlechtici z Budapešti"
+  ],
+  "quip_correct": "Trefa. Zbojník bral bohatým, film si ale musel vydělat v Americe.",
+  "quip_wrong": "Z téhle strany peníze nepřišly. Musely doplout parníkem přes oceán.",
+  "explanation": "Krajané založili firmu Tatra Film Corporation. Producent Ján Závodný vlastnil v Chicagu kino a režíroval Jaroslav Siakeľ.",
+  "about": "němém Jánošíkovi",
+  "more_fact": "Titulní roli ztvárnil český herec Theodor Pištěk, který ve filmu hraje i turistu z rámcového příběhu. Snímek se dlouho považoval za ztracený, objevil se až kolem roku 1970.",
+  "irony_prompt": "One dashing Carpathian outlaw with a wide leather belt and a shepherd's axe dominates the frame, striking a heroic pose on a mountain meadow while an antique hand-cranked film camera points at him. Smaller and subordinate: a 1920s Chicago businessman in a pinstripe suit counting plain green banknotes on a tree stump, a sheep holding a director's megaphone, misty mountains behind. MOOD: heroic, nostalgic, amusing."
+ },
+ {
+  "id": "sk-x-vysledek-z-liepaje",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak skončil kvalifikační zápas slovenských hokejistek s Bulharskem v září 2008?",
+  "answer": "82:0",
+  "distractors": [
+   "28:0",
+   "47:0",
+   "115:0"
+  ],
+  "quip_correct": "Ano. Brankářka Slovenska si mohla v klidu přečíst román.",
+  "quip_wrong": "Tohle číslo už zní neuvěřitelně, jenže skutečnost se do neuvěřitelného trefila jinak.",
+  "explanation": "Vychází to na gól každých 44 vteřin. Zápas v lotyšské Liepāji drží světový rekord v počtu gólů a Slovenky v něm vystřelily 139krát.",
+  "about": "zápase v Liepāji",
+  "more_fact": "Nejvíc branek dala Janka Čulíková, deset, o jednu méně Martina Veličková. Bulharky si svůj jediný gól celé kvalifikace schovaly na jiný zápas.",
+  "irony_prompt": "One overflowing hockey goal stuffed so full with black round pucks that they pour out over the ice like coal dominates the frame, with a small bewildered goalkeeper's mask peeking out of the pile. Smaller and subordinate: at the far end another goalkeeper in plain blue gear knitting a scarf in a rocking chair, a referee with a sore whistling mouth, a snow shovel clearing pucks. MOOD: absurd, icy, good-natured."
+ },
+ {
+  "id": "sk-x-mesto-po-prezidentovi",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Po kom chtěli američtí Slováci přejmenovat dnešní Bratislavu, když vzniklo Československo?",
+  "answer": "Po prezidentu Wilsonovi",
+  "distractors": [
+   "Po generálu Štefánikovi",
+   "Po prezidentu Masarykovi",
+   "Po jazykovědci Štúrovi"
+  ],
+  "quip_correct": "Správně. Chybělo málo a na hokej by se jezdilo do Wilsonova.",
+  "quip_wrong": "Domácí hrdina by byl logický. Krajané ale mysleli na muže, který seděl ve Washingtonu.",
+  "explanation": "Město se mělo jmenovat Wilsonovo mesto. Do té doby mu Slováci říkali Prešporok, v březnu 1919 ale úřady rozhodly pro jméno Bratislava.",
+  "about": "jménech Bratislavy",
+  "more_fact": "Samotné jméno Bratislava vzniklo nejspíš omylem: odvodili ho od českého knížete Břetislava. Německý Pressburg přitom podle historiků připomíná spíš Predslava, syna krále Svatopluka.",
+  "irony_prompt": "One lanky 1910s American gentleman in a black top hat and round glasses fills the frame, sitting astride the square four-towered white castle above the Danube as if trying on a chair that is slightly too small. Smaller and subordinate: cheering Slovak emigrants waving handkerchiefs from a steamship, a medieval prince with folded arms looking offended, a confused postman with plain blank envelopes. MOOD: historic, cheeky, bright."
+ },
+ {
+  "id": "sk-x-salat-z-planu",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč začali na Slovensku roku 1954 vyrábět tresku v majonéze?",
+  "answer": "Stát chtěl dostat do lidí víc ryb",
+  "distractors": [
+   "Měla nahradit nedostatkového kapra",
+   "Kuchaři neměli jak zužitkovat vejce",
+   "Lékaři ji předepisovali na štítnou žlázu"
+  ],
+  "quip_correct": "Ano. Jediný bod plánovaného hospodářství, který se jí dodnes s rohlíkem.",
+  "quip_wrong": "Dobrý tip, ale za vším byl plán shora. Moře daleko, tak se přivezlo v kelímku.",
+  "explanation": "Podnik Ryba hledal levný způsob, jak ryby prodat vnitrozemí. Plán zněl 65 tun ročně a hned v prvním roce se zhruba dvojnásobně překročil.",
+  "about": "tresce v majonéze",
+  "more_fact": "Recept připravil Július Boško, kuchař a cukrář v jedné osobě. Podle normy z roku 1958 do ní směly přijít jen treskovité ryby a konzervovala ji pouze sůl a ocet.",
+  "irony_prompt": "A small round open tub heaped with thick creamy white mayonnaise mixed with shredded fish fibres and little orange carrot cubes fills the frame, with a proud cod in a chef's hat leaning out of it and saluting. Smaller and subordinate: a long straight bread roll standing at attention beside it, a 1950s official with a briefcase tasting from a wooden spoon, a landlocked mountain meadow with sheep behind. MOOD: retro, proud, humorous."
  }
 ]

@@ -1867,5 +1867,173 @@
   "about": "dánském oslovování",
   "more_fact": "Stejnou proměnou prošla i švédština, kde se přechod k obecnému tykání označuje jako du-reforma. Norština si naopak zdvořilostní tvar podržela v běžné řeči o něco déle.",
   "irony_prompt": "A shop counter fills the frame where a grinning young cashier leans across and slaps a dignified elderly customer cheerfully on the shoulder, both of them completely at ease. Smaller and subordinate: a queue of people behind smiling and unbothered; a small golden crown resting alone on a velvet cushion in a corner niche; a basket of bread rolls on the counter. MOOD: informal, breezy, egalitarian."
+ },
+ {
+  "id": "dk-x-trpelivi-lesnici",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč dal dánský panovník po roce 1807 ve velkém sázet duby?",
+  "answer": "Aby z nich za dvě století byly válečné lodě",
+  "distractors": [
+   "Aby se pobřeží schovalo před britskými špiony",
+   "Aby měla prasata dost žaludů na celou zimu",
+   "Aby z jejich listí vznikal dánský tabák"
+  ],
+  "quip_correct": "Přesně. Plánování na dvě stě let dopředu dnes nezvládne ani Excel.",
+  "quip_wrong": "Duby by to zvládly, jenže panovník měl v hlavě mnohem větší a mokřejší plán.",
+  "explanation": "Britové roku 1807 odvlekli celé dánské loďstvo a na nové chybělo dřevo. Než stromy dorostly, stavěly se válečné lodě dávno z oceli.",
+  "about": "dubech pro dánské loďstvo",
+  "more_fact": "Dřevo přesto našlo využití: opravovala se z něj historická fregata Jylland, vznikla z něj replika vikingské lodě i židle návrháře Hanse Wegnera. Jen na severu Sjællandu těch dubů stojí asi šestnáct tisíc.",
+  "irony_prompt": "One gigantic old oak tree with billowing white sails growing from its branches fills the frame, a hopeful admiral in a nineteenth-century uniform sitting at its roots and waiting with a long white beard. Smaller and subordinate: a squirrel with a tiny telescope, a modern grey steel ship passing on the sea far behind, one acorn in a velvet box. MOOD: patient, ironic, golden."
+ },
+ {
+  "id": "dk-x-ozvena-z-hlubin",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co v roce 1936 vyčetla Dánka Inge Lehmannová ze záznamů zemětřesení?",
+  "answer": "Že uvnitř tekutého jádra Země je pevné",
+  "distractors": [
+   "Že se kontinenty pomalu od sebe vzdalují",
+   "Že zemětřesení v Evropě způsobuje Měsíc",
+   "Že je zemský plášť celý z tekuté lávy"
+  ],
+  "quip_correct": "Ano. Podívala se do středu Země a nemusela si ani umýt ruce.",
+  "quip_wrong": "To by byl taky objev, ale Lehmannová mířila mnohem hlouběji.",
+  "explanation": "Do té doby se mělo za to, že jádro je jediná roztavená koule. Lehmannová si všimla slabých vln, které se musely od něčeho uvnitř odrazit.",
+  "about": "Inge Lehmannové",
+  "more_fact": "Dánská seismoložka se dožila 104 let. Převratnou studii nazvala jen P′, tedy písmenem s čárkou, kterým se značí vlny procházející zemským jádrem. Kratší titulek by se hledal těžko.",
+  "irony_prompt": "A giant planet Earth sliced open like a peach dominates the frame, with a glowing orange liquid layer and a smooth solid golden ball in the very middle, a calm lady scientist in a 1930s dress knocking on the golden ball with her knuckles and listening. Smaller and subordinate: a surprised mole, ripples spreading through the layers, a teacup trembling on its saucer. MOOD: curious, calm, clever."
+ },
+ {
+  "id": "dk-x-hromada-prede-dvermi",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co Dánové podle staré silvestrovské tradice rádi najdou ráno přede dveřmi?",
+  "answer": "Hromadu rozbitého nádobí",
+  "distractors": [
+   "Láhev zmrzlého akvavitu",
+   "Věnec ze sušených sleďů",
+   "Rybářskou síť plnou mincí"
+  ],
+  "quip_correct": "Výborně. Kde jinde je střep od souseda vyznáním lásky?",
+  "quip_wrong": "Znělo by to útulněji, ale dánské přátelství dělá na Silvestra větší rámus.",
+  "explanation": "Lidé si celý rok schovávají otlučené talíře a pak je rozbijí o dveře těch, které mají rádi. Čím větší kopa, tím víc štěstí a oblíbenosti.",
+  "about": "dánském Silvestru",
+  "more_fact": "O půlnoci se do nového roku doslova skáče: Dánové vylezou na židle nebo pohovku a s úderem hodin seskočí. Kdo zapomene, koleduje si podle tradice o dvanáct měsíců smůly.",
+  "irony_prompt": "A towering pile of broken white and blue porcelain plates and cups dominates the frame on a snowy doorstep, a delighted man in pyjamas opening the door with his arms wide and a tear of joy. Smaller and subordinate: a friend hiding behind a hedge with one last plate, a cat stepping carefully, fading fireworks over the roofs. MOOD: joyful, noisy, heartwarming."
+ },
+ {
+  "id": "dk-x-zasilka-pro-muzeum",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co dostalo muzeum v Aalborgu od umělce, kterému půjčilo přes půl milionu korun v hotovosti na dílo z bankovek?",
+  "answer": "Dvě prázdná plátna v rámech",
+  "distractors": [
+   "Urnu s popelem z bankovek",
+   "Šek na dvojnásobnou částku",
+   "Fotku trezoru v životní velikosti"
+  ],
+  "quip_correct": "Tak. Kurátor tvrdí, že prázdnota má hloubku. Účetní ji umí vyčíslit.",
+  "quip_wrong": "To by muzeum aspoň vědělo, kde peníze skončily.",
+  "explanation": "Jens Haaning měl v roce 2021 znovu vytvořit svá starší díla s penězi v rámu. Dodal prázdno a nazval ho Vezmi peníze a uteč.",
+  "about": "díle Vezmi peníze a uteč",
+  "more_fact": "Muzeum plátna přesto vystavilo. Soud pak roku 2023 nařídil umělci většinu částky vrátit, ale 40 tisíc korun si směl nechat jako honorář, protože se s díly výstava opravdu konala.",
+  "irony_prompt": "Two enormous empty white canvases in elegant wooden frames dominate the frame on a museum wall, a crowd of serious visitors leaning in and nodding at the pure blankness. Smaller and subordinate: a pale museum director looking into an empty wooden crate, a moth fluttering around the bare canvas, a guard scratching his head. MOOD: deadpan, cheeky, dry."
+ },
+ {
+  "id": "dk-x-plna-poslucharna",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč podle novin roku 1910 zaplnil obhajobu matematika Haralda Bohra dav, který rovnicím nerozuměl?",
+  "answer": "Byl to slavný fotbalový reprezentant",
+  "distractors": [
+   "Sliboval, že předpoví výsledky loterie",
+   "Měl závodit v násobení s cvičeným koněm",
+   "Byl to dánský mistr v lyžování"
+  ],
+  "quip_correct": "Přesně. Jediná disertace, u které se čekalo na rozehrání rohu.",
+  "quip_wrong": "Lákavý program, jenže tribuny, tedy lavice, zaplnilo něco jiného.",
+  "explanation": "Na olympiádě v Londýně 1908 získal s Dánskem stříbro. V semifinále tehdy Dánové rozdrtili Francii 17:1.",
+  "about": "Haraldu Bohrovi",
+  "more_fact": "Jeho starší bratr Niels, pozdější nositel Nobelovy ceny za fyziku, chytal v tomtéž kodaňském klubu Akademisk Boldklub. Do národního týmu se ale na rozdíl od Haralda nikdy nedostal.",
+  "irony_prompt": "A slim young professor in a 1910 suit balancing an old brown leather football on his foot at a lectern fills the frame, a packed lecture hall of cheering fans with wooden rattles and plain scarves behind him. Smaller and subordinate: three elderly mathematicians squeezed in a corner, a hat flying in the air, a compass and a ruler used as a tiny goal. MOOD: rowdy, scholarly, cheerful."
+ },
+ {
+  "id": "dk-x-jedno-slovo-dva-vyznamy",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Dánské slovo gift znamená „ženatý“ i „vdaná“. Co ještě?",
+  "answer": "Jed",
+  "distractors": [
+   "Dluh",
+   "Past",
+   "Hádka"
+  ],
+  "quip_correct": "Ano. Dánština má o manželství jasno, jen to zdvořile nechává na jednom slově.",
+  "quip_wrong": "Skoro by to sedělo, ale slovník je ještě o stupeň krutější.",
+  "explanation": "Oba významy vyrostly ze slovesa „dát“. Nevěsta se dávala ženichovi a jed byl původně prostě podaná dávka.",
+  "about": "dánském slově gift",
+  "more_fact": "Stejnou dvojici významů má i švédština a norština. Angličan si zase pod tímtéž slovem představí dárek, takže dánskou svatební fotku s jediným popiskem může pochopit třemi způsoby.",
+  "irony_prompt": "A big white wedding cake with a smiling bride and groom figurine on top fills the frame, the groom politely offering the bride a tiny round green bottle with a curl of purple smoke. Smaller and subordinate: a suspicious cat sniffing the icing, a wedding guest quietly putting down his fork, two golden rings on a cushion. MOOD: mischievous, romantic, dark-humoured."
+ },
+ {
+  "id": "dk-x-kratky-zivot-jedne-dane",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč Dánsko po pouhém roce zrušilo průkopnickou daň z nasycených tuků?",
+  "answer": "Dánové jezdili nakupovat do Německa",
+  "distractors": [
+   "Máslo se začalo pašovat až z Grónska",
+   "Dánská královna ji odmítla podepsat",
+   "Zavřely kvůli ní všechny sýrárny v zemi"
+  ],
+  "quip_correct": "Správně. Láska k máslu nezná hranic, jen parkoviště u nich.",
+  "quip_wrong": "Takhle dramatické to nebylo. Stačilo nastartovat auto.",
+  "explanation": "Daň platila od října 2011 na máslo, sýry, maso i pizzu. Úřady nakonec uznaly, že jídelníček lidí nezměnila a obchodům brala zákazníky.",
+  "about": "dánské dani z tuku",
+  "more_fact": "Zdaňovaly se potraviny s více než 2,3 procenta nasycených tuků a stát tak vybral přes 200 milionů dolarů. Výrobci si stěžovali hlavně na papírování, které s novinkou přišlo.",
+  "irony_prompt": "A small family car loaded sky-high with golden rectangular blocks of butter, its wheels squashed flat, fills the frame as it sneaks along a flat green border road. Smaller and subordinate: a Danish family inside whistling innocently, a cow watching with raised eyebrows, one butter block sliding off the roof in the sun. MOOD: sneaky, sunny, buttery."
+ },
+ {
+  "id": "dk-x-drahe-veno",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak dánský a norský král Kristián I. v 15. století přišel o Shetlandy?",
+  "answer": "Zastavil je kvůli věnu pro svou dceru",
+  "distractors": [
+   "Prohrál je v šachové partii s Angličany",
+   "Vyměnil je za islandské rybářské lodě",
+   "Daroval je mnichům za odpuštění hříchů"
+  ],
+  "quip_correct": "Trefa. Kdo si dnes stěžuje na cenu svatby, ať si vzpomene na Kristiána.",
+  "quip_wrong": "Tohle by se aspoň dalo svést na náhodu. Král to ale podepsal sám.",
+  "explanation": "Princezna Markéta se vdávala za skotského krále Jakuba III. a otci chyběla hotovost. Peníze nikdy nedorazily, a tak si Skotsko zástavu nechalo.",
+  "about": "Shetlandách",
+  "more_fact": "Rok předtím dal král stejně do zástavy Orkneje, a to za 50 tisíc zlatých, kdežto Shetlandy ocenil na 8 tisíc. V Lerwicku se severská minulost připomíná každý leden spálením makety vikingské lodě.",
+  "irony_prompt": "An embarrassed medieval king in a fur-trimmed cloak handing over a silver tray with a small green rocky island on it, sheep and all, fills the frame. Smaller and subordinate: a bride in a medieval gown rolling her eyes, a smug red-bearded groom reaching out, an empty wooden money chest with a moth flying out. MOOD: awkward, regal, witty."
  }
 ]

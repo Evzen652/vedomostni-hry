@@ -1939,5 +1939,173 @@
   "about": "jaderných zkouškách v pohoří Čágaj",
   "more_fact": "Po nich uvalila na Pákistán řada zemí ekonomické sankce, které zemi na několik let citelně zasáhly.",
   "irony_prompt": "A single stark rocky mountain range fills the frame under a harsh bright sky, its bare slopes completely plain with no markings of any kind. Smaller and subordinate: a simple weather monitoring pole standing alone in the foreground, a faint dust haze near the base of the mountains. MOOD: stark, tense, historic."
+ },
+ {
+  "id": "pk-x-zahalene-stromy",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Po velkých povodních v roce 2010 se stromy v pákistánském Sindhu zahalily do bílých závojů. Co to bylo?",
+  "answer": "Sítě pavouků, kteří utekli před vodou",
+  "distractors": [
+   "Sůl, kterou na větvích nechala řeka",
+   "Plíseň, které se dařilo ve vlhkém vzduchu",
+   "Bavlna, kterou vítr odnesl z polí"
+  ],
+  "quip_correct": "Přesně tak. Hromadné ubytování v korunách, osm nohou na hlavu.",
+  "quip_wrong": "Zní to rozumně, jenže ty závoje někdo upředl a pak v nich bydlel.",
+  "explanation": "Voda opadala velmi pomalu, a tak se na stromech tísnily obrovské počty pavouků. Místní hlásili, že kolem je méně komárů, než se po záplavách čekalo.",
+  "about": "pavoucích stromech v Sindhu",
+  "more_fact": "Snímky pořídil v prosinci 2010 Russell Watkins z britského úřadu pro rozvojovou pomoc a oblétly celý svět. Obyvatelé kraje říkali, že nic podobného nikdy předtím neviděli.",
+  "irony_prompt": "One tall roadside tree completely wrapped in a shimmering white veil of silk like a giant stick of candyfloss dominates the frame, reflected in calm shallow water, with dozens of small friendly spiders relaxing on its branches as if in hammocks. Smaller and subordinate: one spider paddling late on a floating leaf, a puzzled egret, a mosquito turning back in mid-air. MOOD: eerie, delicate, quietly funny."
+ },
+ {
+  "id": "pk-x-lekarka-na-prestupu",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Německá lékařka a řeholnice Ruth Pfauová zasvětila život pákistánským malomocným. Jak se v roce 1960 ocitla v Karáčí?",
+  "answer": "Uvízla tam kvůli vízu cestou do Indie",
+  "distractors": [
+   "Přijela tam jako lékařka horolezců",
+   "Utekla tam z kláštera za snoubencem",
+   "Vyhrála tam místo v konkurzu nemocnice"
+  ],
+  "quip_correct": "Ano. Nejužitečnější úřední průtah v dějinách medicíny.",
+  "quip_wrong": "To by byl plán. Tady ale rozhodlo razítko, které nepřišlo včas.",
+  "explanation": "Mezitím navštívila kolonii malomocných a rozhodla se zůstat. Roku 1968 přesvědčila vládu, aby spustila celostátní program proti lepře.",
+  "about": "Ruth Pfauové",
+  "more_fact": "V roce 1996 uznala Světová zdravotnická organizace, že Pákistán má lepru pod kontrolou jako jedna z prvních zemí Asie. Když lékařka v roce 2017 zemřela, dostala v Karáčí státní pohřeb s devatenácti dělovými salvami.",
+  "irony_prompt": "One kind determined nun in a simple light headscarf with a stethoscope dominates the frame, sitting on a battered suitcase with smooth bare sides in the middle of a dusty sunny Karachi street, rolling up her sleeves to start work while her travel plans blow away. Smaller and subordinate: a line of waiting patients in shawls sharing tea, a camel patiently at the end of the queue, a ship leaving without her in the harbour. MOOD: warm, resolute, hopeful."
+ },
+ {
+  "id": "pk-x-hladovi-strazci",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která zvířata krmí poutníci masem a sladkostmi u súfijské svatyně Manghopir na okraji Karáčí?",
+  "answer": "Krokodýly",
+  "distractors": [
+   "Dikobrazy",
+   "Leopardy",
+   "Krkavce"
+  ],
+  "quip_correct": "Správně. Zbožnost, při které se vyplatí počítat si prsty.",
+  "quip_wrong": "Ti by na sladké nepřišli. Místní posvátné miláčky najdeš v rybníce a usmívají se od ucha k uchu.",
+  "explanation": "Podle legendy vznikli ze vší světce Pira Mangha. Při slavnosti komunity Šídí dostane nejstarší z nich, Mor Sahib, kolem krku věnec.",
+  "about": "krokodýlech z Manghopiru",
+  "more_fact": "Šídíové jsou Pákistánci s africkými předky a na jejich slavnosti se bubnuje a tančí. Úcta ke krokodýlům tu může být velmi stará, archeologové v Manghopiru našli i sídliště z doby bronzové.",
+  "irony_prompt": "One huge dignified old crocodile wearing a thick garland of red rose petals and orange marigolds around its neck fills the frame, smiling smugly with its eyes half closed like a guest of honour while a nervous pilgrim's hand offers it a round golden sweet. Smaller and subordinate: two drummers playing from a safe distance, a small crocodile jealously eyeing the garland, a single lost sandal by the pond. MOOD: festive, tense, comic."
+ },
+ {
+  "id": "pk-x-exportni-nastroj",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který hudební nástroj vyváží pákistánské město Siálkót do celého světa, ačkoli si ho každý spojí s jinou zemí?",
+  "answer": "Skotské dudy",
+  "distractors": [
+   "Alpské rohy",
+   "Havajské ukulele",
+   "Španělské kytary"
+  ],
+  "quip_correct": "Ano. Kilt je ze Skotska, ale to, co pod ním kvílí, klidně z Paňdžábu.",
+  "quip_wrong": "Hezká představa, ale hledej nástroj, který se nejdřív nafoukne a pak se urazí.",
+  "explanation": "Přivezly je britské pluky, které ve městě sídlily za koloniálních časů. Když Britové odešli, místní dílny vyráběly dál.",
+  "about": "dudách ze Siálkótu",
+  "more_fact": "Jedna ze zdejších firem dodávala dudy hlavně britské koloniální armádě, dokud roku 1947 neodešla z Indie. Zákazníky mají řemeslníci v Británii, USA, Austrálii, Francii i na Novém Zélandu.",
+  "irony_prompt": "One magnificent set of tartan bagpipes fills the frame, inflated to bursting in the arms of a proud Pakistani craftsman with a dark moustache, a white shalwar kameez and a kilt pulled over it, his cheeks puffed like balloons. Smaller and subordinate: a highland cow and a water buffalo listening side by side, a heap of unfinished wooden pipes, a boy plugging his ears with his fingers. MOOD: loud, proud, absurd."
+ },
+ {
+  "id": "pk-x-sampion-bez-trenera",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se Hašim Chán z Péšávaru, sedminásobný vítěz British Open, dostal ke squashi?",
+  "answer": "Podával míčky britským důstojníkům",
+  "distractors": [
+   "Vyhrál raketu v armádní loterii",
+   "Opravoval zdi v univerzitní sportovní hale",
+   "Studoval na internátě v Oxfordu"
+  ],
+  "quip_correct": "Ano. Důstojníci si mysleli, že mají sběrače míčků. Měli budoucího mistra.",
+  "quip_wrong": "To by bylo moc pohodlné. On se na kurt dostal, až když páni odešli na čaj.",
+  "explanation": "Kluci směli hrát, až když se důstojníci vystřídali, a běhali bosí po venkovních zděných kurtech. Když roku 1951 poprvé vyhrál British Open, bylo mu hodně přes třicet.",
+  "about": "Hašimu Chánovi",
+  "more_fact": "Právě na tom turnaji v roce 1951 měl prý na squashovém kurtu poprvé na nohou boty. Založil celou squashovou dynastii: bratr Azam byl také šampion a syn Šarif vyhrál dvanáctkrát North American Open.",
+  "irony_prompt": "One barefoot Pakistani boy in a simple loose white tunic dominates the frame, leaping high against a bright plastered outdoor court wall and hitting a tiny black ball with a much too large wooden racket. Smaller and subordinate: a pair of stiff British officers with teacups, their jaws dropped, a basket of spare balls tipped over, a pair of polished shoes standing unused in the corner. MOOD: energetic, sunny, triumphant."
+ },
+ {
+  "id": "pk-x-jmeno-na-papire",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak vznikl název Pákistán, který roku 1933 použil ve své brožuře student Rahmat Alí?",
+  "answer": "Složil ho z písmen názvů provincií",
+  "distractors": [
+   "Převzal ho ze starého perského eposu",
+   "Pojmenoval stát po svém dědečkovi",
+   "Přeložil jméno jedné osady u Indu"
+  ],
+  "quip_correct": "Přesně. Stát, který měl zkratku o čtrnáct let dřív než hranice.",
+  "quip_wrong": "Zní to vznešeně, ale skutečnost připomíná spíš luštění křížovky v Cambridgi.",
+  "explanation": "P je Paňdžáb, A afghánské pohraničí, K Kašmír, S Sindh a konec dodal Balúčistán. Navíc to vyšlo i jako „země čistých“.",
+  "about": "názvu Pákistánu",
+  "more_fact": "V brožuře stálo ještě „Pakstan“, hláska i přibyla později kvůli výslovnosti. Autor byl student práv v Cambridgi a text nadepsal otázkou, zda má jeho národ žít, nebo navždy zahynout.",
+  "irony_prompt": "One earnest young South Asian student in a 1930s tweed suit dominates the frame, kneeling on the floor of his study and fitting together five large differently shaped wooden puzzle pieces, each painted as a landscape with mountains, desert, river, wheat fields and snowy peaks. Smaller and subordinate: a teapot under a knitted cosy, a cat sitting exactly on the spot where a piece belongs, rain on the window. MOOD: focused, clever, cosy."
+ },
+ {
+  "id": "pk-x-ruzovy-salek",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kašmírský čaj noon chai, oblíbený i v Pákistánu, je růžový, ačkoli se vaří ze zelených lístků. Co za to může?",
+  "answer": "Jedlá soda",
+  "distractors": [
+   "Červená řepa",
+   "Růžové lístky",
+   "Růžová sůl"
+  ],
+  "quip_correct": "Ano. Kávová pauza pro ty, komu chyběly hodiny chemie.",
+  "quip_wrong": "Instagramově věrohodné, ale tahle barva přišla ze skříňky s potřebami na pečení.",
+  "explanation": "Zásada při dlouhém vaření změní barvu látek z lístků na tmavě rudou a mléko ji pak zesvětlí do růžova. Tradičně se čaj solí, ne sladí.",
+  "about": "růžovém čaji",
+  "more_fact": "Slovo „noon“ nemá nic společného s polednem, v kašmírštině a několika dalších jazycích znamená sůl. V Pákistánu se ale nápoj často podává s cukrem a posypaný oříšky.",
+  "irony_prompt": "One round porcelain teacup brimming with bright pastel pink milky tea fills the frame, sprinkled with crushed green pistachios, while a fresh green tea leaf standing on the rim stares in shock at its own pink reflection. Smaller and subordinate: a spoon with a small heap of white powder, a samovar puffing steam, a goat with a pink milk moustache. MOOD: sweet, surprised, cosy."
+ },
+ {
+  "id": "pk-x-kocar-mistokrale",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Když si Indie s Pákistánem roku 1947 dělily majetek, obě chtěly zlacený kočár místokrále. Jak se rozhodlo?",
+  "answer": "Hodem mincí",
+  "distractors": [
+   "Dostihem koní",
+   "Partií šachu",
+   "Verdiktem krále"
+  ],
+  "quip_correct": "Správně. Na peníze měli komise a procenta, na kočár stačil palec.",
+  "quip_wrong": "To by mělo styl. Úředníkům ale došla trpělivost a sáhli do kapsy pro drobné.",
+  "explanation": "Za Pákistán se losování účastnil důstojník Sahabzada Jakub Chán, za Indii Thakur Govind Singh. Vyhrála Indie a vůz převzal její prezident.",
+  "about": "kočáru místokrále",
+  "more_fact": "Indičtí prezidenti v něm jezdili na přehlídku ke Dni republiky až do roku 1984, pak ho z bezpečnostních důvodů nahradilo auto. Na oslavy se vrátil v roce 2024 po čtyřiceti letech.",
+  "irony_prompt": "One splendid gold-trimmed black open horse carriage dominates the frame, with two stiff moustached officers in turbans standing on either side of it, both staring upwards at one tiny shining coin spinning in the air. Smaller and subordinate: the horses also watching the coin, a monkey reaching out to steal it, a servant with a polishing cloth holding his breath. MOOD: suspenseful, elegant, ironic."
  }
 ]

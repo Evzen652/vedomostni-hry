@@ -2406,5 +2406,173 @@
   "about": "baronu de Coubertinovi",
   "more_fact": "Logo pěti propojených kruhů, které podle Coubertina představují pět obydlených světadílů, navrhl v roce 1913 a dnes patří k nejznámějším symbolům světa.",
   "irony_prompt": "A giant ceremonial torch dominates the frame with a blazing flame, carried by a proud rooster whose other wing holds five interlocked laurel wreaths like chain links hanging from a branch. Smaller and subordinate: a tiny top hat floating beside the torch, a sprinter's shoe racing away by itself, an olive branch held in a dove's beak. MOOD: proud, playful, sporty."
+ },
+ {
+  "id": "fr-x-hranice-kterou-nikdo-neceka",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Se kterou zemí má Francie nejdelší pozemní hranici?",
+  "answer": "S Brazílií",
+  "distractors": [
+   "S Německem",
+   "S Belgií",
+   "Se Španělskem"
+  ],
+  "quip_correct": "Správně. Stačí si k Paříži připočítat kus Amazonie.",
+  "quip_wrong": "Španělsko je až druhé. Vede soused, ke kterému se z Paříže letí přes oceán.",
+  "explanation": "Francouzská Guyana je plnohodnotnou součástí Francie. S Brazílií ji dělí asi 730 kilometrů pralesa a řeka Oyapock.",
+  "about": "Francouzské Guyaně",
+  "more_fact": "Přes řeku Oyapock vede jediný most mezi oběma zeměmi. Otevřel se až v roce 2017, několik let po dostavbě, protože na brazilské straně dlouho chyběla celnice.",
+  "irony_prompt": "A toucan wearing a French beret and a striped shirt dominates the frame, sitting on a striped border barrier pole deep in the Amazon jungle with a long baguette under its wing. Smaller and subordinate: a sweating customs officer with a kepi, a capybara waiting patiently in the queue, a wide brown river behind. MOOD: tropical, absurd, sunny."
+ },
+ {
+  "id": "fr-x-zachrana-vinic",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co v 19. století zachránilo francouzské vinice před révokazem, mšičkou zavlečenou z Ameriky?",
+  "answer": "Naroubování na americké kořeny",
+  "distractors": [
+   "Postřik mořskou vodou z Bretaně",
+   "Vysazování česneku mezi řádky",
+   "Dovoz slunéček z Japonska"
+  ],
+  "quip_correct": "Přesně. Nemoc i lék ze stejné lodi, jen se to muselo nejdřív přiznat.",
+  "quip_wrong": "Česnek by ve Francii prošel vždycky. Mšičku ale zastavilo až to, co jí chutná nejmíň.",
+  "explanation": "Kořeny americké révy útok mšičky snesou, evropská část nahoře dál dává původní hrozny. Na takových podnožích stojí většina vinic světa.",
+  "about": "révokazu",
+  "more_fact": "Francouzská vláda vypsala na záchranu vinic odměnu. Vinař Léo Laliman se o ni za roubování přihlásil, ale úřady usoudily, že nákazu nevyléčil, jen jí předešel.",
+  "irony_prompt": "A noble old French grapevine with a curled moustache-like tendril and a beret fills the frame, standing awkwardly in a pair of huge leather cowboy boots that are its roots. Smaller and subordinate: a tiny frustrated aphid breaking its teeth on the boot, a winemaker kissing the boots, barrels with smooth bare lids. MOOD: grateful, proud, comic."
+ },
+ {
+  "id": "fr-x-doba-na-splatky",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se notáři Raffrayovi nevyplatila smlouva, že bude devadesátileté Jeanne Calmentové do její smrti platit za byt?",
+  "answer": "Zemřel dřív než ona",
+  "distractors": [
+   "Byt propadl státu",
+   "Dům se zřítil do roka",
+   "Byt patřil její sestře"
+  ],
+  "quip_correct": "Ano. Sázka na cizí stáří se může pěkně protáhnout.",
+  "quip_wrong": "Zřícený dům by byl aspoň rychlý konec. Tohle se táhlo třicet let po měsíčních splátkách.",
+  "explanation": "Smlouvu uzavřeli roku 1965. Calmentová se podle záznamů dožila 122 let a rentu od notáře inkasovala tři desetiletí.",
+  "about": "Jeanne Calmentové",
+  "more_fact": "Po notářově smrti v roce 1995 musela platit dál jeho vdova. Rodina nakonec za byt v Arles zaplatila víc než dvojnásobek jeho ceny a notář se v něm bydlení nikdy nedočkal.",
+  "irony_prompt": "A tiny, very old, beaming French lady in a flowered armchair fills the frame, cheerfully holding out her open palm for yet another plain gold coin. Smaller and subordinate: a long queue of hourglasses all run out, a tired man with a long grey beard and an empty wallet, a tortoise looking impressed. MOOD: mischievous, cosy, triumphant."
+ },
+ {
+  "id": "fr-x-parizska-vyhlaska",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co směly Pařížanky podle vyhlášky z roku 1800, oficiálně zrušené až v roce 2013, jen s povolením policie?",
+  "answer": "Nosit kalhoty",
+  "distractors": [
+   "Řídit kočár",
+   "Kouřit na ulici",
+   "Chodit bez klobouku"
+  ],
+  "quip_correct": "Správně. Hlavní město módy mělo přes dvě stě let v šatníku policajta.",
+  "quip_wrong": "Kouření na ulici by se ještě dalo pochopit. Policii ale zajímalo, co mají dámy na nohou.",
+  "explanation": "Výjimky přibyly v letech 1892 a 1909: ženě, která držela řídítka kola nebo otěže koně, už povolení nebylo potřeba.",
+  "about": "pařížské vyhlášce o kalhotách",
+  "more_fact": "Malířka Rosa Bonheur si policejní povolení nechávala pravidelně obnovovat. Na dobytčích trzích, kde kreslila zvířata, byly dlouhé sukně k ničemu.",
+  "irony_prompt": "An enormous pair of elegant striped trousers hanging on a clothes line across a Paris street dominates the frame, guarded by two very serious moustached policemen in capes. Smaller and subordinate: a lady in a huge crinoline sneaking up with scissors, a bicycle leaning on a lamp post, a poodle in tiny trousers. MOOD: cheeky, elegant, absurd."
+ },
+ {
+  "id": "fr-x-zahadny-italsky-malir",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Obraz neznámého malíře Boronaliho visel roku 1910 na pařížském Salonu nezávislých. Kdo ho ve skutečnosti namaloval?",
+  "answer": "Osel ocasem",
+  "distractors": [
+   "Mladý Picasso",
+   "Opice z cirkusu",
+   "Číšník poslepu"
+  ],
+  "quip_correct": "Ano. A honorář si vybral v mrkvi, což je v umění nadprůměrná sazba.",
+  "quip_wrong": "Picasso za to tentokrát nemůže. Autor měl delší uši a o kubismu nikdy neslyšel.",
+  "explanation": "Žert vymyslel spisovatel Roland Dorgelès. Osla Lola si půjčil od hostinského a k ocasu mu přivázal štětec, všechno před soudním úředníkem.",
+  "about": "Boronaliho obrazu",
+  "more_fact": "Plátno Slunce usínající nad Jadranem se prodalo za 400 zlatých franků, které Dorgelès věnoval sirotčinci. Dnes obraz visí ve městečku Milly-la-Forêt.",
+  "irony_prompt": "A grinning donkey with a paintbrush tied to its tail fills the frame, splashing bold orange and blue strokes across a canvas behind it without even looking. Smaller and subordinate: a critic with a monocle fainting with admiration, a writer dangling a carrot, a spilled paint bucket. MOOD: anarchic, colourful, gleeful."
+ },
+ {
+  "id": "fr-x-muz-v-nazvu-kurtu",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se proslavil Roland Garros, po kterém se jmenuje tenisový areál v Paříži?",
+  "answer": "Přeletěl bez zastávky Středozemní moře",
+  "distractors": [
+   "Vyhrál první mistrovství Francie v tenise",
+   "Vymyslel antukový povrch kurtů",
+   "Navrhl tribuny pro Davisův pohár"
+  ],
+  "quip_correct": "Trefa. Nejslavnější antuka světa nese jméno chlapa, co zůstával ve vzduchu.",
+  "quip_wrong": "Na titul mistra to svádí. Garros ale místo rakety držel knipl.",
+  "explanation": "V září 1913 letěl z Fréjusu do Bizerty v Tunisku necelých osm hodin. Kurty po něm pojmenoval roku 1928 jeho přítel, šéf sportovního klubu.",
+  "about": "Rolandu Garrosovi",
+  "more_fact": "Za první světové války spadl Garros do německého zajetí, po necelých třech letech utekl a vrátil se k letectvu. Padl 5. října 1918, den před třicátými narozeninami.",
+  "irony_prompt": "A fragile early monoplane with a cheerful moustached pilot in goggles fills the frame, flying over a blue sea and trailing a long tennis net from its tail. Smaller and subordinate: a seagull holding a tennis ball, a confused umpire on a tall chair standing on a tiny island, small sailing boats below. MOOD: daring, breezy, whimsical."
+ },
+ {
+  "id": "fr-x-roman-s-dirou",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co chybí v celém francouzském románu La Disparition (Zmizení), který vydal roku 1969 Georges Perec?",
+  "answer": "Písmeno E",
+  "distractors": [
+   "Interpunkce",
+   "Přímá řeč",
+   "Vlastní jména"
+  ],
+  "quip_correct": "Ano. Něco jako uvařit francouzskou večeři bez másla, jen na tři sta stran.",
+  "quip_wrong": "Bez čárek a teček se obejde kdekdo. Perec si vybral mnohem krutější dietu.",
+  "explanation": "Jde o nejčastější hlásku francouzštiny, ale část prvních čtenářů si ničeho nevšimla. Anglický překladatel Gilbert Adair ji vynechal taky.",
+  "about": "románu bez jednoho písmene",
+  "more_fact": "V roce 1972 si to Perec vynahradil. V knize Les Revenentes naopak nepoužil žádnou jinou samohlásku než tu, kterou předtím celý román tajil.",
+  "irony_prompt": "A bearded French detective with wild curly hair and a magnifying glass fills the frame, searching inside an enormous closed book with smooth bare covers that has one neat round hole cut straight through it. Smaller and subordinate: a cat peeking through the hole, a suspicious mouse with a sack on its back tiptoeing away, a cold cup of coffee. MOOD: mysterious, clever, playful."
+ },
+ {
+  "id": "fr-x-reklama-na-hlizy",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak podle tradovaného příběhu přiměl lékárník Parmentier Pařížany, aby začali stát o brambory?",
+  "answer": "Nechal své pole okázale hlídat vojáky",
+  "distractors": [
+   "Nechal je pozlatit pro královskou tabuli",
+   "Prodával je jako elixír mládí",
+   "Rozdával je před Notre-Dame"
+  ],
+  "quip_correct": "Přesně. Marketingové oddělení se stejnou pointou by dnes stálo majlant.",
+  "quip_wrong": "Zdarma před katedrálou by je nikdo nechtěl. Parmentier věděl, že lidi láká to, co se nesmí.",
+  "explanation": "Na noc stráže odešly a lidé si začali krást. Ještě roku 1748 přitom pařížský parlament brambory zakázal ze strachu z malomocenství.",
+  "about": "Parmentierových bramborách",
+  "more_fact": "Na Parmentierově hrobě na hřbitově Père-Lachaise nechávají návštěvníci místo květin brambory. Jeho jméno nese i zapékané mleté maso s bramborovou kaší.",
+  "irony_prompt": "One single oval lumpy brown potato, round and egg-shaped, resting on a velvet cushion fills the frame, guarded by two enormous stern French grenadiers in tall hats. Smaller and subordinate: a peasant sneaking through the hedge with an empty sack, a hen trying to look innocent, a crescent moon winking. MOOD: conspiratorial, royal, funny."
  }
 ]

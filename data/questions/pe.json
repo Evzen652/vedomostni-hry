@@ -1892,5 +1892,173 @@
   "about": "ruinách Choquequirao",
   "more_fact": "Cesta k nim trvá pěšky obvykle čtyři dny tam a zpět, takže na rozdíl od Machu Picchu tam nehrozí davy turistů.",
   "irony_prompt": "A single terraced stone ruin complex fills the frame, perched dramatically on a remote misty mountain ridge with no roads or crowds in sight, wild grass growing between ancient stone walls. Smaller and subordinate: a narrow steep dirt trail switchbacking up toward it, a solitary hiker's backpack resting on a rock, deep green valley plunging below. MOOD: remote, majestic."
+ },
+ {
+  "id": "pe-x-vyplata-pod-ledovcem",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "La Rinconada v Peru je nejvýše položené stálé město světa. Jak tu horníci ve zlatých dolech tradičně dostávají mzdu?",
+  "answer": "Jeden den v měsíci smějí těžit pro sebe",
+  "distractors": [
+   "Každý týden dostanou odvážený gram zlata",
+   "Firma jim platí příplatek za každý metr výšky",
+   "Po roce práce získají kousek vlastní štoly"
+  ],
+  "quip_correct": "Ano. Výplatní páska v podobě pytle kamení a naděje, že se něco zaleskne.",
+  "quip_wrong": "To by byla jistota. Tady je měsíční odměna spíš los, který si horník musí sám vykopat.",
+  "explanation": "Systém se jmenuje cachorreo: asi třicet dní práce bez mzdy a pak den, kdy si horník odnese, co vytěží. Když v rudě zlato není, pracoval zadarmo.",
+  "about": "městě La Rinconada",
+  "more_fact": "Město leží přes 5 000 metrů nad mořem, v noci tu mrzne po celý rok. Ženy do dolů nesmějí, přebírají proto venku odhozenou hlušinu. Mezinárodní organizace práce označuje cachorreo za vykořisťování.",
+  "irony_prompt": "One worn canvas sack full of plain grey rocks dominates the frame, sitting alone on a wooden table in a cold mountain hut, with a single tiny golden glimmer deep between the stones lit by a miner's lamp. Smaller and subordinate: a pair of patched work gloves, a steaming tin cup, a glacier and crowded tin roofs under a pale sky behind the small window. MOOD: quiet, hopeful, sober."
+ },
+ {
+  "id": "pe-x-nebezpecna-koupel",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím je pro zvířata nebezpečná řeka Shanay-timpishka v peruánské Amazonii?",
+  "answer": "Je horká skoro k varu",
+  "distractors": [
+   "Je silně kyselá od rašeliny",
+   "Je plná jedovatých řas",
+   "Je nabitá elektrickými úhoři"
+  ],
+  "quip_correct": "Přesně. Amazonie umí i vývar, a servíruje ho rovnou v korytě.",
+  "quip_wrong": "V Amazonii by to nepřekvapilo, ale tahle řeka má jinou specialitu. Koupel si předem ochlaď.",
+  "explanation": "Místy má kolem 95 stupňů a v jednom z pramenů se naměřilo 99,1. Vodu ohřívá teplo z hlubin, odkud vystupuje zlomy v zemské kůře.",
+  "about": "vroucí řece",
+  "more_fact": "Horké řeky bývají u sopek, jenže k nejbližší je odsud asi 700 kilometrů. Jméno se vykládá jako „vařená slunečním žárem“. Řeku zkoumá geolog Andrés Ruzo, který o ní slyšel už jako dítě.",
+  "irony_prompt": "One steaming jungle river bubbling like a giant soup pot fills the frame between lush green banks, with a worried frog in a bathing cap testing the water with one toe from a leaf. Smaller and subordinate: a monkey on a branch dropping in a carrot and an onion, a caiman walking away with a towel over its shoulder, thick white steam curling into the trees. MOOD: steamy, mischievous, tropical."
+ },
+ {
+  "id": "pe-x-podivinka-v-pousti",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím si německá matematička Maria Reiche vysloužila u lidí z Nazcy pověst podivínky, ba čarodějnice?",
+  "answer": "Zametala poušť koštětem",
+  "distractors": [
+   "Tančila v poušti za úplňku",
+   "Krmila kondory z ruky",
+   "Spala v starých hrobkách"
+  ],
+  "quip_correct": "Správně. Koště měla, jen s ním místo létání poctivě uklízela.",
+  "quip_wrong": "Ještě o něco přízemnější. Usvědčil ji předmět, který má doma každý v komoře.",
+  "explanation": "Čistila tak slavné obrazce od prachu a kamínků, aby je mohla změřit. Věnovala jim desítky let a část výdělku z knihy dávala na jejich hlídače.",
+  "about": "Marii Reiche",
+  "more_fact": "Narodila se v Drážďanech a linie považovala za obří astronomický kalendář, s čímž dnes většina badatelů nesouhlasí. Ochranu památky ale prosadila a z jejího domu u Nazcy je muzeum.",
+  "irony_prompt": "One determined thin elderly woman with grey hair and a sunhat, seen from behind, fills the frame, sweeping a vast empty desert with a simple straw broom, leaving behind her the perfect pale outline of a giant hummingbird. Smaller and subordinate: a small pile of dust with a very tired lizard on top, two villagers whispering on a hill, a black cat walking along one line. MOOD: devoted, dusty, humorous."
+ },
+ {
+  "id": "pe-x-puvod-knizniho-hrdiny",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Medvídek Paddington měl podle autora pocházet z Afriky. Proč ho Michael Bond přestěhoval do Peru?",
+  "answer": "V Africe žádní medvědi nežijí",
+  "distractors": [
+   "Peru zaplatilo vydání knihy",
+   "Autor tam strávil dětství",
+   "Ilustrátor neuměl kreslit savanu"
+  ],
+  "quip_correct": "Ano. Stačil jeden agent se zeměpisem a medvěd musel přebalit kufr.",
+  "quip_wrong": "Mnohem prostší. Někdo se prostě podíval do atlasu zvířat dřív, než šla kniha do tisku.",
+  "explanation": "Upozornil ho na to literární agent. V Peru naopak žije medvěd brýlatý, takže původ „z nejtemnějšího Peru“ zoologicky sedí.",
+  "about": "medvídkovi Paddingtonovi",
+  "more_fact": "Autora inspiroval osamělý plyšák, kterého na Štědrý den 1956 koupil manželce. Kufřík a cedulku mu přidal podle dětí evakuovaných za války z Londýna. V Limě stojí Paddingtonova socha od roku 2015.",
+  "irony_prompt": "One real Andean bear with cream-colored rings around its eyes fills the frame, standing in a cloud forest and studying a big round globe with a puzzled paw on Africa while an owl beside it firmly turns the globe towards South America. Smaller and subordinate: a plain bare brown suitcase, an open jar of orange marmalade without any wrapping, a lion in the distance shaking its head. MOOD: charming, bookish, gentle."
+ },
+ {
+  "id": "pe-x-predcasny-odjezd",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč celá peruánská výprava předčasně odjela z olympiády v Berlíně v roce 1936?",
+  "answer": "Zrušili jí výhru ve fotbale nad Rakouskem",
+  "distractors": [
+   "Odmítla při zahájení pozdravit pořadatele",
+   "Vyloučili ji za doping u plavců",
+   "Doma v Limě mezitím vypukl převrat"
+  ],
+  "quip_correct": "Přesně. Vyhráli na hřišti, prohráli u zeleného stolu a sbalili i plavky.",
+  "quip_wrong": "Nebyla v tom politika doma ani lékárnička, ale výsledek, který se přes noc přestal počítat.",
+  "explanation": "Peru ve čtvrtfinále otočilo z 0:2 na 4:2 po prodloužení. Kvůli fanouškům, kteří vběhli na hřiště, se mělo hrát znovu bez diváků. Peru odmítlo.",
+  "about": "čtvrtfinále z roku 1936",
+  "more_fact": "Na protest odjeli i Kolumbijci a v přístavu Callao odmítali dělníci nakládat německé lodě. Rakousko postoupilo bez boje a turnaj dokončilo se stříbrem, když ve finále prohrálo s Itálií.",
+  "irony_prompt": "One old brown leather laced football sitting on top of a packed plain suitcase fills the frame on an empty railway platform, with an offended expression suggested by its seams. Smaller and subordinate: a team of men in long coats walking away with their backs turned, an empty stadium with no flags anywhere, a stern official pointing back at a lonely pitch. MOOD: proud, offended, wistful."
+ },
+ {
+  "id": "pe-x-slovo-ze-zasobaren",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Inkové zásobovali hostince podél cest lamím masem zvaným „ch’arki“. Které anglické slovo z něj vzniklo?",
+  "answer": "Jerky",
+  "distractors": [
+   "Barbecue",
+   "Pastrami",
+   "Bacon"
+  ],
+  "quip_correct": "Ano. Kovbojská svačina s inckým rodným listem.",
+  "quip_wrong": "Masitý tip, ale jiná rodina slov. Zkus si ch’arki zažvýkat pomalu a nahlas.",
+  "explanation": "Maso se solilo a sušilo na horském slunci, takže vydrželo dlouhé cesty. Španělé z názvu udělali charqui a angličtina ho převzala kolem poloviny 19. století.",
+  "about": "slovu jerky",
+  "more_fact": "V Jižní Americe žije původní slovo dál: charquicán je dušené jídlo z masa a brambor, které znají v Chile, Peru i Bolívii. Na andských trzích se prodává sušené maso z lam i alpak.",
+  "irony_prompt": "Long thin flat dark-red strips of dried meat hanging from a rope like laundry fill the frame on a windy mountain pass, and a cowboy and an Inca runner chew on the two ends of the same strip, staring at each other in surprise. Smaller and subordinate: an offended llama turning its back, a stone roadside hut, a condor circling hopefully. MOOD: chewy, comic, windswept."
+ },
+ {
+  "id": "pe-x-mrazem-k-zasobam",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak obyvatelé And odedávna upravují brambory, aby jim vydržely celé roky?",
+  "answer": "Nechají je zmrznout a vyšlapou z nich vodu",
+  "distractors": [
+   "Zakopou je do soli u vyschlých horských jezer",
+   "Naloží je do kukuřičného piva a zalijí tukem",
+   "Udí je nad trusem lam a zabalí do listů"
+  ],
+  "quip_correct": "Správně. Vymrazit, pošlapat a je z toho zásoba. Andský recept na otužilost.",
+  "quip_wrong": "Pracné a zbytečné. V Andách stačí mrazivá noc, slunce a bosé nohy celé rodiny.",
+  "explanation": "Výsledek se jmenuje chuño a vzniká v červnu a červenci vysoko v horách. Je lehký, tvrdý jako kámen a před vařením se namáčí.",
+  "about": "chuñu",
+  "more_fact": "Chuño se našlo už v ruinách Tiwanaku, které jsou starší než incká říše. Jedli ho i incčtí vojáci na pochodu, protože se snadno nosilo. Nejlépe se k výrobě hodí drobné hořké odrůdy, které snesou mráz.",
+  "irony_prompt": "Small round wrinkled dark potatoes like little pebbles spread over a frosty high plateau fill the frame, and a cheerful Andean family with brown skin, braids and bright woolen skirts dances barefoot on them as if at a party, water squirting between their toes. Smaller and subordinate: a llama doing a careful step too, one potato shivering in a tiny knitted cap, a pale moon still hanging over the mountains. MOOD: merry, frosty, earthy."
+ },
+ {
+  "id": "pe-x-dedictvi-bez-majetku",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč si nový vládce Inků musel opatřit vlastní palác a půdu, i když po otci převzal trůn?",
+  "answer": "Majetek dál patřil mrtvému otci",
+  "distractors": [
+   "Otcův palác se zbořil a zasypal",
+   "Půdu po otci zdědily chrámy",
+   "Vše se rozdělilo mezi chudé"
+  ],
+  "quip_correct": "Přesně. Zesnulý se prostě neodstěhoval a dál pořádal večírky.",
+  "quip_wrong": "Kdepak, nic se nerozdávalo ani nezasypalo. Původní majitel si své věci hlídal i potom, jen trochu tišeji.",
+  "explanation": "O mumii a její statky pečoval rod zvaný panaca. Nástupce zdědil jen moc, a tak musel dobývat nová území, což říši pomáhalo růst.",
+  "about": "dědictví inckých vládců",
+  "more_fact": "Mumie se účastnily slavností, navštěvovaly se navzájem a pilo se s nimi i jejich jménem. Španělský správce Cuzca Polo de Ondegardo několik z nich roku 1559 zabavil, pak po nich stopy mizí.",
+  "irony_prompt": "One magnificent golden Inca throne dominates the frame, occupied by a tall upright bundle of rich woven cloth wearing a feathered crown, clearly the guest of honour at a feast, while a young new ruler stands beside it holding his crown and looking for a free chair. Smaller and subordinate: a servant offering a painted cup to the bundle, a llama lying on the only cushion left, empty stone walls of an unfinished palace outside. MOOD: ceremonial, solemn, slightly absurd."
  }
 ]

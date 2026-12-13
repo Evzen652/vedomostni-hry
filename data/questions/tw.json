@@ -1869,5 +1869,173 @@
   "about": "zemětřesení z roku 1999",
   "more_fact": "Na místě zborcené školy vznikl muzejní areál, kde zůstala zvednutá běžecká dráha a popraskané schodiště přesně tak, jak je otřesy zdeformovaly. Slouží dnes jako učebna geologie pod širým nebem.",
   "irony_prompt": "A dense cage of steel reinforcing bars fills the frame rising from a concrete foundation, tied at every joint, with fresh concrete being poured around them. Smaller and subordinate: a plumb line hanging perfectly straight beside the cage; a gloved hand testing a tie wire; a buckled section of old running track fenced off in the background. MOOD: sober, resolute, constructive."
+ },
+ {
+  "id": "tw-x-nuz-z-nebe",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čeho kovají kováři na tchajwanském ostrově Ťin-men své vyhlášené kuchyňské nože?",
+  "answer": "Z dělostřeleckých granátů z pevniny",
+  "distractors": [
+   "Z kotevních řetězů potopených džunek",
+   "Z kolejnic zrušené vojenské dráhy",
+   "Z kovu meteoritů spadlých do moře"
+  ],
+  "quip_correct": "Ano. Soused posílal ocel dvacet let, a ještě s doručením až na ostrov.",
+  "quip_wrong": "Moc mírumilovné. Tahle surovina na ostrov přiletěla, a to bez objednávky.",
+  "explanation": "Čína ostrov ostřelovala v letech 1958–1978. Pozdější střely nesly místo výbušniny letáky, takže dopadly skoro vcelku a kováři z nich měli zásobu dobré oceli.",
+  "about": "ťinmenských nožích",
+  "more_fact": "Z jednoho granátu vznikne podle velikosti deset až šedesát nožů. V roce 2015 dostal jeden takový nůž darem i šéf čínského úřadu pro záležitosti Tchaj-wanu, když na ostrov přijel na návštěvu.",
+  "irony_prompt": "One huge rusty artillery shell standing upright on an anvil fills the frame, its side neatly sliced away like a loaf into a row of shiny broad kitchen cleavers with smooth plain blades, while a proud Taiwanese blacksmith in an apron tests one on a spring onion. Smaller and subordinate: a hen nesting in an empty shell case, a bucket of glowing coals, a calm grey sea behind. MOOD: clever, peaceful, wry."
+ },
+ {
+  "id": "tw-x-prednost-na-dalnici",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kvůli komu na Tchaj-wanu na jaře zavírají jeden pruh dálnice číslo 3?",
+  "answer": "Kvůli tažným motýlům",
+  "distractors": [
+   "Kvůli tažným krabům",
+   "Kvůli kvetoucím orchidejím",
+   "Kvůli divokým makakům"
+  ],
+  "quip_correct": "Přesně. Zácpa, u které řidiči aspoň mají proč koukat z okna.",
+  "quip_wrong": "Ti by museli po asfaltu pěšky. Tady se přechází vzduchem a bez blikání.",
+  "explanation": "Pruh se uzavře, když jich přes silnici letí 250 za minutu. Podél vozovky navíc stojí čtyřmetrové sítě, které je donutí vzlétnout nad střechy aut.",
+  "about": "tahu fialových motýlů",
+  "more_fact": "Jde o druhy s fialově lesklými křídly, které zimují v teplých údolích na jihu u Mao-linu. Na sever se vracejí kolem svátku zametání hrobů, začátkem dubna, a pracovníci dálnic je u silnice ručně počítají.",
+  "irony_prompt": "A vast shimmering cloud of purple-winged butterflies streaming across a wide motorway dominates the frame, calmly stopping a queue of cars whose drivers lean out of the windows in awe. Smaller and subordinate: one butterfly resting on a lorry driver's nose, a road worker in an orange vest counting on his fingers, misty green hills behind. MOOD: enchanted, gentle, amused."
+ },
+ {
+  "id": "tw-x-vlada-po-setmeni",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V Číně se za Teng Siao-pchinga říkalo, že ve dne vládne jeden Teng a v noci jiný. Kdo byl ten noční?",
+  "answer": "Zpěvačka milostných písní z Tchaj-wanu",
+  "distractors": [
+   "Hlasatel zpráv tajného tchajwanského rádia",
+   "Věštec, ke kterému chodili straníci",
+   "Velitel noční hlídky v Pekingu"
+  ],
+  "quip_correct": "Ano. Na sjezdy chodila půlka Číny, na její kazety ta druhá.",
+  "quip_wrong": "Moc úřední. Po setmění měl pevninu pod palcem někdo, kdo uměl mnohem líp zpívat.",
+  "explanation": "Teresa Tengová měla stejné příjmení jako čínský vůdce. Úřady její písně v 80. letech na pár let zakázaly jako buržoazní, a tak se šířily na pašovaných kazetách.",
+  "about": "Terese Tengové",
+  "more_fact": "Její nahrávky pouštěl Tchaj-wan z obřích reproduktorů na ostrově Ťin-men směrem k čínskému břehu. Zpívala mandarínsky, japonsky i indonésky a vystupovala v mnoha zemích, v pevninské Číně ale nikdy.",
+  "irony_prompt": "One giant old cassette tape with a smooth plain shell glowing like a full moon fills the frame above a sleeping city of dark rooftops, its loose ribbon of tape winding down through the windows into people's dreams. Smaller and subordinate: a strict guard in a cap secretly humming with closed eyes, a cat swaying on a chimney, a pair of slippers dancing on a balcony. MOOD: romantic, secretive, tender."
+ },
+ {
+  "id": "tw-x-svacina-pro-stroj",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co pokládají tchajwanští technici na servery a bankomaty, aby stroje nezlobily?",
+  "answer": "Zelený sáček kukuřičných křupek",
+  "distractors": [
+   "Červenou obálku s drobnými mincemi",
+   "Misku rýže s vonnou tyčinkou",
+   "Figurku spící kočky z nefritu"
+  ],
+  "quip_correct": "Správně. Technická podpora, která se dá v nouzi i sníst.",
+  "quip_wrong": "Důstojné, ale vedle. Tchajwanská elektronika poslouchá spíš na svačinu z večerky.",
+  "explanation": "Značka se jmenuje Kuaj-kuaj, tedy „buď hodný“. Sáček musí být zelený, protože tak svítí kontrolka, když je všechno v pořádku. Žlutá ani červená nepomáhá.",
+  "about": "křupkách Kuaj-kuaj",
+  "more_fact": "Sáček nesmí být prošlý a ze stroje se nesmí jíst. Ministerstvo financí si v roce 2017 k přetíženému daňovému systému pořídilo žluté a na internetu sklidilo kritiku, že popletlo barvu.",
+  "irony_prompt": "One plump shiny green snack pouch with a smooth completely bare front sits enthroned like an idol on top of a tall humming computer cabinet and dominates the frame, while a young Taiwanese technician bows to it with folded hands. Smaller and subordinate: a few puffed golden corn curls on a tiny saucer, rows of happy green lights, a spider in the corner also bowing. MOOD: devout, geeky, playful."
+ },
+ {
+  "id": "tw-x-dustojnost-v-duchodu",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kam Tchaj-wan odváží nechtěné sochy generála Čankajška, odstraněné ze škol a náměstí?",
+  "answer": "Do parku vedle jeho mauzolea",
+  "distractors": [
+   "Na dno moře jako umělý útes",
+   "Do slévárny na nové mince",
+   "Na ostrov Ťin-men proti Číně"
+  ],
+  "quip_correct": "Trefa. Domov důchodců, kde mají všichni klienti stejný obličej.",
+  "quip_wrong": "Radikální řešení, jenže Tchajwanci na to šli slušně. Generál dostal společnost, a to sám sebe.",
+  "explanation": "V Cch’-chu jich po roce 2000 skončilo na dvě stě, sochy i busty. Jedni v tom vidí důstojné odložení, druzí rozloučení s dobou diktatury.",
+  "about": "parku soch v Cch’-chu",
+  "more_fact": "Nejznámější kousek tvoří obří socha z Kao-siungu, kterou v roce 2007 rozřezali na 79 dílů. Umělec ji složil jen zčásti, takže je generál plný děr a mezer, a dílo nese název Rány a obnova.",
+  "irony_prompt": "A crowd of nearly identical bronze statues of a bald moustached old general in a long cape, standing in a circle on a green lawn and seemingly chatting with each other, dominates the frame, the largest one in the middle leaning in to hear gossip. Smaller and subordinate: a gardener trimming grass around their boots, a bird nesting on one bronze hat, a child playing hide-and-seek between them. MOOD: quiet, absurd, thoughtful."
+ },
+ {
+  "id": "tw-x-trenink-v-horach",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kluci z horské vesnice Hung-jie roku 1968 porazili v baseballu tým z Japonska. S čím podle legendy trénovali?",
+  "answer": "S kameny a klacky",
+  "distractors": [
+   "S ananasy a pádly",
+   "S hlínou a lopatami",
+   "S ořechy a deštníky"
+  ],
+  "quip_correct": "Ano. Po takovém tréninku působí skutečný míček jako dovolená.",
+  "quip_wrong": "Kreativní, ale vesničané měli po ruce ještě obyčejnější vybavení. Leželo na cestě a rostlo u ní.",
+  "explanation": "Chlapci z domorodého národa Bunun vyhráli 7:0 a na ostrově vypukla baseballová horečka. V letech 1971–1974 pak Tchaj-wan ovládl dětskou světovou sérii.",
+  "about": "týmu z Hung-jie",
+  "more_fact": "Historici legendu trochu krotí: soupeřem nebyli úřadující dětští mistři světa, jak se dlouho tvrdilo. Jméno vesnice znamená „červený list“ a příběh v roce 1999 připomněl i dokumentární film.",
+  "irony_prompt": "One barefoot determined boy from a Taiwanese mountain tribe fills the frame, swinging a crooked wooden stick at a flying round grey stone, his plain undershirt flapping and his tongue out in concentration. Smaller and subordinate: a goat used as first base, a friend catching with a straw basket, steep misty green mountains behind. MOOD: plucky, sunny, heroic."
+ },
+ {
+  "id": "tw-x-jedno-pismeno-staci",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Tchajwanec ochutná nudle a pochvalně řekne, že jsou „Q“. Co tím myslí?",
+  "answer": "Že příjemně pruží při žvýkání",
+  "distractors": [
+   "Že pálí přesně tak akorát",
+   "Že jsou zadarmo k polévce",
+   "Že chutnají přesně jako od babičky"
+  ],
+  "quip_correct": "Přesně. Recenze restaurace o jediném písmenu, ostatní ať se stydí.",
+  "quip_wrong": "I to by kuchaře potěšilo. Tady ale nejde o chuť, pochvalu rozdávají zuby.",
+  "explanation": "Písmeno zastupuje slovo „khiu“ z tchajwanštiny. Platí i pro rybí kuličky nebo perly v bubble tea, a co pruží opravdu hodně, je „QQ“.",
+  "about": "textuře zvané Q",
+  "more_fact": "Italové mají pro těstoviny své al dente, Q je ale jiný ideál: nejde o tvrdší střed, ale o to, aby sousto pružilo a vracelo se zpátky. Kuchaři mu dávají stejnou váhu jako chuti a barvě.",
+  "irony_prompt": "One enormously long thick round white noodle stretched like a rubber band between a bowl and a delighted Taiwanese man's teeth fills the frame, his whole chair being pulled back towards the table by its spring. Smaller and subordinate: two round fish balls bouncing off the tabletop, a cook holding his hat, a dog waiting for the noodle to snap. MOOD: bouncy, silly, hungry."
+ },
+ {
+  "id": "tw-x-nudle-z-nouze",
+  "cc": "tw",
+  "country": "Tchaj-wan",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Slavným tchajnanským nudlím se říká „nudle hluché sezony“. Kdy je rybář začal prodávat?",
+  "answer": "Když nemohl na rozbouřené moře",
+  "distractors": [
+   "Když mu došly peníze na loď",
+   "Když vláda zakázala výlov krevet",
+   "Když byl půst a ryby se nejedly"
+  ],
+  "quip_correct": "Trefa. Z brigády na pár měsíců je podnik na víc než století.",
+  "quip_wrong": "Za tohle nemohly peníze ani úřady, nýbrž vlny a vítr.",
+  "explanation": "Prodával je od roku 1895 z nosítek na rameni. Na lampu si napsal heslo „přečkat hubené měsíce“ a to dodnes slouží jako jméno rodinného podniku.",
+  "about": "nudlích tanzai",
+  "more_fact": "Jejich druhé jméno „tanzai“ odkazuje na bidlo přes rameno, na kterém pouliční prodavači nosili celou kuchyni. Do misky patří mleté vepřové, česnek, koriandr a krevety, přesný poměr koření si ale každý podnik tají.",
+  "irony_prompt": "A small round bowl of long thin yellow noodles topped with minced pork and one curled pink shrimp fills the frame, riding on a wooden shoulder pole like a little boat while huge storm waves rise behind it. Smaller and subordinate: a smiling Taiwanese fisherman in a straw hat stirring a pot, his real boat pulled up on the beach wearing a blanket, a seagull queuing for a portion. MOOD: cozy, stormy, resourceful."
  }
 ]

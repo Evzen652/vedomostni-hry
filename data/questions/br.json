@@ -1859,5 +1859,173 @@
   "about": "obecné řeči língua geral",
   "more_fact": "Markýz de Pombal ji roku 1758 zakázal ve školách i úřadech, aby území pevněji připoutal k Lisabonu. Na horním toku Rio Negro ale její potomek nheengatu přežil a je tam dodnes úředním jazykem jedné obce.",
   "irony_prompt": "A colonial-era market square fills the frame with a Portuguese merchant in a wide hat gesturing helplessly while an indigenous trader and a settler's family chat easily together, clearly understanding one another and leaving him out. Smaller and subordinate: a royal official stalking in from the side with a rolled-up blank scroll; a basket of cassava flour between the traders; a dog asleep in the dust. MOOD: wry, lively, ironic."
+ },
+ {
+  "id": "br-x-hnojivo-z-dalky",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Odkud vítr každý rok přináší Amazonskému pralesu tisíce tun fosforu, který z půdy odplavují deště?",
+  "answer": "Ze Sahary, v oblacích pouštního prachu",
+  "distractors": [
+   "Z Atacamy, spolu s hustou pobřežní mlhou",
+   "Z Patagonie, v popelu tamních sopek",
+   "Z Pampy, v hlíně ze zoraných polí"
+  ],
+  "quip_correct": "Největší prales světa hnojí největší horká poušť. Doprava přes oceán je v ceně.",
+  "quip_wrong": "Atacamu od pralesa dělí Andy. Prach má raději volnou trasu přes Atlantik, i když je o pár tisíc kilometrů delší.",
+  "explanation": "Velká část fosforu pochází z prolákliny Bodélé v Čadu, ze dna vyschlého pravěkého jezera. Tamní usazeniny tvoří zbytky dávných mikroorganismů.",
+  "about": "saharském prachu nad Amazonií",
+  "more_fact": "Satelitní měření NASA vyšlo na zhruba 28 milionů tun prachu ročně. Fosforu je v něm necelá desetina procenta, a přesto to podle studie z roku 2015 zhruba vyrovná, co voda z povodí odnese.",
+  "irony_prompt": "One enormous friendly camel made of swirling golden desert dust dominates the frame, flying across a blue ocean sky and gently sprinkling glittering powder from its hump onto a lush green rainforest below. Smaller and subordinate: a toucan holding a tiny umbrella; a monkey catching the dust in a cupped leaf; a distant line of dunes on the horizon. MOOD: warm, whimsical, generous."
+ },
+ {
+  "id": "br-x-prohrana-valka-na-severu",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čí potomci jsou takzvaní confederados, kteří žijí ve vnitrozemí brazilského státu São Paulo?",
+  "answer": "Jižanů, kteří odešli po americké občanské válce",
+  "distractors": [
+   "Švýcarů, které najali majitelé kávových plantáží",
+   "Nizozemců, kteří v 17. století ovládali Recife",
+   "Italů, kteří utekli po pádu Garibaldiho republiky"
+  ],
+  "quip_correct": "Válka prohraná, nový domov ještě o rovník jižněji. Víc na jih už to Jižané vzít skoro nemohli.",
+  "quip_wrong": "Švýcaři mají konfederaci taky, jenže tihle připluli z Alabamy a Texasu, ne z Bernu.",
+  "explanation": "Císař Pedro II. sháněl pěstitele bavlny a osadníky z poražených států lákal. Usadili se hlavně kolem dnešních měst Santa Bárbara d’Oeste a Americana.",
+  "about": "brazilských confederados",
+  "more_fact": "Na katolických hřbitovech pro ně jako protestanty nebylo místo, a tak si založili vlastní hřbitov Campo. Jejich potomci dnes mluví portugalsky a k původu se hlásí hlavně přes svůj spolek.",
+  "irony_prompt": "A bewildered nineteenth-century farmer with a long grey beard, a wide straw hat and a heavy woollen frock coat dominates the frame, melting in tropical heat while a bright toucan sits calmly on his hat. Smaller and subordinate: an open plain leather trunk at his feet with a cotton plant sprouting from it; a curious capybara sniffing his boot; palm trees and red earth behind. MOOD: gentle, bemused, sunny."
+ },
+ {
+  "id": "br-x-loterie-se-zviraty",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kvůli čemu roku 1892 vznikla v Riu loterie jogo do bicho, ve které se sází na zvířata?",
+  "answer": "Měla přilákat návštěvníky do zoologické zahrady",
+  "distractors": [
+   "Měla zaplatit stavbu prvního fotbalového stadionu",
+   "Měla naučit negramotné dělníky počítat do sta",
+   "Měla nahradit zakázané kohoutí zápasy v přístavu"
+  ],
+  "quip_correct": "Jedna z mála reklam, které jsou dodnes slavnější než to, co měly prodat.",
+  "quip_wrong": "Fotbal tehdy v Riu skoro nikdo neznal, takže na stadion se vybírat nemuselo. Zato pštros už krmení potřeboval.",
+  "explanation": "Na vstupence byl obrázek zvířete a večer se ukázalo, které ten den vyhrává. Baronu Drummondovi nápad brzy přerostl přes hlavu a sázelo se po celém městě.",
+  "about": "zvířecí loterii jogo do bicho",
+  "more_fact": "Hra je v Brazílii už desítky let zakázaná, a přesto se hraje dál. Sází se na 25 zvířat od pštrosa po krávu, každé má čtyři čísla a spousta lidí si to svoje vybírá podle toho, co se jim zdálo.",
+  "irony_prompt": "A proud ostrich in a top hat dominates the frame, standing on a small round zoo pedestal and bowing to the crowd like a lottery winner while golden coins rain around its feet. Smaller and subordinate: a jealous cow and a sulking crocodile waiting in line behind; an elegant bearded baron in a white suit clapping; a velvet curtain being pulled aside. MOOD: festive, cheeky, playful."
+ },
+ {
+  "id": "br-x-sochar-a-jeho-ruce",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak podle tradice tesal barokní sochař Aleijadinho dál, když mu nemoc zničila prsty?",
+  "answer": "Nástroje si nechával přivázat k rukám",
+  "distractors": [
+   "Držel dláto v zubech a učedník tloukl",
+   "Tesal nohama vleže na zvláštním lehátku",
+   "Sochy modeloval loktem z měkkého vosku"
+  ],
+  "quip_correct": "A takhle vytesal celou družinu proroků. Rýma jako důvod k volnu od té chvíle vypadá slabě.",
+  "quip_wrong": "Dláto v zubech by po první ráně palicí potřebovalo hlavně zubaře.",
+  "explanation": "Takhle pracoval i na svém vrcholném díle, dvanácti prorocích z mastku před kostelem v Congonhasu. Vznikali v letech 1800–1805 a pomáhali mu učedníci.",
+  "about": "sochaři Aleijadinhovi",
+  "more_fact": "Vlastním jménem se jmenoval Antônio Francisco Lisboa, Aleijadinho je přezdívka a znamená „mrzáček“. Byl synem portugalského stavitele a zotročené Afričanky a jeho kostely zdobí celý kraj Minas Gerais.",
+  "irony_prompt": "A majestic half-finished soapstone prophet with a flowing beard and turban dominates the frame, leaning down from his pedestal and respectfully admiring a small mallet and chisel bound together with soft leather straps resting on a workbench. Smaller and subordinate: stone dust dancing in a sunbeam; a sleeping cat covered in white dust; a white baroque church on a green hill behind. MOOD: reverent, warm, quietly triumphant."
+ },
+ {
+  "id": "br-x-klub-za-diktatury",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se na sklonku vojenské diktatury v 80. letech proslavil brazilský fotbalový klub Corinthians?",
+  "answer": "O chodu klubu hlasovali hráči i zaměstnanci",
+  "distractors": [
+   "Hráči si sestavu před každým zápasem losovali",
+   "Odmítal nastoupit proti klubům řízeným armádou",
+   "Vstup na zápasy byl zdarma pro všechny odboráře"
+  ],
+  "quip_correct": "V zemi, kde si lidé prezidenta nevolili, měl v kabině jeden hlas kapitán i správce výstroje.",
+  "quip_wrong": "Losovaná sestava by byla taky svého druhu demokracie. Corinthians ale dávali přednost zvednutým rukám.",
+  "explanation": "Hnutí se říkalo corinthianská demokracie a táhl ho Sócrates, záložník a vystudovaný lékař. Hlasovalo se zvednutím ruky, třeba i o době oběda nebo o soustředění.",
+  "about": "corinthianské demokracii",
+  "more_fact": "Na dresech měli hráči v listopadu 1982 výzvu, ať lidé jdou patnáctého k volbám, prvním s více stranami od převratu. Na hřišti to neškodilo, klub v letech 1982 a 1983 vyhrál mistrovství státu São Paulo.",
+  "irony_prompt": "A huge raised hand wearing a goalkeeper glove dominates the frame, towering in the middle of a football changing room as everyone around it raises their own hands in a vote. Smaller and subordinate: a kit man with an armful of plain white shirts raising a sock; a cook raising a ladle; a football resting on the bench like an honorary chairman. MOOD: hopeful, spirited, warm."
+ },
+ {
+  "id": "br-x-rceni-o-anglicanovi",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "O věcech dělaných jen naoko Brazilci říkají, že jsou „aby je viděl Angličan“. Z čeho se to rčení vzalo?",
+  "answer": "Ze zákona proti dovozu otroků, který nikdo nehlídal",
+  "distractors": [
+   "Z fasád natřených kvůli návštěvě královny Viktorie",
+   "Z prázdných beden, které měly ošálit britskou celnici",
+   "Z nádraží postavených dřív, než k nim vedly koleje"
+  ],
+  "quip_correct": "Zákon byl na papíře bez chyby. Přesně pro takové zákony se to rčení hodí dodnes.",
+  "quip_wrong": "Královna Viktorie se do Brazílie nikdy nevypravila, takže nebylo kvůli komu natírat.",
+  "explanation": "Podle běžného výkladu míří na zákon z roku 1831, který vznikl pod tlakem Británie. Přivezené lidi měl osvobozovat, v praxi ale obchod pokračoval dál.",
+  "about": "rčení „para inglês ver“",
+  "more_fact": "Dovoz lidí skončil až po zákonu z roku 1850, kdy už britské loďstvo zasahovalo přímo u brazilských břehů. Samotné otroctví zrušila Brazílie teprve roku 1888, jako poslední země Ameriky.",
+  "irony_prompt": "A magnificent palace facade dominates the frame, freshly painted and gleaming in front, but seen slightly from the side so it is clearly just a thin wooden stage wall propped up by crooked poles with nothing behind it. Smaller and subordinate: a gentleman in a top hat admiring it through a spyglass from a small boat; a goat wandering through the empty space behind; a single plain shutter hanging loose. MOOD: sober, dry, quietly critical."
+ },
+ {
+  "id": "br-x-pasovana-semena",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V čem se podle tradice dostala roku 1727 do Brazílie kávová semena z Francouzské Guyany?",
+  "answer": "V kytici od manželky guvernéra",
+  "distractors": [
+   "V duté holi jezuitského misionáře",
+   "V podpatcích vojáků z pohraničí",
+   "V kleci mezi zrním pro papoušky"
+  ],
+  "quip_correct": "Nejvýnosnější kytice dějin. Květiny uvadly, z toho zbytku je kávová velmoc.",
+  "quip_wrong": "V duté holi se kdysi podle pověsti pašovali bourci z Číny. Káva si vybrala romantičtější dopravu.",
+  "explanation": "Důstojník Francisco de Melo Palheta přijel do Cayenne urovnat pohraniční spor. Vyvážet semena bylo zakázané, a tak prý zapracoval na paní guvernérové.",
+  "about": "cestě kávy do Brazílie",
+  "more_fact": "První keře zasadil Palheta na severu země, v Pará. Pořádně se ale kávovníku začalo dařit až v kopcích kolem Ria a São Paula. Jestli za kyticí stál románek, nebo vděk za službu, se dodnes neví.",
+  "irony_prompt": "An extravagant bouquet of tropical flowers dominates the frame, held out in a lace-gloved hand, with small round red coffee cherries peeking guiltily from between the petals. Smaller and subordinate: a moustached officer in an eighteenth-century blue coat hiding a delighted grin behind his tricorn hat; a suspicious parrot watching; a single coffee bean already dropping to the floor. MOOD: romantic, sly, amused."
+ },
+ {
+  "id": "br-x-spor-o-korysi",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Na jaké otázce stál spor Brazílie s Francií, kterému se na začátku 60. let říkalo langustová válka?",
+  "answer": "Zda langusta plave, nebo leze po dně",
+  "distractors": [
+   "Zda je langusta humr, nebo spíš krab",
+   "Zda se langusta smí vařit už na lodi",
+   "Zda se langusta loví do sítě, nebo koše"
+  ],
+  "quip_correct": "Kdo leze, patří Brazílii, kdo plave, patří všem. Kvůli nožičkám jedné potvory vypluly válečné lodě.",
+  "quip_wrong": "Na vaření se diplomaté shodli bez potíží. Horší to bylo s tím, jak se langusta dostala do hrnce.",
+  "explanation": "Co žije na dně, patří k pevninskému šelfu, a tedy Brazílii. Francouzi tvrdili, že se langusta odráží a plave jako ryba, takže ji smí lovit každý.",
+  "about": "langustové válce",
+  "more_fact": "Brazilský námořní důstojník prý namítl, že podle téhle logiky je klokan pták, protože skáče. Výstřel nepadl a v prosinci 1964 přišla dohoda: 26 francouzských lodí smělo na omezenou dobu lovit dál.",
+  "irony_prompt": "A giant reddish spiny langouste with long sweeping antennae dominates the frame, standing on the sandy sea floor with a smug shrug, one leg stepping and the rest paddling as if it cannot decide. Smaller and subordinate: two tiny grey warships bobbing far above on the surface, facing each other; a diplomat in a suit and snorkel crouching to examine its legs; a puzzled little fish. MOOD: absurd, mischievous, bright."
  }
 ]

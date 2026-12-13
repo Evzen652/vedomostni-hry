@@ -4216,5 +4216,173 @@
   "about": "loajalistech",
   "more_fact": "Nový Brunšvik vznikl roku 1784 jako samostatná kolonie, aby se loajalisté mohli usadit daleko od správy Nového Skotska.",
   "irony_prompt": "A heavy wooden wagon loaded with a rocking chair, a bundle of blankets and a cooking pot dominates the frame, pulled by two tired oxen through a thick autumn forest heading north, with no flags anywhere. Smaller and subordinate: falling maple leaves; a small dog trotting behind; dark clouds clearing in the sky. MOOD: wry, wistful, determined."
+ },
+ {
+  "id": "ca-x-puvod-niklu",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čemu vděčí kanadské město Sudbury za svá obří ložiska niklu a mědi?",
+  "answer": "Dopadu obřího tělesa z vesmíru",
+  "distractors": [
+   "Výbuchu sopky v době dinosaurů",
+   "Rozpadu pohoří vyššího než Himálaj",
+   "Usazeninám z vyschlého oceánu"
+  ],
+  "quip_correct": "Nejhorší den v dějinách okolí, nejlepší zpráva pro těžaře. Stačilo počkat necelé dvě miliardy let.",
+  "quip_wrong": "Dinosauři přišli pozdě. Když nikl v Sudbury vznikal, nežilo na Zemi skoro nic většího než mikrob.",
+  "explanation": "Těleso široké zhruba deset kilometrů udeřilo asi před 1,85 miliardy let. Roztavilo zemskou kůru a v tavenině klesly ke dnu sloučeniny bohaté na nikl a měď.",
+  "about": "kráteru v Sudbury",
+  "more_fact": "Posádky Apolla 16 a 17 se tu učily poznávat horniny rozdrcené nárazem. John Young pak při procházce po Měsíci hlásil kámen, který mu připomínal sudburskou brekcii, tedy slepenec ze střepů po dopadu.",
+  "irony_prompt": "A colossal glowing meteorite wearing a delighted grin dominates the frame, plunging toward rocky ground and trailing sparks that turn into shiny silvery nuggets. Smaller and subordinate: a tiny miner with a plain helmet patiently holding out an empty wheelbarrow to catch them; a startled bacterium-like blob in a puddle; a pale moon watching with interest. MOOD: dramatic, gleeful, cosmic."
+ },
+ {
+  "id": "ca-x-ochrance-bobru",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co vyšlo najevo až po smrti slavného ochránce kanadských bobrů, kterého svět znal jako Grey Owl?",
+  "answer": "Byl to rodilý Angličan jménem Archie",
+  "distractors": [
+   "Všechny knihy za něj psala manželka",
+   "Bobry dál tajně lovil a prodával kůže",
+   "V divočině nikdy nestrávil jedinou noc"
+  ],
+  "quip_correct": "Převlek mu věřila i britská královská rodina, a ta se v kostýmech vyzná.",
+  "quip_wrong": "Lovit bobry opravdu přestal. Dva z nich s ním dokonce bydleli ve srubu.",
+  "explanation": "Archibald Belaney z Hastingsu se vydával za syna Skota a Apačky a přednášel v jelenicovém oděvu. Pravdu otiskly noviny krátce po jeho smrti roku 1938.",
+  "about": "ochránci bobrů Grey Owlovi",
+  "more_fact": "Od kladení pastí ho odradila jeho partnerka Anahareo, se kterou se ujal dvou osiřelých bobřích mláďat. Roku 1937 přednášel i v Buckinghamském paláci a o šedesát let později o něm natočil film Richard Attenborough.",
+  "irony_prompt": "A plump beaver dominates the frame, sitting upright in a log cabin armchair and daintily drinking tea from an English porcelain cup with its little paw raised, looking suspiciously at a bowler hat hidden under a fringed buckskin jacket on a peg. Smaller and subordinate: a second beaver carrying a stick through the half-open door; a canoe paddle leaning by the fireplace; a pine lake outside the window. MOOD: cosy, sly, affectionate."
+ },
+ {
+  "id": "ca-x-prvni-cervenec",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čemu se v Quebecu tradičně věnují davy lidí 1. července, když zbytek země slaví Den Kanady?",
+  "answer": "Stěhují se do nového bytu",
+  "distractors": [
+   "Drží smutek za Novou Francii",
+   "Slaví vlastní Den nezávislosti",
+   "Volí starosty měst a vesnic"
+  ],
+  "quip_correct": "Zbytek země odpaluje ohňostroje, Quebec nese ledničku do třetího patra.",
+  "quip_wrong": "Vlastní svátek má Quebec o týden dřív, na svatého Jana. Prvního července už má ruce plné krabic.",
+  "explanation": "Městské nájmy dřív ze zákona končily všechny naráz, koncem dubna. V 70. letech se termín posunul na léto, aby děti nemusely měnit školu uprostřed roku.",
+  "about": "quebeckém stěhovacím dni",
+  "more_fact": "Společné datum už zákon dávno nepřikazuje, jenže většina smluv dál běží od července do června. Stěhováci si proto na ten den účtují víc a na chodnících zůstávají hromady nábytku, který si rozebírají kolemjdoucí.",
+  "irony_prompt": "A gigantic wobbling tower of sofas, mattresses, lamps and a bathtub strapped to the roof of one tiny car dominates the frame, squeezing through a narrow Montreal street with curling outdoor staircases. Smaller and subordinate: a cat sitting calmly on the very top in an armchair; two sweating friends stuck on a spiral staircase with a refrigerator; a few fireworks far away in the sky that nobody notices. MOOD: chaotic, cheerful, summery."
+ },
+ {
+  "id": "ca-x-jmeno-z-knizky",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se Kanada dostala do anglického jména Medvídka Pú, Winnie-the-Pooh?",
+  "answer": "Voják pojmenoval medvědici podle Winnipegu",
+  "distractors": [
+   "Autor knihy prožil dětství ve Winnipegu",
+   "Hračku synovi ušila kanadská chůva Winnie",
+   "Nakladatel chtěl knihou zaujmout děti v Ontariu"
+  ],
+  "quip_correct": "Nejslavnější milovník medu na světě nese jméno města, kde v lednu mrzne i dech.",
+  "quip_wrong": "A. A. Milne byl Londýňan. Z Kanady pocházela jen medvědice, za kterou jeho syn chodil do zoo.",
+  "explanation": "Veterinář Harry Colebourn koupil roku 1914 osiřelé mládě za dvacet dolarů. Cestou na frontu ho nechal v londýnské zoo, kde si medvědici zamiloval Christopher Robin.",
+  "about": "medvědici Winnie",
+  "more_fact": "Původně měla putovat do zoo ve Winnipegu. Po válce ale Colebourn viděl, jak ji Londýňané milují, a místní zoo ji roku 1919 daroval. Medvědice proslulá mírnou povahou se tam dožila roku 1934.",
+  "irony_prompt": "A real black bear cub with a glossy coat dominates the frame, sitting like a proud recruit on a plain wooden army crate while a First World War soldier in a khaki uniform tries to salute it with a straight face. Smaller and subordinate: a tipped jar dripping golden honey; a horse peeking jealously from a railway wagon; a small boy with a toy boat looking on from afar. MOOD: tender, humorous, nostalgic."
+ },
+ {
+  "id": "ca-x-domaci-olympiady",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se Kanadě doma nepovedlo ani na olympiádě v Montrealu 1976, ani v Calgary 1988?",
+  "answer": "Vyhrát aspoň jednu zlatou medaili",
+  "distractors": [
+   "Vyhrát aspoň jednu stříbrnou medaili",
+   "Získat medaili v ženském závodě",
+   "Získat víc než jednu medaili celkem"
+  ],
+  "quip_correct": "Pozvat celý svět a nechat mu všechna zlata. Zdvořilejšího hostitele aby pohledal.",
+  "quip_wrong": "Stříbro měla Kanada na obou hrách. Potíž byla vždycky o jeden schod výš.",
+  "explanation": "V Montrealu zbylo na domácí pět stříbrných a šest bronzových, v Calgary dvě stříbra a tři bronzy. Žádný jiný pořadatel letních her bez zlata neskončil.",
+  "about": "kanadských domácích olympiádách",
+  "more_fact": "Smůlu zlomil až Alexandre Bilodeau na boulích ve Vancouveru 2010. Kanada tam pak nasbírala čtrnáct zlatých, tehdy nejvíc v dějinách zimních her. Montreal předtím třicet let splácel svůj olympijský stadion.",
+  "irony_prompt": "A very polite moose in a red scarf dominates the frame, standing beside an empty winners' podium and graciously holding the door open for guests who walk out carrying armfuls of plain round gold medals. Smaller and subordinate: a small beaver proudly wearing a plain silver medal; a melting snowball beside running shoes; an unlit torch leaning on a chair. MOOD: polite, rueful, good-humoured."
+ },
+ {
+  "id": "ca-x-slovo-na-listku",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které slovo na lístku italské restaurace v Montrealu roku 2013 vadilo úřadu pro ochranu francouzštiny?",
+  "answer": "Pasta",
+  "distractors": [
+   "Pizza",
+   "Risotto",
+   "Espresso"
+  ],
+  "quip_correct": "Úředníci chtěli těstoviny francouzsky. Uvařila se z toho ostuda srozumitelná ve všech jazycích.",
+  "quip_wrong": "Pizza prošla bez připomínek, tu uznává i ten nejpřísnější slovník. Úředníci se zasekli až na těstovinách.",
+  "explanation": "Úřad chtěl, aby italská slova jako pasta nebo bottiglia měla francouzský protějšek. Po posměchu z celého světa uznal, že to přehnal, a jeho šéfka odešla.",
+  "about": "kauze Pastagate",
+  "more_fact": "Případ dostal jméno Pastagate. Francouzština je v Quebecu od roku 1977 ze zákona hlavním jazykem veřejného života a cizí nápis smí být na ulici jen tehdy, když ho ten francouzský jasně převyšuje.",
+  "irony_prompt": "An enormous plate of long thin spaghetti strands dominates the frame, the strands rising up and tangling around a stern official in a grey suit who inspects them through a big magnifying glass. Smaller and subordinate: a laughing Italian chef with a wooden spoon; a baguette wearing a tiny beret standing guard; a meatball rolling away across the checked tablecloth. MOOD: farcical, lively, warm."
+ },
+ {
+  "id": "ca-x-vykradena-rezerva",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co zloději v letech 2011 a 2012 celé měsíce odčerpávali ze strategické rezervy v Quebecu?",
+  "answer": "Javorový sirup",
+  "distractors": [
+   "Kondenzované mléko",
+   "Řepkový olej",
+   "Ledové víno"
+  ],
+  "quip_correct": "Loupež, po které se prsty lepily doslova. Sudy se vracely na místo plné vody.",
+  "quip_wrong": "S ledovým vínem by zloději nejspíš daleko nedojeli. Tady se lepilo všechno kromě alibi.",
+  "explanation": "Zmizelo skoro tři tisíce tun za zhruba osmnáct milionů dolarů. Přišel na to kontrolor, pod kterým se při šplhání zakymácel podezřele lehký sud.",
+  "about": "velké loupeži javorového sirupu",
+  "more_fact": "Rezervu spravuje svaz quebeckých producentů a vyrovnává s ní dobré a špatné roky. Po slabé sezoně 2021 z ní pustil na trh zhruba polovinu. Hlavní strůjce krádeže dostal osm let vězení.",
+  "irony_prompt": "A guilty raccoon burglar in a black mask dominates the frame, hugging a huge round plain unmarked steel barrel while thick amber syrup drips slowly from its paws and stretches in long sticky strings. Smaller and subordinate: a trail of sticky paw prints leading across the warehouse floor; a garden hose quietly refilling another barrel with water; a short stack of round flat pancakes waiting on a plate. MOOD: mischievous, sticky, suspenseful."
+ },
+ {
+  "id": "ca-x-jeden-den-v-unoru",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak Winnipeg v únoru 1942 přesvědčoval obyvatele, aby si kupovali válečné dluhopisy?",
+  "answer": "Sehrál jim na den nacistickou okupaci města",
+  "distractors": [
+   "Vystavil na náměstí sestřelený německý letoun",
+   "Vyvěsil na radnici jména těch, kdo nic nedali",
+   "Vypnul na týden elektřinu ve všech kavárnách"
+  ],
+  "quip_correct": "Přesvědčivější reklamu na svobodu si jde těžko představit. A večer zase všechno skončilo.",
+  "quip_wrong": "Letoun by si lidé prohlédli a šli domů. Falešné hlídky na každém rohu se přehlédnout nedaly.",
+  "explanation": "Dobrovolníci v uniformách z půjčovny 19. února „obsadili“ město, zatkli starostu a přejmenovali Winnipeg na Himmlerstadt. Akci předem ohlásil tisk.",
+  "about": "winnipegském dni If Day",
+  "more_fact": "Do nácviku se zapojilo 3 500 vojáků. Mapa provincie Manitoba byla rozdělená na dílky, které se „osvobozovaly“ podle toho, kolik peněz přibývalo. Za jediný den se vybralo přes tři miliony dolarů.",
+  "irony_prompt": "A massive iron padlock and heavy chain wrapped around a snowy prairie city skyline with a domed legislature dominates the frame, while ordinary citizens in 1940s winter coats line up and the chain loosens link by link as they drop coins into a plain wooden box. Smaller and subordinate: a child lifting one broken link; a lamp glowing in a window; footprints in fresh snow. MOOD: sober, resolute, hopeful."
  }
 ]

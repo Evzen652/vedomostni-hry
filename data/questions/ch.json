@@ -2348,5 +2348,173 @@
   "about": "švýcarské hymně",
   "more_fact": "Švýcarský žalm se oficiální hymnou stal až roku 1981 po desetiletích zkoušení. Začíná slovy o červáncích nad horami, které se zpívají i při vyhlášení olympijských vítězů.",
   "irony_prompt": "A small brass band of Swiss musicians in formal jackets fills the frame playing with huge puffed cheeks, the conductor holding a steaming cup of tea instead of a baton while a tiny bulldog sits on the podium beating time with its paw. Smaller and subordinate: a cow in a bow tie listening solemnly; a polished tuba reflecting the sun; a mountain backdrop. MOOD: festive, dignified, cheeky."
+ },
+ {
+  "id": "ch-x-hotel-na-hranici",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč němečtí vojáci za války nesměli v hotelu Arbez ve vsi La Cure vyjít do horních pokojů?",
+  "answer": "Schody vedly na švýcarské území",
+  "distractors": [
+   "Majitel tam hlásil nakažlivou žloutenku",
+   "Bydlel tam švýcarský konzul",
+   "V patře sídlil Červený kříž"
+  ],
+  "quip_correct": "Sedmý schod, a jste v neutrální zemi. Kratší emigrace v Evropě k mání nebyla.",
+  "quip_wrong": "Žloutenka se dá vyčkat. Se státní hranicí uprostřed schodiště se nehne ani armáda.",
+  "explanation": "Francouzsko-švýcarská hranice běží napříč domem, přes jídelnu i pokoje. Od sedmého schodu nahoru platila neutralita, a tak se v patře ukrývali uprchlíci.",
+  "about": "hotelu Arbez na hranici",
+  "more_fact": "Dům vyrostl narychlo v 60. letech 19. století, než začala platit nová hranice, která už stojící stavby nechávala být. Hoteliér Max Arbez byl za války převaděčem a po smrti dostal titul Spravedlivý mezi národy.",
+  "irony_prompt": "A steep wooden hotel staircase dominates the frame, its lower half in cold grey shadow and its upper half glowing in warm golden light, with one step in the middle shining like a magical threshold. Smaller and subordinate: a pair of muddy army boots stopped helplessly just below the bright step; a cat strolling freely up and down across it; a candle and an open door at the top. MOOD: tense, quiet, hopeful."
+ },
+ {
+  "id": "ch-x-pohroma-u-jezera",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jaká pohroma smetla roku 563 osady na březích Ženevského jezera?",
+  "answer": "Vlna tsunami",
+  "distractors": [
+   "Ledová lavina",
+   "Výbuch sopky",
+   "Větrné tornádo"
+  ],
+  "quip_correct": "K tsunami stačí hora, která ztratí rovnováhu. Moře je v tom úplně zbytečné.",
+  "quip_wrong": "Činnou sopku byste ve švýcarských Alpách hledali marně. Voda si vystačila s padající skálou.",
+  "explanation": "Do údolí Rhôny se zřítil kus hory a otřes utrhl usazeniny v ústí řeky. Vlna podle výpočtů doběhla k Ženevě asi za 70 minut a měla kolem osmi metrů.",
+  "about": "tsunami na Ženevském jezeře",
+  "more_fact": "O pohromě psal už kronikář Řehoř z Tours, podle něhož voda přelila i hradby Ženevy. Důkaz přinesl až průzkum zveřejněný roku 2012: na dně leží vrstva usazenin dlouhá přes deset kilometrů a silná pět metrů.",
+  "irony_prompt": "One towering curling blue wave dominates the frame, rearing up absurdly between snowy Alpine peaks like an ocean that took a wrong turn. Smaller and subordinate: a surprised cow with a big bell watching from a high green meadow; an empty little rowing boat riding the crest; a large boulder sitting smugly in the river mouth. MOOD: awe-struck, dramatic, surreal."
+ },
+ {
+  "id": "ch-x-balon-naruby",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "K čemu použil Auguste Piccard princip balonu, se kterým roku 1931 vystoupal do stratosféry?",
+  "answer": "K ponorce pro největší hlubiny oceánu",
+  "distractors": [
+   "K výtahu pro vysokohorské observatoře",
+   "K tlakové komoře pro léčení nemocí plic",
+   "K padáku pro záchranu celých letadel"
+  ],
+  "quip_correct": "Kdo už byl skoro šestnáct kilometrů nad zemí, zkusí to pro změnu opačným směrem.",
+  "quip_wrong": "Výtah na horu by byl moc krátký. Piccard měl namířeno na druhou stranu, hluboko pod hladinu.",
+  "explanation": "Batyskaf je balon naruby: místo plynu ho nadnáší nádrž benzinu, lehčího než voda, a místo koše má tlakovou kouli. Nahoru stoupá po odhození zátěže.",
+  "about": "Augustu Piccardovi",
+  "more_fact": "Jeho syn Jacques v batyskafu Trieste dosedl roku 1960 na dno Mariánského příkopu. Dlouhán s rozcuchanými vlasy zaujal i kreslíře Hergého, který si z něj vypůjčil podobu roztržitého profesora do příběhů o Tintinovi.",
+  "irony_prompt": "A round hot-air balloon turned upside down dominates the frame, half above and half below the ocean surface, its gleaming metal sphere dangling deep into dark blue water instead of the sky. Smaller and subordinate: a tall thin professor silhouette with wild hair peering out of the round porthole; a curious anglerfish lighting the way; a confused seagull standing on the part above water. MOOD: inventive, curious, adventurous."
+ },
+ {
+  "id": "ch-x-stroj-v-muzeu",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co předvedl stroj, který Jean Tinguely roku 1960 postavil na zahradě newyorského muzea MoMA?",
+  "answer": "Před publikem zničil sám sebe",
+  "distractors": [
+   "Maloval podle nálady diváků",
+   "Vyrobil vlastní zmenšenou kopii",
+   "Dirigoval živý smyčcový orchestr"
+  ],
+  "quip_correct": "Umění, které po sobě na konci vernisáže uklidí. Tedy skoro, zbytek dodělali hasiči.",
+  "quip_wrong": "Malovací stroje Tinguely stavěl taky. Tenhle měl ale vyšší cíle a kratší životnost.",
+  "explanation": "Hold New Yorku se skládal z kol od bicyklů, motorů, vany a pianina. Vydržel 27 minut, pak začal hořet a musela zasáhnout hasičská stříkačka.",
+  "about": "strojích Jeana Tinguelyho",
+  "more_fact": "O dva roky později odpálil Tinguely v nevadské poušti Studii pro konec světa číslo 2. Mírumilovnější stroje po něm zůstaly doma: v basilejské fontáně před divadlem se dodnes cákají železní strašáci.",
+  "irony_prompt": "A crazy towering machine built from bicycle wheels, pipes, a bathtub and an old upright piano dominates the frame, gleefully sawing itself in half while springs and cogs burst out in all directions. Smaller and subordinate: elegant guests in evening dress applauding with sooty faces; a firefighter waiting politely with a hose; one lone wheel rolling away across the grass. MOOD: anarchic, joyful, explosive."
+ },
+ {
+  "id": "ch-x-trofej-bez-more",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kterou slavnou trofej přivezl do Evropy jako vůbec první evropský vítěz roku 2003 švýcarský tým?",
+  "answer": "Americký pohár v jachtingu",
+  "distractors": [
+   "Davisův pohár v tenisu",
+   "Ryderův pohár v golfu",
+   "Stanleyův pohár v ledním hokeji"
+  ],
+  "quip_correct": "Sto padesát let se o pohár přetahovaly mořské velmoci. Vyhrála země, kde se příboj dělá v akvaparku.",
+  "quip_wrong": "Davisův pohár Švýcaři získali až roku 2014 a v Evropě tehdy dávno nebyl žádnou novinkou.",
+  "explanation": "Loď Alinghi porazila u Aucklandu domácí Nový Zéland 5:0. Obhajoba se pak plula ve španělské Valencii, protože doma vítěz moře nemá.",
+  "about": "švýcarském týmu Alinghi",
+  "more_fact": "O Americký pohár se závodí od roku 1851, takže je starší než novodobé olympijské hry. V posádce Alinghi tehdy kormidloval Novozélanďan Russell Coutts. Roku 2007 Švýcaři trofej obhájili už bez něj.",
+  "irony_prompt": "A sleek racing yacht with tall plain white sails dominates the frame, perched triumphantly on top of a snowy Alpine peak as if it had sailed there. Smaller and subordinate: a cow wearing a captain's cap at the helm; a plain ornate silver jug trophy used as a vase for mountain flowers; a goat gripping a coiled rope. MOOD: triumphant, absurd, breezy."
+ },
+ {
+  "id": "ch-x-slovo-z-curychu",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které politické slovo, známé po celém světě, vzešlo ze švýcarské němčiny?",
+  "answer": "Puč",
+  "distractors": [
+   "Bojkot",
+   "Junta",
+   "Lobby"
+  ],
+  "quip_correct": "Země kompromisů a přesných hodinek věnovala světu slovo pro násilné převzetí moci.",
+  "quip_wrong": "Bojkot je z Irska, junta ze španělštiny a lobby z angličtiny. Švýcarský vývoz je ráznější.",
+  "explanation": "V nářečí znamenalo úder nebo náraz. Do novin ho dostal Züriputsch, povstání curyšského venkova proti liberální vládě v září 1839.",
+  "about": "původu slova puč",
+  "more_fact": "Venkovany popudilo, že vláda povolala na univerzitu teologa Davida Strausse, který zpochybňoval zázraky v evangeliích. Strauss nakonec v Curychu učit nezačal a liberální vláda po střetech ve městě padla.",
+  "irony_prompt": "A huge clenched farmer's fist in a rolled-up linen sleeve dominates the frame, knocking politely but firmly on a grand town hall door that shakes off its hinges. Smaller and subordinate: a startled councillor in a powdered wig peeking through a gap; a rooster standing on a hay cart; a pocket watch flying through the air on its chain. MOOD: rowdy, comic, sudden."
+ },
+ {
+  "id": "ch-x-napoj-z-prebytku",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co přimělo švýcarskou firmu Nestlé ve 30. letech vyvíjet rozpustnou kávu?",
+  "answer": "Přebytky kávy, se kterými si Brazílie nevěděla rady",
+  "distractors": [
+   "Objednávka švýcarské armády pro hlídky v horských pevnostech",
+   "Zákaz dovozu pražených zrn na ochranu domácích pražíren",
+   "Prosba leteckých společností o kávu bez vaření"
+  ],
+  "quip_correct": "Brazílie neměla kam s kávou, tak ji Švýcaři naučili mizet ve vodě.",
+  "quip_wrong": "Vojáci si ji oblíbili, ale až potom. Na začátku stála hora brazilských pytlů, ne horská hlídka.",
+  "explanation": "Po krachu z roku 1929 spadly ceny a Brazílie kávu dokonce pálila. Tým chemika Maxe Morgenthalera hledal řešení roky a Nescafé šlo do prodeje 1. dubna 1938.",
+  "about": "vzniku Nescafé",
+  "more_fact": "Jméno vzniklo slepením začátku slova Nestlé a francouzského café. Proslavila ho válka: rozpustnou kávu měli v přídělech američtí vojáci, kteří s ní obešli půl světa, a po roce 1945 se pila i v domácnostech.",
+  "irony_prompt": "A mountain of plain bulging burlap sacks spilling small round roasted coffee beans dominates the frame, towering over a tiny Swiss chemist in a white coat who makes it vanish by pouring it into one small steaming cup with a teaspoon. Smaller and subordinate: a relieved planter in a straw hat wiping his brow; a cow curiously sniffing the steam; snowy Alps behind. MOOD: clever, cosy, amused."
+ },
+ {
+  "id": "ch-x-nocni-cviceni",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co se povedlo rotě švýcarských vojáků při nočním cvičení v březnu 2007?",
+  "answer": "Omylem vpadnout do Lichtenštejnska",
+  "distractors": [
+   "Omylem zajmout vlastního velitele",
+   "Omylem zastavit mezinárodní rychlík",
+   "Omylem obsadit prezidentskou chatu"
+  ],
+  "quip_correct": "Nejslušnější invaze v dějinách. Přišli, zjistili to a zase odešli.",
+  "quip_wrong": "Velitel zůstal na svobodě. Zato sousední stát měl na chvíli 170 nezvaných hostů.",
+  "explanation": "Asi 170 mužů ve tmě a špatném počasí odbočilo jinam a ušlo za hranicí přes kilometr. Lichtenštejnci si ničeho nevšimli, ozvali se až sami Švýcaři.",
+  "about": "švýcarském omylu v Lichtenštejnsku",
+  "more_fact": "Lichtenštejnsko nemá armádu od roku 1868, takže bránit se nebylo jak. První nehoda to nebyla: v prosinci 1985 zapálily švýcarské střely při cvičení les patřící lichtenštejnské obci a Švýcarsko platilo miliony.",
+  "irony_prompt": "A long single file of lost soldiers in plain green uniforms dominates the frame, tiptoeing embarrassedly through a tiny moonlit mountain garden past a sleeping garden gnome. Smaller and subordinate: the leader turning a folded plain sheet upside down with a torch; an old lady in a nightcap offering them cookies from a window; a small castle on the hill with one light on. MOOD: sheepish, silent, comic."
  }
 ]
