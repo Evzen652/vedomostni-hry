@@ -23,7 +23,7 @@ import { RYCHLA_HRA } from './rychla-hra.js';
 // Otázky rychlé hry jsou veřejně na webu i s odpověďmi (2026-11-09), takže je kvíz nesmí
 // vybrat nikdy. Id hlídá generátor (jen [a-z0-9-]), proto je smí SQL nést jako literály —
 // 500 vazeb by přetáhlo limit D1 na počet parametrů.
-const BEZ_RYCHLE = RYCHLA_HRA.length
+export const BEZ_RYCHLE = RYCHLA_HRA.length
   ? ` AND id NOT IN (${RYCHLA_HRA.map(id => "'" + id + "'").join(',')})` : '';
 
 /** Pravidelné termíny v pražském čase. `den`: 0 = neděle … 6 = sobota.

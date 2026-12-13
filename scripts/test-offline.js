@@ -677,6 +677,23 @@ function jazykovyKontextKvizu(jazyk) {
   kontrola(!/push-worker/.test(fs.readFileSync(path.join("scripts", "build-public.js"), "utf8")), "build-public.js: služba s budíkem (push-worker) se nesmí nahrávat na web");
 }
 
+// Denní desítka (2026-12-13): přepínač, hra bez přihlášení, nic neprozradí a nic se neztratí.
+{
+  const k = bezKomentaru(SRC_KVIZ);
+  const telo = jmeno => { const i = k.indexOf("function " + jmeno + "("); return i < 0 ? "" : k.slice(i, k.indexOf("\n  function ", i + 10)); };
+  kontrola(/var DENNI = true;/.test(k) && /if \(DENNI\) return nactiDenni\(\);/.test(telo("nacti")), "kviz.js: denní desítka není zapnutá přepínačem DENNI");
+  const uvod = telo("domuDenni");
+  kontrola(uvod.indexOf('id="dn-hrat"') > 0 && uvod.indexOf('id="dn-hrat"') < uvod.indexOf("kz-fakta3"), "denní desítka: Hrát není hned pod datem (na telefonu by bylo pod okrajem)");
+  kontrola(!/host\(true\)/.test(k.replace(uvod, "")) && /host\(true\)/.test(uvod), "denní desítka: číslo hosta vzniká jinde než po kliknutí na Hrát (slibují to zásady)");
+  const karta = telo("kartaDne") + telo("textKeSdileni");
+  kontrola(karta && !/img\/"|\.about|correct_answer|\.question/.test(karta), "denní desítka: karta ke sdílení prozrazuje otázku nebo odpověď");
+  kontrola(/host: DENNI \? host\(\)/.test(telo("posliOdkaz")), "denní desítka: odkaz e-mailem nenese hosta (výsledek by se v jiném prohlížeči ztratil)");
+  kontrola(fs.readFileSync("soukromi.html", "utf8").includes("<code>dn_host</code>"), "soukromi.html nezmiňuje dn_host");
+  const srv = fs.readFileSync("functions/_lib/denni.js", "utf8");
+  kontrola(/env\.ALLOW_DEV_SECRET \? Number\(request\.headers\.get\('x-ted'\)\) : 0/.test(srv), "server: posun času (x-ted) není omezený na lokální vývoj");
+  kontrola(/HOST_DRZIME_DNU = 90/.test(srv), "server: hosté se nedrží 90 dní, jak slibují zásady");
+}
+
 // Odkaz „Nebo přezdívka a PIN“ v kvízu je schovaný (hráč 2026-11-09) přepínačem PIN_ODKAZ.
 // Hlídá se: přepínač je vypnutý, odkaz se kreslí JEN přes něj, a záložní formulář s PINem
 // (když chybí e-mail i Google) zůstal — jinak by se při výpadku obou nešlo přihlásit.

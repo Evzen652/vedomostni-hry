@@ -79,3 +79,12 @@ export function zpetDoHry(request, fragment) {
     },
   });
 }
+
+/** Které cesty přihlášení mají nastavené klíče. Ostatní appka vůbec nenabídne. */
+export function cestyPrihlaseni(env) {
+  return {
+    google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    facebook: !!(env.FACEBOOK_APP_ID && env.FACEBOOK_APP_SECRET),
+    email: !!((env.RESEND_API_KEY && env.MAIL_FROM) || env.ALLOW_DEV_SECRET),
+  };
+}

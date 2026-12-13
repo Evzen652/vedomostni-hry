@@ -3,6 +3,7 @@ import { currentUser } from '../../_lib/auth.js';
 import { zajistiDalsi, aktualni, kvizZRadku, verejny, poradi, lhuta, TERMINY } from '../../_lib/kviz.js';
 import { doplnKomparz, doplnOdpovedi } from '../../_lib/kviz-komparz.js';
 import { zapnute } from '../../_lib/jazyky.js';
+import { cestyPrihlaseni } from '../../_lib/prihlaseni.js';
 
 /**
  * GET /api/kviz — co se hraje: běžící nebo nejbližší kvíz, minulý večer s vítězem
@@ -58,11 +59,7 @@ export async function onRequestGet({ request, env }) {
   // Které cesty přihlášení jsou v provozu (2026-11-06). Bez nastavených klíčů appka
   // tlačítko vůbec neukáže, místo aby vedlo do chyby. E-mail lokálně jede i bez pošty
   // (odkaz se vrátí v odpovědi, viz auth/odkaz).
-  const prihlaseni = {
-    google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
-    facebook: !!(env.FACEBOOK_APP_ID && env.FACEBOOK_APP_SECRET),
-    email: !!((env.RESEND_API_KEY && env.MAIL_FROM) || env.ALLOW_DEV_SECRET),
-  };
+  const prihlaseni = cestyPrihlaseni(env);
   return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY, prihlaseni,
     // Zapnuté jazyky (KVIZ_JAZYKY). Jen „cs“ = klient přepínač jazyka vůbec neukáže.
     jazyky: zapnute(env),

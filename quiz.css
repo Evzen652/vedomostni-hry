@@ -1952,3 +1952,26 @@
   .kz-play .qz-picframe:not(.revealed) { aspect-ratio: auto; height: 120px; }
   .kz-play .qz-box { margin-top: 16px; }
 }
+/* Denní desítka (2026-12-13): úvod, výsledek dne a pořadí */
+.dn-hotovo { margin: 4px 0 0; font-size: 18px; color: var(--ink); }
+.dn-hotovo b { font-weight: 900; }
+.dn-serie { margin: 0; font-size: 15px; font-weight: 700; color: var(--teal); }
+.dn-prihlaseni { width: 100%; margin-top: 10px; }
+.dn-tecky { display: flex; justify-content: center; gap: 8px; margin: 18px 0 0; }
+.dn-tecky i { width: 22px; height: 22px; border-radius: 7px; background: var(--coral); }
+.dn-tecky i.ok { background: var(--ok); }
+.dn-srovnani { margin: 22px 0 6px; font-size: 20px; font-weight: 800; color: var(--teal); }
+.dn-ulozit { margin: 34px auto 0; }
+.dn-poradi { width: min(560px, 100%); margin: 44px auto 0; display: flex; flex-direction: column; gap: 18px; }
+.dn-prepinac { display: flex; justify-content: center; gap: 10px; }
+.dn-prepinac button { min-height: 44px; padding: 8px 18px; border-radius: 12px; border: 1.5px solid var(--teal); background: none;
+  color: var(--teal); font: 700 14.5px 'Nunito', sans-serif; cursor: pointer; }
+.dn-prepinac button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.dn-prepinac button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+#kz-poradi > .kz-tichy { margin-top: 14px; }
+.dn-dokdy { margin: 0; font-size: 15px; color: var(--ink); }
+.dn-hlavni { margin-top: 18px; }
+.dn-podtlac { margin: 10px 0 20px; }
+@media (max-width: 767px) { .dn-domu .kz-hero { width: 104px; height: 104px; } .dn-domu .kz-karta { margin-top: 22px; } }
+.dn-vysledek > .kz-odpocet { margin: 34px 0 14px; }
+.dn-ulozit .kz-prihlaska { margin-top: 10px; }

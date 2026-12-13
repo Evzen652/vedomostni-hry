@@ -64,7 +64,10 @@ export async function onRequestPost({ request, env }) {
   await env.DB.prepare('INSERT INTO login_links (token_hash, email, created_at, expires_at) VALUES (?, ?, ?, ?)')
     .bind(hash, email, now, now + ODKAZ_PLATI_MS).run();
 
-  const url = new URL(request.url).origin + '/hra#odkaz=' + token;
+  // Host z denní desítky (2026-12-13) dostane svoje číslo do odkazu. Kdo hraje uvnitř Facebooku,
+  // otevře e-mail v jiném prohlížeči, kde by server jeho dnešní výsledek nepoznal.
+  const host = /^[0-9a-f]{32}$/.test(String(body.host || '')) ? '.' + body.host : '';
+  const url = new URL(request.url).origin + '/hra#odkaz=' + token + host;
   if (posta) await sendLoginLink(env, { email, url });
   else odpoved.dev_odkaz = url;
   return json(odpoved);

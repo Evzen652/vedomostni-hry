@@ -81,6 +81,27 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — NOVÝ KONCEPT: DENNÍ DESÍTKA místo živých večerů. Postaveno lokálně, NENASAZENO.** Hráč:
+  „otázky by byly každý den, vždy jen 10, člověk by si je mohl hrát, kdy bude chtít“.
+  - **Každý den stejných 10 otázek pro všechny**, od půlnoci do půlnoci v Praze, i BEZ PŘIHLÁŠENÍ.
+    Přihlášení se nabízí až u výsledku. Pořadí dne, pořadí týdne (pondělí až neděle, jen profily)
+    a dny v řadě. Žádný komparz.
+  - **Přepínač `var DENNI = true` v `kviz.js`**; false = živé večery, kód i testy zůstaly. Otázku,
+    odhalení a rozbor kreslí tytéž funkce (`K.denni`, `cesta()`). Server: `functions/_lib/denni.js`,
+    `api/denni/`, migrace `2026-12-14-denni.sql` (jen CREATE).
+  - **Host = náhodné číslo v prohlížeči** (`dn_host`, hlavička `x-host`), vzniká až klikem na Hrát.
+    Po přihlášení server jeho dny přepíše na profil (první výsledek platí). **Odkaz z e-mailu číslo
+    nese**, protože kdo hraje uvnitř Facebooku, otevře e-mail v jiném prohlížeči. Hosté se mažou po 90 dnech.
+  - Výběr: 10 různých zemí, 4 lehčí + 6 těžších, bez dětských a bez rychlé hry. Použitá otázka se
+    nevrací (`kviz_pouzite`), fond ~2 800 vydrží asi 9 měsíců. Pak vrací 503, hlídat předem.
+  - **Karta ke sdílení neukazuje ilustraci otázky** (prozradila by odpověď), jen čtverečky. Úspěšnost
+    otázek je počítadlo `denni_stat`, ne součet odpovědí, kvůli dennímu limitu čtení D1.
+  - Rychlá hra z úvodu zmizela (konkurovala by). **Placená část se zatím nestaví**: nabídnout archiv,
+    výběr země/tématu a hru pro partu, až se ukáže, že se lidé vracejí. Ne 30 otázek denně, fond
+    by vydržel 3 měsíce.
+  - `npm run test:denni` 42 (čas posouvá hlavička `x-ted`, jen lokálně), `test:offline` 1 082.
+  - **Při nasazení:** nejdřív migrace `--remote`, pak kód. Až PO středečním večeru 16. 12., jinak se
+    na něj přihlášení nedostanou (úvod večery nezná). Upozornění na novou desítku není.
 - **2026-12-13 — PŘIHLÁŠENÍ PŘES FACEBOOK: kód NASAZEN (`263f570`, nasazení `35ab9e61`), čeká na klíče od Mety.** Zatím příspěvky ve skupinách, ne reklama. Hráč: „reklama
   na cestokviz bude hlavně tam“. Postup pro hráče: [docs/prihlaseni.md](docs/prihlaseni.md), bod 4.
   - Stejný vzor jako Google (přesměrování bez SDK, cookie + podepsaný state, CSP beze změny).

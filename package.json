@@ -45,6 +45,7 @@
     "obsah:dokonci": "node scripts/obsah/dokonci.js",
     "test:prihlaseni": "node scripts/test-prihlaseni.js",
     "test:facebook": "node scripts/test-facebook.js",
+    "test:denni": "node scripts/test-denni.js",
     "i18n:sluc": "node scripts/i18n/sluc.js",
     "i18n:kontrola": "node scripts/i18n/sluc.js --kontrola",
     "db:preklady": "node scripts/i18n/sync-d1.js && wrangler d1 execute zemekviz --local --file=data/d1-preklady.sql",

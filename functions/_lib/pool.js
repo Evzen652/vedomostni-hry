@@ -91,7 +91,7 @@ export async function pickQuestions(env, band, n, userIds = []) {
  */
 export const REZERVA = 8;
 
-const konflikt = (a, b) => (KONFLIKTY[a] || []).includes(b);   // mapa je souměrná
+export const konflikt = (a, b) => (KONFLIKTY[a] || []).includes(b);   // mapa je souměrná
 
 /**
  * Přidá do `vybrane` kandidáty, kteří nic z už vybraného neprozrazují (ani naopak), nejvýš
