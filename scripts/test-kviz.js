@@ -105,6 +105,7 @@ async function hrac(jmeno) {
   const g1 = await api('/kviz', {}, A.T);
   kontrola(g1.b.kviz && g1.b.kviz.moje_skore === bodyA && JSON.stringify(g1.b.kviz.hotove) === '[0,1,2]',
     'GET /kviz: skóre a hotové otázky pro návrat do kola (' + (g1.b.kviz && JSON.stringify(g1.b.kviz.hotove)) + ')');
+  kontrola(JSON.stringify(g1.b.kviz.trefene) === '[0,1,2]', 'GET /kviz: trefené otázky pro počet správných po obnovení stránky');
   kontrola((await api('/kviz/' + id + '/poradi', {}, A.T)).s === 425, 'pořadí během kola zavřené, i když A dohrál');
 
   // B: otevřel 0. otázku, po lhůtě už neodpoví, ale odhalení dostane hned.
@@ -114,6 +115,7 @@ async function hrac(jmeno) {
   kontrola(oB.s === 200 && oB.b.ja && oB.b.ja.pick === null, 'po vypršení času dostane B odhalení hned, bez tipu');
   const gB = await api('/kviz', {}, Bh.T);
   kontrola(gB.b.kviz && (gB.b.kviz.hotove || []).includes(0), 'otázka s vypršeným časem je pro B hotová');
+  kontrola(gB.b.kviz && Array.isArray(gB.b.kviz.trefene) && !gB.b.kviz.trefene.includes(0), 'otázka s vypršeným časem není trefená');
   // B odpoví na další dvě schválně špatně.
   for (let n = 1; n < tempo.na_kolo; n++) {
     const q = await api('/kviz/' + id + '/q/' + n, {}, Bh.T);

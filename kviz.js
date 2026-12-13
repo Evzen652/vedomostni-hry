@@ -217,13 +217,17 @@ window.ZKKviz = (function () {
     if (vypnuto()) return '<div class="kz-upozorneni" id="kz-upozorneni"><p class="kz-tichy">' + T("Upozornění jsou vypnutá.") + "</p>" +
       '<button type="button" class="kz-pinodkaz" id="kz-upozorneni-zap">' + T("Zapnout upozornění") + "</button></div>";
     var p = lzeOznamovat() ? Notification.permission : "nelze";
+    // Po posledním kole už žádné kolo nezačne, zvonek zve na vyhlášení.
+    var naVyhlaseni = stav.faze === "hotovo" && stav.posledni;
     var obsah = p === "granted"
       ? '<p class="kz-tichy">' + (pushJde() && !(K && ted() >= K.starts_at)
           ? T("Upozornění jsou zapnutá. Ozveme se 15 minut před začátkem a při startu, i když budeš mít appku zavřenou.")
+          : naVyhlaseni ? T("Upozornění jsou zapnutá. Až začne vyhlášení, ozve se zvonek, i když budeš v jiné záložce.")
           : T("Upozornění jsou zapnutá. Až začne kolo, ozve se zvonek, i když budeš v jiné záložce.")) + "</p>"
       : p === "default"
         ? '<button class="qz-more" id="kz-upozornit">' + T("Upozornit mě, až to začne") + "</button>"
-        : '<p class="kz-tichy">' + T("Nech stránku otevřenou a zapni zvuk. Až začne kolo, ozve se zvonek.") + "</p>";
+        : '<p class="kz-tichy">' + (naVyhlaseni ? T("Nech stránku otevřenou a zapni zvuk. Až začne vyhlášení, ozve se zvonek.")
+          : T("Nech stránku otevřenou a zapni zvuk. Až začne kolo, ozve se zvonek.")) + "</p>";
     if (p !== "default") obsah += '<button type="button" class="kz-pinodkaz" id="kz-upozorneni-vyp">' + T("Vypnout upozornění") + "</button>";
     if (iphoneBezPlochy()) obsah += '<p class="kz-tichy">' + T("Na iPhonu si přidej Cestokvíz na plochu: Sdílet a pak Přidat na plochu. Pak ti dáme vědět, i když bude appka zavřená.") + "</p>";
     return '<div class="kz-upozorneni" id="kz-upozorneni">' + obsah + "</div>";
@@ -487,7 +491,11 @@ window.ZKKviz = (function () {
       // Kde v kole pokračovat: otázky, které má hráč za sebou (kolo vlastním tempem).
       // Povolená oznámení z dřívějška → odběr ze serveru obnovit (jednou za načtení).
       if (lzeOznamovat() && Notification.permission === "granted") prihlasOdber();
-      if (K && K.hotove) { hotove = {}; hotoveKviz = K.id; K.hotove.forEach(function (n) { hotove[n] = true; }); }
+      if (K && K.hotove) {
+        hotove = {}; trefene = {}; hotoveKviz = K.id;
+        K.hotove.forEach(function (n) { hotove[n] = true; });
+        (K.trefene || []).forEach(function (n) { trefene[n] = true; });
+      }
       // Hráč se přihlásil znovu kvůli smazání profilu → zpátky do profilu, ne na úvod.
       if (zpetDoProfilu(false) && data.ja) { zpetDoProfilu(null); return profil(); }
       rozcestnik();
@@ -1088,9 +1096,11 @@ window.ZKKviz = (function () {
 
   // Které otázky má hráč za sebou (odpověděl, nebo mu vypršel čas). Po obnovení stránky
   // je pošle server (GET /kviz → hotove), během večera si je klient zapisuje sám.
-  var hotove = {}, hotoveKviz = null;
+  // `trefene` = které z nich trefil PŘED obnovením stránky; rozbor v paměti prohlížeče
+  // obnovením zmizí, takže by „X z Y správně“ počítalo jen zbytek kola (2026-12-13).
+  var hotove = {}, trefene = {}, hotoveKviz = null;
   function oznacHotovo(n) {
-    if (hotoveKviz !== K.id) { hotove = {}; hotoveKviz = K.id; }
+    if (hotoveKviz !== K.id) { hotove = {}; trefene = {}; hotoveKviz = K.id; }
     hotove[n] = true;
   }
   function jeHotovo(n) { return hotoveKviz === K.id && !!hotove[n]; }
@@ -1338,13 +1348,13 @@ window.ZKKviz = (function () {
   // Kolo má hráč za sebou dřív, než skončilo: čeká na přestávku (pevně koncem kola).
   function koloHotovo(i) {
     zastav();
-    stav = { faze: "hotovo", score: stav.score };
     var c = casKola(K, i), posledni = i + 1 >= K.kol;
+    stav = { faze: "hotovo", posledni: posledni, score: stav.score };
     var od = i * K.na_kolo, trefy = 0, pocet = 0;
     for (var n = od; n < od + K.na_kolo && n < K.pocet_otazek; n++) {
       pocet++;
       var z = rozborKviz === K.id && rozbor[n];
-      if (z && z.a && z.a.ja && z.a.ja.correct) trefy++;
+      if ((z && z.a && z.a.ja && z.a.ja.correct) || (hotoveKviz === K.id && trefene[n])) trefy++;
     }
     say(posledni ? T("Hotovo! Ještě chvilku, než dojedou ostatní, a jde se vyhlašovat.")
       : T("Hotovo! Dej si čaj, ostatní ještě luští."));
@@ -1354,7 +1364,8 @@ window.ZKKviz = (function () {
       "<h2>" + T("{t} z {n} správně", { t: trefy, n: pocet }) + "</h2>" +
       '<p class="kz-tichy">' + (posledni ? T("Vyhlášení začne za") : T("Přestávka s pořadím začne za")) + "</p>" +
       '<p class="kz-velkycas" id="kz-cas">' + hodiny(c.do - ted()) + "</p>" +
-      '<p class="kz-tichy">' + T("Ostatní ještě odpovídají. Celý rozbor kola uvidíš v přestávce.") + "</p>" +
+      '<p class="kz-tichy">' + (posledni ? T("Ostatní ještě odpovídají. Rozbor kola uvidíš hned po vyhlášení.")
+        : T("Ostatní ještě odpovídají. Celý rozbor kola uvidíš v přestávce.")) + "</p>" +
       upozorneniHtml() + charitaHtml(K) + "</div>";
     zapojUpozorneni();
     var el = body.querySelector("#kz-cas");

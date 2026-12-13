@@ -663,6 +663,9 @@ function jazykovyKontextKvizu(jazyk) {
   kontrola(/upozorni\(T\("Kvíz začíná!"\)/.test(telo("cekarna")), "kviz.js: čekárna neupozorní na začátek kvízu");
   kontrola(/upozorni\(T\("\{kolo\}\. kolo začíná!"/.test(telo("prestavka")), "kviz.js: konec přestávky neupozorní na další kolo");
   kontrola(/upozorni\(posledni \? T\("Vyhlášení!"\)/.test(telo("koloHotovo")), "kviz.js: konec kola neupozorní na přestávku / vyhlášení");
+  kontrola(/trefene\[n\]/.test(telo("koloHotovo")) && /K\.trefene/.test(k), "kviz.js: počet správných po kole nepočítá otázky zodpovězené před obnovením stránky");
+  kontrola(/posledni \? T\("Ostatní ještě odpovídají\. Rozbor kola uvidíš hned po vyhlášení/.test(telo("koloHotovo")) && /naVyhlaseni \?/.test(telo("upozorneniHtml")),
+    "kviz.js: po posledním kole se mluví o přestávce nebo o dalším kole");
   for (const f of ["cekarna", "prestavka", "koloHotovo"]) {
     kontrola(telo(f).includes("upozorneniHtml()") && telo(f).includes("zapojUpozorneni()"), "kviz.js: " + f + " nenabízí zapnutí upozornění");
   }

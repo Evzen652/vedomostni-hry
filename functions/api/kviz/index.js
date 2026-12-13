@@ -33,8 +33,11 @@ export async function onRequestGet({ request, env }) {
         'SELECT COALESCE(SUM(points), 0) AS s FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ?')
         .bind(k.id, me.id).first();
       kviz.moje_skore = s.s;
-      const hotove = new Set((await env.DB.prepare(
-        'SELECT q_index FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ?').bind(k.id, me.id).all()).results.map(r => r.q_index));
+      const odpovedi = (await env.DB.prepare(
+        'SELECT q_index, correct FROM kviz_odpovedi WHERE kviz_id = ? AND user_id = ?').bind(k.id, me.id).all()).results;
+      const hotove = new Set(odpovedi.map(r => r.q_index));
+      // Které z nich trefil: „4 z 10 správně“ po kole musí sedět i po obnovení stránky.
+      kviz.trefene = odpovedi.filter(r => r.correct).map(r => r.q_index).sort((a, b) => a - b);
       for (const r of (await env.DB.prepare(
         'SELECT q_index, otevreno_at FROM kviz_otevreno WHERE kviz_id = ? AND user_id = ?').bind(k.id, me.id).all()).results) {
         if (now > lhuta(k, r.q_index, r.otevreno_at)) hotove.add(r.q_index);
