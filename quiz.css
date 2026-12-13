@@ -188,9 +188,11 @@
 @keyframes qz-ping { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(2.1); opacity: 0; } }
 @keyframes qz-breathe { 0%,100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
 /* Vlajka země v pravém horním rohu rámu, v klidu (přání hráče 2026-12-13). Dřív přilétala
-   na glóbus a vlála; bod na mapě (.qz-beacon) zůstal sám. Mizí s glóbem po odpovědi. */
-.qz-globeflag { position: absolute; top: 12px; right: 12px; width: 72px; height: 72px; object-fit: cover;
-  border-radius: 12px; border: 2px solid #fffdf6; box-shadow: 0 2px 8px rgba(60,90,80,.3); }
+   na glóbus a vlála; bod na mapě (.qz-beacon) zůstal sám. Mizí s glóbem po odpovědi.
+   OBDÉLNÍK (hráč: „ne ve čtverci“): zdroj je čtverec, proto `fill`, ne `cover` — ořez by
+   Thajsku nebo Severní Koreji ukradl krajní pruhy, stlačení vrátí vlajce její poměr. */
+.qz-globeflag { position: absolute; top: 12px; right: 12px; width: 87px; height: 62px; object-fit: fill;
+  border-radius: 8px; border: 2px solid #fffdf6; box-shadow: 0 2px 8px rgba(60,90,80,.3); }
 .qz-globecap { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
   font-family: 'Nunito', sans-serif; font-style: italic; font-size: 16px; color: #4a6b64; font-weight: 700;
   letter-spacing: .02em; }
@@ -1958,7 +1960,12 @@
    (persony 2026-12-10: odpověď D byla pod okrajem a scrollovalo se během běžícího času).
    Po odhalení má rám dál poměr ilustrace. Jen kvíz, offline hra beze změny. */
 @media (max-width: 767px) {
-  .qz-globeflag { top: 10px; right: 10px; width: 52px; height: 52px; border-radius: 10px; }
+  .qz-globeflag { top: 10px; right: 10px; width: 64px; height: 46px; border-radius: 7px; }
+  /* Název země pod glóbem, ne přes něj (hráč 2026-12-13): spodních 34 px rámu patří názvu
+     a glóbus se vycentruje ve zbytku. Výška v % se počítá už z toho zmenšeného místa. */
+  .qz-globewrap { padding-bottom: 34px; }
+  .qz-globe-stage { height: 88%; }
+  .qz-globecap { bottom: 7px; line-height: 1.2; }
   .kz-play .qz-picframe:not(.revealed) { aspect-ratio: auto; height: 120px; }
   .kz-play .qz-box { margin-top: 16px; }
 }

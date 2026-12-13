@@ -84,7 +84,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 - **2026-12-13 — Vlajka země stojí v PRAVÉM HORNÍM ROHU rámu s glóbem, bez animace. Na mapě je
   jen bod. NENASAZENO.** Hráč: „nelíbí se mi ta vlající vlajka… dej ji do pravého horního rohu,
   nevlající, ale ten bod na mapě nech“. Ruší přilétající a vlající vlajku z 2026-09-24 (kód
-  `.qz-flagpin*` i `--flagfly` smazaný). `.qz-globeflag` 72 px, pod 768 px 52 px; platí pro
+  `.qz-flagpin*` i `--flagfly` smazaný). `.qz-globeflag` je OBDÉLNÍK 87 × 62 px, pod 768 px 64 × 46 px
+  (`object-fit: fill` ze čtvercového náhledu — ořez by některým vlajkám ukradl krajní pruhy). Na
+  mobilu má název země pod glóbem vlastních 34 px, dřív ležel přes něj; platí pro
   všechny režimy. `test:offline` 1 119.
 - **2026-12-13 — NASAZENO: opravy po zkušebním večeru. `master` = `3b68377`, nasazení `66654dfe`.**
   Hráč: „Ano, oprav a nasaď“. Odehrál jsem zkrácený večer na testovacím webu a našel tři věci:
