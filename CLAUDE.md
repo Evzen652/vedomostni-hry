@@ -81,7 +81,7 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
-- **2026-12-13 — PŘIHLÁŠENÍ PŘES FACEBOOK: kód hotový, čeká na klíče od Mety.** Hráč: „reklama
+- **2026-12-13 — PŘIHLÁŠENÍ PŘES FACEBOOK: kód NASAZEN (`263f570`, nasazení `35ab9e61`), čeká na klíče od Mety.** Zatím příspěvky ve skupinách, ne reklama. Hráč: „reklama
   na cestokviz bude hlavně tam“. Postup pro hráče: [docs/prihlaseni.md](docs/prihlaseni.md), bod 4.
   - Stejný vzor jako Google (přesměrování bez SDK, cookie + podepsaný state, CSP beze změny).
     Jen `public_profile` a z něj **jen číslo účtu**, ani e-mail: bez App Review a s méně údaji.
