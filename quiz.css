@@ -1971,7 +1971,9 @@
 #kz-poradi > .kz-tichy { margin-top: 14px; }
 .dn-dokdy { margin: 0; font-size: 15px; color: var(--ink); }
 .dn-hlavni { margin-top: 18px; }
-.dn-podtlac { margin: 10px 0 20px; }
+.dn-domu .kz-obsah > .kz-tichy, .dn-domu .kz-obsah > .kz-odpocet { margin: 14px 0 0; }
+.dn-domu .kz-obsah > .kz-prihlaska { margin-top: 18px; }
+.dn-domu .kz-datum { margin-top: 6px; }
 @media (max-width: 767px) { .dn-domu .kz-hero { width: 104px; height: 104px; } .dn-domu .kz-karta { margin-top: 22px; } }
 .dn-vysledek > .kz-odpocet { margin: 34px 0 14px; }
 .dn-ulozit .kz-prihlaska { margin-top: 10px; }
@@ -1983,3 +1985,5 @@
 .dn-vcera .kz-stitek { margin: 0; text-align: left; }
 .dn-vitez { margin: 4px 0 6px; font-size: 21px; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
 @media (min-width: 720px) { .dn-vcera { width: min(720px, 100%); padding: 14px 30px; } .dn-vcera img { width: 112px; height: 112px; } }
+.dn-domu .qz-modesub { margin-bottom: 34px; }
+@media (max-width: 767px) { .dn-domu .qz-modesub { margin-bottom: 8px; } }

@@ -683,7 +683,8 @@ function jazykovyKontextKvizu(jazyk) {
   const telo = jmeno => { const i = k.indexOf("function " + jmeno + "("); return i < 0 ? "" : k.slice(i, k.indexOf("\n  function ", i + 10)); };
   kontrola(/var DENNI = true;/.test(k) && /if \(DENNI\) return nactiDenni\(\);/.test(telo("nacti")), "kviz.js: denní desítka není zapnutá přepínačem DENNI");
   const uvod = telo("domuDenni");
-  kontrola(uvod.indexOf('id="dn-hrat"') > 0 && uvod.indexOf('id="dn-hrat"') < uvod.indexOf("kz-fakta3"), "denní desítka: Hrát není hned pod datem (na telefonu by bylo pod okrajem)");
+  const texty = (uvod.slice(uvod.indexOf("datumDne("), uvod.indexOf("+ vcera")).match(/<p |<ul/g) || []).length;
+  kontrola(uvod.includes('id="dn-hrat"') && !uvod.includes("kz-fakta3") && texty <= 5, "denní desítka: na kartě úvodu se zase hromadí texty (hráč: „strašně moc textu“)");
   kontrola(!/host\(true\)/.test(k.replace(uvod, "")) && /host\(true\)/.test(uvod), "denní desítka: číslo hosta vzniká jinde než po kliknutí na Hrát (slibují to zásady)");
   const karta = telo("kartaDne") + telo("textKeSdileni");
   kontrola(karta && !/img\/"|\.about|correct_answer|\.question/.test(karta), "denní desítka: karta ke sdílení prozrazuje otázku nebo odpověď");

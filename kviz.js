@@ -1936,7 +1936,6 @@ window.ZKKviz = (function () {
   function domuDenni() {
     var d = data.denni, h = d.hrac, dohrano = h && h.dohrano, rozehrano = h && !dohrano && h.hotove.length > 0;
     say(dohrano ? T("Dnešek máš za sebou. Zítra je tu nová desítka.") : T("Vítejte u Cestokvízu! Každý den nových deset otázek o světě."));
-    var fakt = function (cislo, popis) { return '<li><b class="kz-cislo">' + cislo + "</b><span>" + popis + "</span></li>"; };
     var jazyky = ZKJazyk.dostupne();
     var prepinac = jazyky.length > 1
       ? '<span class="kz-jazyky" role="group" aria-label="' + T("Jazyk") + '">' + jazyky.map(function (l) {
@@ -1957,26 +1956,18 @@ window.ZKKviz = (function () {
         (data.ja ? '<button class="qz-topme" id="kz-profil" title="' + T("Můj profil") + '">' + esc(data.ja) + "</button>" : "") + "</nav>" : "") +
       '<div class="qz-titlewrap"><div class="qz-globebg" id="qz-globebg"></div><h2>Cestokvíz</h2></div>' +
       (data.ja || dohrano ? "" :
-        '<p class="qz-modesub">' + T("Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu? Pak jsi na správném místě.") + "</p>" +
-        '<p class="qz-modesub kz-terminy">' + T("Deset otázek denně, pro všechny stejných. Zahraješ si je, kdy chceš.") + "</p>") +
+        '<p class="qz-modesub">' + T("Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?") + "</p>") +
       '<section class="kz-karta"><img class="kz-hero" src="assets/kviz-hero.jpg" alt="" onerror="this.remove()"><div class="kz-obsah">' +
-        '<p class="kz-stitek">' + T("Dnešní desítka") + "</p>" +
-        '<p class="kz-datum">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
-        (dohrano ? '<p class="dn-hotovo">' + T("Dnes máš hotovo: <b>{t} z {n}</b> správně", { t: h.spravne, n: d.pocet_otazek }) + "</p>" +
-            '<p class="kz-odpocet" id="kz-odpocet"></p>'
-          : '<p class="dn-dokdy">' + T("Hraje se do půlnoci") + "</p>") +
+        // MÁLO TEXTU (hráč 13. 12.: „je tam strašně moc textu“): datum, nadpis, tlačítko a jedna
+        // věta. Limit, půlnoc, přezdívka a vítěz jsou v pravidlech a u výsledku.
+        '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
+        '<p class="kz-datum">' + (dohrano ? T("{t} z {n} správně", { t: h.spravne, n: d.pocet_otazek }) : T("Dnešních {n} otázek", { n: d.pocet_otazek })) + "</p>" +
         (d.serie > 1 ? '<p class="dn-serie">' + serieText(d.serie) + "</p>" : "") +
-        // Hrát hned pod datem: na telefonu musí být vidět bez posouvání (lidé z Facebooku).
         '<button class="qz-go dn-hlavni" id="dn-hrat">' + (dohrano ? T("Můj výsledek") : rozehrano
           ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + " " + handArrowSvg(false) + "</button>" +
-        (data.ja || dohrano ? "" : '<p class="kz-tichy dn-podtlac">' + T("Hraj klidně bez přihlášení. O vítězství se hraje s přezdívkou.") + "</p>") +
-        (dohrano ? "" : '<ul class="kz-fakta3">' + fakt(d.pocet_otazek, T("Otázek z celého světa")) +
-            fakt(T("{n} s", { n: d.limit_s }), T("Na každou otázku")) + fakt(T("{n} min", { n: 5 }), T("Celá hra, zhruba")) + "</ul>") +
-        '<p class="kz-pocet">' + (d.dohralo ? N(d.dohralo, "Dnes má dohráno {n} hráč.", "Dnes mají dohráno {n} hráči.", "Dnes má dohráno {n} hráčů.")
-          : T("Dnes ještě nikdo nedohrál. Buď první.")) + "</p>" +
-        '<div class="kz-prihlaska">' +
-          (data.ja ? "" : '<button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Už máš profil? Přihlásit se") + "</button>") +
-        "</div></div></section>" + vcera +
+        (dohrano ? '<p class="kz-odpocet" id="kz-odpocet"></p>' : '<p class="kz-tichy">' + (data.ja ? T("Zabere to asi 5 minut.") : T("Asi 5 minut, bez přihlášení.")) + "</p>") +
+        (data.ja ? "" : '<div class="kz-prihlaska"><button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Přihlásit se") + "</button></div>") +
+        "</div></section>" + vcera +
       pravidlaObal(
         skupina("zk-tourney", T("Body"), bodyPravidla()) +
         skupina("zk-live", T("Odpovídání"), [
