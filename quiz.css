@@ -1987,3 +1987,20 @@
 @media (min-width: 720px) { .dn-vcera { width: min(720px, 100%); padding: 14px 30px; } .dn-vcera img { width: 112px; height: 112px; } }
 .dn-domu .qz-modesub { margin-bottom: 34px; }
 @media (max-width: 767px) { .dn-domu .qz-modesub { margin-bottom: 8px; } }
+/* Úvod na počítači (hráč 13. 12.: „vypadá divně, minimálně na PC“): glóbus je vidět CELÝ a nadpis
+   je v jeho středu (dřív ho karta uřízla v půlce), pilulka s profilem sedí u pravého okraje okna
+   naproti hostiteli a karta je větší. position: static = menu se ukotví k oknu, ne ke sloupci. */
+@media (min-width: 900px) {
+  .dn-domu { position: static; padding-top: 34px; }
+  .dn-domu .qz-titlewrap { height: 250px; margin-bottom: 12px; }
+  .dn-domu .qz-titlewrap h2 { margin: 0; font-size: 52px; }
+  .dn-domu .qz-globebg { width: 250px; height: 250px; transform: translate(-50%, -50%); }
+  .dn-domu .qz-modesub { margin: 0 0 20px; font-size: 18px; }
+  .dn-domu .kz-karta { width: min(840px, 100%); padding: 32px 40px 32px 32px; gap: 40px; }
+  .dn-domu .kz-hero { width: 290px; height: 290px; border-radius: 20px; }
+  .dn-domu .kz-stitek { font-size: 14px; }
+  .dn-domu .kz-datum { font-size: 34px; }
+  .dn-domu .dn-hlavni { margin-top: 26px; font-size: 24px; padding: 18px 46px; }
+  .dn-domu .kz-obsah > .kz-tichy { font-size: 16px; margin-top: 18px; }
+  .dn-domu .kz-pravidla, .dn-domu .dn-vcera { width: min(840px, 100%); }
+}
