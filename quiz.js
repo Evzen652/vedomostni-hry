@@ -76,10 +76,15 @@
   // (a u čehokoli, co není cesta do assets/) vrací cestu beze změny.
   function male(p){ return /^assets[/](country|cont|section|mode|band|jump)-[a-z0-9-]+[.]jpg$/.test(p||"") ? "assets/male/" + p.slice(7) : p; }
   function flagStamp(cc, cls){ if(!cc) return ""; return `<img class="${cls||"qz-stamp"}" src="${male("assets/country-"+esc(cc)+".jpg")}" alt="" onerror="this.style.display='none'">`; }
-  // Vlajka země stojí v pravém horním rohu rámu s glóbem, bez animace (přání hráče
-  // 2026-12-13: „nelíbí se mi ta vlající vlajka“). Zemi na mapě ukazuje jen bod .qz-beacon.
-  // Je to tatáž ironická vlajka jako na dlaždici výběru země; nenačtená se schová.
-  function vlajkaRohu(cc){ return flagStamp(cc, "qz-globeflag"); }
+  // U otázky visí v rámu VELKÁ VLAJKA země s názvem a okruhem místo glóbu (hráč 2026-12-13:
+  // „ty vlajky jsou daleko vystižnější a vtipnější než ten globus“). Plné rozlišení (512 px),
+  // náhled 320 by byl na hustém displeji měkký. Nenačtená se schová, text zůstane.
+  // Otázka, která se ptá na vlajku, ji až do odpovědi NEUKÁŽE — obrázek by ji prozradil.
+  const PTA_SE_NA_VLAJKU = /vlaj[ck]|flag|bander/i;
+  function vlajkaHtml(q, country, section){
+    const tajna = !q.cc || PTA_SE_NA_VLAJKU.test(q.question||"");
+    return `<div class="qz-vlajka${tajna?" bez":""}">${tajna ? "" : `<img src="assets/country-${esc(q.cc)}.jpg" alt="" onerror="this.style.display='none'">`}<span class="qz-vlajkatext"><b>${country}</b><span>${section}</span></span></div>`;
+  }
 
   let data = null, csVoice = null;
   // Odkaz „zdroj" je schválně vypnutý všude (karta s odpovědí i překryv „Víc o tom").
@@ -436,18 +441,12 @@
   // Jen když je shell právě otočený — jinak by resize přepsal transform i jiným obrazovkám.
   window.addEventListener("resize", () => { if(S.mode==="party" && document.getElementById("qz-shell").style.transform) applyRotation(); });
 
-  // ---- reálný 3D glóbus v medailonku (natáčí se na zemi otázky) ----
-  // Malovaná akvarelová mapa světa, equirektangulární 1456×728 (od 2026-09-01; předtím
-  // 1024×512 — ta je v gitu, zálohu do assets/ schválně nedávám, celá složka se kopíruje
-  // do nasazení). Zálohu původního fotografického blue-marble drží assets/earth-bluemarble.jpg.
-  // GEOGRAFIE MUSÍ SEDĚT, není to dekorace: `spinGlobeTo()` natáčí kouli na souřadnice
-  // a značka `.qz-beacon` sedí napevno uprostřed rámu, takže posunutá pevnina = ukázaná
-  // špatná země. Nová textura byla proti staré ověřena blokovou korelací masek souše
-  // (medián odchylky 1,5° délky a 1° šířky, tj. ~4 px na glóbu při značce široké 13 px).
+  // ---- malovaný 3D glóbus za nadpisem rozcestníku (a online lobby) ----
+  // Malovaná akvarelová mapa světa, equirektangulární 1456×728. U otázky glóbus od 2026-12-13
+  // není (nahradila ho vlajka), takže se už nenatáčí na zemi, jen se v klidu točí.
   const EARTH_TEX = "assets/earth.jpg";
   // CSS animace řeší @media (prefers-reduced-motion), rotace glóbu je ale v JS — vypnout ji musíme tady
   const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const COUNTRY_LL = { ar:[-54.44,-25.7], at:[16.31,48.18], au:[134,-25], be:[4.47,50.85], bg:[23.32,42.7], br:[-60,-3], ca:[-79.07,43.08], ch:[7.45,46.95], cl:[-68.5,-24], cn:[103,35], cz:[14.4,50.09], de:[10.75,47.56], dk:[10,56], ec:[-90.97,-0.95], eg:[31.2,30], es:[2.17,41.4], fi:[26,64], fj:[178.4,-18.1], fr:[2.12,48.8], ga:[9.6,-2.2], gb:[-1.83,51.18], gr:[23.73,37.97], hu:[19.04,47.5], id:[110.2,-7.61], ie:[-8,53.3], il:[35.23,31.78], in:[79,21], it:[12.32,45.44], jp:[139.7,35.7], ke:[36.8,-1.3], kp:[128.08,41.99], kr:[126.98,37.58], mn:[106.92,47.92], mx:[-99.1,19.4], my:[101.71,3.16], nl:[4.9,52.37], no:[9.5,61], nz:[174.8,-41.3], pe:[-72.54,-13.16], ph:[121.14,16.93], pk:[74.32,31.59], pl:[19.94,50.06], pt:[-8,39.5], ro:[26.1,44.43], ru:[100,62], sa:[37.95,26.79], se:[18.3,57.64], sk:[17.1,48.14], th:[100.49,13.74], tr:[28.98,41.01], tw:[121.56,25.03], ua:[30.51,50.45], us:[-98.5,39.8], vn:[107.18,20.91], za:[24.7,-28.5] };   // přibližný střed země pro natočení
   let g3 = null;
   function initGlobe3d(){
     if(g3 || typeof THREE === "undefined") return;
@@ -457,12 +456,6 @@
       renderer.setPixelRatio(1); renderer.setSize(460,460,false);   // přepočítá resizeGlobe() při vložení
       if(THREE.sRGBEncoding!==undefined) renderer.outputEncoding=THREE.sRGBEncoding;
       const scene=new THREE.Scene();
-      // POZOR, tohle je jedna ze DVOU nezávislých pák a pletou se:
-      //   - vzdálenost kamery = KOLIK SVĚTA je v rámu (2.3 ≈ ±31° oblouku),
-      //   - velikost medailonu v quiz.css = jak velké je to všechno na obrazovce.
-      // Zemi zvětšíš obojím, ale „glóbus je moc přiblížený" řeší jen tahle. Hodnota je
-      // vyladěná mezi dvěma stížnostmi: na 2.25 byla země moc malá, na 1.95 byl záběr moc těsný —
-      // vyřešeno tak, že záběr zůstal široký a zvětšil se místo toho medailon.
       const camera=new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.set(0,0,2.15);
       // malovaná textura → matně a rovnoměrně nasvícené (žádný lesk ani ostrý den/noc terminátor),
       // ať glóbus vypadá jako namalovaný papírový míč, ne naleštěná planeta
@@ -474,27 +467,14 @@
       try { tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); } catch(e){ /* starší three */ }
       const earth=new THREE.Mesh(new THREE.SphereGeometry(1,48,32), new THREE.MeshPhongMaterial({ map:tex, shininess:0 }));
       scene.add(earth);
-      g3={ renderer, scene, camera, earth, canvas:cv, targetY:0, curY:0, targetX:0, curX:0, auto:false };
+      g3={ renderer, scene, camera, earth, canvas:cv, curY:0 };
       (function loop(){ requestAnimationFrame(loop); if(!g3) return;
-        if(REDUCED_MOTION){ g3.curY=g3.targetY; g3.curX=g3.targetX; }   // bez rotace, rovnou na místo
-        else if(g3.auto) g3.curY += 0.0015;                  // klidová rotace (~70 s/otáčka)
-        else g3.curY += (g3.targetY-g3.curY)*0.08;           // natočení na zemi otázky
-        if(!REDUCED_MOTION) g3.curX += (g3.targetX-g3.curX)*0.08;
-        g3.earth.rotation.y=g3.curY; g3.earth.rotation.x=g3.curX;
+        if(!REDUCED_MOTION) g3.curY += 0.0015;               // klidová rotace (~70 s/otáčka)
+        g3.earth.rotation.y=g3.curY; g3.earth.rotation.x=0.32;
         if(!g3.canvas.isConnected) return;                   // nerenderuj, když glóbus není vidět (výkon)
         g3.renderer.render(g3.scene,g3.camera);
       })();
     } catch(e){ g3=null; }
-  }
-  function spinGlobeTo(cc){
-    if(!g3) return;
-    g3.auto=false;
-    const ll = COUNTRY_LL[cc] || [0,20];
-    let ty = -(ll[0]*Math.PI/180) - Math.PI/2;          // délku natoč k pozorovateli
-    while(ty-g3.curY >  Math.PI) ty -= 2*Math.PI;        // nejkratší cesta
-    while(ty-g3.curY < -Math.PI) ty += 2*Math.PI;
-    g3.targetY=ty;
-    g3.targetX=ll[1]*Math.PI/180;                        // plný náklon podle šířky, ať míří přesně na zemi
   }
   // Kreslicí plocha musí mít tolik pixelů, kolik jich displej skutečně zobrazí. Do
   // 2026-09-01 tu bylo natvrdo 460×460 s `setPixelRatio(1)`, takže na hustém displeji
@@ -519,19 +499,11 @@
     g3.px=px; g3.renderer.setSize(px, px, false);
   }
   window.addEventListener("resize", resizeGlobe);
-  function mountGlobeMedal(cc){
-    const medal=document.getElementById("qz-medal"); if(!medal) return;
-    initGlobe3d();
-    if(g3 && g3.canvas){ medal.innerHTML=""; medal.appendChild(g3.canvas); resizeGlobe(); spinGlobeTo(cc); }
-    else { medal.innerHTML='<div class="land a"></div><div class="land b"></div>'; }   // fallback (Three.js chybí)
-  }
   // úvodní obrazovka: velký glóbus v klidové rotaci za kartami režimů
   function mountGlobeBg(){
     const bg=document.getElementById("qz-globebg"); if(!bg) return;
     initGlobe3d();
-    // Glóbus je sdílený singleton, takže se musí zhasnout zvýraznění z poslední otázky —
-    // na rozcestníku nemá svítit žádná země.
-    if(g3 && g3.canvas){ bg.innerHTML=""; bg.appendChild(g3.canvas); resizeGlobe(); g3.auto=true; g3.targetX=0.32; }
+    if(g3 && g3.canvas){ bg.innerHTML=""; bg.appendChild(g3.canvas); resizeGlobe(); }
   }
 
   // PŘI STARTU SE STAHUJE INDEX, NE CELÝ FOND (2026-09-06). Do téhle změny se tu
@@ -1849,7 +1821,7 @@
       <img class="qz-picbg" id="qz-pic-bg" ${zdroj} alt="" aria-hidden="true">
       <img class="qz-pic" id="qz-pic-img" ${zdroj} alt="">
       <div class="qz-pic-fallback" id="qz-pic-fb">${flagStamp(q.cc,"qz-flagbig")}<span class="qz-pic-fb-text"><span class="country">${country}</span><span class="sec">${section}</span></span></div>
-      <div class="qz-globewrap"><span class="qz-globe-stage"><span class="qz-medal" id="qz-medal"></span><span class="qz-beacon"></span></span>${vlajkaRohu(q.cc)}<span class="qz-globecap">${country}</span></div>
+      ${vlajkaHtml(q, country, section)}
     </div>`;
   }
   // Okno z quiz.js ven. Online režim si otázku kreslí vlastní funkcí
@@ -1863,7 +1835,6 @@
   window.ZKPicframe = {
     html: (q, odlozit) => picframeHtml(q, odlozit),  // řetězec do innerHTML (obal + rám + prázdný blok)
     wire: () => wirePic(),             // navěsí onload/onerror u ilustrace
-    globe: cc => mountGlobeMedal(cc),  // připne sdílený 3D glóbus a natočí na zemi
     reveal: () => revealPic(),         // po odpovědi odhalí ilustraci
     podObrazek: box => presunPodObrazek(box),  // přestěhuje vysvětlení a tlačítka pod rám
   };
@@ -1961,13 +1932,13 @@
       ${topHtml(n,total)}
       <div class="qz-box" id="qz-box">
         <div class="qz-timerbar" id="qz-timerbar" style="display:none"><div></div></div>
-        <div class="qz-meta">${esc(zemeOtazky(q))} · ${esc(sekceOtazky(q))} · ${diffHtml(q)}${S.mode==="party"?` · <b style="color:${cur().color}">${esc(cur().name)}</b> na tahu`:""}</div>
+        <div class="qz-meta"><span class="qz-misto">${esc(zemeOtazky(q))} · ${esc(sekceOtazky(q))} ·</span> ${diffHtml(q)}${S.mode==="party"?` · <b style="color:${cur().color}">${esc(cur().name)}</b> na tahu`:""}</div>
         <div class="qz-q">${esc(q.question)}</div>
         ${ansHtml}
       </div>
       ${picframeHtml(q)}
     </div>`;
-    wirePic(); wireTop(q); mountGlobeMedal(q.cc);
+    wirePic(); wireTop(q);
     body.querySelectorAll("#qz-box .qz-a").forEach(btn => btn.addEventListener("click", () => answer(q, answers[+btn.dataset.i])));
     // Fokus na první odpověď. Obrazovka se překresluje přes innerHTML, takže bez tohohle
     // spadne fokus na začátek stránky a kdo hraje klávesnicí, protabovává se u KAŽDÉ otázky

@@ -10,7 +10,6 @@
  * z quiz.js a spustí ve `vm`. Celý soubor načíst nejde — sahá na DOM hned na 6. řádku.
  *
  * Každá kontrola odpovídá chybě, která se v projektu opravdu stala:
- *   - chybějící COUNTRY_LL   → glóbus mířil do Guinejského zálivu (2026-08-29)
  *   - sekce mimo SECTION_ORDER → 536 otázek nedosažitelných přes výběr tématu (2026-08-30)
  *   - fond menší než nabídka → hra by slíbila víc, než dá
  *
@@ -88,7 +87,6 @@ for (const [jmeno, zdroj] of [["quiz.js", SRC], ["online.js", SRC_ONLINE], ["kvi
 const COUNTRY_BY_CC = konstanta("COUNTRY_BY_CC");
 const COUNTRY_FLAG = konstanta("COUNTRY_FLAG");
 const COUNTRY_CONT = konstanta("COUNTRY_CONT");
-const COUNTRY_LL = konstanta("COUNTRY_LL");
 const CONTINENTS = konstanta("CONTINENTS");
 const SECTION_ORDER = konstanta("SECTION_ORDER");
 const SECTION_EMOJI = konstanta("SECTION_EMOJI");
@@ -109,16 +107,13 @@ const fond = (cc, band) => otazky.filter(q => q.cc === cc &&
 sekce("Země: čtyři mapy musí sedět na sebe");
 const ccs = Object.keys(COUNTRY_BY_CC);
 for (const cc of ccs) {
-  // Bez souřadnic se glóbus natočí na fallback [0,20] — tedy do Guinejského zálivu.
-  // Přesně tahle chyba postihla 6 zemí přidaných 2026-08-15.
-  kontrola(COUNTRY_LL[cc], "země " + cc + " nemá souřadnice v COUNTRY_LL (glóbus by mířil mimo)");
+  // Vlajka je u otázky hlavní obrázek rámu (2026-12-13).
+  kontrola(fs.existsSync(path.join(process.cwd(), "assets", "country-" + cc + ".jpg")), "země " + cc + " nemá malovanou vlajku assets/country-" + cc + ".jpg");
   kontrola(COUNTRY_FLAG[cc], "země " + cc + " nemá vlajkové emoji");
   kontrola(COUNTRY_CONT[cc], "země " + cc + " nemá kontinent");
   kontrola(!COUNTRY_CONT[cc] || CONTINENTS.some(k => k.id === COUNTRY_CONT[cc]),
     "země " + cc + " míří na neznámý kontinent " + COUNTRY_CONT[cc]);
 }
-for (const cc of Object.keys(COUNTRY_LL))
-  kontrola(COUNTRY_BY_CC[cc], "COUNTRY_LL má navíc zemi " + cc + ", kterou appka nezná");
 
 sekce("Sekce: co je v datech, musí jít vybrat");
 const vDatech = [...new Set(otazky.map(q => q.section).filter(Boolean))];
@@ -1642,7 +1637,7 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
 
 
 // ŽIVÝ KVÍZ — nálezy person 2026-12-10: vteřiny číslem, „Odesílám…“, posun k „Další otázka“
-// na telefonu, úspěšnost v rozboru, zarovnání odhalené odpovědi, menší glóbus na telefonu.
+// na telefonu, úspěšnost v rozboru, zarovnání odhalené odpovědi, nízký rám na telefonu.
 {
   const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   kontrola(/id="kz-sec"/.test(SRC_KVIZ) && /sec\.textContent = Math\.max\(0, Math\.ceil\(zbyva \/ 1000\)\)/.test(SRC_KVIZ),
@@ -1654,12 +1649,17 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     "kvíz: rozbor neukazuje úspěšnost otázky");
   kontrola(/\.qz-play \.qz-ans \.qz-a\.locked \{[^}]*align-items: flex-start/.test(css),
     "odhalená odpověď skáče na střed (.qz-a.locked bez align-items: flex-start)");
-  // Vlajka v rohu v klidu, na mapě jen bod (hráč 2026-12-13).
-  kontrola(/class="qz-beacon"><\/span><\/span>\$\{vlajkaRohu\(q\.cc\)\}/.test(SRC) && /\.qz-globeflag \{/.test(css)
-    && !/\.qz-globeflag[^}]*animation/.test(css) && !/flagpin|flagfly/.test(SRC + css),
-    "quiz.js/css: vlajka země nestojí v rohu rámu, nebo se vrátila vlající na glóbus");
+  // Velká vlajka místo glóbu u otázky, v klidu (hráč 2026-12-13). Otázka na vlajku ji skryje.
+  kontrola(/\$\{vlajkaHtml\(q, country, section\)\}/.test(SRC) && /\.qz-vlajka img \{/.test(css)
+    && !/\.qz-vlajka[^{]*\{[^}]*animation/.test(css) && !/flagpin|globeflag|qz-medal/.test(SRC + css),
+    "quiz.js/css: u otázky chybí velká vlajka, hýbe se, nebo se vrátil glóbus");
+  const tajne = new RegExp((SRC.match(/PTA_SE_NA_VLAJKU = \/(.*?)\/i;/) || [0, "^$"])[1], "i");
+  for (const t of ["Kolik pruhů má malajsijská vlajka?", "Co je na vietnamské vlajce?", "Jaké barvy mají vlajky?", "What is on the flag?", "Welche Flagge hat"])
+    kontrola(tajne.test(t), "vlajka by prozradila odpověď: " + t);
+  kontrola(/question: q\.question \}, true\)/.test(SRC_KVIZ) && /question: q\.question,\s*\}, true\)/.test(SRC_ONLINE),
+    "kvíz nebo online neposílá do rámu text otázky, takže by vlajka prozradila odpověď");
   kontrola(/\.kz-play \.qz-picframe:not\(\.revealed\) \{[^}]*height: 120px/.test(css),
-    "kvíz: glóbus u otázky na telefonu není zmenšený");
+    "kvíz: rám u otázky na telefonu není nízký");
 }
 
 

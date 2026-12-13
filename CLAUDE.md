@@ -81,6 +81,16 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — U OTÁZKY JE VELKÁ VLAJKA MÍSTO GLÓBU, s názvem země a okruhem. NENASAZENO.** Hráč:
+  „ty vlajky jsou daleko vystižnější a vtipnější než ten globus… co kdybysme ho úplně zrušili“.
+  Ruší vlajku v rohu i bod na mapě ze stejného dne. Glóbus zůstal jen za nadpisem rozcestníku
+  a online lobby (`ZKGlobe.bg`); `COUNTRY_LL`, `spinGlobeTo` a `ZKPicframe.globe` jsou pryč.
+  - `vlajkaHtml()` v `quiz.js` sdílí všechny režimy. Vlajka je čtverec 512 px (ne náhled 320),
+    natočená o 4°, bez animace. Na telefonu je vlevo a text vedle ní.
+  - **Otázka na vlajku ji neukáže** (`PTA_SE_NA_VLAJKU`, asi 45 otázek) — prozradila by odpověď.
+    Kvíz i online proto posílají do rámu i text otázky.
+  - Země a okruh v kartě (`.qz-misto`) se během otázky skryjí, po odpovědi se vrátí. Na
+    768–899 px zůstávají pořád, protože rám je tam až pod kartou.
 - **2026-12-13 — Tlačítka pod kartou výsledku: „Sdílet výsledek“, pod ním tichý odkaz „Uložit
   obrázek“, s mezerou 34 px „Na úvod“. NASAZENO (`0a5d46c`).** Chrome na Windows soubory sdílet umí, takže se tam
   ukázala telefonní trojice vedle sebe a „Na úvod“ zajelo pod sdílení: mezera visela na třídě

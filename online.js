@@ -1073,28 +1073,25 @@ window.ZKOnline = (function () {
     });
   }
 
-  /* Rám s glóbem a ilustrací u otázky (2026-09-03). Online si otázku kresli sám, takže
-   * mu tenhle rám do teď chyběl — hráč u zeměpisné otázky neviděl, kde ta země je.
+  /* Rám s vlajkou země a ilustrací u otázky. Online si otázku kreslí sám, rám si půjčuje.
    * Kreslí ho quiz.js přes `window.ZKPicframe`; když modul chybí (samostatně nasazený
    * online, jiný pořádek skriptů), vrátí se prázdný řetězec a mřížka `.qz-play` dá kartě
    * obě sloupce — přesně jako dřív. Proto to nikde nekontroluje `if` navíc.
    *
    * `cc` posílá server od téhož data; u starší rozehrané hry chybět může, takže se
-   * dobere z prefixu `id` (`se-k-…`). Bez něj by glóbus mířil na fallback [0,20],
-   * tedy do Guinejského zálivu — přesně chyba, co se řešila 2026-08-29. */
+   * dobere z prefixu `id` (`se-k-…`), jinak by v rámu chyběla vlajka. */
   function picframe(q) {
     if (!window.ZKPicframe) return "";
     // `true` = ilustraci stáhnout až po odpovědi. Kreslí odpověď, takže přednačtená by
     // šla otevřít ze síťového provozu předem — u serverových otázek jediná cesta k odpovědi.
     return window.ZKPicframe.html({
       id: q.id, cc: q.cc || String(q.id || "").split("-")[0],
-      country: q.country, section: q.section,
+      country: q.country, section: q.section, question: q.question,
     }, true);
   }
   function zapojPicframe(q) {
     if (!window.ZKPicframe) return;
     window.ZKPicframe.wire();
-    window.ZKPicframe.globe(q.cc || String(q.id || "").split("-")[0]);
   }
 
   /* Hlášky pro vypršení času.
@@ -1141,8 +1138,8 @@ window.ZKOnline = (function () {
           '<div class="qz-timerbar" id="zk-timer"><div style="width:100%"></div></div>' +
           // Štítek obtížnosti kreslí quiz.js (`window.ZKDiff`) — SVG hvězd se nekopíruje.
           // Když modul chybí, řádek prostě zůstane bez štítku, stejně jako do teď.
-          '<div class="qz-meta">' + esc(q.country) + " · " + esc(q.section) +
-            (window.ZKDiff ? " · " + window.ZKDiff.html(q) : "") + "</div>" +
+          '<div class="qz-meta"><span class="qz-misto">' + esc(q.country) + " · " + esc(q.section) + " ·</span> " +
+            (window.ZKDiff ? window.ZKDiff.html(q) : "") + "</div>" +
           '<div class="qz-q">' + esc(q.question) + "</div>" +
           '<div class="qz-ans">' + q.options.map(function (o, i) {
             return '<button class="qz-a" data-i="' + i + '">' + esc(o) +
@@ -1328,7 +1325,7 @@ window.ZKOnline = (function () {
         else if (s) s.remove();
       });
       say(a.correct ? "Správně!" : pick === -1 ? "Čas vypršel." : "Tentokrát vedle.");
-      // Ilustrace je odměna za odpověď, ne nápověda — do téhle chvíle je v rámu glóbus.
+      // Ilustrace je odměna za odpověď, ne nápověda — do téhle chvíle je v rámu vlajka.
       if (window.ZKPicframe) window.ZKPicframe.reveal();
       // Skóre se v praporku PŘETÁČÍ ze starého na nové, stejně jako offline (2026-09-07).
       // Dopočítávání dělá quiz.js přes `ZKAnim`, ať je ta logika v appce jen jednou;

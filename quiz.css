@@ -92,7 +92,7 @@
   padding: 6px 14px; font-family: 'Nunito', sans-serif; font-weight: 650; box-shadow: 0 3px 0 #e3d5b8; display: flex; gap: 8px; align-items: center; }
 .qz-scorepill b { font-size: 17px; }
 
-/* rám = jedno okno: u otázky v něm žije glóbus, u odpovědi se odhalí fotka */
+/* rám = jedno okno: u otázky v něm visí vlajka země, u odpovědi se odhalí fotka */
 .qz-picframe { position: relative; margin: 12px 16px 0; height: 320px; border-radius: 18px; overflow: hidden;
   border: 3px solid #fffdf6; outline: 2px solid #d8c9ad; box-shadow: 0 10px 26px rgba(120,90,50,.28);
   background: radial-gradient(120% 130% at 50% 18%, #e6f1ed 0%, #c6ddd6 50%, #a7c6bd 100%);
@@ -168,59 +168,35 @@
 .qz-picwrap > .qz-extra .qz-more { border-width: 1px; border-radius: 11px;
   background: rgba(47, 125, 120, .07); font-weight: 600; }
 
-/* glóbus (malovaný 3D) — u otázky hrdina uprostřed, u odpovědi malý odznak v rohu */
-.qz-globewrap { position: absolute; inset: 0; z-index: 6; display: flex;
-  align-items: center; justify-content: center; }
-/* velikost se odvíjí od výšky rámu, ne pevných px — jinak se orbit (110 %)
-   a záře (128 %) v nižším rámu ořežou o horní a spodní hranu */
-.qz-globe-stage { position: relative; display: flex; align-items: center; justify-content: center;
-  height: min(68%, 290px); aspect-ratio: 1; }
-/* atmosférická záře za glóbem */
-.qz-globe-stage::before { content: ""; position: absolute; width: 128%; height: 128%; border-radius: 50%; z-index: 0;
-  background: radial-gradient(circle, rgba(126,206,224,.55) 0%, rgba(126,206,224,.18) 55%, rgba(126,206,224,0) 72%);
-  filter: blur(4px); animation: qz-breathe 5.5s ease-in-out infinite; }
-/* pulzující značka „tady jsi" na zemi (glóbus je natočen zemí k pozorovateli) */
-.qz-beacon { position: absolute; z-index: 7; width: 13px; height: 13px; border-radius: 50%; background: var(--coral);
-  box-shadow: 0 0 0 3px #fffdf6, 0 2px 6px rgba(0,0,0,.35); }
-.qz-beacon::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--coral);
-  animation: qz-ping 3.4s ease-out infinite; }
-/* zpomaleno a zjemněno (2026-08-29) — původní 1,9s/scale(2,8)/opacity .85 působilo při čtení otázky rušivě */
-@keyframes qz-ping { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(2.1); opacity: 0; } }
-@keyframes qz-breathe { 0%,100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
-/* Vlajka země v pravém horním rohu rámu, v klidu (přání hráče 2026-12-13). Dřív přilétala
-   na glóbus a vlála; bod na mapě (.qz-beacon) zůstal sám. Mizí s glóbem po odpovědi.
-   ČTVEREC schválně: vlajky jsou tak namalované, obdélník by je ořízl nebo stlačil (hráč
-   ho vyzkoušel a vrátil zpět). */
-.qz-globeflag { position: absolute; top: 12px; right: 12px; width: 72px; height: 72px; object-fit: cover;
-  border-radius: 12px; border: 2px solid #fffdf6; box-shadow: 0 2px 8px rgba(60,90,80,.3); }
-.qz-globecap { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
-  font-family: 'Nunito', sans-serif; font-style: italic; font-size: 16px; color: #4a6b64; font-weight: 700;
-  letter-spacing: .02em; }
-.qz-medal { position: relative; flex: none; width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-  background: radial-gradient(circle at 36% 30%, #9fd0c6 0%, #5aa79e 45%, #2f7d78 78%, #1f5f5c 100%);
-  border: 3px solid #fffdf6; outline: 2px solid #d8c9ad;
-  box-shadow: inset -10px -8px 20px rgba(20,60,55,.35), 0 10px 22px rgba(60,90,80,.35); }
-/* Dobarvení glóbu u otázky (2026-09-15, přání hráče „trochu dobarvi ten globus"). Filtrem
-   na plátně, NE přemalováním assets/earth.jpg: textura je ověřená proti skutečným obrysům
-   zemí a sdílí ji i glóbus na rozcestníku — tady se dá síla doladit jedním číslem. */
-.qz-medal canvas { filter: saturate(2.15) contrast(1.13); }
-.qz-medal .land { position: absolute; background: #a9bf77; border-radius: 52% 48% 60% 40%/58% 46% 54% 42%;
-  box-shadow: inset -3px -4px 8px rgba(90,110,50,.45); }
-.qz-medal .land.a { width: 34%; height: 24%; left: 12%; top: 26%; transform: rotate(-10deg); }
-.qz-medal .land.b { width: 46%; height: 30%; left: 40%; top: 18%; background: var(--coral);
-  box-shadow: inset -3px -4px 8px rgba(150,50,30,.4), 0 0 0 3px #fffdf6, 0 0 18px rgba(226,114,91,.5); }
-/* u otázky: fotka schovaná (žádný spoiler), glóbus vyplní rám */
+/* Velká vlajka země u otázky (2026-12-13, místo glóbu): nálepka na kufru, v klidu, pod ní
+   název a okruh. Velikost jde z výšky rámu, který lícuje s kartou, proto procenta. */
+.qz-vlajka { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px; padding: 16px; box-sizing: border-box; }
+.qz-vlajka img { flex: none; height: min(62%, 270px); aspect-ratio: 1; object-fit: cover; box-sizing: border-box;
+  border: 6px solid #fffdf6; border-radius: 20px; transform: rotate(-4deg); box-shadow: 0 12px 26px rgba(60,90,80,.34); }
+.qz-vlajkatext { display: flex; flex-direction: column; gap: 3px; text-align: center; min-width: 0;
+  font-family: 'Nunito', sans-serif; line-height: 1.2; overflow-wrap: anywhere; }
+.qz-vlajkatext b { font-size: 24px; font-weight: 800; color: var(--ink); }
+.qz-vlajkatext span { font-size: 16px; font-weight: 650; color: #3f5d57; }
+.qz-vlajka.bez .qz-vlajkatext b { font-size: 32px; }
+/* Název a okruh nese rám, v kartě by byly podruhé. Vrátí se tam po odpovědi, kdy vlajku
+   vystřídá ilustrace, a na šířkách, kde je rám až POD kartou (viz 768–899 px níž). */
+.qz-play:has(.qz-picframe:not(.revealed)) .qz-misto { display: none; }
+@media (min-width: 768px) and (max-width: 899px) {
+  .qz-play:has(.qz-picframe:not(.revealed)) .qz-misto { display: inline; }
+}
+/* u otázky: fotka schovaná (žádný spoiler), vlajka vyplní rám */
 .qz-picframe:not(.revealed) .qz-pic,
 .qz-picframe:not(.revealed) .qz-picbg,
 .qz-picframe:not(.revealed) .qz-pic-fallback { opacity: 0; pointer-events: none; }
-/* u odpovědi je hrdinou fotka: dojede zblízka a glóbus se odklidí */
+/* u odpovědi je hrdinou fotka: dojede zblízka a vlajka se odklidí */
 @keyframes qz-picin { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: none; } }
 .qz-picframe.revealed .qz-pic { animation: qz-picin .6s cubic-bezier(.22,.9,.3,1) both; }
 /* Podklad naskakuje se stejným náběhem, ale bez posunu — `transform` má vlastní
    (scale 1.06), takže ho animace `qz-picin` nesmí přebít. */
 .qz-picframe.revealed .qz-picbg { animation: qz-picbgin .6s ease both; }
 @keyframes qz-picbgin { from { opacity: 0; } to { opacity: 1; } }
-.qz-picframe.revealed .qz-globewrap { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.qz-picframe.revealed .qz-vlajka { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
 
 .qz-box { margin: 14px 16px 2px; position: relative; z-index: 2; background: var(--paper2);
   border: 2px solid #dccdb0; border-radius: 20px; padding: 18px 20px; box-shadow: 0 5px 0 #e3d5b8, 0 16px 34px rgba(120,90,50,.18);
@@ -896,6 +872,8 @@
 .qz-school .qz-a { font-size: clamp(20px, 2.6vw, 26px); padding: 20px 10px 18px; }
 .qz-school .qz-ht { font-size: clamp(20px, 2.6vw, 28px); }
 .qz-school .qz-meta { font-size: 14px; }
+.qz-school .qz-vlajkatext b { font-size: 32px; }
+.qz-school .qz-vlajkatext span { font-size: 20px; }
 .qz-school .qz-picframe { height: clamp(280px, 40vh, 380px); }
 /* na plátně je fotka odměna pro celou třídu — ať zůstane velká */
 .qz-school .qz-picframe.revealed { height: clamp(260px, 38vh, 360px); }
@@ -1959,16 +1937,16 @@
   min-width: 3.1em; text-align: right; }
 .kz-sec.malo { color: var(--coral); }
 
-/* Telefon: glóbus u otázky menší, ať jsou všechny čtyři odpovědi vidět bez scrollování
+/* Telefon: rám u otázky nízký, ať jsou všechny čtyři odpovědi vidět bez scrollování
    (persony 2026-12-10: odpověď D byla pod okrajem a scrollovalo se během běžícího času).
-   Po odhalení má rám dál poměr ilustrace. Jen kvíz, offline hra beze změny. */
+   Vlajka je vlevo a název s okruhem vedle ní. Po odhalení má rám dál poměr ilustrace. */
 @media (max-width: 767px) {
-  .qz-globeflag { top: 10px; right: 10px; width: 52px; height: 52px; border-radius: 10px; }
-  /* Název země pod glóbem, ne přes něj (hráč 2026-12-13): spodních 34 px rámu patří názvu
-     a glóbus se vycentruje ve zbytku. Výška v % se počítá už z toho zmenšeného místa. */
-  .qz-globewrap { padding-bottom: 34px; }
-  .qz-globe-stage { height: 88%; }
-  .qz-globecap { bottom: 7px; line-height: 1.2; }
+  .qz-vlajka { flex-direction: row; gap: 20px; padding: 10px 18px; }
+  .qz-vlajka img { height: 84%; border-width: 4px; border-radius: 14px; }
+  .qz-vlajkatext { text-align: left; }
+  .qz-vlajka.bez .qz-vlajkatext { text-align: center; }
+  .qz-vlajkatext b, .qz-vlajka.bez .qz-vlajkatext b { font-size: 22px; }
+  .qz-vlajkatext span { font-size: 15px; }
   .kz-play .qz-picframe:not(.revealed) { aspect-ratio: auto; height: 120px; }
   .kz-play .qz-box { margin-top: 16px; }
 }

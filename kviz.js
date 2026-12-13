@@ -1162,7 +1162,7 @@ window.ZKKviz = (function () {
 
   function picframe(q) {
     if (!window.ZKPicframe) return "";
-    return window.ZKPicframe.html({ id: q.id, cc: q.cc, country: q.country, section: q.section }, true);
+    return window.ZKPicframe.html({ id: q.id, cc: q.cc, country: q.country, section: q.section, question: q.question }, true);
   }
 
   function prubehText(q) {
@@ -1182,14 +1182,14 @@ window.ZKKviz = (function () {
         // Vteřiny i číslem (2026-12-10): proužek sám neříkal, jestli jde o čas otázky, nebo kola.
         '<div class="kz-casrow"><div class="qz-timerbar" id="kz-timer"><div style="width:100%"></div></div>' +
           '<span class="kz-sec" id="kz-sec"></span></div>' +
-        '<div class="qz-meta">' + esc(ZKJazyk.zeme(q.cc, q.country)) + " · " + esc(T(q.section)) + (window.ZKDiff ? " · " + window.ZKDiff.html(q) : "") + "</div>" +
+        '<div class="qz-meta"><span class="qz-misto">' + esc(ZKJazyk.zeme(q.cc, q.country)) + " · " + esc(T(q.section)) + " ·</span> " + (window.ZKDiff ? window.ZKDiff.html(q) : "") + "</div>" +
         '<div class="qz-q">' + esc(q.question) + "</div>" +
         '<div class="qz-ans">' + q.options.map(function (o, i) {
           return '<button class="qz-a" data-i="' + i + '">' + esc(o) + "<small>" + "ABCD"[i] + "</small></button>";
         }).join("") + "</div>" +
         '<p class="kz-stav" id="kz-stav" aria-live="polite"></p>' +
       "</div>" + picframe(q) + "</div>";
-    if (window.ZKPicframe) { window.ZKPicframe.wire(); window.ZKPicframe.globe(q.cc); }
+    if (window.ZKPicframe) { window.ZKPicframe.wire(); }
 
     // Stopky: limit otázky od chvíle, kdy si ji hráč otevřel, nejdéle do konce kola.
     // Hodiny jsou serverové (ted()), lhůtu i otevření posílá server.
