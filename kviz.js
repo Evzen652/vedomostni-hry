@@ -1935,7 +1935,7 @@ window.ZKKviz = (function () {
 
   function domuDenni() {
     var d = data.denni, h = d.hrac, dohrano = h && h.dohrano, rozehrano = h && !dohrano && h.hotove.length > 0;
-    say(dohrano ? T("Dnešek máš za sebou. Zítra je tu nová desítka.") : T("Vítejte u Cestokvízu! Pas nepotřebujete, stačí zvědavost."));
+    say(""); // hostitel na úvodu nemluví a není vidět (hráč 13. 12.: „zbytečný“), viz .dn-domu v quiz.css
     var jazyky = ZKJazyk.dostupne();
     var prepinac = jazyky.length > 1
       ? '<span class="kz-jazyky" role="group" aria-label="' + T("Jazyk") + '">' + jazyky.map(function (l) {

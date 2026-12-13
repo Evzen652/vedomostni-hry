@@ -2004,3 +2004,10 @@
   .dn-domu .kz-obsah > .kz-tichy { font-size: 16px; margin-top: 18px; }
   .dn-domu .kz-pravidla, .dn-domu .dn-vcera { width: min(840px, 100%); }
 }
+/* Hostitel (žárovka s bublinou) na úvodu denní desítky není: uvítání nese věta pod nadpisem. Při hře
+   zůstává. Na telefonu se vrací místo, které pro bublinu rezervuje .qz-modepick a .qz-topmenu. */
+.qz-shell:has(.dn-domu) > .qz-host { display: none; }
+@media (max-width: 767px) {
+  .dn-domu { padding-top: 48px; }
+  .dn-domu .qz-topmenu { margin-top: -32px; }
+}
