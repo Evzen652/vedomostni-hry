@@ -358,7 +358,5 @@ window.ZKJazyk.pridej("es", {
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Tienes <b>{n} segundos</b> por pregunta, desde que la abres. Entre una y otra puedes tomarte un té, pero acaba antes de medianoche."},
  "Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?": "¿Sabes dónde está Fiyi, con qué se paga en Mongolia y qué se desayuna en Estambul?",
  "Dnešních {n} otázek": "Las {n} preguntas de hoy",
- "Zabere to asi 5 minut.": "Unos 5 minutos.",
- "Asi 5 minut, bez přihlášení.": "Unos 5 minutos, sin registrarte.",
  "Přihlásit se": "Iniciar sesión",
 });

@@ -1958,14 +1958,14 @@ window.ZKKviz = (function () {
       (data.ja || dohrano ? "" :
         '<p class="qz-modesub">' + T("Víš, kde leží Fidži, čím se platí v Mongolsku a co se jí k snídani v Istanbulu?") + "</p>") +
       '<section class="kz-karta"><img class="kz-hero" src="assets/kviz-hero.jpg" alt="" onerror="this.remove()"><div class="kz-obsah">' +
-        // MÁLO TEXTU (hráč 13. 12.: „je tam strašně moc textu“): datum, nadpis, tlačítko a jedna
-        // věta. Limit, půlnoc, přezdívka a vítěz jsou v pravidlech a u výsledku.
+        // MÁLO TEXTU (hráč 13. 12.: „je tam strašně moc textu“): datum, nadpis a tlačítko.
+        // Limit, půlnoc, přezdívka a vítěz jsou v pravidlech a u výsledku.
         '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
         '<p class="kz-datum">' + (dohrano ? T("{t} z {n} správně", { t: h.spravne, n: d.pocet_otazek }) : T("Dnešních {n} otázek", { n: d.pocet_otazek })) + "</p>" +
         (d.serie > 1 ? '<p class="dn-serie">' + serieText(d.serie) + "</p>" : "") +
         '<button class="qz-go dn-hlavni" id="dn-hrat">' + (dohrano ? T("Můj výsledek") : rozehrano
           ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + " " + handArrowSvg(false) + "</button>" +
-        (dohrano ? '<p class="kz-odpocet" id="kz-odpocet"></p>' : '<p class="kz-tichy">' + (data.ja ? T("Zabere to asi 5 minut.") : T("Asi 5 minut, bez přihlášení.")) + "</p>") +
+        (dohrano ? '<p class="kz-odpocet" id="kz-odpocet"></p>' : "") +
         (data.ja ? "" : '<div class="kz-prihlaska"><button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Přihlásit se") + "</button></div>") +
         "</div></section>" + vcera +
       pravidlaObal(
