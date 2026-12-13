@@ -189,10 +189,10 @@
 @keyframes qz-breathe { 0%,100% { opacity: .7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
 /* Vlajka země v pravém horním rohu rámu, v klidu (přání hráče 2026-12-13). Dřív přilétala
    na glóbus a vlála; bod na mapě (.qz-beacon) zůstal sám. Mizí s glóbem po odpovědi.
-   OBDÉLNÍK (hráč: „ne ve čtverci“): zdroj je čtverec, proto `fill`, ne `cover` — ořez by
-   Thajsku nebo Severní Koreji ukradl krajní pruhy, stlačení vrátí vlajce její poměr. */
-.qz-globeflag { position: absolute; top: 12px; right: 12px; width: 87px; height: 62px; object-fit: fill;
-  border-radius: 8px; border: 2px solid #fffdf6; box-shadow: 0 2px 8px rgba(60,90,80,.3); }
+   ČTVEREC schválně: vlajky jsou tak namalované, obdélník by je ořízl nebo stlačil (hráč
+   ho vyzkoušel a vrátil zpět). */
+.qz-globeflag { position: absolute; top: 12px; right: 12px; width: 72px; height: 72px; object-fit: cover;
+  border-radius: 12px; border: 2px solid #fffdf6; box-shadow: 0 2px 8px rgba(60,90,80,.3); }
 .qz-globecap { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
   font-family: 'Nunito', sans-serif; font-style: italic; font-size: 16px; color: #4a6b64; font-weight: 700;
   letter-spacing: .02em; }
@@ -1901,7 +1901,10 @@
   box-shadow: 0 8px 22px rgba(120, 90, 50, .22); margin-bottom: 20px; }
 .kz-kartanahled:not([src]) { visibility: hidden; }
 .kz-pochlub .kz-pinodkaz { margin-top: 14px; }
-.kz-wrap > .kz-pochlub + .qz-go { margin-top: 34px; }
+/* „Na úvod“ se po vykreslení karty mění z .qz-go na .qz-more, mezera proto visí na pořadí,
+   ne na třídě — jinak zmizela a tlačítko zajelo pod „Sdílet výsledek“. */
+.kz-wrap > .kz-pochlub + button { margin-top: 34px; }
+.kz-pochlub .kz-akce { flex-direction: column; align-items: center; gap: 4px; }
 
 /* Hra: tip čeká na odhalení — výrazný, ale ještě ne zelený ani červený. */
 .qz-a.kz-tip { border-color: var(--teal); box-shadow: 0 3px 0 var(--teal); background: #eef6f4; }
@@ -1960,7 +1963,7 @@
    (persony 2026-12-10: odpověď D byla pod okrajem a scrollovalo se během běžícího času).
    Po odhalení má rám dál poměr ilustrace. Jen kvíz, offline hra beze změny. */
 @media (max-width: 767px) {
-  .qz-globeflag { top: 10px; right: 10px; width: 64px; height: 46px; border-radius: 7px; }
+  .qz-globeflag { top: 10px; right: 10px; width: 52px; height: 52px; border-radius: 10px; }
   /* Název země pod glóbem, ne přes něj (hráč 2026-12-13): spodních 34 px rámu patří názvu
      a glóbus se vycentruje ve zbytku. Výška v % se počítá už z toho zmenšeného místa. */
   .qz-globewrap { padding-bottom: 34px; }

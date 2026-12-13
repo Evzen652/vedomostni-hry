@@ -815,7 +815,8 @@ function jazykovyKontextKvizu(jazyk) {
     "kviz.js: odkaz „Obrázek s výsledky večera“ vidí i hráči, ne jen pořadatel");
   kontrola(/poradatel=1/.test(k) && /if \(vecer\) vecer\.addEventListener/.test(k), "kviz.js: přepínač pořadatele nebo ošetření chybějícího odkazu chybí");
   // Na počítači (bez sdílení souborů) jen tichý odkaz „Uložit obrázek“, hlavní zůstává „Na úvod“.
-  kontrola(/: '<button type="button" class="kz-pinodkaz" id="kz-stahnout">(?:' \+ T\(")?Uložit obrázek(?:"\) \+ ")?<\/button>['"]/.test(k) &&
+  kontrola(/\.kz-pochlub \+ button \{ margin-top: 34px/.test(fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8")), "quiz.css: „Na úvod“ pod kartou nemá mezeru, když ustoupí sdílení");
+  kontrola(/'<button type="button" class="kz-pinodkaz" id="kz-stahnout">(?:' \+ T\(")?Uložit obrázek(?:"\) \+ ")?<\/button>['"]/.test(k) && !/Stáhnout obrázek"\)/.test(k) &&
     /if \(domu && muze\) domu\.className = "qz-more"/.test(k),
     "kviz.js: na počítači je u karty zase velké tlačítko stažení místo tichého odkazu");
 }

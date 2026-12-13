@@ -225,7 +225,6 @@ window.ZKJazyk.pridej("sk", {
  },
  "Správně!": "Správne!",
  "Stačí přezdívka a PIN. Nová přezdívka založí profil, známá tě přihlásí.": "Stačí prezývka a PIN. Nová prezývka založí profil, známa ťa prihlási.",
- "Stáhnout obrázek": "Stiahnuť obrázok",
  "Středeční Cestokvíz": "Stredajší Cestokvíz",
  "Svět je velký a já mám ještě rezervy.": "Svet je veľký a ja mám ešte rezervy.",
  "Tady je zdroj té šílenosti z otázky.": "Tu je zdroj tej šialenosti z otázky.",

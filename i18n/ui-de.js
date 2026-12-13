@@ -175,7 +175,6 @@ window.ZKJazyk.pridej("de", {
   "Správně {t} z {n} hráče.|Správně {t} z {n} hráčů.|Správně {t} z {n} hráčů.": { "one": "Richtig: {t} von {n} Person.", "other": "Richtig: {t} von {n} Personen." },
   "Správně!": "Richtig!",
   "Stačí přezdívka a PIN. Nová přezdívka založí profil, známá tě přihlásí.": "Spitzname und PIN genügen. Ein neuer Spitzname legt ein Profil an, ein bekannter meldet dich an.",
-  "Stáhnout obrázek": "Bild herunterladen",
   "Středeční Cestokvíz": "Mittwochs-Cestokvíz",
   "Svět je velký a já mám ještě rezervy.": "Die Welt ist groß, und ich habe noch Luft nach oben.",
   "Tady je zdroj té šílenosti z otázky.": "Hier ist die Quelle für den Wahnsinn aus der Frage.",

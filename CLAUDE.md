@@ -81,11 +81,15 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — Tlačítka pod kartou výsledku: „Sdílet výsledek“, pod ním tichý odkaz „Uložit
+  obrázek“, s mezerou 34 px „Na úvod“.** Chrome na Windows soubory sdílet umí, takže se tam
+  ukázala telefonní trojice vedle sebe a „Na úvod“ zajelo pod sdílení: mezera visela na třídě
+  `.qz-go`, kterou mu skript mění na `.qz-more`. Velké „Stáhnout obrázek“ zrušeno úplně.
 - **2026-12-13 — Vlajka země stojí v PRAVÉM HORNÍM ROHU rámu s glóbem, bez animace. Na mapě je
   jen bod. NASAZENO (`master` = `062154f`, nasazení `afd61edd`).** Hráč: „nelíbí se mi ta vlající vlajka… dej ji do pravého horního rohu,
   nevlající, ale ten bod na mapě nech“. Ruší přilétající a vlající vlajku z 2026-09-24 (kód
-  `.qz-flagpin*` i `--flagfly` smazaný). `.qz-globeflag` je OBDÉLNÍK 87 × 62 px, pod 768 px 64 × 46 px
-  (`object-fit: fill` ze čtvercového náhledu — ořez by některým vlajkám ukradl krajní pruhy). Na
+  `.qz-flagpin*` i `--flagfly` smazaný). `.qz-globeflag` je ČTVEREC 72 px, pod 768 px 52 px (hodinu byl
+  obdélník, ale vlajky jsou namalované jako čtverec, hráč: „tak je nech čtvercové“). Na
   mobilu má název země pod glóbem vlastních 34 px, dřív ležel přes něj; platí pro
   všechny režimy. `test:offline` 1 119.
 - **2026-12-13 — NASAZENO: opravy po zkušebním večeru. `master` = `3b68377`, nasazení `66654dfe`.**

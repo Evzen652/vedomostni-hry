@@ -205,7 +205,6 @@ window.ZKJazyk.pridej("en", {
  },
  "Správně!": "Correct!",
  "Stačí přezdívka a PIN. Nová přezdívka založí profil, známá tě přihlásí.": "All you need is a nickname and a PIN. A new nickname creates a profile, a familiar one signs you in.",
- "Stáhnout obrázek": "Download image",
  "Středeční Cestokvíz": "Wednesday Cestokvíz",
  "Svět je velký a já mám ještě rezervy.": "The world is big and I've still got room to grow.",
  "Tady je zdroj té šílenosti z otázky.": "Here's where that madness in the question comes from.",
