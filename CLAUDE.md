@@ -81,7 +81,7 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
-- **2026-12-13 — VÍTĚZ DNE a pořadí JEN S PŘEZDÍVKOU.** Hráč: „přihlášení musí být vždycky, protože
+- **2026-12-13 — VÍTĚZ DNE a pořadí JEN S PŘEZDÍVKOU. NASAZENO (`4189c30`, nasazení `38442077`).** Hráč: „přihlášení musí být vždycky, protože
   následující den sdělujeme vítěze“. Dohodnuto: hrát jde dál bez přihlášení, ale vyhrát a být v pořadí
   jen s profilem; výzva přijde až po desáté otázce („Teď by to bylo 2. místo. Přihlas se do půlnoci“).
   - Při stejných bodech rozhoduje součet časů (`cas_ms`). Model 500 hráčů: shoda na 1. místě 1–2 dny ze 100.
