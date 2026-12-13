@@ -81,7 +81,7 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
-- **2026-12-13 — U OTÁZKY JE VELKÁ VLAJKA MÍSTO GLÓBU, s názvem země a okruhem. NENASAZENO.** Hráč:
+- **2026-12-13 — U OTÁZKY JE VELKÁ VLAJKA MÍSTO GLÓBU, s názvem země a okruhem. NASAZENO (`4713778`, nasazení `ddff6a36`).** Hráč:
   „ty vlajky jsou daleko vystižnější a vtipnější než ten globus… co kdybysme ho úplně zrušili“.
   Ruší vlajku v rohu i bod na mapě ze stejného dne. Glóbus zůstal jen za nadpisem rozcestníku
   a online lobby (`ZKGlobe.bg`); `COUNTRY_LL`, `spinGlobeTo` a `ZKPicframe.globe` jsou pryč.
