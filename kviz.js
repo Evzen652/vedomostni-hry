@@ -757,7 +757,7 @@ window.ZKKviz = (function () {
     // i odečítač bez JS; „Ukázat/Schovat“ a otočení šipky přepíná CSS podle [open].
     return '<details class="kz-pravidla" id="kz-pravidla">' +
       '<summary class="kz-pravidlasum">' +
-      '<img src="assets/kviz-pravidla.jpg" alt="" onerror="this.remove()">' +
+      (DENNI ? '<img src="assets/kviz-pravidla-siroky.jpg" alt="" onerror="this.remove()">' : '<img src="assets/kviz-pravidla.jpg" alt="" onerror="this.remove()">') +
       '<span class="kz-pravidlatext"><span class="kz-pravidlah">' + T("Pravidla") + "</span>" +
       '<span class="kz-pravidlavtip">' + T("Kratší než podmínky u letenky. A bez příplatku za zavazadlo.") + "</span>" +
       '<span class="kz-pravidlaakce"><span class="kz-ukaz">' + T("Ukázat pravidla") + '</span><span class="kz-schovej">' + T("Schovat pravidla") + "</span></span></span>" +
@@ -1945,7 +1945,7 @@ window.ZKKviz = (function () {
     var mt = data.minuly_tyden, v = data.vcera;
     // Vítěz včerejška (hráč 13. 12.: „následující den sdělujeme vítěze“). Server ho pošle až
     // 00:30, kdy už nikdo nemůže dohrávat.
-    var vcera = v ? '<section class="dn-vcera"><img src="assets/zk-tourney.jpg" alt="" onerror="this.remove()"><div>' +
+    var vcera = v ? '<section class="dn-vcera"><img src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()"><div>' +
       '<p class="kz-stitek">' + T("Vítěz včerejška") + '</p><p class="dn-vitez">' + esc(v.nick) + "</p>" +
       '<p class="kz-tichy">' + T("{t} z {n} správně", { t: v.spravne, n: d.pocet_otazek }) + " · " + N(v.score, "{n} bod", "{n} body", "{n} bodů", { n: cislo(v.score) }) +
         (v.moje_misto === 1 ? "<br><b>" + T("To jsi ty. Gratulujeme!") + "</b>" : v.moje_misto ? "<br>" + T("Tvoje včerejší místo: <b>{misto}.</b> z {pocet}", { misto: v.moje_misto, pocet: v.pocet }) : "") +
