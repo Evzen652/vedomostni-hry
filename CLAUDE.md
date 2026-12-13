@@ -81,7 +81,7 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
-- **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE.** Hráč: „je tam strašně moc textu“,
+- **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE. NASAZENO (`e0cf2de`, nasazení `6e30d5e3`).** Hráč: „je tam strašně moc textu“,
   k jazykům „to tam zatím vůbec nedávej“. Na kartě je jen datum, „Dnešních 10 otázek“, Hrát
   a Přihlásit se (i „Asi 5 minut, bez přihlášení“ hráč zrušil jako zbytečné); limit, půlnoc a vítěz patří do pravidel a k výsledku. Nic dalšího tam nepřidávat
   (hlídá `test:offline`). Pod nadpisem je jedna věta na přání hráče (cestování + „každý den deset nových otázek“),
