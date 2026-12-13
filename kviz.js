@@ -1957,7 +1957,7 @@ window.ZKKviz = (function () {
       '<div class="qz-titlewrap"><div class="qz-globebg" id="qz-globebg"></div><h2>Cestokvíz</h2></div>' +
       (dohrano ? "" :
         '<p class="qz-modesub">' + T("Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek. Vízum nechceme, kufr nevážíme.") + "</p>") +
-      '<section class="kz-karta"><img class="kz-hero" src="assets/kviz-hero.jpg" alt="" onerror="this.remove()"><div class="kz-obsah">' +
+      '<section class="kz-karta"><img class="kz-hero" src="assets/kviz-hero-siroky.jpg" alt="" onerror="this.remove()"><div class="kz-obsah">' +
         // MÁLO TEXTU (hráč 13. 12.: „je tam strašně moc textu“): datum, nadpis a tlačítko.
         // Limit, půlnoc, přezdívka a vítěz jsou v pravidlech a u výsledku.
         '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
