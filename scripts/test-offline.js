@@ -1653,6 +1653,10 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     "kvíz: rozbor neukazuje úspěšnost otázky");
   kontrola(/\.qz-play \.qz-ans \.qz-a\.locked \{[^}]*align-items: flex-start/.test(css),
     "odhalená odpověď skáče na střed (.qz-a.locked bez align-items: flex-start)");
+  // Vlajka v rohu v klidu, na mapě jen bod (hráč 2026-12-13).
+  kontrola(/class="qz-beacon"><\/span><\/span>\$\{vlajkaRohu\(q\.cc\)\}/.test(SRC) && /\.qz-globeflag \{/.test(css)
+    && !/\.qz-globeflag[^}]*animation/.test(css) && !/flagpin|flagfly/.test(SRC + css),
+    "quiz.js/css: vlajka země nestojí v rohu rámu, nebo se vrátila vlající na glóbus");
   kontrola(/\.kz-play \.qz-picframe:not\(\.revealed\) \{[^}]*height: 120px/.test(css),
     "kvíz: glóbus u otázky na telefonu není zmenšený");
 }
