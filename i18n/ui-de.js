@@ -354,7 +354,7 @@ window.ZKJazyk.pridej("de", {
  "S profilem ti zůstanou i dny v řadě.": "Mit Profil bleibt auch deine Serie erhalten.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Besser als {k} von {n} anderen","other":"Besser als {k} von {n} anderen"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Für jede Frage hast du <b>{n} Sekunden</b>, und sie laufen erst, wenn du sie öffnest. Zwischendurch ist Zeit für einen Tee, nur bis Mitternacht solltest du fertig sein."},
- "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "Reist du gern und lernst neue Länder kennen? Jeden Tag haben wir zehn neue Fragen über die Welt für dich.",
+ "Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek, od finské sauny po tureckou kávu.": "Fernweh, aber gerade in Hausschuhen?<br>Jeden Tag gibt es zehn neue illustrierte Fragen, von der finnischen Sauna bis zum türkischen Kaffee.",
  "Dnešních {n} otázek": "Die {n} Fragen von heute",
  "Přihlásit se": "Anmelden",
 });

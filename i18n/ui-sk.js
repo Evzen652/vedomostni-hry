@@ -444,7 +444,7 @@ window.ZKJazyk.pridej("sk", {
  "S profilem ti zůstanou i dny v řadě.": "S profilom ti zostanú aj dni v rade.",
  "Lepší výsledek než {k} z {n} dalšího hráče|Lepší výsledek než {k} z {n} dalších hráčů|Lepší výsledek než {k} z {n} dalších hráčů": {"one":"Lepší výsledok než {k} z {n} ďalšieho hráča","few":"Lepší výsledok než {k} z {n} ďalších hráčov","other":"Lepší výsledok než {k} z {n} ďalších hráčov"},
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Na každú otázku je <b>{n} sekúnd</b> a bežia, až keď si ju otvoríš. Medzi otázkami si pokojne daj čaj, len to stihni do polnoci."},
- "Baví tě cestování a poznávání nových zemí? Každý den pro tebe máme deset nových otázek o světě.": "Baví ťa cestovanie a spoznávanie nových krajín? Každý deň pre teba máme desať nových otázok o svete.",
+ "Máš toulavé boty, ale zrovna sedíš v pantoflích?<br>Každý den máme deset nových ilustrovaných otázek, od finské sauny po tureckou kávu.": "Máš túlavé topánky, ale práve sedíš v papučiach?<br>Každý deň máme desať nových ilustrovaných otázok, od fínskej sauny po tureckú kávu.",
  "Dnešních {n} otázek": "Dnešných {n} otázok",
  "Přihlásit se": "Prihlásiť sa",
 });
