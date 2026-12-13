@@ -1,6 +1,6 @@
 import { optionsFor, correctIndex, json, fail } from '../../../_lib/game.js';
 import { jazykPozadavku, preloz } from '../../../_lib/jazyky.js';
-import { ted, kdo, prevezmi, sada, odpovediHrace, dokonci, dohrali, tyden, tabulka, pondeli, serie, konecDne } from '../../../_lib/denni.js';
+import { ted, kdo, prevezmi, sada, odpovediHrace, dokonci, dohrali, poradiDne, lepsi, tyden, tabulka, pondeli, serie, konecDne } from '../../../_lib/denni.js';
 
 /**
  * GET /api/denni/:den/vysledek — hráčův výsledek, pořadí dne a týdne a rozbor všech deseti
@@ -10,16 +10,18 @@ export async function onRequestGet({ params, request, env }) {
   const now = ted(request, env);
   const k = await kdo(request, env);
   if (!k.hrac) return fail('chybí hráč', 401);
-  await prevezmi(env, k.me, k.host);
+  await prevezmi(env, k.me, k.host, now);
   const s = await sada(env, params.den);
   if (!s) return fail('den nenalezen', 404);
   if (!(await dokonci(env, s.den, k.hrac, now))) return fail('výsledek bude po dohrání všech otázek', 425);
 
   const den = await dohrali(env, s.den);
   // Paměť workeru nemusí čerstvý výsledek ještě znát, proto se vlastní řádek bere z databáze.
-  const ja = await env.DB.prepare('SELECT score, spravne FROM denni_hraci WHERE den = ? AND hrac = ?').bind(s.den, k.hrac).first();
+  const ja = await env.DB.prepare('SELECT score, spravne, cas_ms FROM denni_hraci WHERE den = ? AND hrac = ?').bind(s.den, k.hrac).first();
   const ostatni = den.filter(r => r.hrac !== k.hrac);
-  const lepsi = ostatni.filter(r => r.score > ja.score).length, horsi = ostatni.filter(r => r.score < ja.score).length;
+  // Místo se počítá jen mezi hráči s přezdívkou; host se dozví, kolikátý BY byl.
+  const souperi = ostatni.filter(r => r.soutez);
+  const horsi = ostatni.filter(r => r.score < ja.score).length;
 
   const lang = jazykPozadavku(request, env);
   const otazky = Object.fromEntries((await env.DB.prepare(
@@ -40,9 +42,10 @@ export async function onRequestGet({ params, request, env }) {
   }
   return json({
     den: s.den, starts_at: konecDne(s.den) - 12 * 3600000, konec_at: konecDne(s.den), server_now: now, host: !k.me,
-    ja: { score: ja.score, spravne: ja.spravne, misto: lepsi + 1, pocet: ostatni.length + 1,
+    ja: { score: ja.score, spravne: ja.spravne, misto: souperi.filter(r => lepsi(r, ja)).length + 1, v_poradi: souperi.length + 1,
+          pocet: ostatni.length + 1, horsich: horsi,
           lepsi_nez: ostatni.length ? Math.round(100 * horsi / ostatni.length) : null },
     serie: await serie(env, k.hrac, s.den),
-    poradi: tabulka(den, k.hrac), tyden: tabulka(await tyden(env, pondeli(s.den)), k.hrac), rozbor,
+    poradi: tabulka(await poradiDne(env, s.den), k.hrac), tyden: tabulka(await tyden(env, pondeli(s.den)), k.hrac), rozbor,
   });
 }

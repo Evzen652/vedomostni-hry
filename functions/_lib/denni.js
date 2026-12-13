@@ -119,7 +119,7 @@ export function sestav(kandidati) {
  * Host se přihlásil → jeho dny přejdou na profil. Den, který má profil odehraný sám,
  * zůstane hostovi (první výsledek platí).
  */
-export async function prevezmi(env, me, host) {
+export async function prevezmi(env, me, host, now) {
   if (!me || !host) return;
   const dny = (await env.DB.prepare(
     `SELECT den FROM denni_hraci WHERE hrac = ? AND den NOT IN (SELECT den FROM denni_hraci WHERE hrac = ?)`)
@@ -127,9 +127,11 @@ export async function prevezmi(env, me, host) {
   if (!dny.length) return;
   try {
     await env.DB.batch(dny.flatMap(({ den }) => [
-      env.DB.prepare('UPDATE denni_hraci SET hrac = ?, user_id = ? WHERE den = ? AND hrac = ?').bind(me.id, me.id, den, host),
+      env.DB.prepare('UPDATE denni_hraci SET hrac = ?, user_id = ?, soutez = ? WHERE den = ? AND hrac = ?')
+        .bind(me.id, me.id, now < konecDne(den) + DOHRANI_MS ? 1 : 0, den, host),
       env.DB.prepare('UPDATE denni_odpovedi SET hrac = ? WHERE den = ? AND hrac = ?').bind(me.id, den, host),
     ]));
+    pamet.clear();
   } catch (e) {
     if (!/UNIQUE|PRIMARY/i.test(String(e && e.message))) throw e;   // souběžné převzetí už proběhlo
   }
@@ -160,8 +162,8 @@ export async function zapisHrace(env, request, den, { me, host, hrac }, zdroj, n
     if (!znamy && !(await limitIp(env, 'denni:' + ip, HOSTU_Z_IP_ZA_HODINU, 60 * 60 * 1000))) return false;
   }
   const z = String(zdroj || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || null;
-  await env.DB.prepare('INSERT OR IGNORE INTO denni_hraci (den, hrac, user_id, zdroj, zacatek_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(den, hrac, me ? me.id : null, z, now).run();
+  await env.DB.prepare('INSERT OR IGNORE INTO denni_hraci (den, hrac, user_id, zdroj, zacatek_at, soutez) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(den, hrac, me ? me.id : null, z, now, me ? 1 : 0).run();
   return true;
 }
 
@@ -170,7 +172,8 @@ export async function dokonci(env, den, hrac, now) {
   const o = await odpovediHrace(env, den, hrac);
   if (hotove(o, now).length < POCET) return false;
   const r = await env.DB.prepare(
-    'UPDATE denni_hraci SET dokonceno_at = ? WHERE den = ? AND hrac = ? AND dokonceno_at IS NULL').bind(now, den, hrac).run();
+    'UPDATE denni_hraci SET dokonceno_at = ?, cas_ms = ? WHERE den = ? AND hrac = ? AND dokonceno_at IS NULL')
+    .bind(now, o.reduce((s, x) => s + (x.pick == null ? LIMIT_S * 1000 : x.ms), 0), den, hrac).run();
   if (r.meta.changes) pamet.clear();
   return true;
 }
@@ -231,29 +234,37 @@ async function zPameti(env, klic, ms, fn) {
   return co;
 }
 
-function oMista(radky) {
-  let misto = 0;
-  radky.forEach((r, i) => { if (!i || r.score !== radky[i - 1].score) misto = i + 1; r.misto = misto; });
-  return radky;
+/** Všichni, kdo den dohráli, i hosté. Z nich se počítá „lepší než X % hráčů“. */
+export const dohrali = (env, den) => zPameti(env, 'den:' + den, 30000, async () => (await env.DB.prepare(
+  `SELECT h.hrac, h.soutez, h.score, h.spravne, h.cas_ms, u.nick FROM denni_hraci h LEFT JOIN users u ON u.id = h.user_id
+    WHERE h.den = ? AND h.dokonceno_at IS NOT NULL ORDER BY h.score DESC, h.cas_ms, h.dokonceno_at`).bind(den).all()).results);
+
+/** Pořadí dne: JEN hráči s přezdívkou. Při stejných bodech rozhoduje celkový čas. */
+export const poradiDne = async (env, den) => (await dohrali(env, den)).filter(r => r.soutez).map((r, i) => ({ ...r, misto: i + 1 }));
+/** Je `a` v pořadí před `b`? */
+export const lepsi = (a, b) => a.score > b.score || (a.score === b.score && a.cas_ms < b.cas_ms);
+
+/** Pořadí týdne (pondělí až neděle): součet bodů ze soutěžních dnů. */
+export const tyden = (env, od) => zPameti(env, 'tyden:' + od, 60000, async () => (await env.DB.prepare(
+  `SELECT h.user_id AS hrac, u.nick, SUM(h.score) AS score, COUNT(*) AS dnu, SUM(h.cas_ms) AS cas
+     FROM denni_hraci h JOIN users u ON u.id = h.user_id
+    WHERE h.den BETWEEN ? AND ? AND h.dokonceno_at IS NOT NULL AND h.soutez = 1
+    GROUP BY h.user_id ORDER BY score DESC, dnu DESC, cas`).bind(od, posunDen(od, 6)).all()).results.map((r, i) => ({ ...r, misto: i + 1 })));
+
+/** Kdo vyhrál den. Až po vyhlášení, tedy když už nikdo nemůže dohrávat. */
+export async function vitezDne(env, den, hrac, now) {
+  if (now < konecDne(den) + DOHRANI_MS) return null;
+  const p = await poradiDne(env, den);
+  if (!p.length) return null;
+  const ja = p.find(r => r.hrac === hrac);
+  return { nick: p[0].nick, score: p[0].score, spravne: p[0].spravne, pocet: p.length, moje_misto: ja ? ja.misto : null };
 }
 
-/** Všichni, kdo den dohráli, od nejlepšího. Hosté se počítají, ale jméno nemají. */
-export const dohrali = (env, den) => zPameti(env, 'den:' + den, 30000, async () => oMista((await env.DB.prepare(
-  `SELECT h.hrac, h.user_id, h.score, h.spravne, u.nick FROM denni_hraci h LEFT JOIN users u ON u.id = h.user_id
-    WHERE h.den = ? AND h.dokonceno_at IS NOT NULL ORDER BY h.score DESC, h.spravne DESC, h.dokonceno_at`).bind(den).all()).results));
-
-/** Pořadí týdne (pondělí až neděle): součet bodů z dohraných dnů, jen hráči s profilem. */
-export const tyden = (env, od) => zPameti(env, 'tyden:' + od, 60000, async () => oMista((await env.DB.prepare(
-  `SELECT h.user_id AS hrac, u.nick, SUM(h.score) AS score, COUNT(*) AS dnu
-     FROM denni_hraci h JOIN users u ON u.id = h.user_id
-    WHERE h.den BETWEEN ? AND ? AND h.dokonceno_at IS NOT NULL
-    GROUP BY h.user_id ORDER BY score DESC, dnu DESC`).bind(od, posunDen(od, 6)).all()).results));
-
-/** Tabulka pro klienta: prvních deset se jménem a hráčovo vlastní místo. */
+/** Tabulka pro klienta: prvních deset a hráčovo vlastní místo. */
 export function tabulka(radky, hrac) {
   const bez = r => ({ misto: r.misto, nick: r.nick, score: r.score, dnu: r.dnu, ja: r.hrac === hrac });
   const ja = radky.find(r => r.hrac === hrac);
-  return { pocet: radky.length, top: radky.filter(r => r.nick).slice(0, TOP).map(bez), ja: ja ? bez(ja) : null };
+  return { pocet: radky.length, top: radky.slice(0, TOP).map(bez), ja: ja ? bez(ja) : null };
 }
 
 /** Kolik dní v řadě má hráč dohráno. Dnešek se ještě nepočítá jako přerušení. */

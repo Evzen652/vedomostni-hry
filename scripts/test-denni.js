@@ -75,7 +75,7 @@ async function zahraj(den, kdo, ted, spravne, od = 0) {
   const vh = await api(`/denni/${D}/vysledek`, H, t);
   kontrola(vh.s === 200 && vh.b.ja.spravne === 6 && vh.b.host === true && vh.b.rozbor.length === 10, 'host má výsledek 6 z 10 a rozbor deseti otázek');
   kontrola(vh.b.rozbor.every(p => p.q.options[p.a.correct_index] === p.a.correct_answer && p.a.odpovedelo >= (p.q.n === 1 ? 0 : 1)), 'rozbor sedí na odpovědi a zná úspěšnost');
-  kontrola(!vh.b.poradi.top.some(r => r.ja) && vh.b.poradi.ja && vh.b.poradi.ja.nick === null, 'host není v tabulce se jménem, ale své místo zná');
+  kontrola(vh.b.poradi.top.every(r => r.nick && !r.ja) && vh.b.poradi.ja === null && vh.b.ja.misto >= 1, 'host v pořadí není, ale ví, kolikátý by byl');
   kontrola(!JSON.stringify(vh.b).includes(H.host), 'číslo hosta server nikdy nevrací');
 
   const ids = vh.b.rozbor.map(p => p.q.id);
@@ -91,11 +91,37 @@ async function zahraj(den, kdo, ted, spravne, od = 0) {
   await zahraj(D, H2, poledne, 10);
   const pv2 = await api(`/denni/${D}/vysledek`, { ...P, ...H2 }, t + 2000);
   kontrola(pv2.b.ja.spravne === 6, 'druhý pokus jako host první výsledek profilu nepřepíše');
-  kontrola(pv2.b.ja.misto > 1 && pv2.b.ja.lepsi_nez < 100, 'lepší výsledek je v pořadí před ním');
+  kontrola(pv2.b.ja.misto === pv.b.ja.misto && pv2.b.ja.lepsi_nez < 100, 'lepší host mu místo v pořadí nevezme, do srovnání v procentech se počítá');
   const odk = await api('/auth/odkaz', {}, Date.now(), { email: 'denni' + Date.now() + '@example.com', host: H2.host });
   kontrola(new RegExp('#odkaz=[^.]+\\.' + H2.host + '$').test(odk.b.dev_odkaz || ''), 'odkaz z e-mailu nese číslo hosta (otevře se v jiném prohlížeči)');
   const odk2 = await api('/auth/odkaz', {}, Date.now(), { email: 'dennib' + Date.now() + '@example.com', host: '"><script>' });
   kontrola(/#odkaz=[\w-]+$/.test(odk2.b.dev_odkaz || ''), 'nesmyslný host se do odkazu nedostane');
+
+  console.log('\nVítěz dne');
+  {
+    // Vlastní den pro každý běh, ať ve výsledcích nepřekáží hráči z minulých běhů.
+    const d = new Date(Date.UTC(2032, 0, 1) + Math.floor(Math.random() * 3000) * DEN);
+    const V = d.toISOString().slice(0, 10), odp = d.getTime() + 11 * 3600000, den1 = await api('/denni', {}, odp), konec = den1.b.denni && den1.b.denni.konec_at;
+    // Lokálně jsou zapnuté jazyky, takže se bere jen ze 200 přeložených otázek a ty testy časem spotřebují.
+    if (!konec) throw new Error('došly lokální otázky: npx wrangler d1 execute zemekviz --local --command "DELETE FROM kviz_pouzite WHERE kviz_id LIKE \'kdev%\' OR kviz_id LIKE \'denni-203%\'"');
+    const X = await profil('DnX'), Y = await profil('DnY'), Z = { host: hostId() };
+    await zahraj(V, X, odp, 8);
+    // Y má stejné body (čas se zaokrouhluje na setinu bonusu), ale o 20 ms rychlejší odpovědi.
+    for (let n = 0, t0 = odp; n < 10; n++, t0 += 10000) {
+      const q = await api(`/denni/${V}/q/${n}`, Y, t0), i = q.b.options.indexOf(odpovedi[q.b.id].answer);
+      await api(`/denni/${V}/odpoved`, Y, t0 + 4980, { n, pick: n < 8 ? i : (i + 1) % 4 });
+    }
+    await zahraj(V, Z, odp, 10);
+    const vx = (await api(`/denni/${V}/vysledek`, X, odp + 100000)).b, vy = (await api(`/denni/${V}/vysledek`, Y, odp + 100000)).b, vz = (await api(`/denni/${V}/vysledek`, Z, odp + 100000)).b;
+    kontrola(vx.ja.score === vy.ja.score && vy.ja.misto === 1 && vx.ja.misto === 2, 'při stejných bodech vyhrává rychlejší');
+    kontrola(vz.ja.misto === 1 && vz.ja.v_poradi === 3 && vx.poradi.pocet === 2, 'nejlepší host by byl první, v pořadí ale není');
+    kontrola((await api('/denni', {}, konec + 10 * 60000)).b.vcera === null, 'do 00:30 se vítěz nehlásí (ještě se dohrává)');
+    const ra = (await api('/denni', X, konec + 31 * 60000)).b.vcera;
+    kontrola(ra && ra.vitez === undefined && ra.nick === Y.nick && ra.spravne === 8 && ra.pocet === 2 && ra.moje_misto === 2, 'od 00:30 úvod zná vítěze včerejška a moje místo');
+    const W = await profil('DnW');
+    const pozdni = await api('/denni', { ...W, ...Z }, konec + 60 * 60000);
+    kontrola(pozdni.b.vcera.nick === Y.nick && pozdni.b.vcera.moje_misto === null && pozdni.b.denni.serie === 1, 'přihlášení po vyhlášení vítěze nezmění, den v řadě ale zůstane');
+  }
 
   console.log('\nPůlnoc, řada dní a týden');
   const pozde = Date.UTC(2031, 2, 6, 22, 59, 30), D2 = '2031-03-06';

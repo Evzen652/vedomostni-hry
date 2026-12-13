@@ -1943,7 +1943,14 @@ window.ZKKviz = (function () {
           return '<button type="button" data-jazyk="' + esc(l) + '" lang="' + esc(l) + '" aria-pressed="' +
             (l === ZKJazyk.jazyk() ? "true" : "false") + '">' + esc(ZKJazyk.nazev(l)) + "</button>";
         }).join("") + "</span>" : "";
-    var mt = data.minuly_tyden;
+    var mt = data.minuly_tyden, v = data.vcera;
+    // Vítěz včerejška (hráč 13. 12.: „následující den sdělujeme vítěze“). Server ho pošle až
+    // 00:30, kdy už nikdo nemůže dohrávat.
+    var vcera = v ? '<section class="dn-vcera"><img src="assets/zk-tourney.jpg" alt="" onerror="this.remove()"><div>' +
+      '<p class="kz-stitek">' + T("Vítěz včerejška") + '</p><p class="dn-vitez">' + esc(v.nick) + "</p>" +
+      '<p class="kz-tichy">' + T("{t} z {n} správně", { t: v.spravne, n: d.pocet_otazek }) + " · " + N(v.score, "{n} bod", "{n} body", "{n} bodů", { n: cislo(v.score) }) +
+        (v.moje_misto === 1 ? "<br><b>" + T("To jsi ty. Gratulujeme!") + "</b>" : v.moje_misto ? "<br>" + T("Tvoje včerejší místo: <b>{misto}.</b> z {pocet}", { misto: v.moje_misto, pocet: v.pocet }) : "") +
+      "</p></div></section>" : "";
     body.innerHTML =
       '<div class="qz-screen qz-modepick kz-domu dn-domu">' +
       (prepinac || data.ja ? '<nav class="qz-topmenu" aria-label="' + T("Profil") + '">' + prepinac +
@@ -1962,24 +1969,28 @@ window.ZKKviz = (function () {
         // Hrát hned pod datem: na telefonu musí být vidět bez posouvání (lidé z Facebooku).
         '<button class="qz-go dn-hlavni" id="dn-hrat">' + (dohrano ? T("Můj výsledek") : rozehrano
           ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + " " + handArrowSvg(false) + "</button>" +
-        (data.ja || dohrano ? "" : '<p class="kz-tichy dn-podtlac">' + T("Bez přihlášení. Čas běží, až když si otázku otevřeš.") + "</p>") +
+        (data.ja || dohrano ? "" : '<p class="kz-tichy dn-podtlac">' + T("Hraj klidně bez přihlášení. O vítězství se hraje s přezdívkou.") + "</p>") +
         (dohrano ? "" : '<ul class="kz-fakta3">' + fakt(d.pocet_otazek, T("Otázek z celého světa")) +
             fakt(T("{n} s", { n: d.limit_s }), T("Na každou otázku")) + fakt(T("{n} min", { n: 5 }), T("Celá hra, zhruba")) + "</ul>") +
         '<p class="kz-pocet">' + (d.dohralo ? N(d.dohralo, "Dnes má dohráno {n} hráč.", "Dnes mají dohráno {n} hráči.", "Dnes má dohráno {n} hráčů.")
           : T("Dnes ještě nikdo nedohrál. Buď první.")) + "</p>" +
         '<div class="kz-prihlaska">' +
           (data.ja ? "" : '<button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Už máš profil? Přihlásit se") + "</button>") +
-        "</div></div></section>" +
+        "</div></div></section>" + vcera +
       pravidlaObal(
         skupina("zk-tourney", T("Body"), bodyPravidla()) +
         skupina("zk-live", T("Odpovídání"), [
           T("Každý den od půlnoci do půlnoci je tu <b>deset nových otázek</b>, pro všechny stejných. Včerejší se nevracejí, svět je dost velký."),
           T("Odpovědět jde <b>jen jednou</b>. Klik je jako razítko v pase, zpátky ho nesmažeš."),
-          T("Čas běží od chvíle, kdy si otázku otevřeš. <b>Mezi otázkami si dej klidně čaj</b>, jen to stihni do půlnoci."),
+          N(d.limit_s, "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.",
+            "Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.",
+            "Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci."),
         ]) +
         skupina("zk-parta", T("Pořadí"), [
-          T("Hrát jde <b>bez přihlášení</b>. V pořadí se jménem je jen ten, kdo se přihlásí, a ten si nese i svoje dny v řadě."),
-          T("Pořadí týdne sčítá body <b>od pondělí do neděle</b>. Kdo jich má nejvíc, je cestovatel týdne."),
+          T("Hrát můžeš <b>i bez přihlášení</b>. Do pořadí se ale dostaneš jen s přezdívkou."),
+          T("<b>Vítězem dne</b> je přihlášený hráč s nejvíc body. Při stejných bodech rozhoduje rychlost. Jméno najdeš druhý den na úvodu."),
+          T("Body se sčítají i za týden, <b>od pondělí do neděle</b>. Kdo jich má nejvíc, je cestovatel týdne."),
+          T("Hraješ každý den? Počítáme ti, <b>kolik dní za sebou</b> to zvládneš. S profilem o to nepřijdeš, ani když změníš telefon."),
           T("Hraje se <b>o slávu, ne o ceny</b>. Profil si může založit každý <b>od 13 let</b>."),
         ])) +
       (mt ? '<p class="kz-minule">' + T("Cestovatel minulého týdne: <b>{nick}</b> ({body})", { nick: esc(mt.vitez.nick),
@@ -2014,10 +2025,11 @@ window.ZKKviz = (function () {
     kazdych(1000, tik);
   }
 
-  // Jak výsledek pojmenovat. Procento má smysl až od pár lidí, do té doby místo.
+  // Jak výsledek pojmenovat. Procento má smysl až od pár lidí. Počítají se i hosté; místo
+  // v pořadí (jen hráči s přezdívkou) stojí zvlášť, ať se ta dvě čísla nepletou.
   function srovnani(ja) {
     if (ja.pocet <= 1) return T("První dnešní výsledek je tvůj. Zatím není koho porazit.");
-    if (ja.pocet < 10) return T("{misto}. místo z {pocet}", { misto: ja.misto, pocet: ja.pocet });
+    if (ja.pocet < 10 && ja.horsich) return N(ja.pocet - 1, "Lepší výsledek než {k} z {n} dalšího hráče", "Lepší výsledek než {k} z {n} dalších hráčů", "Lepší výsledek než {k} z {n} dalších hráčů", { k: ja.horsich });
     if (!ja.lepsi_nez) return T("Dnes je svět o kus napřed. Zítra je nová šance.");
     return T("Lepší výsledek než {p} % hráčů", { p: ja.lepsi_nez });
   }
@@ -2050,6 +2062,7 @@ window.ZKKviz = (function () {
       '<p class="dn-srovnani">' + esc(srovnani(ja)) + "</p>" +
       '<p class="kz-tichy">' + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") +
         (d.serie > 1 ? " · " + serieText(d.serie) : "") + "</p>" +
+      (d.poradi.ja ? '<p class="dn-misto">' + T("Dnešní místo: <b>{misto}.</b> z {pocet}", { misto: ja.misto, pocet: ja.v_poradi }) + "</p>" : "") +
       (d.host ? '<section class="kz-karta dn-ulozit"><div class="kz-obsah"><p class="kz-stitek">' + T("Ulož si výsledek") + "</p>" +
         '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>' : "") +
       '<section class="kz-pochlub"><h3>' + T("Pochlub se") + '</h3><p class="kz-tichy">' + T("Obrázek s tvým výsledkem. Odpovědi neprozrazuje.") + "</p>" +
@@ -2065,15 +2078,16 @@ window.ZKKviz = (function () {
       var po = d[co], el = body.querySelector("#kz-poradi");
       el.innerHTML = po.top.length || po.ja ? tabulka(po) : "";
       if (!po.top.length) el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("Zatím tu není nikdo s přezdívkou.") + "</p>");
+      if (co === "poradi" && po.top.length) el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("Jen hráči s přezdívkou. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.") + "</p>");
       if (co === "tyden") el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("Body se sčítají od pondělí do neděle. Počítají se jen hráči s profilem.") + "</p>");
       body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.p === co ? "true" : "false"); });
     };
     body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.addEventListener("click", function () { kresliPoradi(b.dataset.p); }); });
     kresliPoradi("poradi");
     var login = body.querySelector("#dn-prihlaska");
-    if (login) prihlasovani(login, d.serie > 1
-      ? N(d.serie, "Přihlas se, ať o svůj {n} den v řadě nepřijdeš. Uvidíš se i v pořadí pod svou přezdívkou.", "Přihlas se, ať o své {n} dny v řadě nepřijdeš. Uvidíš se i v pořadí pod svou přezdívkou.", "Přihlas se, ať o svých {n} dní v řadě nepřijdeš. Uvidíš se i v pořadí pod svou přezdívkou.")
-      : T("Přihlas se a uvidíš se v pořadí pod svou přezdívkou. Zítra ti začneme počítat dny v řadě."));
+    if (login) prihlasovani(login, (ted() >= K.konec_at ? T("Přihlas se a výsledky najdeš pod svou přezdívkou.")
+      : T("Teď by to bylo <b>{misto}. místo</b>. Přihlas se do půlnoci, ať se počítá.", { misto: ja.misto })) +
+      (d.serie > 1 ? " " + T("S profilem ti zůstanou i dny v řadě.") : ""));
     var od = body.querySelector("#kz-odpocet");
     var odpocet = function () {
       if (!pripojeno(od)) return;

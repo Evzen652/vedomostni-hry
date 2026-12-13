@@ -81,6 +81,14 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — VÍTĚZ DNE a pořadí JEN S PŘEZDÍVKOU.** Hráč: „přihlášení musí být vždycky, protože
+  následující den sdělujeme vítěze“. Dohodnuto: hrát jde dál bez přihlášení, ale vyhrát a být v pořadí
+  jen s profilem; výzva přijde až po desáté otázce („Teď by to bylo 2. místo. Přihlas se do půlnoci“).
+  - Při stejných bodech rozhoduje součet časů (`cas_ms`). Model 500 hráčů: shoda na 1. místě 1–2 dny ze 100.
+  - Vítěz včerejška je na úvodu **od 00:30** (do té doby se smí dohrávat). Kdo se přihlásí až potom,
+    vyhlášené pořadí nezmění (`soutez` = 0), den v řadě se mu ale počítá.
+  - „Lepší než X %“ počítá i hosty, místo jen hráče s přezdívkou. Migrace `2026-12-15-vitez-dne.sql`.
+  - `podminky.html` přepsané na denní desítku (do té doby popisovaly sólo, party a ligu).
 - **2026-12-13 — NOVÝ KONCEPT: DENNÍ DESÍTKA místo živých večerů. NASAZENO 13. 12. večer (`master` `fe13579`, nasazení `d6410735`).** Hráč:
   „otázky by byly každý den, vždy jen 10, člověk by si je mohl hrát, kdy bude chtít“.
   - **Každý den stejných 10 otázek pro všechny**, od půlnoci do půlnoci v Praze, i BEZ PŘIHLÁŠENÍ.

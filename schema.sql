@@ -542,6 +542,8 @@ CREATE TABLE IF NOT EXISTS denni_hraci (
   zdroj        TEXT,
   zacatek_at   INTEGER NOT NULL,
   dokonceno_at INTEGER,
+  cas_ms       INTEGER NOT NULL DEFAULT 300000,   -- viz 2026-12-15-vitez-dne.sql
+  soutez       INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (den, hrac)
 );
 CREATE INDEX IF NOT EXISTS idx_denni_hraci_hrac ON denni_hraci(hrac, den);

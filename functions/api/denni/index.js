@@ -2,7 +2,7 @@ import { json, fail } from '../../_lib/game.js';
 import { cestyPrihlaseni } from '../../_lib/prihlaseni.js';
 import { zapnute } from '../../_lib/jazyky.js';
 import { ted, denZCasu, konecDne, pondeli, posunDen, kdo, zajistiSadu, prevezmi, hracDne, odpovediHrace,
-         hotove, dokonci, dohrali, tyden, tabulka, serie, POCET, LIMIT_S } from '../../_lib/denni.js';
+         hotove, dokonci, dohrali, tyden, vitezDne, serie, POCET, LIMIT_S } from '../../_lib/denni.js';
 
 /**
  * GET /api/denni — dnešní desítka: kde v ní hráč je, kolik lidí dohrálo a kdo vyhrál
@@ -12,7 +12,7 @@ import { ted, denZCasu, konecDne, pondeli, posunDen, kdo, zajistiSadu, prevezmi,
 export async function onRequestGet({ request, env }) {
   const now = ted(request, env), den = denZCasu(now);
   const k = await kdo(request, env);
-  await prevezmi(env, k.me, k.host);
+  await prevezmi(env, k.me, k.host, now);
   const s = await zajistiSadu(env, den, now);
   if (!s) return fail('na dnešek není dost otázek', 503);
 
@@ -30,6 +30,7 @@ export async function onRequestGet({ request, env }) {
     server_now: now, ja: k.me ? k.me.nick : null,
     denni: { id: den, starts_at: konecDne(posunDen(den, -1)), konec_at: konecDne(den), pocet_otazek: POCET, limit_s: LIMIT_S,
              dohralo: (await dohrali(env, den)).length, hrac: ja, serie: await serie(env, k.hrac, den) },
+    vcera: await vitezDne(env, posunDen(den, -1), k.hrac, now),
     minuly_tyden: minuly.length ? { vitez: { nick: minuly[0].nick, score: minuly[0].score }, pocet: minuly.length } : null,
     prihlaseni: cestyPrihlaseni(env), jazyky: zapnute(env),
   });
