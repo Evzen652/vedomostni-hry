@@ -82,7 +82,7 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
 - **2026-12-13 — Vlajka země stojí v PRAVÉM HORNÍM ROHU rámu s glóbem, bez animace. Na mapě je
-  jen bod. NENASAZENO.** Hráč: „nelíbí se mi ta vlající vlajka… dej ji do pravého horního rohu,
+  jen bod. NASAZENO (`master` = `062154f`, nasazení `afd61edd`).** Hráč: „nelíbí se mi ta vlající vlajka… dej ji do pravého horního rohu,
   nevlající, ale ten bod na mapě nech“. Ruší přilétající a vlající vlajku z 2026-09-24 (kód
   `.qz-flagpin*` i `--flagfly` smazaný). `.qz-globeflag` je OBDÉLNÍK 87 × 62 px, pod 768 px 64 × 46 px
   (`object-fit: fill` ze čtvercového náhledu — ořez by některým vlajkám ukradl krajní pruhy). Na
