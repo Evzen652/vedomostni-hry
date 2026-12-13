@@ -81,7 +81,7 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
-- **2026-12-13 — NOVÝ KONCEPT: DENNÍ DESÍTKA místo živých večerů. Postaveno lokálně, NENASAZENO.** Hráč:
+- **2026-12-13 — NOVÝ KONCEPT: DENNÍ DESÍTKA místo živých večerů. NASAZENO 13. 12. večer (`master` `fe13579`, nasazení `d6410735`).** Hráč:
   „otázky by byly každý den, vždy jen 10, člověk by si je mohl hrát, kdy bude chtít“.
   - **Každý den stejných 10 otázek pro všechny**, od půlnoci do půlnoci v Praze, i BEZ PŘIHLÁŠENÍ.
     Přihlášení se nabízí až u výsledku. Pořadí dne, pořadí týdne (pondělí až neděle, jen profily)
@@ -100,8 +100,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     výběr země/tématu a hru pro partu, až se ukáže, že se lidé vracejí. Ne 30 otázek denně, fond
     by vydržel 3 měsíce.
   - `npm run test:denni` 42 (čas posouvá hlavička `x-ted`, jen lokálně), `test:offline` 1 082.
-  - **Při nasazení:** nejdřív migrace `--remote`, pak kód. Až PO středečním večeru 16. 12., jinak se
-    na něj přihlášení nedostanou (úvod večery nezná). Upozornění na novou desítku není.
+  - Migrace na produkci proběhla, počty beze změny (5 lidí, 47 účtů, 4 594 otázek). Nasazeno hned na
+    přání hráče: **středeční večer 16. 12. se tím nehraje** (jeden skutečný přihlášený, úvod večery
+    nezná). Upozornění na novou desítku není.
 - **2026-12-13 — PŘIHLÁŠENÍ PŘES FACEBOOK: kód NASAZEN (`263f570`, nasazení `35ab9e61`), čeká na klíče od Mety.** Zatím příspěvky ve skupinách, ne reklama. Hráč: „reklama
   na cestokviz bude hlavně tam“. Postup pro hráče: [docs/prihlaseni.md](docs/prihlaseni.md), bod 4.
   - Stejný vzor jako Google (přesměrování bez SDK, cookie + podepsaný state, CSP beze změny).
