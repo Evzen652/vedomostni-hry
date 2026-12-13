@@ -1696,6 +1696,8 @@
   background: #fff; color: #1f1f1f; font: 600 15.5px 'Nunito', sans-serif; cursor: pointer;
   box-shadow: 0 2px 0 #e3d5b8; }
 .kz-google:hover { background: #f7f7f7; }
+.kz-facebook { background: #1877f2; border-color: #1877f2; color: #fff; }
+.kz-facebook:hover { background: #166fe0; }
 .kz-google:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .kz-glogo { width: 20px; height: 20px; flex: none; }
 .kz-nebo { margin: 2px 0; font-size: 13px; color: var(--muted); }

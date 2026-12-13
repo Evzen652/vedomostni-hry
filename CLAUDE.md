@@ -81,6 +81,16 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-13 — PŘIHLÁŠENÍ PŘES FACEBOOK: kód hotový, čeká na klíče od Mety.** Hráč: „reklama
+  na cestokviz bude hlavně tam“. Postup pro hráče: [docs/prihlaseni.md](docs/prihlaseni.md), bod 4.
+  - Stejný vzor jako Google (přesměrování bez SDK, cookie + podepsaný state, CSP beze změny).
+    Jen `public_profile` a z něj **jen číslo účtu**, ani e-mail: bez App Review a s méně údaji.
+  - **Tlačítko se ukáže samo, jakmile jsou `FACEBOOK_APP_ID` a `FACEBOOK_APP_SECRET`.**
+  - **Google se ve vestavěném prohlížeči Facebooku a Instagramu schová** (`vestavenyProhlizec()`),
+    pokud je jiná cesta. Google tam přihlášení blokuje (`disallowed_useragent`), takže člověk
+    z reklamy klikal do chyby. Platí hned, i bez klíčů Facebooku: zbude mu e-mail.
+  - NEOVĚŘENO: skutečné přihlášení (chybí klíče), chování v prohlížeči Facebooku na telefonu
+    a jestli Meta chce ověření firmy. Zásady a stránka o smazání profilu doplněné o Metu.
 - **2026-12-13 — U OTÁZKY JE VELKÁ VLAJKA MÍSTO GLÓBU, s názvem země a okruhem. NASAZENO (`4713778`, nasazení `ddff6a36`).** Hráč:
   „ty vlajky jsou daleko vystižnější a vtipnější než ten globus… co kdybysme ho úplně zrušili“.
   Ruší vlajku v rohu i bod na mapě ze stejného dne. Glóbus zůstal jen za nadpisem rozcestníku

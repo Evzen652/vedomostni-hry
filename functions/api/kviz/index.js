@@ -60,6 +60,7 @@ export async function onRequestGet({ request, env }) {
   // (odkaz se vrátí v odpovědi, viz auth/odkaz).
   const prihlaseni = {
     google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+    facebook: !!(env.FACEBOOK_APP_ID && env.FACEBOOK_APP_SECRET),
     email: !!((env.RESEND_API_KEY && env.MAIL_FROM) || env.ALLOW_DEV_SECRET),
   };
   return json({ server_now: now, ja: me ? me.nick : null, kviz, predchozi, terminy: TERMINY, prihlaseni,

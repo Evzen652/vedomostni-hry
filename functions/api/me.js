@@ -73,7 +73,7 @@ export async function onRequestDelete({ request, env }) {
     // PIN před cizím u odemčeného zařízení — ten by se musel přihlásit hráčovým účtem.
     // Podpis tokenu už ověřil currentUser výš (jinak by `me` bylo null).
     if (!(vekPrihlaseni(request) < CERSTVE_MS)) {
-      return fail('pro smazání profilu se přihlas znovu (Google nebo odkaz e-mailem) a pak to zopakuj', 401);
+      return fail('pro smazání profilu se přihlas znovu (Google, Facebook nebo odkaz e-mailem) a pak to zopakuj', 401);
     }
   } else if (!ucet || !(await verifyPin(String(body.pin || ''), ucet.pin_hash))) {
     return fail('PIN nesedí', 401);

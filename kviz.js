@@ -400,7 +400,8 @@ window.ZKKviz = (function () {
       zruseno: T("Přihlášení se nedokončilo. Zkus to znovu, nebo jinou cestou."),
       vyprselo: T("Přihlášení vypršelo. Zkus to prosím znovu."),
       google: T("Google přihlášení nepotvrdil. Zkus to prosím znovu."),
-      nenastaveno: T("Přihlášení přes Google zatím není v provozu."),
+      facebook: T("Facebook přihlášení nepotvrdil. Zkus to prosím znovu."),
+      nenastaveno: T("Tahle cesta přihlášení zatím není v provozu."),
     }[kod];
   }
   function ulozToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
@@ -768,11 +769,15 @@ window.ZKKviz = (function () {
       return;
     }
     var P = (data && data.prihlaseni) || {};
-    if (P.google || P.email) {
+    // Google odmítá přihlášení ve vestavěném prohlížeči Facebooku a Instagramu, kde se otevírají
+    // odkazy z reklamy. Tlačítko by tam vedlo do chyby, takže se schová, když je jiná cesta.
+    var googlem = P.google && !(vestavenyProhlizec() && (P.facebook || P.email));
+    if (P.google || P.facebook || P.email) {
       el.innerHTML =
         '<p class="kz-tichy">' + T("Přihlas se a místo v kvízu máš jisté.") + "</p>" +
-        (P.google ? '<button class="kz-google" id="kz-google">' + G_LOGO + T("Pokračovat přes Google") + "</button>" : "") +
-        (P.google && P.email ? '<p class="kz-nebo">' + T("Nebo e-mailem") + "</p>" : "") +
+        (googlem ? '<button class="kz-google" id="kz-google">' + G_LOGO + T("Pokračovat přes Google") + "</button>" : "") +
+        (P.facebook ? '<button class="kz-google kz-facebook" id="kz-facebook">' + F_LOGO + T("Pokračovat přes Facebook") + "</button>" : "") +
+        ((googlem || P.facebook) && P.email ? '<p class="kz-nebo">' + T("Nebo e-mailem") + "</p>" : "") +
         (P.email ? '<div class="kz-emailrad" id="kz-emailrad">' +
           '<input class="qz-pname-in" id="kz-email" type="email" autocomplete="email" maxlength="254" aria-label="' + T("E-mail") + '" placeholder="' + T("Tvůj e-mail") + '">' +
           '<button class="qz-more" id="kz-poslat">' + T("Poslat odkaz") + "</button></div>" : "") +
@@ -783,6 +788,8 @@ window.ZKKviz = (function () {
       hlaskaPrihlaseni = "";
       var g = el.querySelector("#kz-google");
       if (g) g.addEventListener("click", function () { chceHrat(true); location.href = API + "/auth/google"; });
+      var fb = el.querySelector("#kz-facebook");
+      if (fb) fb.addEventListener("click", function () { chceHrat(true); location.href = API + "/auth/facebook"; });
       var posl = el.querySelector("#kz-poslat");
       if (posl) {
         var pole = el.querySelector("#kz-email");
@@ -810,6 +817,10 @@ window.ZKKviz = (function () {
     '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>' +
     '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>' +
     '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+  // Logo Facebooku (bílé „f“ na modré #1877F2), taky předepsaná značka, ne naše malba.
+  var F_LOGO = '<svg class="kz-glogo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>';
+  function vestavenyProhlizec() { return /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent); }
 
   // Záměr „chci hrát“ přežije odchod ke Googlu i otevření odkazu z e-mailu v nové
   // záložce (proto localStorage, ne sessionStorage). Platí hodinu.
@@ -926,10 +937,12 @@ window.ZKKviz = (function () {
   function kresliProfil(m, chybaText) {
     var cesty = [];
     if ((m.prihlaseni || []).indexOf("google") >= 0) cesty.push(T("Přes Google"));
+    if ((m.prihlaseni || []).indexOf("facebook") >= 0) cesty.push(T("Přes Facebook"));
     if ((m.prihlaseni || []).indexOf("email") >= 0) cesty.push(T("Odkazem e-mailem"));
     if (m.ma_pin) cesty.push(T("Přezdívkou a PINem"));
     var P = (data && data.prihlaseni) || {};
     var googlem = (m.prihlaseni || []).indexOf("google") >= 0 && P.google;
+    var facebookem = (m.prihlaseni || []).indexOf("facebook") >= 0 && P.facebook;
     var mailem = (m.prihlaseni || []).indexOf("email") >= 0 && P.email;
 
     var smazani;
@@ -944,9 +957,10 @@ window.ZKKviz = (function () {
         '<p class="kz-tichy">' + T("Profil nemá PIN, takže smazání potvrdíš novým přihlášením. Pak tě vrátíme sem.") + "</p>" +
         '<div class="kz-akce">' +
         (googlem ? '<button class="kz-google" id="kz-reg">' + G_LOGO + T("Přihlásit se přes Google") + "</button>" : "") +
+        (facebookem ? '<button class="kz-google kz-facebook" id="kz-ref">' + F_LOGO + T("Přihlásit se přes Facebook") + "</button>" : "") +
         (mailem ? '<button class="qz-more" id="kz-rem">' + (m.email ? T("Poslat odkaz na {email}", { email: esc(m.email) }) : T("Poslat odkaz na e-mail")) + "</button>" : "") +
         "</div>" +
-        (googlem || mailem ? "" : '<p class="kz-tichy">' + T("Tahle cesta přihlášení teď není v provozu. Napiš nám a profil smažeme ručně.") + "</p>");
+        (googlem || facebookem || mailem ? "" : '<p class="kz-tichy">' + T("Tahle cesta přihlášení teď není v provozu. Napiš nám a profil smažeme ručně.") + "</p>");
     }
 
     body.innerHTML =
@@ -964,7 +978,7 @@ window.ZKKviz = (function () {
         '<button class="qz-more" id="kz-odhlasit">' + T("Odhlásit se") + "</button></section>" +
 
       '<section class="kz-sekce"><h3>' + T("Smazání profilu") + "</h3>" +
-        '<p class="kz-tichy">' + T("Zmizí přezdívka, e-mail i propojení s Googlem a z nadcházejících kvízů tě odhlásíme. V pořadí odehraných večerů zůstaneš jako „Smazaný hráč“, ať se ostatním nepřepíše umístění. Vrátit to nejde.") + "</p>" +
+        '<p class="kz-tichy">' + T("Zmizí přezdívka, e-mail i propojení s Googlem nebo Facebookem a z nadcházejících kvízů tě odhlásíme. V pořadí odehraných večerů zůstaneš jako „Smazaný hráč“, ať se ostatním nepřepíše umístění. Vrátit to nejde.") + "</p>" +
         '<div class="kz-smazani" id="kz-smazani">' + smazani + "</div>" +
         '<p class="kz-souhlas"><a href="smazani-uctu" target="_blank" rel="noopener">' + T("Co se smaže a co zůstane") + "</a> · " +
           '<a href="soukromi" target="_blank" rel="noopener">' + T("Ochrana údajů") + "</a></p>" +
@@ -980,6 +994,11 @@ window.ZKKviz = (function () {
     if (reg) reg.addEventListener("click", function () {
       zpetDoProfilu(true);
       location.href = API + "/auth/google";
+    });
+    var ref = body.querySelector("#kz-ref");
+    if (ref) ref.addEventListener("click", function () {
+      zpetDoProfilu(true);
+      location.href = API + "/auth/facebook";
     });
     var rem = body.querySelector("#kz-rem");
     if (rem) rem.addEventListener("click", function () {

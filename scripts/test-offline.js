@@ -686,6 +686,9 @@ function jazykovyKontextKvizu(jazyk) {
   kontrola(/\(PIN_ODKAZ \? '<button class="kz-pinodkaz" id="kz-pinukaz">/.test(k),
     "kviz.js: odkaz „Nebo přezdívka a PIN“ se nekreslí přes přepínač PIN_ODKAZ");
   kontrola((k.match(/id="kz-pinukaz"/g) || []).length === 1, "kviz.js: odkaz „Nebo přezdívka a PIN“ se kreslí víckrát");
+  // Vestavěný prohlížeč Facebooku (odkazy z reklamy): Google tam přihlášení odmítá (2026-12-13).
+  kontrola(/P\.google && !\(vestavenyProhlizec\(\) && \(P\.facebook \|\| P\.email\)\)/.test(k) && /FBAN\|FBAV\|FB_IAB\|Instagram/.test(k),
+    "kviz.js: ve vestavěném prohlížeči Facebooku se zase nabízí Google, který tam nefunguje");
   kontrola(/return;\s*\}\s*pinFormular\(el\);/.test(k), "kviz.js: chybí záložní formulář s PINem, když není e-mail ani Google");
 }
 
