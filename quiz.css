@@ -1990,10 +1990,10 @@
 /* Úvod na počítači (hráč 13. 12.: „vypadá divně, minimálně na PC“): glóbus je vidět CELÝ a nadpis
    je v jeho středu (dřív ho karta uřízla v půlce), pilulka s profilem sedí u pravého okraje okna
    naproti hostiteli a karta je větší. position: static = menu se ukotví k oknu, ne ke sloupci. */
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .dn-domu { position: static; padding-top: 34px; }
   .dn-domu .qz-titlewrap { height: 250px; margin-bottom: 12px; }
-  .dn-domu .qz-titlewrap h2 { margin: 0; font-size: 52px; }
+  .dn-domu .qz-titlewrap h2 { margin: 0; font-size: 100px; line-height: 1; letter-spacing: -.02em; }
   .dn-domu .qz-globebg { width: 250px; height: 250px; transform: translate(-50%, -50%); }
   .dn-domu .qz-modesub { margin: 0 0 20px; font-size: 18px; max-width: none; }
   .dn-domu .kz-karta { width: min(840px, 100%); padding: 32px 40px 32px 32px; gap: 40px; }
@@ -2009,5 +2009,6 @@
 .qz-shell:has(.dn-domu) > .qz-host { display: none; }
 @media (max-width: 767px) {
   .dn-domu { padding-top: 48px; }
+  .dn-domu .qz-titlewrap h2 { font-size: min(64px, 17vw); line-height: 1.1; margin: 28px 0 32px; letter-spacing: -.02em; }
   .dn-domu .qz-topmenu { margin-top: -32px; }
 }
