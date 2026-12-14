@@ -93,6 +93,17 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   Výřezy se dají porovnat simulací `object-fit: cover` přes sharp, rychleji než v prohlížeči.
   **Nové široké obrázky na úvod vybírat s ohledem na pruh ~3 : 1:** postava na výšku se do něj nevejde.
 
+- **2026-12-14 — Glóbus za nadpisem úvodu je VIDĚT CELÝ a neprůhledný.** Hráč: „vůbec není vidět, co na
+  něm je“. Byl to šedý kruh ze dvou příčin: průhlednost 0,28 (z doby, kdy ležel jako podklad za dlaždicemi)
+  a kamera na 2,15 z doby, kdy glóbus u otázky přibližoval zemi, takže za nadpisem byl vidět jen výřez
+  ±27°, většinou samý oceán. Nově kamera 2,95 (okraj koule sedí na kruh rámečku, 1/sin 20° = 2,92),
+  ambient 1,0 (přesně barvy malby, 0,7 je šedilo) a start natočený na Evropu a Afriku. Na úvodu (`.dn-domu`)
+  opacity 1 a nadpis má krémový obrys `-webkit-text-stroke: .07em` + `paint-order`, jinak teal písmena
+  splývala s oceánem. **Na telefonu glóbus objímá jen nadpis** (obal 160 px, glóbus 160 px na středu
+  nadpisu): neprůhledný přesahoval pod podtitulek a text přes mapu nešel číst. Naměřeno 375×812: glóbus
+  32–192, podtitulek od 206, tlačítko končí na 698. Obecná `.qz-globebg` (online lobby, starý rozcestník)
+  zůstává průhledná. NENASAZENO.
+
 - **2026-12-14 — Denní desítka má u otázky tlačítko „← Na úvod“** (hráč: „jak se odsud dostanu
   zpět na homepage?“). Křížek Domů je v režimu kvízu schovaný (`showHomeBtn(false)`), takže
   cesta ven byla jen F5. Tlačítko `.qz-back` vlevo v `.qz-top` (`kresliOtazku` v `kviz.js`, jen

@@ -2010,13 +2010,24 @@
   .dn-domu .kz-obsah > .kz-tichy { font-size: 16px; margin-top: 18px; }
   .dn-domu .kz-pravidla, .dn-domu .dn-vcera { width: min(840px, 100%); }
 }
+/* Glóbus za nadpisem úvodu je VIDĚT (hráč 14. 12.: „vůbec není vidět, co na něm je“). Obecná
+   průhlednost 0,28 je z doby, kdy glóbus ležel jako podklad za dlaždicemi; tady je to znak appky.
+   Přes neprůhlednou mapu by teal písmena splývala s oceánem, proto mají krémový obrys v barvě
+   papíru — mimo glóbus splyne s pozadím, na glóbu písmena oddělí. V em, ať sedí na 64 i 100 px. */
+.dn-domu .qz-globebg { opacity: 1; }
+.dn-domu .qz-titlewrap h2 { -webkit-text-stroke: .07em #fbf4e6; paint-order: stroke fill; }
 /* Hostitel (žárovka s bublinou) na úvodu denní desítky není: uvítání nese věta pod nadpisem. Při hře
    zůstává. Na telefonu se vrací místo, které pro bublinu rezervuje .qz-modepick a .qz-topmenu. */
 .qz-shell:has(.dn-domu) > .qz-host { display: none; }
+/* Telefon: glóbus objímá jen nadpis jako na počítači (obal má jeho výšku, střed na středu nadpisu).
+   Dokud byl průhledný, mohl přesahovat pod podtitulek; neprůhledný by ho přes mapu nešlo číst. */
 @media (max-width: 767px) {
-  .dn-domu { padding-top: 48px; }
-  .dn-domu .qz-titlewrap h2 { font-size: min(64px, 17vw); line-height: 1.1; margin: 28px 0 32px; letter-spacing: -.02em; }
-  .dn-domu .qz-topmenu { margin-top: -32px; }
+  .dn-domu { padding-top: 32px; }
+  .dn-domu .qz-titlewrap { height: 160px; margin-bottom: 14px; }
+  .dn-domu .qz-globebg { width: 160px; height: 160px; transform: translate(-50%, -50%); }
+  .dn-domu .qz-titlewrap h2 { font-size: min(64px, 17vw); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+  .dn-domu .qz-modesub { margin-top: 0; }
+  .dn-domu .qz-topmenu { margin-top: -16px; }
 }
 /* Obrázky NAD textem, šířka rámečků beze změny (hráč 13. 12.). Hlavní karta má obrázek přes celou
    šířku a stejně tak vítěz a pravidla („nemůžeš to udělat i s těmi spodními“). Všechny tři jsou

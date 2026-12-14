@@ -456,10 +456,15 @@
       renderer.setPixelRatio(1); renderer.setSize(460,460,false);   // přepočítá resizeGlobe() při vložení
       if(THREE.sRGBEncoding!==undefined) renderer.outputEncoding=THREE.sRGBEncoding;
       const scene=new THREE.Scene();
-      const camera=new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.set(0,0,2.15);
+      // Kamera tak daleko, aby byla vidět CELÁ koule a její okraj sedl na kruh rámečku:
+      // poloviční zorný úhel je 20°, takže okraj padne na hranu při 1/sin(20°) = 2,92.
+      // Do 2026-12-14 tu bylo 2,15 z dob, kdy glóbus u otázky přibližoval zemi — za nadpisem
+      // pak byl vidět jen výřez ±27° (většinou samý oceán) a nikdo nepoznal, že je to Země.
+      const camera=new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.set(0,0,2.95);
       // malovaná textura → matně a rovnoměrně nasvícené (žádný lesk ani ostrý den/noc terminátor),
-      // ať glóbus vypadá jako namalovaný papírový míč, ne naleštěná planeta
-      scene.add(new THREE.AmbientLight(0xffffff,0.7));
+      // ať glóbus vypadá jako namalovaný papírový míč, ne naleštěná planeta. Ambient 1,0 = přesně
+      // barvy malby; dřívějších 0,7 je ztlumilo do šedi.
+      scene.add(new THREE.AmbientLight(0xffffff,1.0));
       const key=new THREE.DirectionalLight(0xffffff,0.0); key.position.set(-1,0.5,1.1); camera.add(key); scene.add(camera);
       const tex=new THREE.TextureLoader().load(EARTH_TEX); if(THREE.sRGBEncoding!==undefined) tex.encoding=THREE.sRGBEncoding;
       // Anizotropní filtrování: u koule je textura na okrajích viděná hodně šikmo a bez
@@ -467,7 +472,9 @@
       try { tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); } catch(e){ /* starší three */ }
       const earth=new THREE.Mesh(new THREE.SphereGeometry(1,48,32), new THREE.MeshPhongMaterial({ map:tex, shininess:0 }));
       scene.add(earth);
-      g3={ renderer, scene, camera, earth, canvas:cv, curY:0 };
+      // Start natočený na Evropu a Afriku (při 0 by koukal na Ameriky a za chvíli na samý
+      // Pacifik). Točí se k západu, takže první minutu jde Evropa → Atlantik → Ameriky.
+      g3={ renderer, scene, camera, earth, canvas:cv, curY:-1.83 };
       (function loop(){ requestAnimationFrame(loop); if(!g3) return;
         if(!REDUCED_MOTION) g3.curY += 0.0015;               // klidová rotace (~70 s/otáčka)
         g3.earth.rotation.y=g3.curY; g3.earth.rotation.x=0.32;
@@ -486,9 +493,9 @@
   // 460 nebylo omylem: canvas se kreslil ve větším rozlišení, než se zobrazoval, takže
   // se okraj koule a hrany pevnin převzorkovaly. Násobek 1,6 to zachovává a na hustém
   // displeji navíc přidá. Podlaha 460 zajistí, že to nikdy nespadne pod původní stav.
-  // Strop 1024 px je z výkonu, ne z textury: v medailonu je vidět ~103° délky, což je
-  // při textuře 1456 px na 360° zhruba 416 texturových pixelů — nad 1024 už se jen
-  // zvětšuje. Textura 1456×728 není mocnina dvojky; ověřeno, že prohlížeč umí WebGL2,
+  // Strop 1024 px je z výkonu, ne z textury: vidět je celá polokoule, tedy 180° délky,
+  // což je při textuře 1456 px na 360° zhruba 728 texturových pixelů — nad 1024 už se
+  // jen zvětšuje. Textura 1456×728 není mocnina dvojky; ověřeno, že prohlížeč umí WebGL2,
   // kde to nevadí (ve WebGL1 by three vypnulo mipmapy a vynutilo clamp).
   function resizeGlobe(){
     if(!g3 || !g3.canvas) return;
