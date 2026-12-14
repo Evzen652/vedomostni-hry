@@ -81,6 +81,14 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-14 — Denní desítka má u otázky tlačítko „← Na úvod“** (hráč: „jak se odsud dostanu
+  zpět na homepage?“). Křížek Domů je v režimu kvízu schovaný (`showHomeBtn(false)`), takže
+  cesta ven byla jen F5. Tlačítko `.qz-back` vlevo v `.qz-top` (`kresliOtazku` v `kviz.js`, jen
+  při `K.denni`), volá `nacti` → úvod s „Pokračovat od otázky N“ (postup drží server). Zůstává
+  i po odpovědi. **Živý večerní kvíz ho schválně nemá** — odchod by znamenal zmeškané otázky.
+  Čas otevřené otázky běží na serveru dál, i když hráč odejde. Text „Na úvod“ má překlady.
+  Na 375 px se tlačítko, „Otázka 4/10“ i skóre vejdou do jednoho řádku. NENASAZENO.
+
 - **2026-12-14 — Po odpovědi už se během stahování ilustrace NEUKAZUJE pruh s vlajkou.** Hráč:
   „objeví se na 5 vteřin a pak zmizne“. Ilustrace se kvůli prozrazení stahuje až po odpovědi
   (`data-src`), a `wirePic` do té doby kreslil razítko „bez ilustrace“ (`.qz-pic-broken`, 116 px),

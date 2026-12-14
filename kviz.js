@@ -1248,7 +1248,10 @@ window.ZKKviz = (function () {
     say(poziceVKole(q.n) === 1 && K.denni ? T("Dnešní desítka začíná. Hodně štěstí!") : poziceVKole(q.n) === 1 ? T("{kolo}. kolo začíná. Hodně štěstí!", { kolo: q.kolo }) : T("Tak schválně…"));
     body.innerHTML =
       '<div class="qz-screen qz-play kz-play">' +
-      '<div class="qz-top"><span class="qz-progress" id="kz-prubeh">' + esc(prubehText(q)) + "</span>" +
+      // Denní desítka: cesta na úvod (hráč 14. 12.: „jak se odsud dostanu zpět?“). Postup drží
+      // server, úvod nabídne „Pokračovat od otázky N“. Živý kvíz ji nemá — odchod = zmeškané otázky.
+      '<div class="qz-top">' + (K.denni ? '<button class="qz-back kz-uvod" id="kz-uvod" type="button">' + handArrowSvg(true) + " " + T("Na úvod") + "</button>" : "") +
+        '<span class="qz-progress" id="kz-prubeh">' + esc(prubehText(q)) + "</span>" +
         '<span class="qz-scorepill" id="kz-score">' + ICO_STAR + " <b>" + (stav.score || 0) + "</b></span></div>" +
       '<div class="qz-box" id="qz-box">' +
         // Vteřiny i číslem (2026-12-10): proužek sám neříkal, jestli jde o čas otázky, nebo kola.
@@ -1262,6 +1265,8 @@ window.ZKKviz = (function () {
         '<p class="kz-stav" id="kz-stav" aria-live="polite"></p>' +
       "</div>" + picframe(q) + "</div>";
     if (window.ZKPicframe) { window.ZKPicframe.wire(); }
+    var uvod = body.querySelector("#kz-uvod");
+    if (uvod) uvod.addEventListener("click", nacti);
 
     // Stopky: limit otázky od chvíle, kdy si ji hráč otevřel, nejdéle do konce kola.
     // Hodiny jsou serverové (ted()), lhůtu i otevření posílá server.
