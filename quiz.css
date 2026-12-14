@@ -2022,8 +2022,11 @@
    šířku a stejně tak vítěz a pravidla („nemůžeš to udělat i s těmi spodními“). Všechny tři jsou
    výřezy ze širokých ilustrací k otázkám (hymna, Fangio, bobr); čtverce na pruh nestačí. */
 .dn-domu .kz-karta { flex-direction: column; padding: 0 0 30px; gap: 24px; overflow: hidden; }
+/* Výřez 25 %, ne shora (hráč 14. 12.: „není z toho pochopitelné, že drží v ruce mapu“). Turista je
+   kresba na výšku: hlava nahoře, mapa v půlce. Při ukotvení shora zbyla na pruhu 840×190 jen hlava
+   a z mapy horní okraj. 25 % drží obličej i mapu s rukou na všech výškách pruhu od 230 do 340 px. */
 .dn-domu .kz-hero { width: 100%; height: clamp(170px, 34vh, 340px); margin: 0; border: 0; outline: 0; border-radius: 0; box-shadow: none;
-  object-position: 50% 0; border-bottom: 1.6px solid #dccdb0; }
+  object-position: 50% 25%; border-bottom: 1.6px solid #dccdb0; }
 .dn-domu .kz-obsah { flex: none; padding: 0 20px; box-sizing: border-box; }
 .dn-domu .dn-vcera { flex-direction: column; text-align: center; gap: 18px; padding: 0 0 24px; overflow: hidden;
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 18px; margin-top: 22px; }
@@ -2040,7 +2043,10 @@
   .dn-domu .qz-titlewrap { height: 150px; margin-bottom: 6px; }
   .dn-domu .qz-globebg { width: 150px; height: 150px; }
   .dn-domu .qz-titlewrap h2 { font-size: 76px; }
-  .dn-domu .kz-hero { height: 190px; }
+  /* Ne 190: pruh 840×190 (poměr 4,4 : 1) z turisty nechal jen hlavu a mapa zmizela pod hranou.
+     Pod 230 px se obličej s mapou do pruhu nevejdou. Nad tím roste s oknem tak, aby spodek Hrát
+     zůstal v okně (nad pruhem a pod ním je ~420 px obsahu): 1366×768 → 230, od výšky 695 → 270. */
+  .dn-domu .kz-hero { height: clamp(230px, calc(100vh - 425px), 270px); }
   .dn-domu .kz-karta { gap: 18px; padding-bottom: 22px; }
   .dn-domu .kz-datum { font-size: 28px; }
   .dn-domu .dn-hlavni { margin-top: 16px; padding: 14px 42px; }

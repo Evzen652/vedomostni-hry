@@ -81,6 +81,18 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-14 — Turista na kartě úvodu drží mapu VIDITELNĚ: výřez 25 % a vyšší pruh na notebooku.**
+  Hráč: „proč se ta ilustrace uřízla… není z toho pochopitelné, že drží v ruce mapu“. Na notebooku
+  (1080p se zvětšením 150 %, okno 1280×552) měl pruh 840×190, tedy poměr 4,4 : 1. Obrázek má 1,9 : 1
+  a byl ukotvený shora, takže zbyla jen hlava a mapa začínala pod hranou. Turista je kresba na výšku
+  (od vlasů po spodek mapy 90 % výšky), takže **obličej s mapou se do pruhu vejdou až od 230 px**.
+  Nově `object-position: 50% 25%` (platí pro všechny šířky) a na nízkém okně
+  `clamp(230px, calc(100vh - 425px), 270px)`: pruh roste s oknem tak, aby spodek Hrát zůstal vidět.
+  Naměřeno: 1366×650 pruh 231, Hrát končí na 644; 1536×730 a 1440×800 pruh 271; 1920×950 324;
+  telefon 325×181 (obrázek skoro celý). Na 1280×552 Hrát nebylo vidět ani předtím (604), teď 644.
+  Výřezy se dají porovnat simulací `object-fit: cover` přes sharp, rychleji než v prohlížeči.
+  **Nové široké obrázky na úvod vybírat s ohledem na pruh ~3 : 1:** postava na výšku se do něj nevejde.
+
 - **2026-12-14 — Denní desítka má u otázky tlačítko „← Na úvod“** (hráč: „jak se odsud dostanu
   zpět na homepage?“). Křížek Domů je v režimu kvízu schovaný (`showHomeBtn(false)`), takže
   cesta ven byla jen F5. Tlačítko `.qz-back` vlevo v `.qz-top` (`kresliOtazku` v `kviz.js`, jen
