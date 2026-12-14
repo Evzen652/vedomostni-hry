@@ -87,7 +87,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   při `K.denni`), volá `nacti` → úvod s „Pokračovat od otázky N“ (postup drží server). Zůstává
   i po odpovědi. **Živý večerní kvíz ho schválně nemá** — odchod by znamenal zmeškané otázky.
   Čas otevřené otázky běží na serveru dál, i když hráč odejde. Text „Na úvod“ má překlady.
-  Na 375 px se tlačítko, „Otázka 4/10“ i skóre vejdou do jednoho řádku. NENASAZENO.
+  Na 375 px se tlačítko, „Otázka 4/10“ i skóre vejdou do jednoho řádku. NASAZENO (`master` = `1ed4bb6`, nasazení `b0ca5c0c`).
 
 - **2026-12-14 — Po odpovědi už se během stahování ilustrace NEUKAZUJE pruh s vlajkou.** Hráč:
   „objeví se na 5 vteřin a pak zmizne“. Ilustrace se kvůli prozrazení stahuje až po odpovědi
