@@ -88,7 +88,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   dýchá, razítko jen při `onerror`. Naměřeno: stahování 412×234 → obrázek 412×237, chyba 121 px.
   K tomu `sw.js`: `cacheFirst` vrací odpověď HNED a ukládání + úklid 300 obrázků běží
   v `e.waitUntil` — dřív se obrázek ukázal až po zápisu do cache. Server sám dává ilustraci
-  za ~0,5 s. NENASAZENO.
+  za ~0,5 s. NASAZENO (`master` = `f38a610`, nasazení `10c39f1f`).
 
 - **2026-12-14 — U OTÁZKY živého kvízu a denní desítky NENÍ hostitel (žárovka s bublinou).** Hráč
   ze screenshotu z telefonu: „asi zbytečná“. Říkal tu jen „Tak schválně…“, po odpovědi mlčí
