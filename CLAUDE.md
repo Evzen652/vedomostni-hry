@@ -91,6 +91,8 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     Dřív z 285 px při odsazení 2× 40 zbylo na text 205 px a text se šipkou chtěl 236. Naměřeno:
     375 i 360 px jeden řádek (výška 53, dřív 80), a to i pro „otázky 10“; 320 px dva řádky,
     šipka u čísla. Počítač beze změny (382×61, 24 px).
+  - NASAZENO (`master` = `793d532`, nasazení `94561d47`). Na `cestokviz.cz` ověřeno: `kviz.js`,
+    `quiz.css` a `quiz.js` bajtově shodné s `dist`, telefon 285×52 jeden řádek, konzole čistá.
 
 - **2026-12-14 — Turista na kartě úvodu drží mapu VIDITELNĚ: výřez 25 % a vyšší pruh na notebooku.**
   Hráč: „proč se ta ilustrace uřízla… není z toho pochopitelné, že drží v ruce mapu“. Na notebooku
