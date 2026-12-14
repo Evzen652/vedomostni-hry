@@ -87,7 +87,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   na konci `quiz.css` (`.qz-shell:has(.kz-play) > .qz-host`, `.qz-top` 24/18 px místo 76/96).
   Výsledky, přestávka a vyhlášení hostitele mají dál; sólo, párty a online beze změny.
   Naměřeno na 375×812: poslední odpověď končí na 652 px, tedy všechny čtyři bez posouvání.
-  NENASAZENO. **Past převzetí:** lokální D1 neměla 5 migrací z 9.–15. 12. (`/api/denni` 500
+  NASAZENO (`master` = `f6a7493`, nasazení `647ed101`). **Past převzetí:** lokální D1 neměla 5 migrací z 9.–15. 12. (`/api/denni` 500
   „no such table: denni“) — po `git pull` z druhého počítače projít `migrations/` lokálně.
 
 - **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE.** Hráč: „je tam strašně moc textu“,
