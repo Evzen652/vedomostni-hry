@@ -2048,6 +2048,11 @@
 .dn-domu .kz-pravidlatext { padding: 0 20px; }
 .dn-domu .dn-vcera img, .dn-domu .kz-pravidlasum img { width: 100%; height: auto; border-radius: 0; border-bottom: 1.6px solid #dccdb0; }
 @media (max-width: 767px) { .dn-domu .kz-hero { height: 180px; } .dn-domu .kz-karta { gap: 20px; padding-bottom: 24px; } }
+/* Hlavní tlačítko na telefonu přes celou šířku karty (hráč 14. 12.: šipka se zalomila na vlastní řádek).
+   Při odsazení 2× 40 px zbylo na 375 px textu 205 px a „Pokračovat od otázky 6 →“ jich chce 236.
+   Celá šířka + 12 px dá 261 px (18px písmo: text s „10“ ~235), vejde se i na 360 px. Šipku k slovu
+   navíc lepí nezlomitelná mezera v kviz.js, takže sama na řádku nezůstane ani na 320 px. */
+@media (max-width: 767px) { .dn-domu .dn-hlavni { width: 100%; padding: 14px 12px; font-size: 18px; } }
 /* Nízké okno (notebook): menší glóbus a nadpis, ať je Hrát vidět bez posouvání. */
 @media (min-width: 768px) and (max-height: 820px) {
   .dn-domu { padding-top: 16px; }

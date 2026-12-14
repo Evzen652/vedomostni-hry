@@ -81,6 +81,17 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
+  telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
+  - **V `kviz.js` je mezi textem a `handArrowSvg` nezlomitelná mezera** (`" "`) u všech
+    13 tlačítek, i u „Zpět“ a „Na úvod“, kde je šipka vlevo. Když se text nevejde, zalomí se
+    i s posledním slovem („…otázky / 10 →“), šipka sama na řádku nezůstane nikdy. **Nové
+    tlačítko se šipkou psát stejně**, ne `" " + handArrowSvg(…)`. `quiz.js` a `online.js` jsou beze změny.
+  - **Hlavní tlačítko úvodu je na telefonu přes celou šířku karty** (`padding: 14px 12px`, 18 px).
+    Dřív z 285 px při odsazení 2× 40 zbylo na text 205 px a text se šipkou chtěl 236. Naměřeno:
+    375 i 360 px jeden řádek (výška 53, dřív 80), a to i pro „otázky 10“; 320 px dva řádky,
+    šipka u čísla. Počítač beze změny (382×61, 24 px).
+
 - **2026-12-14 — Turista na kartě úvodu drží mapu VIDITELNĚ: výřez 25 % a vyšší pruh na notebooku.**
   Hráč: „proč se ta ilustrace uřízla… není z toho pochopitelné, že drží v ruce mapu“. Na notebooku
   (1080p se zvětšením 150 %, okno 1280×552) měl pruh 840×190, tedy poměr 4,4 : 1. Obrázek má 1,9 : 1
