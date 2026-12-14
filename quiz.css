@@ -2039,3 +2039,9 @@
   .dn-domu .kz-datum { font-size: 28px; }
   .dn-domu .dn-hlavni { margin-top: 16px; padding: 14px 42px; }
 }
+/* Hostitel (žárovka s bublinou) u OTÁZKY živého kvízu ani denní desítky není (hráč 14. 12.: „asi zbytečná“).
+   Říkal tu jen „Tak schválně…“ a po odpovědi mlčí, hlášku nese bublina s žárovkou v kartě.
+   Na výsledcích, v přestávce a při vyhlášení zůstává. Vrací se místo, které pro něj držel .qz-top. */
+.qz-shell:has(.kz-play) > .qz-host { display: none; }
+.kz-play > .qz-top { padding-top: 24px; }
+@media (max-width: 767px) { .kz-play > .qz-top { padding-top: 18px; } }

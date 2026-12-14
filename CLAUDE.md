@@ -81,6 +81,15 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-14 — U OTÁZKY živého kvízu a denní desítky NENÍ hostitel (žárovka s bublinou).** Hráč
+  ze screenshotu z telefonu: „asi zbytečná“. Říkal tu jen „Tak schválně…“, po odpovědi mlčí
+  (hlášku nese bublina s žárovkou v kartě) a na telefonu zabíral ~100 px nad vlajkou. Jen CSS
+  na konci `quiz.css` (`.qz-shell:has(.kz-play) > .qz-host`, `.qz-top` 24/18 px místo 76/96).
+  Výsledky, přestávka a vyhlášení hostitele mají dál; sólo, párty a online beze změny.
+  Naměřeno na 375×812: poslední odpověď končí na 652 px, tedy všechny čtyři bez posouvání.
+  NENASAZENO. **Past převzetí:** lokální D1 neměla 5 migrací z 9.–15. 12. (`/api/denni` 500
+  „no such table: denni“) — po `git pull` z druhého počítače projít `migrations/` lokálně.
+
 - **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE.** Hráč: „je tam strašně moc textu“,
   k jazykům „to tam zatím vůbec nedávej“. Na kartě je jen datum, „Dnešních 10 otázek“, Hrát
   a Přihlásit se (i „Asi 5 minut, bez přihlášení“ hráč zrušil jako zbytečné); limit, půlnoc a vítěz patří do pravidel a k výsledku. Nic dalšího tam nepřidávat
