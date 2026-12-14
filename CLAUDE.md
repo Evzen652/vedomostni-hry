@@ -92,6 +92,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   telefon 325×181 (obrázek skoro celý). Na 1280×552 Hrát nebylo vidět ani předtím (604), teď 644.
   Výřezy se dají porovnat simulací `object-fit: cover` přes sharp, rychleji než v prohlížeči.
   **Nové široké obrázky na úvod vybírat s ohledem na pruh ~3 : 1:** postava na výšku se do něj nevejde.
+  NASAZENO (`master` = `7c2bb8a`, nasazení `d51a460f`). V pracovní kopii přitom ležely cizí neuložené
+  změny glóbu, proto commit vznikl jen z mých úseků (blob přes `git update-index --cacheinfo`) a nasazovalo
+  se z `dist` čisté kopie (`git worktree`). **Past: panel Terminal nesmí do scratchpadu**, takže
+  `wrangler pages deploy <cesta>\dist` běžel z hlavní složky (`functions/` musí být shodné s commitem).
 
 - **2026-12-14 — Glóbus za nadpisem úvodu je VIDĚT CELÝ a neprůhledný.** Hráč: „vůbec není vidět, co na
   něm je“. Byl to šedý kruh ze dvou příčin: průhlednost 0,28 (z doby, kdy ležel jako podklad za dlaždicemi)
