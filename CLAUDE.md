@@ -81,6 +81,15 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-14 — Po odpovědi už se během stahování ilustrace NEUKAZUJE pruh s vlajkou.** Hráč:
+  „objeví se na 5 vteřin a pak zmizne“. Ilustrace se kvůli prozrazení stahuje až po odpovědi
+  (`data-src`), a `wirePic` do té doby kreslil razítko „bez ilustrace“ (`.qz-pic-broken`, 116 px),
+  takže rám skočil na pruh a pak na obrázek. Nově stav `.qz-pic-loading`: rám drží 16:9 a jemně
+  dýchá, razítko jen při `onerror`. Naměřeno: stahování 412×234 → obrázek 412×237, chyba 121 px.
+  K tomu `sw.js`: `cacheFirst` vrací odpověď HNED a ukládání + úklid 300 obrázků běží
+  v `e.waitUntil` — dřív se obrázek ukázal až po zápisu do cache. Server sám dává ilustraci
+  za ~0,5 s. NENASAZENO.
+
 - **2026-12-14 — U OTÁZKY živého kvízu a denní desítky NENÍ hostitel (žárovka s bublinou).** Hráč
   ze screenshotu z telefonu: „asi zbytečná“. Říkal tu jen „Tak schválně…“, po odpovědi mlčí
   (hlášku nese bublina s žárovkou v kartě) a na telefonu zabíral ~100 px nad vlajkou. Jen CSS

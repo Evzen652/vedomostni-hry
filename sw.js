@@ -115,14 +115,18 @@ async function omezPocet(cache, strop) {
   for (const k of klice.slice(0, klice.length - strop)) await cache.delete(k);
 }
 
-async function cacheFirst(req, jmenoCache, strop) {
+// Odpověď jde do stránky HNED; uložení a úklid starých obrázků běží až potom (`e.waitUntil`).
+// Dřív se čekalo na `cache.put` (celé stažení) i na `omezPocet` nad stovkami položek, a teprve
+// pak se obrázek ukázal — ilustrace po odpovědi naskakovala se zpožděním (2026-12-14).
+async function cacheFirst(e, jmenoCache, strop) {
+  const req = e.request;
   const cache = await caches.open(jmenoCache);
   const z = await cache.match(req);
   if (z) return z;
   const odpoved = await fetch(req);
   if (ulozitelna(odpoved)) {
-    await cache.put(req, odpoved.clone());
-    if (strop) await omezPocet(cache, strop);
+    const kopie = odpoved.clone();
+    e.waitUntil(cache.put(req, kopie).then(() => strop && omezPocet(cache, strop)).catch(() => {}));
   }
   return odpoved;
 }
@@ -214,14 +218,14 @@ self.addEventListener("fetch", (e) => {
   }
 
   if (url.pathname.startsWith("/img/")) {
-    e.respondWith(cacheFirst(req, C_OBRAZKY, STROP_OBRAZKU));
+    e.respondWith(cacheFirst(e, C_OBRAZKY, STROP_OBRAZKU));
     return;
   }
 
   if (url.pathname.startsWith("/assets/") ||
       url.pathname.startsWith("/data/questions/") ||
       url.pathname.startsWith("/data/cards/")) {
-    e.respondWith(cacheFirst(req, C_TRVALE));
+    e.respondWith(cacheFirst(e, C_TRVALE));
     return;
   }
 

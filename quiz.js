@@ -1870,9 +1870,13 @@
     // Rozmazaný podklad je jen kopie téhož souboru — musí mizet a naskakovat s obrázkem,
     // jinak by u chybějící ilustrace zůstal pod razítkem země šedý čtverec s ikonou.
     const bg=body.querySelector("#qz-pic-bg");
-    const show=()=>{ img.style.display="block"; if(bg) bg.style.display="block"; fb.style.display="none"; pic.classList.remove("qz-pic-broken"); };
-    const showFallback=()=>{ img.style.display="none"; if(bg) bg.style.display="none"; fb.style.display="flex"; pic.classList.add("qz-pic-broken"); };
-    showFallback();
+    const show=()=>{ img.style.display="block"; if(bg) bg.style.display="block"; fb.style.display="none"; pic.classList.remove("qz-pic-broken","qz-pic-loading"); };
+    const showFallback=()=>{ img.style.display="none"; if(bg) bg.style.display="none"; fb.style.display="flex"; pic.classList.remove("qz-pic-loading"); pic.classList.add("qz-pic-broken"); };
+    // Dokud se obrázek stahuje, NENÍ to chyba: razítko „bez ilustrace“ s vlajkou se dřív
+    // ukazovalo i během stahování a hráč ho viděl jako pětivteřinový mezikrok (2026-12-14).
+    // Rám drží místo a jemně dýchá (.qz-pic-loading), razítko přijde jen při onerror.
+    img.style.display="none"; if(bg) bg.style.display="none"; fb.style.display="none";
+    pic.classList.remove("qz-pic-broken"); pic.classList.add("qz-pic-loading");
     img.onload=show;
     img.onerror=showFallback;
     if(img.complete && img.naturalWidth>0) show();
