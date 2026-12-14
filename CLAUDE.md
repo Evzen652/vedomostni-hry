@@ -106,7 +106,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   splývala s oceánem. **Na telefonu glóbus objímá jen nadpis** (obal 160 px, glóbus 160 px na středu
   nadpisu): neprůhledný přesahoval pod podtitulek a text přes mapu nešel číst. Naměřeno 375×812: glóbus
   32–192, podtitulek od 206, tlačítko končí na 698. Obecná `.qz-globebg` (online lobby, starý rozcestník)
-  zůstává průhledná. NENASAZENO.
+  zůstává průhledná. NASAZENO (`master` = `d501e01`, nasazení `fb425fc1`). První `npm run deploy` spadl na
+  „fetch failed“ hned u prvního dotazu na API (krátký výpadek); stačilo znovu jen `wrangler pages deploy dist`,
+  testy i build už prošly.
 
 - **2026-12-14 — Denní desítka má u otázky tlačítko „← Na úvod“** (hráč: „jak se odsud dostanu
   zpět na homepage?“). Křížek Domů je v režimu kvízu schovaný (`showHomeBtn(false)`), takže
