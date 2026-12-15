@@ -98,6 +98,12 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     Fakta ověřena hledáním, 6 tvrzení zpřesněno.
   - `test:pool` 16 (+3: skladba na 300 losech, losování míst, den bez obrázkových; dvě mutace chyceny),
     `test:offline` 1 295. Ověřeno na vlastní kopii D1: K O K O K K K O K V.
+  - **NASAZENO 16. 12. těsně po půlnoci** (`master` = `adf3c8a`, nasazení `d9264992`), spolu s výběrem z více
+    možností a +96 otázkami z jiné session (sloučeno z `origin/master`, konflikty jen v datech, sloučeno po id).
+    **Pořadí bylo obrácené než obvykle: kód, PAK `db:sync`**, protože starý server by hádanku s deseti
+    možnostmi neuměl podat. Migrace žádná. Před i po: 5 lidí, 47 účtů, 4 hráči desítky; otázek 4 690 → 4 772,
+    obrázkových 82. První den s novým kódem (16. 12.) vyšel K O K K O K K K O V; `kviz.js`, `quiz.js`
+    a `quiz.css` na `cestokviz.cz` bajtově shodné s `dist`.
 
 - **2026-12-15 — VÝBĚR Z VÍCE MOŽNOSTÍ: obrázková hádanka s deseti dlaždicemi, hráč jich označí několik. NENASAZENO.**
   Hráč nad obrázky „co se schovalo v hospodě“: „líbilo by se mi, kdyby tam bylo třeba 10 možností a já vybíral“.
