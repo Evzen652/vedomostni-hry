@@ -84,6 +84,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 - **2026-12-15 — +96 OTÁZEK PRO DENNÍ DESÍTKU A ILUSTRACE Z WEBOVÉHO GEMINI (bez API).** Úkol z jiné session:
   dopsat otázky tam, kde je denní desítka nejtenčí (us, mx, za, fi, in, nz, ie, jp), 12 na zemi, jen puberťáci
   a dospělí, „hlavně ať to má vtip“. Fond 6 212 → 6 308. Bez ilustrace zůstává 1 618 (všech 96 nových obrázek má).
+  **NASAZENO 15. 12.: `master` = `147533c`, nasazení `7faa3f37`, D1 4 594 → 4 690 otázek (lidé a účty beze změny).**
+  Před nasazením sloučeno s prací jiné session (velbloud, SW v5, 400 těžších otázek bez ilustrací); dvě její
+  otázky byly duplicitou mých a vypadly (Hamiltonův most, Tolkien).
   - **Obrázky generoval asistent sám ve webovém Gemini (tarif Plus, Nano Banana) v Chromu hráče**, ne přes API:
     rozhovor s přiloženou referencí `assets/country-ch.jpg`, prompt „Generate exactly ONE new image… SCENE: …
     STYLE: …“, stažení tlačítkem „Download full size“ (2688×1512) → 1344×768 JPG q84. V Chromu musí mít
