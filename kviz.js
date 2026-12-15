@@ -472,7 +472,7 @@ window.ZKKviz = (function () {
       '<div class="kz-prihlaska">' +
         '<input class="qz-pname-in" id="kz-nick" maxlength="20" autocomplete="nickname" aria-label="' + T("Přezdívka") + '" placeholder="' + T("Přezdívka") + '">' +
         '<label class="qz-vyzvasouhlas"><input type="checkbox" id="kz-13"> ' + T('Je mi aspoň 13 let a souhlasím s <a href="/podminky" target="_blank" rel="noopener">Podmínkami použití</a>.') + "</label>" +
-        '<button class="qz-go" id="kz-hotovo" disabled>' + T("Hotovo") + " " + handArrowSvg(false) + "</button>" +
+        '<button class="qz-go" id="kz-hotovo" disabled>' + T("Hotovo") + "\u00a0" + handArrowSvg(false) + "</button>" +
         '<p class="qz-vyzvachyba" role="alert"></p>' +
       "</div></div>";
     var nick = body.querySelector("#kz-nick"), ch13 = body.querySelector("#kz-13"), btn = body.querySelector("#kz-hotovo");
@@ -792,7 +792,7 @@ window.ZKKviz = (function () {
       chceHrat(false);
       el.innerHTML = '<p class="kz-ok">' + (data.ja ? T("Máš místo v kvízu jako <b>{nick}</b>.", { nick: esc(data.ja) }) : T("Máš místo v kvízu.")) + "</p>" +
         '<div class="kz-akce"><button class="qz-more" id="kz-kalendar">' + T("Přidat do kalendáře") + "</button>" +
-        (ted() >= k.starts_at - 15 * 60 * 1000 ? '<button class="qz-go" id="kz-cekarna">' + T("Do čekárny") + " " + handArrowSvg(false) + "</button>" : "") +
+        (ted() >= k.starts_at - 15 * 60 * 1000 ? '<button class="qz-go" id="kz-cekarna">' + T("Do čekárny") + "\u00a0" + handArrowSvg(false) + "</button>" : "") +
         "</div>" + upozorneniHtml();
       zapojUpozorneni();
       el.querySelector("#kz-kalendar").addEventListener("click", kalendar);
@@ -802,7 +802,7 @@ window.ZKKviz = (function () {
     }
     if (data.ja) {
       el.innerHTML = '<p class="kz-tichy">' + T("Pod přezdívkou <b>{nick}</b>", { nick: esc(data.ja) }) + "</p>" +
-        '<button class="qz-go" id="kz-prihlasit">' + T("Chci hrát") + " " + handArrowSvg(false) + "</button>" +
+        '<button class="qz-go" id="kz-prihlasit">' + T("Chci hrát") + "\u00a0" + handArrowSvg(false) + "</button>" +
         '<p class="qz-vyzvachyba" role="alert"></p>';
       el.querySelector("#kz-prihlasit").addEventListener("click", function () { zapis(el); });
       // Přišel z přihlášení, které spustil tlačítkem u kvízu → místo rovnou zapsat.
@@ -908,7 +908,7 @@ window.ZKKviz = (function () {
         '<input class="qz-pname-in" id="kz-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" aria-label="' + T("PIN") + '" placeholder="' + T("PIN (4 až 8 číslic)") + '">' +
       "</div>" +
       '<label class="qz-vyzvasouhlas"><input type="checkbox" id="kz-13"> ' + T('Je mi aspoň 13 let a souhlasím s <a href="/podminky" target="_blank" rel="noopener">Podmínkami použití</a>.') + "</label>" +
-      '<button class="qz-go" id="kz-prihlasit" disabled>' + T("Chci hrát") + " " + handArrowSvg(false) + "</button>" +
+      '<button class="qz-go" id="kz-prihlasit" disabled>' + T("Chci hrát") + "\u00a0" + handArrowSvg(false) + "</button>" +
       '<p class="qz-vyzvachyba" role="alert"></p>';
     var btn = el.querySelector("#kz-prihlasit");
     var hlidej = function () {
@@ -1011,7 +1011,7 @@ window.ZKKviz = (function () {
 
     body.innerHTML =
       '<div class="qz-screen qz-end kz-wrap kz-profil">' +
-      '<button class="qz-back" id="kz-zpet">' + handArrowSvg(true) + " " + T("Zpět na kvíz") + "</button>" +
+      '<button class="qz-back" id="kz-zpet">' + handArrowSvg(true) + "\u00a0" + T("Zpět na kvíz") + "</button>" +
       "<h2>" + T("Můj profil") + "</h2>" +
       '<p class="kz-profilnick">' + esc(m.nick) + "</p>" +
       '<p class="kz-tichy">' + (m.email
@@ -1080,7 +1080,7 @@ window.ZKKviz = (function () {
         say(T("Hotovo. Na návrat stačí nový profil."));
         body.innerHTML = '<div class="qz-screen qz-end kz-wrap kz-profil"><h2>' + T("Profil je smazaný") + "</h2>" +
           '<p class="kz-tichy">' + T("Přezdívka, e-mail i přihlášení jsou pryč. Děkujeme za hraní.") + "</p>" +
-          '<button class="qz-go" id="kz-nauvod">' + T("Na úvod") + " " + handArrowSvg(false) + "</button></div>";
+          '<button class="qz-go" id="kz-nauvod">' + T("Na úvod") + "\u00a0" + handArrowSvg(false) + "</button></div>";
         body.querySelector("#kz-nauvod").addEventListener("click", nacti);
       });
     });
@@ -1248,7 +1248,10 @@ window.ZKKviz = (function () {
     say(poziceVKole(q.n) === 1 && K.denni ? T("Dnešní desítka začíná. Hodně štěstí!") : poziceVKole(q.n) === 1 ? T("{kolo}. kolo začíná. Hodně štěstí!", { kolo: q.kolo }) : T("Tak schválně…"));
     body.innerHTML =
       '<div class="qz-screen qz-play kz-play">' +
-      '<div class="qz-top"><span class="qz-progress" id="kz-prubeh">' + esc(prubehText(q)) + "</span>" +
+      // Denní desítka: cesta na úvod (hráč 14. 12.: „jak se odsud dostanu zpět?“). Postup drží
+      // server, úvod nabídne „Pokračovat od otázky N“. Živý kvíz ji nemá — odchod = zmeškané otázky.
+      '<div class="qz-top">' + (K.denni ? '<button class="qz-back kz-uvod" id="kz-uvod" type="button">' + handArrowSvg(true) + "\u00a0" + T("Na úvod") + "</button>" : "") +
+        '<span class="qz-progress" id="kz-prubeh">' + esc(prubehText(q)) + "</span>" +
         '<span class="qz-scorepill" id="kz-score">' + ICO_STAR + " <b>" + (stav.score || 0) + "</b></span></div>" +
       '<div class="qz-box" id="qz-box">' +
         // Vteřiny i číslem (2026-12-10): proužek sám neříkal, jestli jde o čas otázky, nebo kola.
@@ -1262,6 +1265,8 @@ window.ZKKviz = (function () {
         '<p class="kz-stav" id="kz-stav" aria-live="polite"></p>' +
       "</div>" + picframe(q) + "</div>";
     if (window.ZKPicframe) { window.ZKPicframe.wire(); }
+    var uvod = body.querySelector("#kz-uvod");
+    if (uvod) uvod.addEventListener("click", nacti);
 
     // Stopky: limit otázky od chvíle, kdy si ji hráč otevřel, nejdéle do konce kola.
     // Hodiny jsou serverové (ted()), lhůtu i otevření posílá server.
@@ -1387,7 +1392,7 @@ window.ZKKviz = (function () {
         (podil ? '<span class="kz-podil">' + podil + "</span>" : "") + "</div>" +
       '<div class="qz-fbtns">' +
         (a.more_fact ? '<button class="qz-more" id="kz-more">' + viceO(a.about) + "</button>" : "") +
-        '<button class="qz-next" id="kz-dalsi">' + (posledniVKole ? (K.denni ? T("Můj výsledek") : T("Dokončit kolo")) : T("Další otázka")) + " " + handArrowSvg(false) + "</button>" +
+        '<button class="qz-next" id="kz-dalsi">' + (posledniVKole ? (K.denni ? T("Můj výsledek") : T("Dokončit kolo")) : T("Další otázka")) + "\u00a0" + handArrowSvg(false) + "</button>" +
       "</div></div>");
     if (window.ZKPicframe && window.ZKPicframe.podObrazek) window.ZKPicframe.podObrazek(box);
     // Zisk se přetočí od nuly souběžně s celkovým skóre nahoře, ať je vidět, že spolu souvisí.
@@ -1594,7 +1599,7 @@ window.ZKKviz = (function () {
       '<p class="kz-stitek">' + T("Konec kvízu") + '</p><h2 id="kz-vitez">' + T("Vyhlášení") + "</h2>" +
       '<div id="kz-poradi"><p class="kz-tichy">' + T("Načítám výsledky…") + "</p></div>" +
       '<p class="kz-tichy" id="kz-dalsikviz"></p>' +
-      '<button class="qz-go" id="kz-domu">' + T("Na úvod") + " " + handArrowSvg(false) + "</button>" +
+      '<button class="qz-go" id="kz-domu">' + T("Na úvod") + "\u00a0" + handArrowSvg(false) + "</button>" +
       // Rozbor posledního kola (to nemá přestávku) stojí POD tlačítkem jako v offline hře:
       // hlavní věc vyhlášení je pořadí a karta ke sdílení, rozbor je pro zvědavé.
       '<div id="kz-rozbor"></div></div>';
@@ -1901,7 +1906,7 @@ window.ZKKviz = (function () {
       if (domu && muze) domu.className = "qz-more";
       var akce = sekce.querySelector("#kz-kartaakce");
       akce.innerHTML = (muze
-        ? '<button class="qz-go" id="kz-sdilet">' + T("Sdílet výsledek") + " " + handArrowSvg(false) + "</button>" : "") +
+        ? '<button class="qz-go" id="kz-sdilet">' + T("Sdílet výsledek") + "\u00a0" + handArrowSvg(false) + "</button>" : "") +
         '<button type="button" class="kz-pinodkaz" id="kz-stahnout">' + T("Uložit obrázek") + "</button>";
       var bs = akce.querySelector("#kz-sdilet");
       if (bs) bs.addEventListener("click", function () { sdilej(x.sb[0]); });
@@ -1964,7 +1969,7 @@ window.ZKKviz = (function () {
         '<p class="kz-datum">' + (dohrano ? T("{t} z {n} správně", { t: h.spravne, n: d.pocet_otazek }) : T("Dnešních {n} otázek", { n: d.pocet_otazek })) + "</p>" +
         (d.serie > 1 ? '<p class="dn-serie">' + serieText(d.serie) + "</p>" : "") +
         '<button class="qz-go dn-hlavni" id="dn-hrat">' + (dohrano ? T("Můj výsledek") : rozehrano
-          ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + " " + handArrowSvg(false) + "</button>" +
+          ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + "\u00a0" + handArrowSvg(false) + "</button>" +
         (dohrano ? '<p class="kz-odpocet" id="kz-odpocet"></p>' : "") +
         (data.ja ? "" : '<div class="kz-prihlaska"><button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Přihlásit se") + "</button></div>") +
         "</div></section>" + vcera +
@@ -2059,7 +2064,7 @@ window.ZKKviz = (function () {
       '<section class="kz-pochlub"><h3>' + T("Pochlub se") + '</h3><p class="kz-tichy">' + T("Obrázek s tvým výsledkem. Odpovědi neprozrazuje.") + "</p>" +
         '<img class="kz-kartanahled" id="kz-kartaja" alt="' + T("Karta s tvým výsledkem") + '"><div class="kz-akce" id="kz-kartaakce"></div></section>' +
       '<p class="kz-odpocet" id="kz-odpocet"></p>' +
-      '<button class="qz-more" id="kz-domu">' + T("Na úvod") + " " + handArrowSvg(false) + "</button>" +
+      '<button class="qz-more" id="kz-domu">' + T("Na úvod") + "\u00a0" + handArrowSvg(false) + "</button>" +
       '<section class="dn-poradi"><div class="dn-prepinac" role="group" aria-label="' + T("Pořadí") + '">' +
         '<button type="button" data-p="poradi" aria-pressed="true">' + T("Dnešní pořadí") + "</button>" +
         '<button type="button" data-p="tyden" aria-pressed="false">' + T("Pořadí týdne") + '</button></div><div id="kz-poradi"></div></section>' +
@@ -2119,7 +2124,7 @@ window.ZKKviz = (function () {
       if (!pripojeno(sekce)) return;
       sekce.querySelector("#kz-kartaja").src = x.cv.toDataURL("image/jpeg", 0.8);
       var muze = umiSdiletSoubor(x.soubor), akce = sekce.querySelector("#kz-kartaakce");
-      akce.innerHTML = (muze ? '<button class="qz-go" id="kz-sdilet">' + T("Sdílet výsledek") + " " + handArrowSvg(false) + "</button>" : "") +
+      akce.innerHTML = (muze ? '<button class="qz-go" id="kz-sdilet">' + T("Sdílet výsledek") + "\u00a0" + handArrowSvg(false) + "</button>" : "") +
         '<button type="button" class="' + (muze ? "kz-pinodkaz" : "qz-more") + '" id="dn-kopie">' + T("Zkopírovat výsledek jako text") + "</button>" +
         '<button type="button" class="kz-pinodkaz" id="kz-stahnout">' + T("Uložit obrázek") + "</button>";
       var bs = akce.querySelector("#kz-sdilet"), kopie = akce.querySelector("#dn-kopie");

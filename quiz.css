@@ -197,6 +197,10 @@
 .qz-picframe.revealed .qz-picbg { animation: qz-picbgin .6s ease both; }
 @keyframes qz-picbgin { from { opacity: 0; } to { opacity: 1; } }
 .qz-picframe.revealed .qz-vlajka { opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+/* Ilustrace se po odpovědi teprve stahuje (2026-12-14): rám drží místo a jemně dýchá.
+   Razítko „bez ilustrace“ (.qz-pic-broken) je jen pro chybu, ne pro čekání. */
+@keyframes qz-picload { from { filter: brightness(1); } to { filter: brightness(1.07); } }
+.qz-picframe.revealed.qz-pic-loading { animation: qz-picload 1.1s ease-in-out infinite alternate; }
 
 .qz-box { margin: 14px 16px 2px; position: relative; z-index: 2; background: var(--paper2);
   border: 2px solid #dccdb0; border-radius: 20px; padding: 18px 20px; box-shadow: 0 5px 0 #e3d5b8, 0 16px 34px rgba(120,90,50,.18);
@@ -1014,6 +1018,8 @@
   /* Otázka bez ilustrace: v toku není nic (razítko země je absolutní), takže by se rám
      smrskl na nulu. Stejná hodnota jako u téhož případu pod 900 px. */
   .qz-picwrap > .qz-picframe.revealed.qz-pic-broken { height: 116px; }
+  /* Během stahování v toku obrázek ještě není, rám by měl nulovou výšku — drží 16:9. */
+  .qz-picwrap > .qz-picframe.revealed.qz-pic-loading { aspect-ratio: 16 / 9; }
   /* Blok pod obrázkem se drží OBRÁZKU, ne spodní hrany karty. První verze ho roztahovala
      na zbytek sloupce a akce lepila dolů — bottom edge sice lícovala s kartou, jenže mezi
      vysvětlením a tlačítky vznikla **naměřená díra 214 px** a dvojice tlačítek se četla
@@ -2004,20 +2010,34 @@
   .dn-domu .kz-obsah > .kz-tichy { font-size: 16px; margin-top: 18px; }
   .dn-domu .kz-pravidla, .dn-domu .dn-vcera { width: min(840px, 100%); }
 }
+/* Glóbus za nadpisem úvodu je VIDĚT (hráč 14. 12.: „vůbec není vidět, co na něm je“). Obecná
+   průhlednost 0,28 je z doby, kdy glóbus ležel jako podklad za dlaždicemi; tady je to znak appky.
+   Přes neprůhlednou mapu by teal písmena splývala s oceánem, proto mají krémový obrys v barvě
+   papíru — mimo glóbus splyne s pozadím, na glóbu písmena oddělí. V em, ať sedí na 64 i 100 px. */
+.dn-domu .qz-globebg { opacity: 1; }
+.dn-domu .qz-titlewrap h2 { -webkit-text-stroke: .07em #fbf4e6; paint-order: stroke fill; }
 /* Hostitel (žárovka s bublinou) na úvodu denní desítky není: uvítání nese věta pod nadpisem. Při hře
    zůstává. Na telefonu se vrací místo, které pro bublinu rezervuje .qz-modepick a .qz-topmenu. */
 .qz-shell:has(.dn-domu) > .qz-host { display: none; }
+/* Telefon: glóbus objímá jen nadpis jako na počítači (obal má jeho výšku, střed na středu nadpisu).
+   Dokud byl průhledný, mohl přesahovat pod podtitulek; neprůhledný by ho přes mapu nešlo číst. */
 @media (max-width: 767px) {
-  .dn-domu { padding-top: 48px; }
-  .dn-domu .qz-titlewrap h2 { font-size: min(64px, 17vw); line-height: 1.1; margin: 28px 0 32px; letter-spacing: -.02em; }
-  .dn-domu .qz-topmenu { margin-top: -32px; }
+  .dn-domu { padding-top: 32px; }
+  .dn-domu .qz-titlewrap { height: 160px; margin-bottom: 14px; }
+  .dn-domu .qz-globebg { width: 160px; height: 160px; transform: translate(-50%, -50%); }
+  .dn-domu .qz-titlewrap h2 { font-size: min(64px, 17vw); line-height: 1.1; margin: 0; letter-spacing: -.02em; }
+  .dn-domu .qz-modesub { margin-top: 0; }
+  .dn-domu .qz-topmenu { margin-top: -16px; }
 }
 /* Obrázky NAD textem, šířka rámečků beze změny (hráč 13. 12.). Hlavní karta má obrázek přes celou
    šířku a stejně tak vítěz a pravidla („nemůžeš to udělat i s těmi spodními“). Všechny tři jsou
    výřezy ze širokých ilustrací k otázkám (hymna, Fangio, bobr); čtverce na pruh nestačí. */
 .dn-domu .kz-karta { flex-direction: column; padding: 0 0 30px; gap: 24px; overflow: hidden; }
+/* Výřez 25 %, ne shora (hráč 14. 12.: „není z toho pochopitelné, že drží v ruce mapu“). Turista je
+   kresba na výšku: hlava nahoře, mapa v půlce. Při ukotvení shora zbyla na pruhu 840×190 jen hlava
+   a z mapy horní okraj. 25 % drží obličej i mapu s rukou na všech výškách pruhu od 230 do 340 px. */
 .dn-domu .kz-hero { width: 100%; height: clamp(170px, 34vh, 340px); margin: 0; border: 0; outline: 0; border-radius: 0; box-shadow: none;
-  object-position: 50% 0; border-bottom: 1.6px solid #dccdb0; }
+  object-position: 50% 25%; border-bottom: 1.6px solid #dccdb0; }
 .dn-domu .kz-obsah { flex: none; padding: 0 20px; box-sizing: border-box; }
 .dn-domu .dn-vcera { flex-direction: column; text-align: center; gap: 18px; padding: 0 0 24px; overflow: hidden;
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 18px; margin-top: 22px; }
@@ -2028,14 +2048,28 @@
 .dn-domu .kz-pravidlatext { padding: 0 20px; }
 .dn-domu .dn-vcera img, .dn-domu .kz-pravidlasum img { width: 100%; height: auto; border-radius: 0; border-bottom: 1.6px solid #dccdb0; }
 @media (max-width: 767px) { .dn-domu .kz-hero { height: 180px; } .dn-domu .kz-karta { gap: 20px; padding-bottom: 24px; } }
+/* Hlavní tlačítko na telefonu přes celou šířku karty (hráč 14. 12.: šipka se zalomila na vlastní řádek).
+   Při odsazení 2× 40 px zbylo na 375 px textu 205 px a „Pokračovat od otázky 6 →“ jich chce 236.
+   Celá šířka + 12 px dá 261 px (18px písmo: text s „10“ ~235), vejde se i na 360 px. Šipku k slovu
+   navíc lepí nezlomitelná mezera v kviz.js, takže sama na řádku nezůstane ani na 320 px. */
+@media (max-width: 767px) { .dn-domu .dn-hlavni { width: 100%; padding: 14px 12px; font-size: 18px; } }
 /* Nízké okno (notebook): menší glóbus a nadpis, ať je Hrát vidět bez posouvání. */
 @media (min-width: 768px) and (max-height: 820px) {
   .dn-domu { padding-top: 16px; }
   .dn-domu .qz-titlewrap { height: 150px; margin-bottom: 6px; }
   .dn-domu .qz-globebg { width: 150px; height: 150px; }
   .dn-domu .qz-titlewrap h2 { font-size: 76px; }
-  .dn-domu .kz-hero { height: 190px; }
+  /* Ne 190: pruh 840×190 (poměr 4,4 : 1) z turisty nechal jen hlavu a mapa zmizela pod hranou.
+     Pod 230 px se obličej s mapou do pruhu nevejdou. Nad tím roste s oknem tak, aby spodek Hrát
+     zůstal v okně (nad pruhem a pod ním je ~420 px obsahu): 1366×768 → 230, od výšky 695 → 270. */
+  .dn-domu .kz-hero { height: clamp(230px, calc(100vh - 425px), 270px); }
   .dn-domu .kz-karta { gap: 18px; padding-bottom: 22px; }
   .dn-domu .kz-datum { font-size: 28px; }
   .dn-domu .dn-hlavni { margin-top: 16px; padding: 14px 42px; }
 }
+/* Hostitel (žárovka s bublinou) u OTÁZKY živého kvízu ani denní desítky není (hráč 14. 12.: „asi zbytečná“).
+   Říkal tu jen „Tak schválně…“ a po odpovědi mlčí, hlášku nese bublina s žárovkou v kartě.
+   Na výsledcích, v přestávce a při vyhlášení zůstává. Vrací se místo, které pro něj držel .qz-top. */
+.qz-shell:has(.kz-play) > .qz-host { display: none; }
+.kz-play > .qz-top { padding-top: 24px; }
+@media (max-width: 767px) { .kz-play > .qz-top { padding-top: 18px; } }

@@ -81,6 +81,74 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
+  telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
+  - **V `kviz.js` je mezi textem a `handArrowSvg` nezlomitelná mezera** (`" "`) u všech
+    13 tlačítek, i u „Zpět“ a „Na úvod“, kde je šipka vlevo. Když se text nevejde, zalomí se
+    i s posledním slovem („…otázky / 10 →“), šipka sama na řádku nezůstane nikdy. **Nové
+    tlačítko se šipkou psát stejně**, ne `" " + handArrowSvg(…)`. `quiz.js` a `online.js` jsou beze změny.
+  - **Hlavní tlačítko úvodu je na telefonu přes celou šířku karty** (`padding: 14px 12px`, 18 px).
+    Dřív z 285 px při odsazení 2× 40 zbylo na text 205 px a text se šipkou chtěl 236. Naměřeno:
+    375 i 360 px jeden řádek (výška 53, dřív 80), a to i pro „otázky 10“; 320 px dva řádky,
+    šipka u čísla. Počítač beze změny (382×61, 24 px).
+  - NASAZENO (`master` = `793d532`, nasazení `94561d47`). Na `cestokviz.cz` ověřeno: `kviz.js`,
+    `quiz.css` a `quiz.js` bajtově shodné s `dist`, telefon 285×52 jeden řádek, konzole čistá.
+
+- **2026-12-14 — Turista na kartě úvodu drží mapu VIDITELNĚ: výřez 25 % a vyšší pruh na notebooku.**
+  Hráč: „proč se ta ilustrace uřízla… není z toho pochopitelné, že drží v ruce mapu“. Na notebooku
+  (1080p se zvětšením 150 %, okno 1280×552) měl pruh 840×190, tedy poměr 4,4 : 1. Obrázek má 1,9 : 1
+  a byl ukotvený shora, takže zbyla jen hlava a mapa začínala pod hranou. Turista je kresba na výšku
+  (od vlasů po spodek mapy 90 % výšky), takže **obličej s mapou se do pruhu vejdou až od 230 px**.
+  Nově `object-position: 50% 25%` (platí pro všechny šířky) a na nízkém okně
+  `clamp(230px, calc(100vh - 425px), 270px)`: pruh roste s oknem tak, aby spodek Hrát zůstal vidět.
+  Naměřeno: 1366×650 pruh 231, Hrát končí na 644; 1536×730 a 1440×800 pruh 271; 1920×950 324;
+  telefon 325×181 (obrázek skoro celý). Na 1280×552 Hrát nebylo vidět ani předtím (604), teď 644.
+  Výřezy se dají porovnat simulací `object-fit: cover` přes sharp, rychleji než v prohlížeči.
+  **Nové široké obrázky na úvod vybírat s ohledem na pruh ~3 : 1:** postava na výšku se do něj nevejde.
+  NASAZENO (`master` = `7c2bb8a`, nasazení `d51a460f`). V pracovní kopii přitom ležely cizí neuložené
+  změny glóbu, proto commit vznikl jen z mých úseků (blob přes `git update-index --cacheinfo`) a nasazovalo
+  se z `dist` čisté kopie (`git worktree`). **Past: panel Terminal nesmí do scratchpadu**, takže
+  `wrangler pages deploy <cesta>\dist` běžel z hlavní složky (`functions/` musí být shodné s commitem).
+
+- **2026-12-14 — Glóbus za nadpisem úvodu je VIDĚT CELÝ a neprůhledný.** Hráč: „vůbec není vidět, co na
+  něm je“. Byl to šedý kruh ze dvou příčin: průhlednost 0,28 (z doby, kdy ležel jako podklad za dlaždicemi)
+  a kamera na 2,15 z doby, kdy glóbus u otázky přibližoval zemi, takže za nadpisem byl vidět jen výřez
+  ±27°, většinou samý oceán. Nově kamera 2,95 (okraj koule sedí na kruh rámečku, 1/sin 20° = 2,92),
+  ambient 1,0 (přesně barvy malby, 0,7 je šedilo) a start natočený na Evropu a Afriku. Na úvodu (`.dn-domu`)
+  opacity 1 a nadpis má krémový obrys `-webkit-text-stroke: .07em` + `paint-order`, jinak teal písmena
+  splývala s oceánem. **Na telefonu glóbus objímá jen nadpis** (obal 160 px, glóbus 160 px na středu
+  nadpisu): neprůhledný přesahoval pod podtitulek a text přes mapu nešel číst. Naměřeno 375×812: glóbus
+  32–192, podtitulek od 206, tlačítko končí na 698. Obecná `.qz-globebg` (online lobby, starý rozcestník)
+  zůstává průhledná. NASAZENO (`master` = `d501e01`, nasazení `fb425fc1`). První `npm run deploy` spadl na
+  „fetch failed“ hned u prvního dotazu na API (krátký výpadek); stačilo znovu jen `wrangler pages deploy dist`,
+  testy i build už prošly.
+
+- **2026-12-14 — Denní desítka má u otázky tlačítko „← Na úvod“** (hráč: „jak se odsud dostanu
+  zpět na homepage?“). Křížek Domů je v režimu kvízu schovaný (`showHomeBtn(false)`), takže
+  cesta ven byla jen F5. Tlačítko `.qz-back` vlevo v `.qz-top` (`kresliOtazku` v `kviz.js`, jen
+  při `K.denni`), volá `nacti` → úvod s „Pokračovat od otázky N“ (postup drží server). Zůstává
+  i po odpovědi. **Živý večerní kvíz ho schválně nemá** — odchod by znamenal zmeškané otázky.
+  Čas otevřené otázky běží na serveru dál, i když hráč odejde. Text „Na úvod“ má překlady.
+  Na 375 px se tlačítko, „Otázka 4/10“ i skóre vejdou do jednoho řádku. NASAZENO (`master` = `1ed4bb6`, nasazení `b0ca5c0c`).
+
+- **2026-12-14 — Po odpovědi už se během stahování ilustrace NEUKAZUJE pruh s vlajkou.** Hráč:
+  „objeví se na 5 vteřin a pak zmizne“. Ilustrace se kvůli prozrazení stahuje až po odpovědi
+  (`data-src`), a `wirePic` do té doby kreslil razítko „bez ilustrace“ (`.qz-pic-broken`, 116 px),
+  takže rám skočil na pruh a pak na obrázek. Nově stav `.qz-pic-loading`: rám drží 16:9 a jemně
+  dýchá, razítko jen při `onerror`. Naměřeno: stahování 412×234 → obrázek 412×237, chyba 121 px.
+  K tomu `sw.js`: `cacheFirst` vrací odpověď HNED a ukládání + úklid 300 obrázků běží
+  v `e.waitUntil` — dřív se obrázek ukázal až po zápisu do cache. Server sám dává ilustraci
+  za ~0,5 s. NASAZENO (`master` = `f38a610`, nasazení `10c39f1f`).
+
+- **2026-12-14 — U OTÁZKY živého kvízu a denní desítky NENÍ hostitel (žárovka s bublinou).** Hráč
+  ze screenshotu z telefonu: „asi zbytečná“. Říkal tu jen „Tak schválně…“, po odpovědi mlčí
+  (hlášku nese bublina s žárovkou v kartě) a na telefonu zabíral ~100 px nad vlajkou. Jen CSS
+  na konci `quiz.css` (`.qz-shell:has(.kz-play) > .qz-host`, `.qz-top` 24/18 px místo 76/96).
+  Výsledky, přestávka a vyhlášení hostitele mají dál; sólo, párty a online beze změny.
+  Naměřeno na 375×812: poslední odpověď končí na 652 px, tedy všechny čtyři bez posouvání.
+  NASAZENO (`master` = `f6a7493`, nasazení `647ed101`). **Past převzetí:** lokální D1 neměla 5 migrací z 9.–15. 12. (`/api/denni` 500
+  „no such table: denni“) — po `git pull` z druhého počítače projít `migrations/` lokálně.
+
 - **2026-12-13 — +400 TĚŽŠÍCH OTÁZEK, žádná dětská. Fond 6 212 → 6 612. NEHRAJÍ SE, dokud nemají ilustraci.**
   50 zemí po 8 (bez cz, ru, hu, it, nl, kde je těžkých nejvíc), každá země 6× obtížnost 3 a 2× obtížnost 2,
   id `<cc>-x-<slug>`. Zadání `scripts/obsah/ZADANI-TEZSI.md`, přejímka `prijmi.js --pocet=8 --bez-deti`.
