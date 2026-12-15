@@ -1944,5 +1944,173 @@
   "about": "korejské válce",
   "more_fact": "Číně se tehdy formálně říkalo, že jde jen o „dobrovolníky“, ne o pravidelnou armádu — i když bojovaly celé divize pod vlastním velením.",
   "irony_prompt": "A wide frozen river fills the frame at dusk, countless small footprints and wheel tracks crossing its icy surface from one bank toward the other, completely bare banks with no flags or markings anywhere. Smaller and subordinate: a single abandoned wooden cart wheel half-buried in snow near the bank; a thin plume of distant smoke rising beyond the treeline; a lone bird crossing the darkening sky. MOOD: tense, historical."
+ },
+ {
+  "id": "kp-x-dve-vesnice",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V čem spolu v 80. letech soupeřily dvě vesnice ležící proti sobě v korejském pohraničním pásmu?",
+  "answer": "Která má vyšší stožár s vlajkou",
+  "distractors": [
+   "Která má větší sochu svého vůdce",
+   "Která vypěstuje těžší hlávku zelí",
+   "Která dřív zavede pouliční osvětlení"
+  ],
+  "quip_correct": "Přesně. Dva státy, jedno měřítko a hodně železa.",
+  "quip_wrong": "To by aspoň někomu k něčemu bylo. Tady šlo čistě o centimetry směrem nahoru.",
+  "explanation": "Jih postavil zhruba stometrový, Sever odpověděl stožárem vysokým asi 160 metrů. Ten byl přes deset let nejvyšší na světě.",
+  "about": "válce stožárů",
+  "more_fact": "Severokorejská vesnice Kidžongdong je podle pozorovatelů neobydlená. Domy mají být prázdné betonové skořápky, některá okna jsou na zdi jen namalovaná a světla uvnitř údajně spínají časovače.",
+  "irony_prompt": "Two absurdly tall steel flagpoles fill the frame, leaning against the clouds side by side, one on the left and a visibly taller one on the right, each with a plain single-coloured cloth, while a tiny worker at the top of the shorter one tries to stretch it with his bare hands. Smaller and subordinate: two small villages at the bottom, a heron standing between them, a crane lorry running out of metal. MOOD: absurd, tense, dry."
+ },
+ {
+  "id": "kp-x-ctyrnohy-dar",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co poslal Kim Čong-un jihokorejskému prezidentovi po summitu v Pchjongjangu v roce 2018?",
+  "answer": "Dva lovecké psy",
+  "distractors": [
+   "Dva bílé koně",
+   "Dva vycvičené sokoly",
+   "Dva mladé medvědy"
+  ],
+  "quip_correct": "Ano. Diplomacie, která se dá drbat za uchem.",
+  "quip_wrong": "Velkorysé, ale do zahrady prezidentského sídla nepraktické. Dar štěkal.",
+  "explanation": "Šlo o plemeno pchungsan ze severokorejských hor, vyšlechtěné k lovu tygrů a další zvěře. Ti dva se jmenovali Songgang a Gomi.",
+  "about": "psech pchungsan",
+  "more_fact": "Když prezident Mun Če-in odešel z úřadu, začal spor, kdo má jejich péči platit. V prosinci 2022 se psi přestěhovali do zoo v Kwangdžu. Úředně totiž patří prezidentskému archivu, stejně jako listiny.",
+  "irony_prompt": "Two fluffy white hunting dogs with pointed ears fill the frame, sitting side by side on a ceremonial red carpet with solemn faces like ambassadors, one on the left and one slightly smaller on the right, with big silk bows around their necks. Smaller and subordinate: a chewed diplomatic shoe, a tiger peeking nervously from behind a curtain, an untouched silver bowl. MOOD: solemn, fluffy, amused."
+ },
+ {
+  "id": "kp-x-herci-z-nouze",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jakou kariéru udělali v Severní Koreji američtí vojáci, kteří tam v 60. letech přeběhli?",
+  "answer": "Hráli ve filmech zlé Američany",
+  "distractors": [
+   "Trénovali národní tým v baseballu",
+   "Vařili v restauraci pro diplomaty",
+   "Řídili turistické autobusy k hranici"
+  ],
+  "quip_correct": "Trefa. Casting odpadl, uchazeči byli čtyři a rolí plno.",
+  "quip_wrong": "Na to by se našel někdo místní. Nedostatkové zboží byly věrohodné západní obličeje.",
+  "explanation": "Nejznámější je seriál Bezejmenní hrdinové z konce 70. let. James Dresnok v něm hrál Arthura a lidé mu tak pak říkali i na ulici.",
+  "about": "amerických přebězích",
+  "more_fact": "Seržant Charles Jenkins si vzal Japonku, kterou unesli severokorejští agenti. V roce 2004 se jako jediný ze čtveřice dostal pryč, odpykal si krátký trest za dezerci a na ostrově Sado prodával v muzeu rýžové sušenky.",
+  "irony_prompt": "One tired tall American man in a theatrical villain costume with a black cape and a false curled moustache dominates the frame, sighing on a film set while a make-up brush darkens his eyebrows to look more evil. Smaller and subordinate: an old film camera on a tripod, an excited director pointing with both hands, a plain empty folding chair. MOOD: weary, ironic, melancholic."
+ },
+ {
+  "id": "kp-x-reziser-na-prani",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč nechal Kim Čong-il v roce 1978 unést slavného jihokorejského režiséra Sin Sang-oka?",
+  "answer": "Aby pozvedl severokorejskou kinematografii",
+  "distractors": [
+   "Aby zničil film zesměšňující jeho otce",
+   "Aby prozradil tajné filmové triky z Hollywoodu",
+   "Aby natočil zkoušku jaderné zbraně"
+  ],
+  "quip_correct": "Správně. Většina filmových fanoušků si vystačí s předplatným.",
+  "quip_wrong": "Dávalo by to aspoň špionážní smysl. Ve skutečnosti šlo o ambici milovníka filmů.",
+  "explanation": "Agenti nejdřív unesli jeho bývalou ženu, herečku Čche Un-hui. Režisér pak pro Kima natočil sedm filmů, posledním byl Pulgasari o obřím netvorovi.",
+  "about": "únosu Sin Sang-oka",
+  "more_fact": "Dvojice si rozhovory s Kimem tajně nahrávala, aby měla důkaz, že nepřišla dobrovolně. V březnu 1986 při cestě do Vídně setřásla hlídače, taxíkem ujela k americké ambasádě a požádala o azyl.",
+  "irony_prompt": "One empty canvas director's chair with a plain bare back dominates the frame, standing in a bright cone of light in the middle of a dark cold film studio, with a long curtain behind it pulled slightly open towards a distant glowing door. Smaller and subordinate: an old film camera, a coil of film on the floor, a small hidden tape recorder under the seat. MOOD: uneasy, quiet, hopeful."
+ },
+ {
+  "id": "kp-x-darek-od-ministryne",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co přivezla americká ministryně zahraničí Albrightová v roce 2000 darem Kim Čong-ilovi?",
+  "answer": "Míč s podpisem Michaela Jordana",
+  "distractors": [
+   "Rukavice od Muhammada Aliho",
+   "Golfové hole od Tigera Woodse",
+   "Raketu s podpisem Andreho Agassiho"
+  ],
+  "quip_correct": "Ano. Ideologie stranou, tohle by potěšilo každý dětský pokoj.",
+  "quip_wrong": "Slavné jméno ano, ale sport ne. Vůdce měl slabost pro hru, kde rozhoduje výška.",
+  "explanation": "Kim byl velký fanoušek amerického basketbalu a diplomaté dar pečlivě vybírali. Albrightová, rodačka z Prahy, tam jela jednat o oteplení vztahů.",
+  "about": "daru pro Kim Čong-ila",
+  "more_fact": "Záliba v rodině zůstala. Kim Čong-un pozval v roce 2013 do Pchjongjangu bývalého basketbalistu Dennise Rodmana, Jordanova spoluhráče z Chicaga. Ten se pak vracel a při jedné z cest přivezl knihu od Donalda Trumpa.",
+  "irony_prompt": "One plain orange basketball on a lavish velvet cushion fills the frame, presented like a crown jewel under a golden lamp, with a small elegant brooch shaped like a dove lying beside it. Smaller and subordinate: a row of stiff generals with many medals staring at it longingly, a hoop attached to a marble column, a white-gloved hand ready to dribble. MOOD: ceremonial, comic, hopeful."
+ },
+ {
+  "id": "kp-x-slovo-za-hranici",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč Jihokorejci přestali používat staré korejské slovo tongmu, které znamenalo kamarád?",
+  "answer": "Na severu se z něj stal „soudruh“",
+  "distractors": [
+   "V reklamě se z něj stala pálenka",
+   "Za Japonců se z něj stal „udavač“",
+   "V armádě se z něj stal „zelenáč“"
+  ],
+  "quip_correct": "Přesně. Jediné slovo, které zůstalo za hranicí i s celou partou.",
+  "quip_wrong": "Pověst by mu to taky pokazilo. Skutečný viník ale nosil stranický odznak.",
+  "explanation": "Po korejské válce znělo na jihu podezřele, a tak ho nahradilo čchingu. To má původ v čínštině, kde šlo o příbuzné a staré známé.",
+  "about": "slově tongmu",
+  "more_fact": "Jazyky se vzdalují dál. Na severokorejském telefonu, který v roce 2025 ukázala BBC, se jihokorejské oslovení oppa, tedy „starší brácho“, samo přepisovalo na soudruha.",
+  "irony_prompt": "Two old Korean friends dominate the frame, sitting on one wooden bench and reaching out to shake hands, but a thick barbed hedge has grown exactly between them, and the one on the right wears a stern grey uniform cap while the one on the left wears a straw hat. Smaller and subordinate: a shared teapot balanced on top of the hedge, a puzzled dog, two identical cups. MOOD: wistful, quiet, ironic."
+ },
+ {
+  "id": "kp-x-stehovani-varny",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak přišla Severní Korea k pivovaru, kde se od roku 2002 vaří její nejznámější pivo Tedonggang?",
+  "answer": "Koupila zavřený anglický a převezla ho domů",
+  "distractors": [
+   "Dostala ho od Číny za dodávky uhlí a železa",
+   "Vyměnila ho s Kubou za balistické rakety",
+   "Postavili ho vyslaní sládci z českého Žatce"
+  ],
+  "quip_correct": "Správně. Stěhování, u kterého se pivo slibuje až na konci.",
+  "quip_wrong": "Pravda je ještě podivnější. Svou roli v ní hraje spořádané městečko v hrabství Wiltshire.",
+  "explanation": "Pivovar Ushers v Trowbridge skončil roku 2000 po 176 letech. Delegace z Pchjongjangu ho rozebrala a odeslala, stál asi 1,5 milionu liber.",
+  "about": "pivu Tedonggang",
+  "more_fact": "V roce 2009 pivo dostalo vlastní televizní spot, považovaný za první reklamu na pivo v severokorejské televizi. Areál v Trowbridge mezitím zmizel, stojí tam byty a supermarket.",
+  "irony_prompt": "A huge round copper brewing kettle with a domed lid fills the frame, strapped with ropes onto a small wooden cart and pulled by a long line of very serious men in identical dark coats through a sleepy English brick street. Smaller and subordinate: an elderly English gentleman with an empty pint glass waving a handkerchief, a bulldog sitting on a suitcase, one valve rolling away. MOOD: absurd, polite, wistful."
+ },
+ {
+  "id": "kp-x-upominka-ze-severu",
+  "cc": "kp",
+  "country": "Severní Korea",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za co Švédsko už od 70. let marně upomíná Severní Koreu?",
+  "answer": "Za tisíc nezaplacených aut Volvo",
+  "distractors": [
+   "Za vagon ztracených Nobelových medailí",
+   "Za loď nevrácených lesních strojů",
+   "Za sto vypůjčených stíhaček Saab"
+  ],
+  "quip_correct": "Ano. Nejdelší zkušební jízda v dějinách automobilismu.",
+  "quip_wrong": "Švédsky to zní, ale dlužník si vybral něco s bezpečnostními pásy a velkým kufrem.",
+  "explanation": "Sedany modelu 144 si země objednala roku 1974. Pojišťovna EKN posílá upomínku dvakrát do roka a dluh i s úroky narostl na miliardy korun.",
+  "about": "dluhu za Volva",
+  "more_fact": "Auta ještě po desetiletích jezdila po Pchjongjangu jako taxíky. Na vztazích se to kupodivu tolik nepodepsalo: Švédsko tam má od roku 1975 ambasádu a dlouho zastupovalo i zájmy Spojených států.",
+  "irony_prompt": "One boxy dark green 1970s sedan with smooth bare bumpers dominates the frame, driving alone with great dignity along an enormous empty boulevard, tied by a very long elastic ribbon to a patient blond Swedish accountant who is being slowly dragged behind it on his shoes. Smaller and subordinate: a moose in the back seat, a traffic officer saluting, a trail of envelopes with blank faces. MOOD: dry, patient, absurd."
  }
 ]

@@ -2149,5 +2149,173 @@
   "about": "Délu",
   "more_fact": "Na Délu stojí terasa s řadou mramorových lvů, kteří hlídají posvátné místo. Dnes je celý ostrov archeologickou lokalitou UNESCO bez stálých obyvatel.",
   "irony_prompt": "A row of proud stone lions on a terrace fills the frame, each lion with a paw raised like a bouncer blocking the path, while a stork carrying a cloth bundle veers away nervously toward another island.\nSmaller and subordinate: a tourist in a hat, a lizard on a white ruin, ancient marble column stumps.\nMOOD: quirky, funny, serene."
+ },
+ {
+  "id": "gr-x-ostruvek-za-hradbami",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "K čemu sloužila až do roku 1957 stará benátská pevnost na ostrůvku Spinalonga u Kréty?",
+  "answer": "Jako kolonie pro malomocné",
+  "distractors": [
+   "Jako sklad námořní munice",
+   "Jako letní sídlo královské rodiny",
+   "Jako noviciát pro řeholnice"
+  ],
+  "quip_correct": "Pevnost, která měla lidi držet venku, je nakonec držela uvnitř.",
+  "quip_wrong": "Královská rodina si vybírala místa s lepší pověstí. Na Spinalongu se nejezdilo na léto, ale na neurčito.",
+  "explanation": "Nemocné sem stát posílal od roku 1903. Když se objevil účinný lék, ostrov ztratil smysl a poslední obyvatelé ho opustili.",
+  "about": "Spinalonze",
+  "more_fact": "Poslední na ostrově zůstal pravoslavný kněz. Odjel až několik let po pacientech, protože chtěl dodržet vzpomínkové obřady za zemřelé, které se podle tradice konají ještě pět let po pohřbu.",
+  "irony_prompt": "A massive round Venetian sea fortress on a tiny rocky islet dominates the frame, its great wooden gate standing wide open, a single lit oil lamp glowing warmly in the archway above calm turquoise water.\nSmaller and subordinate: one small empty rowing boat tied below the walls, a fig tree growing out of the old stones, a lone white seabird.\nMOOD: quiet, respectful, hopeful."
+ },
+ {
+  "id": "gr-x-nerozhodna-voda",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím mate námořníky i vědce proud v úzkém průlivu Euripos u města Chalkida?",
+  "answer": "Několikrát denně obrátí směr",
+  "distractors": [
+   "Má hladinu výš než okolní moře",
+   "Teče rychleji, když fouká proti němu",
+   "Střídá slanou a sladkou vodu"
+  ],
+  "quip_correct": "Moře, které si to každých pár hodin rozmyslí. V politice by udělalo kariéru.",
+  "quip_wrong": "Tak kouzelné to zase není, je to obyčejná mořská voda. Jen se nemůže dohodnout, kam vlastně teče.",
+  "explanation": "Obvykle se proud otočí čtyřikrát za den a mezitím na chvíli ustane. Zcela vysvětlit se to podařilo až ve 20. století.",
+  "about": "průlivu Euripos",
+  "more_fact": "Podle staré legendy se tu z bezradnosti utopil filozof Aristotelés, když na záhadu nepřišel. Historici tomu nevěří, zemřel sice v Chalkidě, ale nejspíš na nemoc. Proud dosahuje rychlosti kolem 12 kilometrů za hodinu.",
+  "irony_prompt": "A small fishing boat spinning in the middle of a narrow sea strait fills the frame, its moustached captain looking utterly baffled as swirling water pulls the bow one way and the stern the other.\nSmaller and subordinate: two fish swimming into each other head-on, an ancient bearded thinker scratching his head on the quay, a seagull riding in circles on a floating crate.\nMOOD: bewildered, comic, lively."
+ },
+ {
+  "id": "gr-x-tri-pismena-z-ordinace",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které lékařské vyšetření nese v řadě zemí zkrácené jméno řeckého lékaře Georgiose Papanikolaoua?",
+  "answer": "Stěr z děložního čípku",
+  "distractors": [
+   "Měření očního tlaku",
+   "Rentgenový snímek plic",
+   "Zkouška krevní srážlivosti"
+  ],
+  "quip_correct": "Světová sláva zkrácená na tři písmena. S tak dlouhým příjmením to byla i úleva pro sestry.",
+  "quip_wrong": "Oči ani plíce s ním nemají nic společného. Papanikolaou se díval do mikroskopu na úplně jiné buňky.",
+  "explanation": "Stěr, známý jako Pap test, odhalí podezřelé buňky dřív, než se z nich vyvine nádor. Patří k nejúspěšnějším vyšetřením v boji proti rakovině.",
+  "about": "Georgiosi Papanikolaouovi",
+  "more_fact": "Pokusnou osobou byla přes dvacet let jeho žena Andromachi, která s ním zároveň pracovala v laboratoři. Když do Ameriky přišli, neuměli anglicky a živili se prací v obchodním domě.",
+  "irony_prompt": "An enormous brass microscope dominates the frame, towering like a lighthouse, and a tiny cheerful scientist couple in white coats climbs a ladder to peer into it together.\nSmaller and subordinate: plump round pastel cells floating like balloons, two worn suitcases with plain bare sides, a cup of coffee going cold.\nMOOD: curious, tender, triumphant."
+ },
+ {
+  "id": "gr-x-den-bez-planu",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Pátek třináctého nechává většinu Řeků v klidu. Na který den si dávají pozor místo něj?",
+  "answer": "Na úterý třináctého",
+  "distractors": [
+   "Na středu třináctého",
+   "Na sobotu třináctého",
+   "Na pondělí třináctého"
+  ],
+  "quip_correct": "Trefa. Kdo věří na obojí, má v kalendáři dvojnásobný důvod nevstávat.",
+  "quip_wrong": "Pondělí je podezřelé všude na světě, na to číslo nepotřebuje. Řekové mají spadeno na jeho souseda.",
+  "explanation": "Pověra se spojuje s pádem Konstantinopole, do kterého Osmané vtrhli v úterý 29. května 1453. Součet číslic toho roku navíc dává třináct.",
+  "about": "řeckých pověrách",
+  "more_fact": "Stejný nešťastný den mají i ve Španělsku, kde se říká, že se v úterý nemá ženit ani vyplouvat na moře. Řecky se úterý jmenuje Triti, tedy třetí, a smůla prý chodí do třetice.",
+  "irony_prompt": "A nervous Greek man wrapped head to toe in pillows and garlands of garlic dominates the frame, tiptoeing out of a whitewashed doorway while a sleek black cat politely holds the door for him.\nSmaller and subordinate: a ladder leaning over the doorstep, a cracked hand mirror, a blue glass eye bead hanging on the frame.\nMOOD: jittery, silly, sunny."
+ },
+ {
+  "id": "gr-x-soska-bez-not",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za hudbu ke kterému filmu dostal Oscara řecký skladatel Vangelis, který se nikdy nenaučil číst noty?",
+  "answer": "Ohnivé vozy",
+  "distractors": [
+   "Blade Runner",
+   "Alexander Veliký",
+   "1492: Dobytí ráje"
+  ],
+  "quip_correct": "Noty neznal, zato po něm běhá zpomaleně po pláži celá planeta.",
+  "quip_wrong": "Skládal hudbu ke všem čtyřem, jenže zlatá soška přišla za běžce na pláži, ne za replikanty ani Kolumba.",
+  "explanation": "Film o britských běžcích na olympiádě 1924 vyhrál i Oscara za nejlepší snímek. Vangelis nahrál všechny nástroje sám, hlavně na syntezátory.",
+  "about": "Vangelisovi",
+  "more_fact": "Vlastním jménem se jmenoval Evangelos Papathanassiou. Před filmovou kariérou hrál v rockové kapele Aphrodite's Child, kde s ním zpíval pozdější hvězda popu Demis Roussos.",
+  "irony_prompt": "A big bearded musician surrounded by a towering horseshoe of keyboards set up right on a wet beach dominates the frame, arms flung wide, while barefoot runners in plain white clothes splash past him in dreamy slow motion.\nSmaller and subordinate: a crab pressing one key with its claw, sheets of completely blank paper blowing away on the wind, a seagull running along.\nMOOD: epic, dreamy, playful."
+ },
+ {
+  "id": "gr-x-vitezka-bez-startu",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ženy na antické olympiádě závodit nesměly. Jak se tedy vítězkou mohla stát sparťanská princezna Kyniska?",
+  "answer": "Vyhrával majitel koní, ne vozataj",
+  "distractors": [
+   "Závodila v přestrojení za bratra",
+   "Soupeři se jí vzdali z úcty ke králi",
+   "Běžela sama, mimo hlavní soutěž"
+  ],
+  "quip_correct": "Olympijské zlato z pohodlí domova. Sponzoři tomu dodnes říkají splněný sen.",
+  "quip_wrong": "Žádné přestrojení, žádná úlitba králi. Stačilo mít dobré koně a znát pravidla líp než pořadatelé.",
+  "explanation": "Její čtyřspřeží vyhrálo v letech 396 a 392 před naším letopočtem. V Olympii pak stály sochy připomínající její vítězství i s hrdým veršovaným nápisem.",
+  "about": "Kynisce",
+  "more_fact": "Do závodu ji prý postrčil její bratr, král Agesilaos. Chtěl ukázat, že v závodech spřežení nerozhoduje statečnost, ale tučná peněženka. Po smrti se jí ve Spartě dostalo pocty určené do té doby jen králům.",
+  "irony_prompt": "A self-assured ancient Spartan princess lounging on a cushioned couch fills the frame, casually wearing an olive wreath and holding the long reins of four magnificent snorting horses with two fingers.\nSmaller and subordinate: a dusty exhausted charioteer collapsed beside an empty chariot, a jealous king peeking from behind a column, a small dog wearing a tiny wreath.\nMOOD: smug, witty, golden."
+ },
+ {
+  "id": "gr-x-puvod-vyucovani",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co původně znamenalo řecké slovo scholé, ze kterého pochází naše škola?",
+  "answer": "Volný čas",
+  "distractors": [
+   "Přísný dozor",
+   "Dlouhá lavice",
+   "Tichá poslušnost"
+  ],
+  "quip_correct": "Největší etymologický podvod dějin. Žáci by měli nárok na náhradu za klamavou reklamu.",
+  "quip_wrong": "Dozor i lavice sem dorazily až později. Na začátku stálo něco, co dnešní školák marně hledá v rozvrhu.",
+  "explanation": "Kdo nemusel pracovat, mohl se věnovat rozhovorům a učení. Význam se tak posunul od odpočinku k debatě a nakonec k místu, kde se vyučuje.",
+  "about": "původu slova škola",
+  "more_fact": "Podobně se povedlo povýšit i pedagogovi. Řecký paidagógos byl otrok, který chlapce vodil do školy, nesl mu věci a hlídal jeho chování. Učit ho ale neměl na starosti.",
+  "irony_prompt": "A blissfully relaxed ancient Greek schoolboy sprawled in a hammock strung between two marble columns fills the frame, eating grapes while his bearded teacher snoozes in a second hammock beside him.\nSmaller and subordinate: a goat nibbling a tightly rolled scroll, a pile of closed plain tablets used as a footrest, a ball rolling down the steps.\nMOOD: lazy, sunny, mischievous."
+ },
+ {
+  "id": "gr-x-prejmenovany-salek",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč se v Řecku od 70. let 20. století přestalo říkat turecká káva a začalo se říkat řecká?",
+  "answer": "Kvůli turecké invazi na Kypr",
+  "distractors": [
+   "Kvůli objevu řeckých kávovníků",
+   "Kvůli prohranému soudu o značku",
+   "Kvůli přísnějším normám Evropské unie"
+  ],
+  "quip_correct": "Recept zůstal, hrnek zůstal, lógr zůstal. Diplomatická krize se vyřešila výměnou přídavného jména.",
+  "quip_wrong": "Kávovníkům se v Řecku nedaří a žádný soud nebyl. Za přejmenováním stojí ostrov, ne paragraf.",
+  "explanation": "Po roce 1974 bylo objednat si „tureckou“ čím dál méně přijatelné a nový název pomohly rozšířit i reklamy. Příprava se přitom nezměnila.",
+  "about": "řecké kávě",
+  "more_fact": "Vaří se v malé konvičce s dlouhou rukojetí zvané briki a sladkost se hlásí rovnou při objednávce, protože cukr se přidává už do konvičky. Sketos je bez cukru, metrios středně a glykos hodně sladká.",
+  "irony_prompt": "A small long-handled brass coffee pot pouring thick dark coffee into a tiny white cup fills the frame, the pot wearing a hastily glued-on curly moustache and a blue tasselled cap like a bad disguise.\nSmaller and subordinate: two old men at a tavern table staring suspiciously at their cups, a cube of rosy jelly sweet on a saucer, a cat with one raised eyebrow.\nMOOD: sly, cosy, amused."
  }
 ]

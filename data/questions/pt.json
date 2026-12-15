@@ -1867,5 +1867,173 @@
   "about": "obnovení portugalské nezávislosti v roce 1640",
   "more_fact": "Den, kdy povstání vypuklo, se v Portugalsku dodnes slaví jako státní svátek zvaný Den obnovení nezávislosti a připadá vždy na první prosincový den v roce.",
   "irony_prompt": "An ornate empty royal throne is bathed in a single shaft of light, filling the frame against a dark stone hall background; twist: the throne sits so perfectly polished and ready that it looks like it has been patiently tapping its armrests for sixty years waiting for the right person to finally sit back down. Smaller and subordinate: a faded tapestry corner on the wall; a heavy wooden door slightly ajar; dust motes visible in the light beam. MOOD: solemn, expectant, historic."
+ },
+ {
+  "id": "pt-x-nocni-knihovnici",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo po setmění chrání vzácné knihy před hmyzem v knihovnách paláce v Mafře a univerzity v Coimbře?",
+  "answer": "Netopýři",
+  "distractors": [
+   "Vlaštovky",
+   "Ještěrky",
+   "Sklípkani"
+  ],
+  "quip_correct": "Správně. Noční směna bez platu, zato se stravou v ceně.",
+  "quip_wrong": "Taky by si smlsli, ale tihle zaměstnanci celý den spí za regálem hlavou dolů.",
+  "explanation": "Přes den se schovávají za policemi a v noci loví hmyz, který by ohlodal papír. Knihám neškodí, knihovníci proto nemají důvod je vyhánět.",
+  "about": "netopýrech v knihovně",
+  "more_fact": "Daň za službu padá ze stropu. V Coimbře proto každý večer zakryjí historické stoly koženými plachtami a každé ráno vytřou podlahu. Kolonie tam sídlí přinejmenším od 19. století.",
+  "irony_prompt": "One small plump bat wearing tiny reading glasses fills the frame, hanging upside down from a gilded baroque bookshelf and guarding a row of old leather books with smooth bare spines, its wing raised to hush a startled moth. Smaller and subordinate: more bats napping between the volumes, a table covered by a large leather sheet, a beetle tiptoeing away with a napkin round its neck. MOOD: hushed, golden, mischievous."
+ },
+ {
+  "id": "pt-x-cislice-na-kmeni",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co znamená velká bílá číslice namalovaná na kmeni portugalského korkového dubu?",
+  "answer": "Rok, kdy mu naposled sloupli kůru",
+  "distractors": [
+   "Stáří stromu v celých desetiletích",
+   "Počet sklizní, které ho ještě čekají",
+   "Třídu korku podle kvality zátek"
+  ],
+  "quip_correct": "Ano. Strom s datem poslední návštěvy holiče přímo na těle.",
+  "quip_wrong": "Pečlivé, ale sklízeči potřebují vědět jen to, jestli už dub zase stihl obrůst.",
+  "explanation": "Stačí poslední číslice letopočtu: další loupání smí přijít až po devíti letech. První přitom čeká strom asi ve věku pětadvaceti let.",
+  "about": "sklizni korku",
+  "more_fact": "Na kvalitní zátky do vína se hodí až korek ze třetí sklizně, takže kdo dub zasadí, nejspíš pracuje pro vnuky. Strom loupání přežije a v Portugalsku ho bez povolení nesmíš porazit.",
+  "irony_prompt": "One stout old cork oak fills the frame, its lower trunk freshly peeled to a smooth reddish-orange like bare legs, and it shyly holds its green crown down like a skirt to cover itself. Smaller and subordinate: a harvester with a small axe politely averting his eyes, curved slabs of thick bark stacked like roof tiles, a black pig giggling over acorns. MOOD: sunny, bashful, humorous."
+ },
+ {
+  "id": "pt-x-vladce-na-luzku",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Diktátor Salazar se po roce 1968 částečně zotavil z mrtvice. Co před ním okolí až do jeho smrti tajilo?",
+  "answer": "Že už zemi nevládne",
+  "distractors": [
+   "Že padl celý jeho režim",
+   "Že přišel o všechny úspory",
+   "Že země ztratila kolonie"
+  ],
+  "quip_correct": "Přesně. Poslední dva roky řídil stát o velikosti ložnice.",
+  "quip_wrong": "Tak daleko to ještě nedošlo. Režim běžel dál, jen u kormidla seděl někdo jiný.",
+  "explanation": "V září 1968 ho nahradil Marcelo Caetano. Bývalí ministři k Salazarovi dál chodili na porady, i když někteří už ve vládě vůbec nebyli.",
+  "about": "Salazarovu konci",
+  "more_fact": "Historici popisují i zvláštní vydání listu Diário de Notícias, které se tisklo jen pro něj a zmínky o nové vládě v něm chyběly. Zemřel v roce 1970, režim ho přežil o necelé čtyři roky.",
+  "irony_prompt": "One large empty ornate armchair under a spotlight dominates the frame on a tiny theatre stage made to look like a government office, with painted cardboard walls and ropes and pulleys clearly visible behind them. Smaller and subordinate: three men in dark suits waiting in the wings with empty folders, a housekeeper holding a finger to her lips, a telephone with its cable cut. MOOD: eerie, theatrical, ironic."
+ },
+ {
+  "id": "pt-x-uder-pro-stesti",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím se lidé v Portu o červnové noci svatého Jana navzájem klepou po hlavě?",
+  "answer": "Pískacími plastovými kladívky",
+  "distractors": [
+   "Srolovanými ubrusy od večeře",
+   "Sušenými tresčími ocasy",
+   "Nafukovacími balonky na tyčce"
+  ],
+  "quip_correct": "Ano. Jediná noc v roce, kdy můžeš praštit šéfa a on ti popřeje hezký svátek.",
+  "quip_wrong": "Taky by to šlo, ale chyběl by ten zvuk. Porto celou noc píská jako gumová kachnička.",
+  "explanation": "Dřív se lidé šťouchali kvetoucím pórem. Kladívko vymyslel roku 1963 místní podnikatel Manuel Boaventura jako hračku a první si ho oblíbili studenti.",
+  "about": "noci svatého Jana v Portu",
+  "more_fact": "Pór úplně nezmizel, kdo drží starou tradici, nosí ho na oslavu dodnes. K noci patří i grilované sardinky, lampiony puštěné k obloze a velký ohňostroj nad řekou Douro.",
+  "irony_prompt": "One giant bright yellow and red plastic toy hammer with accordion-pleated ends fills the frame, bonking the head of a delighted dignified old gentleman in a suit whose hat flies off. Smaller and subordinate: a grandmother armed with a tall flowering leek, a seagull wearing a tiny helmet, glowing paper lanterns rising over a river at night. MOOD: joyful, noisy, silly."
+ },
+ {
+  "id": "pt-x-roman-v-nemilosti",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se spisovatel José Saramago po roce 1992 odstěhoval z Portugalska na ostrov Lanzarote?",
+  "answer": "Vláda mu vyškrtla román z boje o cenu",
+  "distractors": [
+   "Lékaři mu předepsali suché podnebí",
+   "Daňový úřad mu zabavil dům v Lisabonu",
+   "Nakladatel mu odmítl vydat další knihu"
+  ],
+  "quip_correct": "Trefa. O šest let později dostal Nobelovu cenu, a tu už mu vyškrtnout nešlo.",
+  "quip_wrong": "Tohle by se dalo odpustit. Urážka přišla od úředníka, který si hrál na literárního kritika.",
+  "explanation": "Evangelium podle Ježíše Krista prý uráželo katolíky, a tak ho státní tajemník nepustil do soutěže o evropskou literární cenu. Autor to bral jako cenzuru.",
+  "about": "Josém Saramagovi",
+  "more_fact": "Saramago bylo původně hanlivé rodinné přízvisko a znamená ředkev ohnici. Do rodného listu ho omylem připsal úředník. Na Lanzarote žil spisovatel až do smrti v roce 2010.",
+  "irony_prompt": "One dignified elderly man seen from behind in a long coat dominates the frame, sitting on a tower of books with smooth bare covers that floats like a raft towards a black volcanic island. Smaller and subordinate: a tiny grumpy clerk on the shore waving a huge rubber stamp, a wild radish plant growing from the man's hat, a curious fish. MOOD: proud, melancholic, wry."
+ },
+ {
+  "id": "pt-x-nehoda-pred-startem",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Carlos Lopes vyhrál v roce 1984 olympijský maraton. Co se mu stalo jen asi dva týdny předtím?",
+  "answer": "Srazilo ho auto při tréninku",
+  "distractors": [
+   "Ukradli mu boty na letišti",
+   "Uštkla ho zmije při rozcvičce",
+   "Vyhodili ho z národního týmu"
+  ],
+  "quip_correct": "Ano. Kapota auta prohrála, maraton pak už byl jen formalita.",
+  "quip_wrong": "Smůla to byla hlučnější a měla čtyři kola. Naštěstí skončila jen odřeninami.",
+  "explanation": "Loktem prorazil čelní sklo, ale vyvázl s lehkým zraněním. Získal první olympijské zlato v dějinách Portugalska, a to v sedmatřiceti letech.",
+  "about": "Carlosu Lopesovi",
+  "more_fact": "Jeho olympijský rekord 2:09:21 vydržel čtyřiadvacet let. Hned na jaře 1985 přidal v Rotterdamu i světový rekord a jako první člověk zaběhl maraton pod dvě hodiny a osm minut.",
+  "irony_prompt": "One lean determined runner in a plain solid green vest and shorts dominates the frame, striding calmly away from a small old car whose bonnet is comically dented in the exact shape of his silhouette. Smaller and subordinate: the shocked driver holding a steering wheel that came off, a stray dog running along, a laurel wreath hanging on the car's mirror. MOOD: unstoppable, sunny, comic."
+ },
+ {
+  "id": "pt-x-jmena-dnu",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Španělé pojmenovali dny od pondělí do pátku po planetách a římských bozích. Podle čeho je mají Portugalci?",
+  "answer": "Podle pořadí v týdnu",
+  "distractors": [
+   "Podle církevních svatých",
+   "Podle barev mešních rouch",
+   "Podle ročních období"
+  ],
+  "quip_correct": "Přesně. A pondělí je „druhé“, protože první místo si předem zabrala neděle.",
+  "quip_wrong": "Církev v tom prsty měla, ale místo svatých dodala obyčejné počítání.",
+  "explanation": "Pondělí je segunda-feira, pátek sexta-feira. Boha Marta ani Venuši v týdnu nechtěl už v 6. století biskup Martin z Bragy.",
+  "about": "portugalských dnech v týdnu",
+  "more_fact": "Část „feira“ pochází z latinského slova pro sváteční den, i když se tak říká právě všedním dnům. Vlastní jména si nechaly jen sobota a neděle, tedy sábado a domingo.",
+  "irony_prompt": "One stern medieval bishop with a tall mitre and a crook dominates the frame, firmly shooing a row of exactly five sulking Roman gods in white togas out of a church door as they carry their helmets, wings and lyres under their arms. Smaller and subordinate: five identical little wooden ducklings lined up to take their places, a candle leaning in the draught, a snoring sexton on a bench. MOOD: orderly, pompous, amusing."
+ },
+ {
+  "id": "pt-x-obed-ze-zeme",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se na azorském ostrově São Miguel vaří masový hrnec cozido das Furnas?",
+  "answer": "Zakopaný v horké sopečné půdě",
+  "distractors": [
+   "Ponořený v přílivu na pláži",
+   "Zavěšený nad ohněm z vřesovce",
+   "Zapečený ve vydlabané dýni"
+  ],
+  "quip_correct": "Ano. Kuchyně bez účtu za plyn, jen občas hrozí, že sporák vybuchne.",
+  "quip_wrong": "Moc práce. Místní využili toho, že mají pod zahradou zapnutou troubu už tisíce let.",
+  "explanation": "Hrnec s masem, bramborami, mrkví a zelím spustí brzy ráno do jámy u jezera Furnas. V horké páře se dusí šest až osm hodin.",
+  "about": "sopečném guláši z Furnas",
+  "more_fact": "Horké prameny ve Furnas umějí i kouzlo s čajem: zelený v nich zfialoví, protože reaguje s železem a kyselinami ve vodě. Čaj je přitom místní, na ostrově leží jedny z mála čajových plantáží v Evropě.",
+  "irony_prompt": "One big round metal pot full of chunky meat, whole potatoes, orange carrots and cabbage leaves fills the frame, being hauled on ropes out of a steaming hole in volcanic ground, while a small friendly dragon down in the hole proudly fans the heat with a tea towel. Smaller and subordinate: a cook in an apron tasting with a long spoon, a spotted cow peering into the hole, a green lake in mist. MOOD: steamy, hearty, playful."
  }
 ]

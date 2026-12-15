@@ -1846,5 +1846,173 @@
   "about": "sukuma wiki",
   "more_fact": "Sloveso kusukuma znamená tlačit a wiki je týden, převzatý do svahilštiny z angličtiny. Podobně vznikla řada moderních svahilských slov, protože jazyk si cizí výrazy volně přizpůsobuje.",
   "irony_prompt": "A mountain of dark green curly leaves fills the frame heaped on a market table, with one bundle held up by a hand at the edge. Smaller and subordinate: a battered coin purse lying open with its surface bare; an onion and two tomatoes waiting beside a knife; a cat weaving between the table legs. MOOD: thrifty, homely, green."
+ },
+ {
+  "id": "ke-x-skala-v-jezere",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kvůli čemu se Keňa a Uganda přou o skalnatý ostrůvek Migingo, menší než fotbalové hřiště?",
+  "answer": "Kvůli rybám ve vodě kolem něj",
+  "distractors": [
+   "Kvůli zlatu v jeho podloží",
+   "Kvůli hrobu svahilského sultána",
+   "Kvůli majáku z dob britské vlády"
+  ],
+  "quip_correct": "Správně. Skála samotná nikoho nezajímá, jen má výborné sousedy.",
+  "quip_wrong": "Na tom kameni by se neschoval ani poklad. Cenné je to, co kolem něj plave.",
+  "explanation": "Leží ve Viktoriině jezeře blízko hlubokých vod s nilskými okouny. Na zhruba 2 000 metrech čtverečních se tísní plechové domky rybářů.",
+  "about": "ostrůvku Migingo",
+  "more_fact": "Ugandský prezident Museveni v roce 2009 připustil, že ostrůvek patří Keni, voda kolem něj však podle něj nikoli. Kousek vedle přitom leží výrazně větší ostrov Usingo, o který se nikdo tak vytrvale nehádá.",
+  "irony_prompt": "One tiny rocky island completely covered with crowded rusty tin huts fills the frame, rising from a vast lake like a hedgehog made of metal sheets, and one enormous silver fish swims around it with a smug look. Smaller and subordinate: two rowing boats tugging the island with ropes in opposite directions, a marabou stork on the highest roof, laundry on a line. MOOD: crowded, comic, sunny."
+ },
+ {
+  "id": "ke-x-plot-proti-obrum",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím si keňští farmáři chrání pole před hladovými slony?",
+  "answer": "Plotem z včelích úlů",
+  "distractors": [
+   "Nahrávkami lvího řevu",
+   "Příkopy plnými vody",
+   "Strašáky v podobě lovců"
+  ],
+  "quip_correct": "Ano. Šest tun svalů ustoupí tvorovi, který váží desetinu gramu.",
+  "quip_wrong": "Slon je chytrý a na divadlo nenaletí. Bzučení ale bere smrtelně vážně.",
+  "explanation": "Úly visí mezi kůly na společném drátu. Když do něj slon strčí, včely vyletí a míří na citlivá místa, hlavně na oči a na chobot.",
+  "about": "včelích plotech",
+  "more_fact": "Devítiletá studie z okolí národního parku Tsavo ukázala, že v době sklizně se ploty vyhnulo až 86 % slonů, kteří k polím přišli. Farmáři k tomu navíc prodali zhruba tunu medu.",
+  "irony_prompt": "One gigantic African elephant fills the frame, tiptoeing backwards in panic with its trunk curled up and its ears folded over its eyes, in front of one tiny bee hovering calmly at eye level. Smaller and subordinate: a row of plain wooden beehives hanging from a wire between posts, a smiling Kenyan farmer licking honey from a spoon, rows of young maize. MOOD: comic, warm, triumphant."
+ },
+ {
+  "id": "ke-x-dar-pres-ocean",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co věnovali Masajové z vesnice Enoosaen Američanům po útocích z 11. září 2001?",
+  "answer": "Čtrnáct krav",
+  "distractors": [
+   "Sto válečnických štítů",
+   "Posvátný baobab",
+   "Plášť náčelníka kmene"
+  ],
+  "quip_correct": "Přesně. Nejcennější, co doma měli, a žádná sbírková komise.",
+  "quip_wrong": "Pěkné, ale Masaj v nejhorší chvíli nedává věc. Dává to, co má srst a jméno.",
+  "explanation": "O útocích jim vyprávěl místní student Kimeli Naiyomah, který byl tehdy v New Yorku. Americký diplomat dar převzal při obřadu v červnu 2002.",
+  "about": "daru z Enoosaenu",
+  "more_fact": "Převoz by byl příliš složitý, a tak stádo zůstalo doma v péči vesnice jako posvátné, nesmí se jíst ani rozdat. Spojené státy na oplátku zřídily čtrnáct stipendií pro místní studenty a stádo se mezitím rozrostlo.",
+  "irony_prompt": "One calm dignified humped brown cow dominates the frame, standing on a green Kenyan hill with a garland of beads around its neck, while a tall Maasai elder in a red cloak rests his hand gently on its back. Smaller and subordinate: a quiet herd grazing behind, a little boy with a herding stick, soft morning light over acacia trees. MOOD: gentle, dignified, kind."
+ },
+ {
+  "id": "ke-x-vlhke-privitani",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co vyjadřuje Masaj, který si podle staré tradice plivne do dlaně, než vám ji podá?",
+  "answer": "Úctu a požehnání",
+  "distractors": [
+   "Výzvu k zápasu",
+   "Nedůvěru k cizincům",
+   "Uzavření obchodu"
+  ],
+  "quip_correct": "Ano. Zdvořilost, při které se kapesník vytahuje až za rohem.",
+  "quip_wrong": "Evropan by to tak četl, a urazil by přitom hostitele. Myslí to s vámi nejlíp, jak umí.",
+  "explanation": "Plivnutí tu tradičně nosí štěstí. Návštěva ho dopřeje i novorozenci, aby měl dlouhý život, a otec jím žehná dceři, která se vdává.",
+  "about": "masajském pozdravu",
+  "more_fact": "U novorozence se k tomu dřív přidávalo i hanění: chválit dítě nahlas prý přivolává neštěstí. Kdo tedy rodičům přál jen to nejlepší, o miminku se vyjádřil nelichotivě a pak ho poplival.",
+  "irony_prompt": "One tall smiling Maasai elder in a red checked cloak and bead necklaces fills the frame, warmly stretching out a large glistening wet palm towards the viewer. Smaller and subordinate: a nervous European traveller in a sun hat hiding a handkerchief behind his back, an amused goat, two giggling children. MOOD: friendly, awkward, warm."
+ },
+ {
+  "id": "ke-x-barevna-zoo-z-plaze",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Z čeho vyrábějí v nairobské dílně Ocean Sole pestrobarevné sochy slonů a žiraf?",
+  "answer": "Z vyhozených plážových žabek",
+  "distractors": [
+   "Ze starých pneumatik autobusů",
+   "Z roztavených víček od limonád",
+   "Z rozbitých dětských hraček"
+  ],
+  "quip_correct": "Trefa. Jediná keňská žirafa s protiskluzovou úpravou.",
+  "quip_wrong": "Taky odpad, ale špatné oddělení. Tahle zvířata vznikla z věcí, které někdo ztratil u vody.",
+  "explanation": "Tisíce gumových pantoflí vyplavuje na keňské pobřeží Indický oceán. Umělci je umyjí, slepí do bloků a vyřežou z nich sochu i v životní velikosti.",
+  "about": "dílně Ocean Sole",
+  "more_fact": "Zakladatelku Julii Churchovou přivedly na nápad děti na pobřeží u somálských hranic, které si z nalezených pantoflí vyráběly hračky. Místní ženy pak začaly tvořit na prodej a část výdělku jde na ochranu moře.",
+  "irony_prompt": "One life-sized giraffe carved from layers of brightly coloured rubber flip-flops fills the frame, its patches made of pink, blue and yellow soles, lowering its head in surprise at a single lost flip-flop on the sand. Smaller and subordinate: a craftsman carving its ear with a knife, a pile of washed sandals, a crab wearing one tiny sandal as a roof. MOOD: joyful, colourful, inventive."
+ },
+ {
+  "id": "ke-x-trener-na-obrazovce",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kde se naučil házet oštěpem Keňan Julius Yego, mistr světa z roku 2015?",
+  "answer": "U videí na YouTube",
+  "distractors": [
+   "Na lovu s Masaji",
+   "V cirkusové škole",
+   "Ve vojenské pevnosti"
+  ],
+  "quip_correct": "Správně. Ostatní si u videí pletou šálu, on z nich přivezl zlato.",
+  "quip_wrong": "Romantická představa, ale příběh je mladší. A potřebuje připojení.",
+  "explanation": "V zemi běžců neměl stálého oštěpařského trenéra. Sledoval proto hody šampionů, hlavně Nora Thorkildsena a Čecha Jana Železného.",
+  "about": "Juliu Yegovi",
+  "more_fact": "Titul v Pekingu získal africkým rekordem 92,72 metru a jako první Keňan vyhrál na světovém šampionátu jinou než běžeckou disciplínu. O rok později přidal olympijské stříbro, ačkoli se v Riu při finále zranil.",
+  "irony_prompt": "One muscular athlete seen from behind as a dark silhouette fills the frame, drawing back a long javelin on a dusty red field, while a small glowing tablet with a blank bright screen stands propped on a stone in front of him like a strict coach. Smaller and subordinate: a goat watching the tablet with interest, a surprised runner jogging past, a spear stuck in a distant haystack. MOOD: determined, inventive, sunny."
+ },
+ {
+  "id": "ke-x-hodiny-od-svitani",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč je ve svahilštině teprve jedna hodina, když naše hodinky ukazují sedm ráno?",
+  "answer": "Hodiny se počítají od východu slunce",
+  "distractors": [
+   "Keňa si nechala čas z doby karavan do Mekky",
+   "Den začíná prvním voláním do mešity",
+   "Železnice kdysi odjížděla vždy v sedm"
+  ],
+  "quip_correct": "Přesně. Logické, dokud si nedomluvíte schůzku anglicky.",
+  "quip_wrong": "Složitější, než je třeba. Stačí se podívat z okna, hodinář tu má jméno i paprsky.",
+  "explanation": "U rovníku vychází slunce celý rok kolem šesté, takže je to spolehlivý začátek. Od našeho času se svahilský liší přesně o šest hodin.",
+  "about": "svahilském čase",
+  "more_fact": "Poledne je tedy „šestá hodina“ a se západem slunce se začíná počítat znovu, tentokrát noc. Kdo mluví víc jazyky, přepíná čas spolu s řečí: anglicky řekne osm, svahilsky dvě a myslí tím totéž ráno.",
+  "irony_prompt": "One huge cheerful rising sun dominates the frame, stretching its golden arms and yawning over the Kenyan savanna like someone just starting a shift. Smaller and subordinate: a confused European traveller in pyjamas running with a suitcase, a Kenyan woman calmly drinking tea at a table, a rooster still asleep on a fence. MOOD: bright, relaxed, amused."
+ },
+ {
+  "id": "ke-x-etiketa-s-prihodou",
+  "cc": "ke",
+  "country": "Keňa",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Podle čeho se jmenuje nejznámější keňské pivo Tusker?",
+  "answer": "Podle slona, který zabil zakladatele pivovaru",
+  "distractors": [
+   "Podle lodi, která přivezla první várku chmele",
+   "Podle lovce, který vsadil pivovar v kartách",
+   "Podle parku, kde vyvěral pramen pro pivovar"
+  ],
+  "quip_correct": "Ano. Marketing by to dnes neschválil, ale pivo se prodává sto let.",
+  "quip_wrong": "Zní to jako veselá historka z baru. Skutečný důvod má kly a skončil hůř.",
+  "explanation": "George Hurst zahynul při lovu na začátku 20. let. Jeho bratr Charles pak pivo pojmenoval na jeho památku, slovem tusker se říká samci s velkými kly.",
+  "about": "pivu Tusker",
+  "more_fact": "Heslo piva zní svahilsky „Bia yangu, nchi yangu“, tedy moje pivo, moje země. Pivovar založili bílí osadníci, dnes ho ale Keňané berou jako národní značku a slon na ní zůstal.",
+  "irony_prompt": "One tall round glass of golden beer with thick white foam fills the frame, and from the foam rises the solemn head of a great elephant with long curved tusks, looking slightly guilty. Smaller and subordinate: an empty safari hat resting on the table, a few barley ears, the first stars above an acacia tree. MOOD: wry, golden, respectful."
  }
 ]

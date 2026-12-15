@@ -2052,5 +2052,173 @@
   "about": "polských nosových samohláskách",
   "more_fact": "Čtou se různě podle okolí: před p a b zní ą jako om, před k a g jako on a na konci slova se ę vyslovuje skoro jako prosté e.",
   "irony_prompt": "A big plump cartoon face with its nose pinched shut humming like a bee fills the frame, a long wobbly ribbon of sound streaming out through the nose, eyes squeezed shut in concentration. Smaller and subordinate: a butterfly landing on the forehead, a tiny brass trumpet on the shoulder, a bee listening politely.\nMOOD: funny, playful, sunny"
+ },
+ {
+  "id": "pl-x-drahy-cap",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Polští ochránci přírody dostali v roce 2018 kvůli sledovanému čápovi Kajtkovi účet na 10 000 zlotých. Za co?",
+  "answer": "Za hovory z ukradené SIM karty",
+  "distractors": [
+   "Za pokutu od súdánského letiště",
+   "Za střechu, kterou mu zbořilo hnízdo",
+   "Za let letadlem zpátky do Varšavy"
+  ],
+  "quip_correct": "Přesně. Čáp přinesl ledacos, ale telefonní účet je na ptáka přece jen novinka.",
+  "quip_wrong": "Pták by za to nemohl ani tady. Někdo v Súdánu si prostě nabil kredit peřím.",
+  "explanation": "Kajtek nesl vysílačku s polohou, která v dubnu v Súdánu zmizela. Kdosi z ní kartu vyndal, dal do telefonu a provolal asi dvacet hodin.",
+  "about": "čápu Kajtkovi",
+  "more_fact": "Vysílačku dostal od skupiny EkoLogiczna v dubnu 2017 a nasbíral s ní přes 6 000 kilometrů. Co se mu v údolí Modrého Nilu stalo, se nezjistilo a ekologové se obávali nejhoršího.",
+  "irony_prompt": "One elegant white stork with red beak and long red legs fills the frame, standing in a sunny African riverside marsh and chatting with great enthusiasm into an old mobile phone held under its wing. Smaller and subordinate: a hippo waiting impatiently for its turn, a frog covering its ears, coins slowly sinking into the mud. MOOD: chatty, sunny, absurd."
+ },
+ {
+  "id": "pl-x-lekar-a-nakaza",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím za druhé světové války lékař Eugeniusz Łazowski odrazoval Němce, aby zasahovali v okolí Rozwadowa?",
+  "answer": "Předstíranou epidemií tyfu",
+  "distractors": [
+   "Falešnými minovými poli u řeky",
+   "Vymyšlenou otravou studní",
+   "Zprávami o zamořeném lese"
+  ],
+  "quip_correct": "Ano. Jediná epidemie, při které si lékař přál co nejvíc pozitivních testů.",
+  "quip_wrong": "Směr je správný, stačilo se bát. Doktor ale zůstal u svého oboru.",
+  "explanation": "Kolega Matulewicz zjistil, že po injekci neškodných bakterií vyjde zdravým lidem test na tyfus pozitivně. Úřady se nákazy bály a kraj daly do karantény.",
+  "about": "Eugeniuszi Łazowském",
+  "more_fact": "Roku 1958 odešel do Chicaga a stal se profesorem dětského lékařství. Příběh popsal v pamětech až v 90. letech. Rozšířené tvrzení, že takhle zachránil tisíce Židů, historici i jeho vlastní kniha vyvracejí.",
+  "irony_prompt": "One calm doctor in a white coat and round glasses dominates the frame, standing in the doorway of a small village clinic and holding up a glass test tube like a shield, his long shadow on the wall shaped like a protective wall around a cluster of cottages. Smaller and subordinate: a closed wooden gate across a country road, healthy villagers peeking from a window, a lantern glowing in the dusk. MOOD: tense, brave, quiet."
+ },
+ {
+  "id": "pl-x-nedohrana-melodie",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Trubač na věži krakovského Mariánského kostela pokaždé utne melodii uprostřed. Co to podle legendy připomíná?",
+  "answer": "Strážného, kterého zasáhl tatarský šíp",
+  "distractors": [
+   "Zvoníka, který usnul při korunovaci",
+   "Krále, kterému hudba rušila polední spánek",
+   "Skladatele, kterému došel inkoust"
+  ],
+  "quip_correct": "Správně. Nejkratší sólo na světě, zato s reprízou každou hodinu.",
+  "quip_wrong": "Pohodlnější verze příběhu. Krakov si radši vypráví tu s nájezdníky pod hradbami.",
+  "explanation": "Stát se to mělo při nájezdu roku 1241. První známý písemný záznam o šípu v krku je ale až v americké knížce pro děti z roku 1928.",
+  "about": "krakovském hejnalu",
+  "more_fact": "Na věži se střídají hasiči a melodii hrají čtyřikrát po sobě, na každou světovou stranu jednou. Polský rozhlas ji od roku 1927 vysílá každý den v poledne živě do celé země.",
+  "irony_prompt": "One shiny golden trumpet held by a fireman in a brass helmet fills the frame, leaning out of a narrow window at the top of a tall brick Gothic tower, with a single arrow stuck comically right in the trumpet's bell. Smaller and subordinate: startled pigeons flying off, a tiny archer on a pony far below scratching his head, red rooftops in morning mist. MOOD: medieval, dramatic, wry."
+ },
+ {
+  "id": "pl-x-prvni-vers",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Polský národní epos Pan Tadeusz začíná vzýváním vlasti. Kterou zemi ale Adam Mickiewicz v prvním verši osloví?",
+  "answer": "Litvu",
+  "distractors": [
+   "Francii",
+   "Ukrajinu",
+   "Prusko"
+  ],
+  "quip_correct": "Ano. Polské děti se nazpaměť učí vyznání lásky sousedům.",
+  "quip_wrong": "Blízko, ale ne dost. Napoví starý společný stát, kde měl Krakov k Vilniusu blíž než dnes.",
+  "explanation": "„Litvo! Vlasti má!“ volá básník, který se narodil u Novogrudku v dnešním Bělorusku. Litvou myslel kraj bývalého velkoknížectví, ne dnešní stát.",
+  "about": "Panu Tadeášovi",
+  "more_fact": "Báseň napsal i vydal v Paříži roku 1834. Ve Varšavě ani v Krakově Mickiewicz za života nikdy nebyl, do Krakova se dostal až po smrti: ostatky mu roku 1890 uložili do katedrály na Wawelu.",
+  "irony_prompt": "One romantic poet with wild dark hair and a billowing cloak dominates the frame, standing on a Paris rooftop and stretching his arms passionately towards a distant glowing landscape of birch woods, storks and meadows floating in the clouds. Smaller and subordinate: a Parisian cat rolling its eyes, a baguette sticking out of the poet's pocket, a puzzled stork perched on the chimney. MOOD: nostalgic, passionate, tender."
+ },
+ {
+  "id": "pl-x-gesto-na-stadionu",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Tyčkař Kozakiewicz ukázal v Moskvě 1980 pískajícímu publiku neslušné gesto. Jak ho polské úřady vysvětlily Sovětům?",
+  "answer": "Jako mimovolný stah svalu",
+  "distractors": [
+   "Jako starý lidový pozdrav",
+   "Jako nácvik správného odrazu",
+   "Jako tajný pokyn trenérovi"
+  ],
+  "quip_correct": "Přesně. Křeč, která mířila dokonale na všechny čtyři tribuny.",
+  "quip_wrong": "Diplomaté sáhli po lékařské zprávě. Proti vlastnímu bicepsu se přece protestovat nedá.",
+  "explanation": "Sovětský velvyslanec chtěl, aby tyčkař o zlato přišel. Medaile mu zůstala, i se světovým rekordem 5,78 metru, kterým diváky definitivně umlčel.",
+  "about": "Kozakiewiczově gestu",
+  "more_fact": "Poláci v gestu viděli vzdor proti Moskvě a „Kozakiewiczovo gesto“ se v polštině ujalo jako běžný výraz. Sám tyčkař v roce 1985 odešel do západního Německa a o rok později získal jeho občanství.",
+  "irony_prompt": "One triumphant pole vaulter in a completely plain white athletic outfit dominates the frame, seen from behind high in the air above the bar, flexing one exaggerated bulging arm muscle towards a dark grumbling crowd, with no flags anywhere. Smaller and subordinate: a doctor with a stethoscope nodding seriously at the muscle, a bent vaulting pole springing back, a stern man in a fur hat turning purple. MOOD: defiant, cheeky, electric."
+ },
+ {
+  "id": "pl-x-doktor-doufajici",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Umělý jazyk esperanto vymyslel oční lékař Zamenhof z Bialystoku. Podle čeho se tak jmenuje?",
+  "answer": "Podle pseudonymu svého autora",
+  "distractors": [
+   "Podle latinského slova pro mír",
+   "Podle ulice, kde vznikla učebnice",
+   "Podle prvního slova ve slovníku"
+  ],
+  "quip_correct": "Ano. Jazyk měl spojit lidstvo a nakonec se jmenuje jako podpis na obálce.",
+  "quip_wrong": "Logické, jenže autor mu žádné zvláštní jméno nedal. Postarali se o to až čtenáři.",
+  "explanation": "První učebnici vydal v roce 1887 jako Doktoro Esperanto, tedy „doktor Doufající“. Svému výtvoru říkal prostě „mezinárodní jazyk“.",
+  "about": "jménu esperanta",
+  "more_fact": "Bialystok tehdy patřil Rusku a žili tu vedle sebe Židé, Poláci, Rusové i Němci. Právě jejich hádky přivedly Zamenhofa k myšlence, že společná řeč by lidem pomohla se domluvit.",
+  "irony_prompt": "One gentle bearded eye doctor with small round glasses fills the frame, hopefully holding out a big bouquet of flowers shaped like colorful speech bubbles with smooth empty insides to a group of quarrelling neighbours. Smaller and subordinate: a goat and a goose arguing in the corner, a closed green book with bare covers under his arm, a sunrise over wooden rooftops. MOOD: hopeful, gentle, humorous."
+ },
+ {
+  "id": "pl-x-oplatka-na-severu",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi se polská čokoládová oplatka Prince Polo stala na desítky let nejprodávanější tyčinkou?",
+  "answer": "Na Islandu",
+  "distractors": [
+   "Ve Švýcarsku",
+   "V Mongolsku",
+   "Na Kubě"
+  ],
+  "quip_correct": "Správně. Ostrov plný sopek, gejzírů a obalů z těšínské cukrovinkárny.",
+  "quip_wrong": "Chladněji, mnohem chladněji. A cestou zpátky vezla loď sledě.",
+  "explanation": "V 50. letech platilo Polsko za sledě a vlnu sladkostmi, protože mu chyběly devizy. Jiné dovezené cukrovinky Islanďané dlouho skoro neměli.",
+  "about": "oplatce Prince Polo",
+  "more_fact": "Vyrábí se od roku 1955 v polském Těšíně. V Česku ji možná znáš pod jiným jménem, prodává se tu totiž jako Siesta. Islanďané jí říkají po svém: Prins Póló.",
+  "irony_prompt": "One long rectangular chocolate-covered wafer bar with visible crisp thin layers fills the frame, sailing like a Viking longship through icy waves, with a round shield row along its sides and a small smiling prince in a crown standing at the prow. Smaller and subordinate: an Icelandic sheep waving from a black beach, a herring leaping aboard with a suitcase, a steaming volcano in the distance. MOOD: adventurous, sweet, frosty."
+ },
+ {
+  "id": "pl-x-vojin-s-kozichem",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč polská armáda za druhé světové války oficiálně zapsala medvěda Wojtka jako vojína?",
+  "answer": "Aby ho pustili na loď do Itálie",
+  "distractors": [
+   "Aby dostal vojenský pohřeb",
+   "Aby na něj vojáci nesměli střílet",
+   "Aby nepřítel uvěřil v obří posily"
+  ],
+  "quip_correct": "Přesně. Předpisy zakazovaly zvířata, o chlupatých vojínech tam nestálo nic.",
+  "quip_wrong": "Důvod byl přízemnější: papírování. A zvířatům britský lodní řád nepřál.",
+  "explanation": "Britové na lodi nepovolovali maskoty, a tak dostal hodnost, číslo i vojenskou knížku. U Monte Cassina pak prý nosil bedny s dělostřeleckou municí.",
+  "about": "medvědu Wojtkovi",
+  "more_fact": "Vojáci si ho koupili jako mládě v Íránu a odkojili ho kondenzovaným mlékem z láhve od vodky. Po válce žil v zoo v Edinburghu, kde prý až do smrti v roce 1963 reagoval na polštinu.",
+  "irony_prompt": "One enormous fluffy brown bear wearing a small soldier's beret dominates the frame, standing upright on a ship's gangplank and saluting solemnly with one paw, while a bewildered officer looks up at him. Smaller and subordinate: a row of grinning soldiers whistling innocently, a seagull wearing the same beret, a duffel bag with a fish tail sticking out. MOOD: heart-warming, proud, comic."
  }
 ]

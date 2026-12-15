@@ -1867,5 +1867,173 @@
   "about": "titulu belgického krále",
   "more_fact": "Panovník skládá přísahu ve třech jazycích — nizozemsky, francouzsky i německy. Pořadí jazyků se pečlivě dodržuje, aby žádné společenství nemohlo namítat, že bylo odsunuto až na konec.",
   "irony_prompt": "A golden crown fills the frame resting not on a throne but on a dense forest of upraised human hands that hold it aloft. Smaller and subordinate: an empty velvet throne pushed off to one side; a red carpet trailing away beneath the hands; a cushion with its tassels askew. MOOD: symbolic, wry, ceremonial."
+ },
+ {
+  "id": "be-x-dum-na-hranici",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V Baarle vede belgicko-nizozemská hranice i skrz domy. Podle čeho se určuje, do které země dům patří?",
+  "answer": "Podle polohy hlavního vchodu",
+  "distractors": [
+   "Podle polohy ložnice majitele",
+   "Podle národnosti majitele",
+   "Podle větší části zahrady"
+  ],
+  "quip_correct": "Ano. Jediné místo, kde se emigruje s krumpáčem a zedníkem.",
+  "quip_wrong": "To by úředníci museli chodit i do soukromí. Stačí jim zazvonit.",
+  "explanation": "Pravidlu se říká voordeurregel. Pár majitelů prý proto dveře raději přestěhovalo, když se jim hodily úřady druhého státu.",
+  "about": "hranici v Baarle",
+  "more_fact": "Belgická část tu tvoří 22 ostrůvků v Nizozemsku a uvnitř dvou z nich leží zase kousky Nizozemska. Vznikly z rozdělení pozemků mezi středověké šlechtice a hranici v ulicích značí dlažba s křížky.",
+  "irony_prompt": "One narrow brick house split exactly in half by a line of white crosses in the pavement dominates the frame, and its owner carries the whole front door on his back from the left side to the right. Smaller and subordinate: a cat sitting with its front in one country and its tail in the other, two postmen politely arguing, a dinner table visible through the window with the line running between the plates. MOOD: absurd, neighbourly, cheerful."
+ },
+ {
+  "id": "be-x-prekvapeni-v-dole",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Na co narazili roku 1878 horníci při ražbě chodby v uhelném dole v belgickém Bernissartu?",
+  "answer": "Na kostry asi třiceti iguanodonů",
+  "distractors": [
+   "Na stádo zmrzlých mamutů",
+   "Na les zkamenělých sekvojí",
+   "Na hejno netopýrů velkých jako orel"
+  ],
+  "quip_correct": "Přesně. Fáralo se pro uhlí a nahoru šel dinosaurus po kouskách.",
+  "quip_wrong": "Mamuti přišli na svět až o víc než sto milionů let později. Tohle stádo je starší.",
+  "explanation": "Ležely přes 320 metrů pod zemí. Poprvé se našly tak úplné kostry celé skupiny dinosaurů, horníci je zprvu považovali za dřevo.",
+  "about": "iguanodonech z Bernissartu",
+  "more_fact": "Kostry jsou vystavené v bruselském přírodovědném muzeu. V 19. století je postavili vzpřímeně jako klokany, s ocasem opřeným o zem. Dnes se soudí, že zvířata držela hřbet spíš vodorovně.",
+  "irony_prompt": "One huge iguanodon skeleton fills the frame in a lantern-lit coal tunnel, politely holding up its famous thumb spike as if hitching a ride to the surface, facing a startled 19th century miner with a pickaxe. Smaller and subordinate: a pit pony hiding behind a coal cart, a canary fainting in its cage, a second skull peeking from the rock. MOOD: astonished, dusty, humorous."
+ },
+ {
+  "id": "be-x-vynalezce-na-plese",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak dopadlo, když rodák z Huy Joseph Merlin v 18. století předvedl na londýnském plese své kolečkové brusle?",
+  "answer": "Narazil do drahého zrcadla",
+  "distractors": [
+   "Vyhrál závod s kočárem",
+   "Propadl se do orchestru",
+   "Vjel do Temže i s houslemi"
+  ],
+  "quip_correct": "Ano. Vynalezl kolečka, brzdy nechal na příští generace.",
+  "quip_wrong": "Orchestr i řeka ten večer vyvázly. Hostitelka pak ale měla v sále o jednu ozdobu méně.",
+  "explanation": "Přijel prý a hrál při tom na housle, jenže neuměl zastavit ani zatočit. Zrcadlo mělo cenu přes 500 liber, rozbil ho i s nástrojem a sám se zranil.",
+  "about": "Josephu Merlinovi",
+  "more_fact": "Nebyl to jen smolař. Podílel se na slavné mechanické Stříbrné labuti, která dodnes předvádí lovení rybek v anglickém Bowes Museum, a sestrojil i křeslo na kolečkách, které si nemocný poháněl sám.",
+  "irony_prompt": "One 18th century gentleman in a powdered wig and embroidered coat fills the frame, rolling helplessly on tiny wheeled shoes while still playing the violin, his own horrified reflection rushing towards him in a giant gilded mirror. Smaller and subordinate: ladies in masks diving aside, a flying bow, a small dog calmly holding one lost wheel. MOOD: chaotic, elegant, slapstick."
+ },
+ {
+  "id": "be-x-lov-v-priboji",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se v belgickém Oostduinkerke tradičně loví krevety?",
+  "answer": "Sítí taženou za koněm",
+  "distractors": [
+   "Ručně po čichu cvičených psů",
+   "Z chůd zapíchnutých do písku",
+   "Lampami z plochých střech"
+  ],
+  "quip_correct": "Správně. Kůň po břicho v moři a výraz, že tohle v inzerátu nestálo.",
+  "quip_wrong": "Fantazie by stačila na další zápis UNESCO. Místní ale vsadili na něco s kopyty.",
+  "explanation": "Jezdci ve žlutých nepromokavých kabátech brodí za odlivu příbojem na mohutných tažných koních. Od roku 2013 je zvyk na seznamu UNESCO.",
+  "about": "lovu krevet na koních",
+  "more_fact": "Kdysi se takhle lovilo i jinde na pobřeží Severního moře, zůstalo to ale jen tady. Dlouho šlo o čistě mužské řemeslo, dnes už mezi jezdci najdete i ženy. Úlovek se vaří hned po návratu na břeh.",
+  "irony_prompt": "One massive Brabant draft horse standing belly-deep in grey sea waves fills the frame with a deeply resigned expression, carrying a fisherman in a bright yellow raincoat and dragging a wide net full of tiny shrimps. Smaller and subordinate: one shrimp riding on the horse's head, a seagull sitting on a wicker basket, a confused sailor in a rowing boat. MOOD: salty, stoic, humorous."
+ },
+ {
+  "id": "be-x-prazdne-misto-v-oltari",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč je na slavném Gentském oltáři místo jedné původní desky, Spravedlivých soudců, jen kopie?",
+  "answer": "Originál roku 1934 někdo ukradl",
+  "distractors": [
+   "Originál roku 1934 shořel při opravě",
+   "Originál si ponechal pařížský Louvre",
+   "Originál zničila povodeň v katedrále"
+  ],
+  "quip_correct": "Ano. Zmizeli zrovna soudci. Zloděj měl smysl pro detail.",
+  "quip_wrong": "Louvre by ho aspoň vystavil. Takhle nikdo neví, jestli nevisí někomu nad gaučem.",
+  "explanation": "Zloděj žádal od biskupa milion franků. Hlavní podezřelý, makléř Arsène Goedertier, na smrtelné posteli řekl, že ví, kde deska je, ale místo neprozradil.",
+  "about": "Spravedlivých soudcích",
+  "more_fact": "Autor kopie Jef Van der Veken přidal podpis po svém: jednomu z jezdců dal tvář tehdejšího belgického krále Leopolda III. Případ gentská policie nikdy úplně neuzavřela.",
+  "irony_prompt": "One magnificent golden medieval altarpiece dominates the frame with exactly one glaring empty rectangular gap, through which a detective in a trench coat pokes his head and looks around with a magnifying glass. Smaller and subordinate: painted knights on horses tiptoeing away along the church floor, a nun shining a lantern, a mouse holding one gilded splinter. MOOD: mysterious, sly, candlelit."
+ },
+ {
+  "id": "be-x-domaci-olympijske-zlato",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak získala Belgie olympijské zlato ve fotbale na hrách v Antverpách roku 1920?",
+  "answer": "Čechoslováci ve finále odešli ze hřiště",
+  "distractors": [
+   "Čechoslováci ve finále prohráli o jediný gól",
+   "Finále proti Čechoslovákům rozhodl los",
+   "Soupeř z Československa finále zmeškal"
+  ],
+  "quip_correct": "Přesně. Uražený odchod, český vynález starší než rohlík v akci.",
+  "quip_wrong": "Kdepak, zápas se vůbec nedohrál. Stačil rozhodčí a jedenáct dotčených hrdostí.",
+  "explanation": "Kolem 39. minuty vedla Belgie 2:0, když sudí vyloučil Karla Steinera. Kapitán Pešek-Káďa odvedl mužstvo na protest a tým byl diskvalifikován.",
+  "about": "finále v Antverpách",
+  "more_fact": "Anglickému rozhodčímu Johnu Lewisovi bylo 65 let a hostům vadil už před zápasem. Za odchod přišli i o stříbro: druhé místo nakonec po dodatečných zápasech získali Španělé.",
+  "irony_prompt": "One offended footballer in a plain single-colour 1920s shirt with his nose in the air fills the frame, marching off the pitch with the ball under his arm and his whole team sulking in a neat line behind him. Smaller and subordinate: a very old referee with a whistle and a walking stick, puzzled opponents shrugging beside a gold medal, a goalkeeper carrying the goalpost home, with no flags anywhere. MOOD: offended, comical, nostalgic."
+ },
+ {
+  "id": "be-x-slovo-z-laboratore",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Slovo „gas“, tedy plyn, vymyslel v 17. století bruselský učenec van Helmont. Které řecké slovo ho inspirovalo?",
+  "answer": "Chaos",
+  "distractors": [
+   "Kosmos",
+   "Galaxie",
+   "Gymnasion"
+  ],
+  "quip_correct": "Správně. Kdo někdy otvíral plynovou fakturu, rozumí.",
+  "quip_wrong": "Moc uspořádané. Van Helmont sledoval něco, co se nedá udržet v nádobě ani v klidu.",
+  "explanation": "Nizozemské „g“ zní skoro jako řecké „ch“, takže podoba nebyla daleko. Van Helmont jako první rozlišil plyny odlišné od vzduchu, třeba oxid uhličitý.",
+  "about": "slově gas",
+  "more_fact": "Proslul i pokusem s vrbou: za pět let přibrala přes 70 kilogramů, zatímco hlíny v květináči skoro neubylo. Usoudil, že celý strom vznikl z vody. Že si hmotu bere hlavně ze vzduchu, zrovna jeho nenapadlo.",
+  "irony_prompt": "One round glass flask fills the frame with a wild little storm cloud inside that pulls faces and pushes out the cork, while a 17th century scholar in a ruff tries to sit on it to keep it shut. Smaller and subordinate: a candle flame leaning away in fear, a willow tree in a pot watching, a sneezing cat. MOOD: chaotic, curious, witty."
+ },
+ {
+  "id": "be-x-americke-prekvapeni",
+  "cc": "be",
+  "country": "Belgie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co dostanete, když si v bruselské restauraci objednáte „filet américain“?",
+  "answer": "Syrové mleté hovězí",
+  "distractors": [
+   "Grilovaný krůtí plátek",
+   "Smažený filet z tresky",
+   "Propečený hovězí steak"
+  ],
+  "quip_correct": "Ano. Američan by utekl, Belgičan si k tomu přidá hranolky.",
+  "quip_wrong": "Tak to čeká každý turista. Kuchař ale na tenhle talíř sporák vůbec nepotřebuje.",
+  "explanation": "Maso se jemně umele a ochutí majonézou, kapary, cibulkou či worcesterem. Recept se připisuje bruselskému restauratérovi Josephu Nielsovi a roku 1924.",
+  "about": "filet américain",
+  "more_fact": "Niels tím zjednodušil tatarský biftek, který se míchal až u stolu hosta. V Nizozemsku se pod stejným jménem prodává hladká pomazánka na chleba a s Amerikou nemá pokrm společného skoro nic.",
+  "irony_prompt": "A neat round patty-shaped mound of finely minced raw red beef with a raw egg yolk on top fills the frame on a white plate beside a heap of long thin golden fried potato sticks, and a shocked cowboy tourist leans back from it holding his hat. Smaller and subordinate: a proud Brussels waiter with a curled moustache, a cold unused frying pan asleep on the stove, a small dog under the table full of hope. MOOD: surprised, smug, appetizing."
  }
 ]

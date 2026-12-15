@@ -1869,6 +1869,174 @@
   "irony_prompt": "A single forked dirt path fills the frame, splitting into two identical routes at the same rocky point, both disappearing into the distance under the same pale sky. Smaller and subordinate: a single pair of footprints continuing straight down the middle without choosing either fork, scattered pebbles, low morning mist. MOOD: whimsical, cerebral, quietly puzzling."
  },
  {
+  "id": "fi-x-hranice-na-skale",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se na skalnatém ostrůvku Märket hranice Finska se Švédskem klikatí jako obrácené S?",
+  "answer": "Finové postavili maják na švédské půlce",
+  "distractors": [
+   "Hranice obchází hnízdiště vzácných ptáků",
+   "Kartograf obkreslil skálu při odlivu",
+   "Švédové prodali Finům přístavní molo"
+  ],
+  "quip_correct": "Trefa. Místo stěhování majáku se přestěhovala hranice, což je o dost méně práce s cihlami.",
+  "quip_wrong": "Kvůli ptákům by tu nikdo mapy nepřekresloval. Kvůli majáku postavenému k sousedům na zahradu ano.",
+  "explanation": "Hranici v 80. letech 20. století upravili tak, aby maják připadl Finsku a obě země přitom měly stejně velký kus skály jako dřív.",
+  "about": "ostrůvku Märket",
+  "more_fact": "Mezi radioamatéry má finská část Märketu status samostatné „země“. Na holou skálu uprostřed moře proto míří výpravy, které odtud vysílají do celého světa.",
+  "irony_prompt": "A tall sturdy lighthouse fills the frame, standing proudly on a tiny bare sea rock, while a thick red rope laid on the ground as a border makes a ridiculous looping detour around its base. Smaller and subordinate: a puzzled surveyor scratching his head over the loop, two seals lying on opposite sides of the rope, a small rowing boat tied to the rock. MOOD: breezy, amused, stubborn."
+ },
+ {
+  "id": "fi-x-pereje-imatrankoski",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se slavné finské peřeje Imatrankoski liší od většiny peřejí na světě?",
+  "answer": "Pouštějí se podle jízdního řádu",
+  "distractors": [
+   "Dvakrát denně obracejí směr proudu",
+   "Tečou v tunelu pod centrem města",
+   "Vyvěrají horké přímo ze skály"
+  ],
+  "quip_correct": "Přesně tak. Příroda nastupuje v šest večer a po čtvrthodince má padla.",
+  "quip_wrong": "Obracet proud dvakrát denně by zvládl příliv, ne finská řeka. Ta má jen pevnou pracovní dobu.",
+  "explanation": "Od roku 1929 vodu zadržuje přehrada elektrárny. V létě se stavidla asi na čtvrt hodiny otevřou a diváci se sejdou na mostě.",
+  "about": "peřejích Imatrankoski",
+  "more_fact": "Na peřeje se jezdilo dívat dávno před elektrárnou. V roce 1772 je přijela s doprovodem obdivovat carevna Kateřina Veliká a Imatra od té návštěvy počítá začátek svého cestovního ruchu.",
+  "irony_prompt": "A gigantic roaring white waterfall bursting between two heavy red velvet theatre curtains dominates the frame, rocky river gorge behind it. Smaller and subordinate: a solemn usher in uniform pulling the curtain rope, a row of delighted spectators in raincoats on a bridge, one duck waiting in the dry riverbed with a tiny umbrella. MOOD: theatrical, splashy, delighted."
+ },
+ {
+  "id": "fi-x-drahy-vylet-na-motorce",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Manažer Nokie dostal v roce 2002 za jízdu 75 km/h v padesátce pokutu 116 000 eur. Proč tak vysokou?",
+  "answer": "Výše pokuty se odvíjí od příjmu",
+  "distractors": [
+   "Ujížděl policii přes celé Helsinky",
+   "Platil za celý firemní konvoj aut",
+   "Porušil zákaz jízdy na motocyklu"
+  ],
+  "quip_correct": "Ano. Ve Finsku se nevyplatí spěchat, hlavně ne s dobrým platem.",
+  "quip_wrong": "Honička s policií by se aspoň dobře vyprávěla. Tady stačilo málo plynu a moc peněz.",
+  "explanation": "Soud mu ji nakonec srazil o víc než devadesát procent. Vyměřila se totiž z rekordního roku a příjem mezitím prudce klesl.",
+  "about": "finských pokutách",
+  "more_fact": "Rekord manažerovi nevydržel. Podnikatel z Ålandských ostrovů dostal v roce 2023 za překročení rychlosti o 32 km/h pokutu 121 000 eur a místním novinám řekl, že ho to mrzí.",
+  "irony_prompt": "A huge vintage motorcycle fills the frame, its rider in a business suit staring in horror as a wheelbarrow overflowing with plain gold coins is attached behind it as payment. Smaller and subordinate: a calm moustached police officer holding out an open sack, a reindeer overtaking on the road, pine forest in the distance. MOOD: deadpan, comic, sunny."
+ },
+ {
+  "id": "fi-x-vybava-cerstveho-doktora",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co při slavnostní promoci dostávají čerství finští doktoři věd kromě vysokého klobouku?",
+  "answer": "Skutečný meč",
+  "distractors": [
+   "Zlaté hodinky",
+   "Medvědí kožich",
+   "Vyřezávanou hůl"
+  ],
+  "quip_correct": "Správně. Recenzenti odborných článků by si to měli rozmyslet.",
+  "quip_wrong": "Medvědí kožich by se v zimě hodil víc, jenže s ním se vědecká pravda špatně brání.",
+  "explanation": "Klobouk je symbolem svobody bádání, meč připomíná ochotu bránit to, co vědec poznal jako pravdivé.",
+  "about": "finských doktorských promocích",
+  "more_fact": "Před promocí se konají slavnosti, při kterých doktorandi meče obřadně brousí na brusném kameni. Civilní meč nezávislého Finska navrhl malíř Akseli Gallen-Kallela.",
+  "irony_prompt": "A proud elderly scholar in a tall black top hat and tailcoat fills the frame, solemnly raising a long shining sword while a thick pile of plain closed books lies at his feet. Smaller and subordinate: a grindstone throwing sparks, a colleague ducking behind a chair, a cat wearing a tiny top hat. MOOD: pompous, playful, festive."
+ },
+ {
+  "id": "fi-x-melodie-pro-hymnu",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který africký stát si v roce 1967 zvolil za hymnu melodii z Finlandie od Jeana Sibelia?",
+  "answer": "Biafra",
+  "distractors": [
+   "Katanga",
+   "Rhodesie",
+   "Zanzibar"
+  ],
+  "quip_correct": "Výborně. Severská melancholie pod tropickým sluncem, to se jen tak neuhodne.",
+  "quip_wrong": "Rhodesie sáhla po Beethovenovi. Sibelia si vybrali jinde, hned vedle Nigérie.",
+  "explanation": "Stát odtržený od Nigérie existoval jen do roku 1970. Jeho vůdce Ojukwu měl Sibeliovu hudbu rád, slova napsal Nnamdi Azikiwe.",
+  "about": "melodii Finlandie",
+  "more_fact": "Finové se o melodie dělí častěji. Jejich hymna Maamme má stejný nápěv jako estonská a složil ho roku 1848 Fredrik Pacius, rodák z Německa.",
+  "irony_prompt": "A grand old gramophone with an enormous brass horn fills the frame, standing in lush West African savanna, and out of the horn blows a flurry of snowflakes and pine needles instead of sound. Smaller and subordinate: a palm tree dusted with snow, a surprised weaver bird in a tiny scarf, a small drum. MOOD: solemn, warm, dreamy."
+ },
+ {
+  "id": "fi-x-sport-po-kolena",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čeho vznikl bahenní fotbal, při kterém se hráči ve Finsku brodí rašeliništěm?",
+  "answer": "Z letního tréninku běžkařů",
+  "distractors": [
+   "Ze sklizně rašeliny na zimu",
+   "Ze sázky hospodských štamgastů",
+   "Z lovu raků holýma rukama"
+  ],
+  "quip_correct": "Trefa do bažiny. Kdo nemá v červenci sníh, vezme zavděk bahnem.",
+  "quip_wrong": "Hospodská sázka zní logicky, jenže za tím stojí sportovci, kterým v létě chyběl sníh.",
+  "explanation": "První mistrovství se hrálo v roce 1998 v Hyrynsalmi. Běžkaři předtím v bažinách posilovali, protože v nich každý krok bolí dvakrát.",
+  "about": "bahenním fotbalu",
+  "more_fact": "V týmu je šest hráčů včetně brankáře a střídat se smí bez omezení. Ofsajd se nepíská a rohy se zahrávají z ruky, protože míč položený na zem by se utopil.",
+  "irony_prompt": "A mud-covered footballer sunk up to his waist in a brown bog dominates the frame, heroically stretching for a ball that sits just out of reach, his clothes one solid layer of plain mud. Smaller and subordinate: a pair of cross-country skis stuck upright in the bog, a goalkeeper already lying flat, a frog watching from a tussock. MOOD: messy, heroic, hilarious."
+ },
+ {
+  "id": "fi-x-jak-daleko-je-to-na-sever",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Stará finská míra „poronkusema“ udávala vzdálenost. Podle čeho se měřila?",
+  "answer": "Podle toho, kam sob dojde bez čůrání",
+  "distractors": [
+   "Podle toho, kam je slyšet štěkot psa",
+   "Podle toho, kam dojde lyžař bez svačiny",
+   "Podle toho, kam dohlédne muž ze saní"
+  ],
+  "quip_correct": "Tak jest. Navigace by to hlásila takhle: za dvě sobí zastávky odbočte vlevo.",
+  "quip_wrong": "Štěkot psa není špatný tip, i takovou míru Finové měli. Tahle ale závisela na sobím měchýři.",
+  "explanation": "Nejčastěji se uvádí kolem sedmi a půl kilometru, některé zdroje mluví skoro o deseti. Záleželo zkrátka na sobovi.",
+  "about": "finských mírách",
+  "more_fact": "Stará finská míle peninkulma se jménem hlásí k psímu štěkotu a k tomu, jak daleko je slyšet. V 80. letech 19. století ji úředně zaokrouhlili na deset kilometrů.",
+  "irony_prompt": "A dignified reindeer harnessed to a wooden sledge fills the frame, standing with crossed hind legs and a strained, pleading expression on a snowy road. Smaller and subordinate: a bundled-up driver politely looking away, a lone pine tree just ahead, a long trail of sledge tracks behind them. MOOD: awkward, snowy, good-humoured."
+ },
+ {
+  "id": "fi-x-pizza-pro-kritika",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Po kterém politikovi, jenž zesměšňoval finskou kuchyni, pojmenoval finský řetězec pizzu se sobím masem?",
+  "answer": "Po Silviu Berlusconim",
+  "distractors": [
+   "Po Jacquesi Chiracovi",
+   "Po Borisi Jelcinovi",
+   "Po Margaret Thatcherové"
+  ],
+  "quip_correct": "Přesně. Pomsta se podává horká, na žitném těstě a s liškami.",
+  "quip_wrong": "Chirac se finskému jídlu vysmíval taky, ale na vlastní pizzu to nedotáhl. Tu dostal Ital.",
+  "explanation": "V roce 2008 s ní řetězec Kotipizza vyhrál soutěž v New Yorku. Druzí skončili Američané italského původu.",
+  "about": "sobí pizze",
+  "more_fact": "Pod slavným jménem se pizza prodávala patnáct let. V roce 2023 dostala nový recept a nové jméno Poro, což finsky prostě znamená sob.",
+  "irony_prompt": "A giant flat round pizza with a dark rye crust, shaped like a wide disc and topped with strips of smoked meat, red onion rings and golden chanterelle mushrooms, fills the frame, carried triumphantly by a laughing Finnish chef. Smaller and subordinate: a smug reindeer wearing a chef's hat, a plain golden trophy cup with a smooth bare surface, a fork bent in surrender. MOOD: cheeky, victorious, cosy."
+ },
+ {
   "id": "fi-t-prisery-na-eurovizi",
   "cc": "fi",
   "country": "Finsko",

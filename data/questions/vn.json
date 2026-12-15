@@ -1893,5 +1893,173 @@
   "about": "vietnamské odrůdě kávy Robusta",
   "more_fact": "Zrna se často praží déle a tmavěji než u konkurenční odrůdy, což ve vietnamské kávě ještě zvýrazní její typickou hořkost.",
   "irony_prompt": "A single burlap sack overflowing with small oval raw green coffee beans, each a flat-sided oval with a groove down the middle, fills the frame, tipped slightly on its side, warm morning light catching individual beans spilling onto a wooden floor. Smaller and subordinate: a small metal scoop resting in the beans, a single dried coffee cherry pod nearby. MOOD: earthy, rich, industrious."
+ },
+ {
+  "id": "vn-x-domy-jako-nudle",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Staré hanojské domy jsou jen pár metrů široké, ale hluboké přes celý blok. Co za to podle tradičního výkladu může?",
+  "answer": "Daň podle šířky průčelí",
+  "distractors": [
+   "Strach z častých zemětřesení",
+   "Zákaz oken do sousedova dvora",
+   "Nedostatek dlouhých trámů"
+  ],
+  "quip_correct": "Přesně. Daňová optimalizace, ve které se dá i bydlet.",
+  "quip_wrong": "Za tak úzkým řešením bývá málokdy příroda nebo řemeslo. Zpravidla úředník s metrem.",
+  "explanation": "Říká se jim trubkové domy. Vepředu býval obchod, vzadu dílna, dvorek a byt. Architekti dodávají, že svou roli hrála i drahá půda u ulice.",
+  "about": "trubkových domech",
+  "more_fact": "Daň dávno neplatí, úzké domy se ale ve Vietnamu stavějí pořád, jen rostou do výšky. Protože mají okna často jen na dvou koncích, pouštějí do nich architekti světlo vnitřními dvorky a světlíky.",
+  "irony_prompt": "One absurdly narrow and very tall pastel Vietnamese house squeezed between two others fills the frame, so thin that its owner has to stand sideways on the balcony with his belly held in. Smaller and subordinate: a bicycle parked vertically by the door, a cat walking in single file with its kittens, a tiny pot plant on each floor. MOOD: cramped, cheerful, clever."
+ },
+ {
+  "id": "vn-x-obyvatelka-jezera",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kde skončila uctívaná obří želva z hanojského jezera, která uhynula v lednu 2016?",
+  "answer": "Vypreparovaná v chrámu na jezeře",
+  "distractors": [
+   "V hrobce vedle Ho Či Mina",
+   "Na dně jezera v těžké kamenné rakvi",
+   "V moři, spálená na popel"
+  ],
+  "quip_correct": "Ano. Důchod ve skleněné vitríně, zato s výhledem na rodné jezero.",
+  "quip_wrong": "Pocta by to byla, jenže Hanoj chtěla mít svou želvu na očích. A moli ji nedostali.",
+  "explanation": "Vážila asi 170 kilogramů a lidé jí říkali Cu Rua, pradědeček želva. Vystavili ji v roce 2019 v chrámu Ngoc Son vedle starší želvy, která uhynula v roce 1967.",
+  "about": "želvě Cu Rua",
+  "more_fact": "Většina odborníků ji řadí k želvě druhu Rafetus swinhoei, jedné z nejvzácnějších na světě. Zprávu o úhynu úřady zpočátku tlumily, protože přišla těsně před sjezdem strany a lidé ji brali jako zlé znamení.",
+  "irony_prompt": "One gigantic ancient soft-shelled turtle with a wise wrinkled face fills the frame, resting in a polished glass case inside a red and gold Vietnamese temple like a retired queen on a velvet cushion. Smaller and subordinate: an old monk dusting the glass with a feather, incense smoke curling, a tiny live turtle looking up in admiration. MOOD: reverent, calm, quirky."
+ },
+ {
+  "id": "vn-x-lekar-v-nha-trangu",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "U hrobu Evropana Alexandra Yersina v jižním Vietnamu lidé pálí vonné tyčinky. Co tento lékař objevil roku 1894?",
+  "answer": "Bakterii, která způsobuje mor",
+  "distractors": [
+   "Parazita, který způsobuje malárii",
+   "Vakcínu, která chrání před vzteklinou",
+   "Vitamin, který léčí kurděje"
+  ],
+  "quip_correct": "Správně. Mikrob nese jeho jméno, ulice a školy ve Vietnamu naštěstí taky.",
+  "quip_wrong": "Za tím stojí jiní slavní páni. Yersin si vybral nemoc, před kterou všichni ostatní utíkali.",
+  "explanation": "Našel ji při epidemii v Hongkongu a dnes se jmenuje Yersinia pestis. Pak se usadil v rybářském Nha Trangu a zůstal tam až do smrti v roce 1943.",
+  "about": "Alexandru Yersinovi",
+  "more_fact": "Rodák ze Švýcarska ve Vietnamu pěstoval kaučukovníky i chinovníky proti malárii a vybral místo, kde vyrostlo horské město Da Lat. Místní mu říkali „pan Pátý“ podle pěti proužků na uniformě.",
+  "irony_prompt": "One bearded European doctor in a white colonial suit fills the frame, sitting on a Vietnamese beach and peering through a brass microscope with total concentration while the tide washes over his shoes. Smaller and subordinate: fishermen's children leaving him a bowl of rice, a hen riding on his medical bag, round bamboo basket boats. MOOD: devoted, sunny, eccentric."
+ },
+ {
+  "id": "vn-x-svaty-na-fresce",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který francouzský spisovatel je na malbě v chrámu vietnamského náboženství kaodaismus zobrazen mezi svatými?",
+  "answer": "Victor Hugo",
+  "distractors": [
+   "Jules Verne",
+   "Émile Zola",
+   "Honoré de Balzac"
+  ],
+  "quip_correct": "Ano. Notre-Dame mu byla malá, potřeboval vlastní církev.",
+  "quip_wrong": "Také by si to zasloužil, jenže svatozář dostal ten, kdo psal o zvoníkovi a bídnících.",
+  "explanation": "Ve velkém chrámu v Tay Ninhu podepisuje smlouvu mezi nebem a lidmi spolu s čínským politikem Sunjatsenem a vietnamským básníkem Trang Trinhem.",
+  "about": "kaodaismu",
+  "more_fact": "Kaodaismus vznikl v roce 1926 a spojuje buddhismus, taoismus, konfucianismus i křesťanství. Jeho zakladatelé pořádali spiritistické seance, které měl v oblibě i slavný romanopisec. Symbolem víry je Boží oko.",
+  "irony_prompt": "One solemn white-bearded 19th-century French writer in a green embroidered academic coat and a glowing golden halo dominates the frame, floating on a pink cloud with a huge goose quill inside a dazzlingly colourful temple with dragon-wrapped columns. Smaller and subordinate: worshippers in white robes kneeling below, a dragon peeking curiously over his shoulder, a tiny hunchbacked bell ringer waving. MOOD: mystical, colorful, astonished."
+ },
+ {
+  "id": "vn-x-prvni-zlata",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V jakém sportu získal Vietnam v roce 2016 své vůbec první olympijské zlato?",
+  "answer": "Ve sportovní střelbě",
+  "distractors": [
+   "V taekwondu",
+   "Ve vzpírání",
+   "Ve skocích na trampolíně"
+  ],
+  "quip_correct": "Přesně. Klidná ruka vyhrála nad hlučným publikem soupeře.",
+  "quip_wrong": "Tudy cesta nevedla. Na zlato bylo potřeba hlavně stát, nehýbat se a skoro nedýchat.",
+  "explanation": "Důstojník Hoang Xuan Vinh vyhrál v Riu vzduchovou pistoli na deset metrů a v posledním výstřelu předstihl domácího Brazilce. Přitom je silně krátkozraký.",
+  "about": "střelci Hoang Xuan Vinhovi",
+  "more_fact": "Z Ria si odvezl i stříbro z pistole na padesát metrů. O čtyři roky dřív v Londýně mu na téže trati utekl bronz o jedinou desetinu bodu. Předtím měl Vietnam z her jen medaile z taekwonda a vzpírání.",
+  "irony_prompt": "One calm Vietnamese man in thick round glasses fills the frame, standing perfectly still in a plain tracksuit with one hand in his pocket and a small sport air pistol aimed at a tiny distant black round target. Smaller and subordinate: a butterfly sleeping on his shoulder, a spectator holding his breath with puffed cheeks, a fly tiptoeing along the railing. MOOD: calm, tense, deadpan."
+ },
+ {
+  "id": "vn-x-nejcastejsi-prijmeni",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Příjmení Nguyen nosí víc než třetina Vietnamců. Jak se k němu mnoho rodin v dějinách dostalo?",
+  "answer": "Přijaly ho při změně vládnoucí dynastie",
+  "distractors": [
+   "Vylosovaly si ho při sčítání lidu",
+   "Dostaly ho podle vesnice, kde se usadily",
+   "Koupily si ho od císařského dvora"
+  ],
+  "quip_correct": "Trefa. Nejlepší převlek je jmenovat se jako všichni ostatní.",
+  "quip_wrong": "Tak veselé to nebylo. Nové jméno bývalo hlavně pojistkou, když se v paláci měnili páni.",
+  "explanation": "Když ve 13. století rod Tran svrhl dynastii Ly, musel se její rod přejmenovat na Nguyen. Potomci dalších poražených dynastií pak udělali totéž ze strachu.",
+  "about": "příjmení Nguyen",
+  "more_fact": "Další vlnu přinesla francouzská správa, která lidem bez příjmení nějaké přidělovala. A protože stejně se jmenuje kdekdo, oslovují se Vietnamci i oficiálně křestním jménem, které stojí na konci.",
+  "irony_prompt": "One long row of Vietnamese people of all ages and professions, each shyly hiding behind an identical smiling golden theatre mask, dominates the frame, the one in front lifting his mask to reveal an embarrassed prince in old silk robes. Smaller and subordinate: a dog wearing the same mask, an empty throne in the shadows, a mask seller counting his earnings. MOOD: sly, crowded, playful."
+ },
+ {
+  "id": "vn-x-kava-bez-mleka",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím hanojský barman roku 1946 nahradil do kávy nedostatkové mléko, takže vznikla místní specialita?",
+  "answer": "Ušlehaným žloutkem",
+  "distractors": [
+   "Kokosovou smetanou",
+   "Rýžovým škrobem",
+   "Rozmačkaným banánem"
+  ],
+  "quip_correct": "Ano. Snídaně, u které se vajíčko nemusí ani solit.",
+  "quip_wrong": "Tropicky by to znělo, jenže záchrana kávy tehdy neležela pod palmou, ale pod slepicí.",
+  "explanation": "Nguyen Van Giang pracoval v hotelu Metropole a mléko za války s Francií chybělo. Pěna se sladkým kondenzovaným mlékem chutná skoro jako tiramisu.",
+  "about": "vaječné kávě",
+  "more_fact": "Barman si pak otevřel vlastní kavárnu Giang, která v Hanoji funguje dodnes a vede ji rodina. Přesný recept tají. Šálek se často podává v misce s horkou vodou, aby pěna nevychladla.",
+  "irony_prompt": "A small glass cup of dark coffee crowned with a tall round cloud of thick glossy yellow egg foam fills the frame, and a proud hen sits beside it on the saucer like the barista who made it. Smaller and subordinate: a cracked eggshell worn as a hat by the sugar bowl, a Vietnamese waiter bowing to the hen, an empty milk jug with a cobweb. MOOD: cozy, proud, whimsical."
+ },
+ {
+  "id": "vn-x-odmena-za-ocasek",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Francouzi v Hanoji platili roku 1902 za každý odevzdaný krysí ocas. Jak si na tom místní vydělávali?",
+  "answer": "Ocasy uřízli a krysy pustili dál množit",
+  "distractors": [
+   "Ocasy vyráběli z provázku a vosku",
+   "Krysy prodávali zpátky do francouzských kuchyní",
+   "Ocasy kradli ze skladu a nosili znovu"
+  ],
+  "quip_correct": "Přesně. Základní kurz ekonomie vede krysa bez ocasu.",
+  "quip_wrong": "Vynalézavé, jenže proč něco padělat, když zdroj běhá po městě a obnovuje se sám?",
+  "explanation": "Úředníci si všimli, že po ulicích běhají bezocasé krysy, a na okraji města našli dokonce krysí farmy. Odměnu pak zrušili.",
+  "about": "hanojském lovu krys",
+  "more_fact": "Krysám se výborně dařilo v nové kanalizaci pod francouzskou čtvrtí, chloubě koloniální správy. Lovci jich v některých dnech odevzdali tisíce, ale už rok nato se ve městě objevil mor.",
+  "irony_prompt": "One smug chubby rat without a tail fills the frame, strolling along a colonial Hanoi street with a walking cane and a tiny top hat as if nothing had happened. Smaller and subordinate: a French official in a white pith helmet staring in horror through a monocle, a basket of coins, more tailless rats peeking out of a round drain. MOOD: cunning, mischievous, ironic."
  }
 ]

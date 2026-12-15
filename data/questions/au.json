@@ -1827,5 +1827,173 @@
   "about": "vítězství jachty Australia II",
   "more_fact": "Tehdejší premiér Bob Hawke hned po vítězství v přímém přenosu prohlásil, že každý šéf, který dnes vyhodí zaměstnance kvůli absenci, je hlupák. Celá země si toho rána vzala volno.",
   "irony_prompt": "A racing yacht fills the frame heeled hard over on deep blue water, spray flying, its hull lifted just enough to reveal a strange winged keel beneath, with a canvas shroud half slipping off it. Smaller and subordinate: a huddle of rival crew in a dinghy squinting at the keel through binoculars; an old silver trophy tipping off a distant pedestal; gulls scattering from the bow wave. MOOD: triumphant, cheeky, salt-sprayed."
+ },
+ {
+  "id": "au-x-kour-nad-kopcem",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z hory Burning Mountain v Novém Jižním Walesu se kouří už tisíce let. Co v ní hoří?",
+  "answer": "Uhelná sloj",
+  "distractors": [
+   "Sopečná láva",
+   "Ložisko ropy",
+   "Vrstva rašeliny"
+  ],
+  "quip_correct": "Správně. Přikládat netřeba, odcházet od kamen taky ne.",
+  "quip_wrong": "Na podobný omyl naletěli i první osadníci. Tady ale topí něco, co se jinde vozí ve vagonech.",
+  "explanation": "Odhaduje se, že hoří asi 6 000 let, a je to nejdéle známý podzemní požár uhlí. Oheň leží zhruba 30 metrů pod povrchem.",
+  "about": "hoře Burning Mountain",
+  "more_fact": "Žár postupuje pod zemí na jih přibližně o metr za rok. Osadníci horu považovali za sopku, omyl vyvrátil roku 1829 geolog a duchovní Charles Wilton. Místní jméno Wingen znamená v jazyce Wanaruahů oheň.",
+  "irony_prompt": "One round grassy hill cut open like a cake fills the frame, with a glowing seam of black coal smouldering inside like a giant cozy fireplace, and a kangaroo in slippers toasting bread over a crack at the top. Smaller and subordinate: a koala dozing in an armchair beside the smoke, a puzzled 19th century vicar with a magnifying glass, a kettle steaming on a rock. MOOD: cozy, smoky, humorous."
+ },
+ {
+  "id": "au-x-nalez-v-kanonu",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co objevil strážce parku David Noble roku 1994 v odlehlém kaňonu pár hodin cesty od Sydney?",
+  "answer": "Živý strom z doby dinosaurů",
+  "distractors": [
+   "Zatopený chrám z doby ledové",
+   "Stádo zdivočelých velbloudů",
+   "Posledního žijícího vakovlka"
+  ],
+  "quip_correct": "Ano. Desítky milionů let se schovávat a pak přijde jeden pěšák s batohem.",
+  "quip_wrong": "To by byla senzace, ale Noble odnesl z kaňonu jen větvičku. Botanici z ní stejně nespali.",
+  "explanation": "Wollemii vznešenou vědci přiřadili k rodu, jehož příbuzné znali jen z pravěkých otisků. V přírodě zbývá necelá stovka dospělých stromů.",
+  "about": "wollemii",
+  "more_fact": "Přesné místo úřady tají. Při obřích požárech na přelomu let 2019 a 2020 se k hájku spustili hasiči z vrtulníku, natáhli zavlažování a letadla kolem shazovala zpomalovač ohně. Stromy většinou přežily.",
+  "irony_prompt": "One tall ancient conifer with bubbly bark and fern-like branches fills the frame at the bottom of a narrow sandstone canyon, wearing oversized sunglasses and a false moustache like a celebrity in hiding, while a hiker on a rope stares at it open-mouthed. Smaller and subordinate: a small friendly dinosaur ghost waving behind the trunk, a lyrebird gossiping, a dropped water bottle. MOOD: secretive, awestruck, playful."
+ },
+ {
+  "id": "au-x-lekar-a-sklenice",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak australský lékař Barry Marshall v roce 1984 dokazoval, že zánět žaludku způsobuje bakterie, ne stres?",
+  "answer": "Bakterie sám vypil",
+  "distractors": [
+   "Nakazil celou vesnici",
+   "Měsíc meditoval v jeskyni",
+   "Krmil jimi ptakopyska"
+  ],
+  "quip_correct": "Přesně tak. Nobelova cena na ex, zapít nebylo čím.",
+  "quip_wrong": "Pokusné osoby by mu neprošly přes etickou komisi. Jedna dobrovolná se ale přece jen našla.",
+  "explanation": "Během pár dnů dostal zánět žaludku a nepříjemný dech. Ukázalo se, že za většinou vředů stojí Helicobacter pylori a stačí na ně antibiotika.",
+  "about": "Barrym Marshallovi",
+  "more_fact": "Pokus předem neohlásil nemocnici ani manželce, a tu pak na celou věc upozornil právě jeho dech. V roce 2005 dostal s kolegou Robinem Warrenem Nobelovu cenu za fyziologii a lékařství.",
+  "irony_prompt": "One large laboratory beaker of cloudy greenish broth full of tiny grinning corkscrew-shaped bacteria fills the frame, raised in a cheerful toast by an anonymous hand in a white coat sleeve. Smaller and subordinate: a rubber duck umbrella garnish on the rim, a horrified lab mouse covering its eyes, a stethoscope tied in a nervous knot. MOOD: daring, queasy, comic."
+ },
+ {
+  "id": "au-x-regata-v-alice",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč museli roku 1993 zrušit slavnou regatu Henley-on-Todd v Alice Springs?",
+  "answer": "V řece se objevila voda",
+  "distractors": [
+   "Řeka úplně vyschla",
+   "Do řeky vnikli krokodýli",
+   "Lodě ukradli soupeři"
+  ],
+  "quip_correct": "Ano. Takovou živelní pohromu by na regatě nikdo nečekal.",
+  "quip_wrong": "Uvažuješ jako námořník. Uprostřed pouště se ale závodí podle úplně jiných pravidel.",
+  "explanation": "Závodí se v suchém písečném korytě. Lodě nemají dno a posádka v nich běží jako v sukni, takže voda je to poslední, co potřebuje.",
+  "about": "regatě Henley-on-Todd",
+  "more_fact": "Závod začal v 60. letech jako parodie na noblesní veslařskou regatu v anglickém Henley. Alice Springs přitom leží uprostřed kontinentu, od nejbližšího moře víc než tisíc kilometrů.",
+  "irony_prompt": "One bottomless wooden sailing boat with eight bare running legs sticking out underneath fills the frame, racing over a bone-dry sandy riverbed in a cloud of red dust while its captain in an admiral hat looks through a telescope. Smaller and subordinate: a fish skeleton cheering with a tiny flagless pole, a kangaroo wearing a life ring, one worrying small rain cloud. MOOD: silly, dusty, exuberant."
+ },
+ {
+  "id": "au-x-basnik-z-pozustalosti",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Roku 1944 oslavil australský časopis Angry Penguins zesnulého génia Erna Malleyho. Co se pak o básníkovi ukázalo?",
+  "answer": "Nikdy neexistoval",
+  "distractors": [
+   "Byl to hledaný vrah",
+   "Byla to žena premiéra",
+   "Žil dál na Tasmánii"
+  ],
+  "quip_correct": "Správně. Jediný autor, který si na kritiky nikdy nepostěžoval.",
+  "quip_wrong": "I to by byla zápletka, ale skutečnost je ještě trapnější. Pro kritiky, ne pro básníka.",
+  "explanation": "Vymysleli si ho James McAuley a Harold Stewart, kteří nesnášeli moderní poezii. Verše poslepovali z náhodných knih, třeba z příručky o komárech.",
+  "about": "Ernu Malleym",
+  "more_fact": "Redaktor Max Harris navíc skončil před soudem a dostal pokutu, protože verše byly prý neslušné. Trvala ale i jiná ironie: část čtenářů je dodnes považuje za opravdu dobré.",
+  "irony_prompt": "One empty elegant suit with a hat floating above the collar and nobody inside dominates the frame, bowing on a small stage under a laurel wreath to a crowd of weeping admirers. Smaller and subordinate: two giggling soldiers hiding behind the curtain with scissors and glue, an angry penguin in a bow tie applauding, a single red rose mid-air. MOOD: mocking, theatrical, clever."
+ },
+ {
+  "id": "au-x-zlato-z-posledniho-mista",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak získal rychlobruslař Steven Bradbury v roce 2002 první australské zlato ze zimní olympiády?",
+  "answer": "Všichni soupeři před ním upadli",
+  "distractors": [
+   "Soupeři si spletli počet kol",
+   "Vítěz přiznal, že si zkrátil trať",
+   "Rozhodl los po shodném čase"
+  ],
+  "quip_correct": "Ano. Zlaté pravidlo: kdo jede poslední, nemá přes koho zakopnout.",
+  "quip_wrong": "Tak složité to nebylo. Stačilo mít pořádný odstup a zůstat na nohou.",
+  "explanation": "V poslední zatáčce finále na 1 000 metrů se čtyři soupeři srazili a Bradbury projel kolem. Bylo to i první zimní zlato pro celou jižní polokouli.",
+  "about": "Stevenu Bradburym",
+  "more_fact": "Dva roky před hrami si při tréninku zlomil krční obratle a kariéra mohla skončit. V australské angličtině se od té doby „udělat Bradburyho“ říká, když někdo vyhraje čirou shodou okolností.",
+  "irony_prompt": "One amazed speed skater in a plain single-colour suit fills the frame, gliding upright across the ice with arms raised, while behind him four rivals lie in a hopeless knot of legs and skates. Smaller and subordinate: a penguin judge dropping its jaw, a lost glove sliding past, a wombat clapping in the stands, with no flags anywhere. MOOD: astonished, gleeful, icy."
+ },
+ {
+  "id": "au-x-prvni-zapis-o-skokanovi",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Cookova výprava si roku 1770 zapsala domorodé slovo „kanguru“. Co v jazyce guugu yimithirr opravdu znamenalo?",
+  "answer": "Jeden druh velkého klokana",
+  "distractors": [
+   "Nerozumím tomu, co říkáte",
+   "Zvíře, které umí daleko skákat",
+   "Jděte odsud pryč"
+  ],
+  "quip_correct": "Přesně. Nudná pravda, kvůli které zemře spousta dobrých historek.",
+  "quip_wrong": "Krásná historka, kterou každý rád vypráví. Jazykovědci ji ale v 70. letech pokazili.",
+  "explanation": "Historka o větě „nerozumím“ je mýtus. Antropolog John Haviland našel v jazyce skutečné slovo gangurru pro konkrétního klokana.",
+  "about": "slově kangaroo",
+  "more_fact": "Mýtus pomohlo živit nedorozumění: pozdější návštěvníci na stejném místě zapsali jiné slovo, nejspíš obecný výraz pro jedlé zvíře. A osadníci u Sydney slovo „kanguru“ domorodcům říkali marně, mluvilo se tam jiným jazykem.",
+  "irony_prompt": "One very tall dark grey kangaroo fills the frame, standing with folded arms and a patient teacher's look while an 18th century English naturalist in a wig points at it and cups his hand to his ear. Smaller and subordinate: an Aboriginal man with dark brown skin trying hard not to laugh, a parrot repeating something, a tall ship on the horizon. MOOD: amused, bewildered, sunny."
+ },
+ {
+  "id": "au-x-orech-na-cestach",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který ořech si svět spojuje s Havají, ačkoli pochází z deštných lesů východní Austrálie?",
+  "answer": "Makadamový",
+  "distractors": [
+   "Pekanový",
+   "Kešu",
+   "Pistáciový"
+  ],
+  "quip_correct": "Správně. Australan, který si v cizině udělal jméno a doma se o něm mlčí.",
+  "quip_wrong": "Ten má doma na jiném světadílu. Hledáme kulatého tvrďáka, na kterého běžný louskáček nestačí.",
+  "explanation": "Na Havaj se semena dostala koncem 19. století. Pojmenovaný je po chemikovi Johnu Macadamovi, příteli botanika, který rod popsal.",
+  "about": "makadamových ořeších",
+  "more_fact": "Genetický rozbor z roku 2019 ukázal, že většina stromů na plantážích světa má předky v malé skupince, možná i v jediném stromě z okolí queenslandského města Gympie.",
+  "irony_prompt": "One big perfectly round smooth brown nut with a hard shiny shell fills the frame, wearing a Hawaiian flower garland and sunglasses on a beach towel while a kangaroo behind it holds up a baby photo of the nut in a rainforest. Smaller and subordinate: a broken nutcracker in two pieces, a cockatoo rubbing its sore beak, a ukulele. MOOD: cheeky, tropical, sunny."
  }
 ]

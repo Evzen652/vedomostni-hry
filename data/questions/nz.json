@@ -1826,6 +1826,174 @@
   "irony_prompt": "An empty rugby pitch fills the frame seen from above, its goalposts standing bare, with a dense ring of people packed along the touchline on one side and a line of helmeted officers facing them on the other. Smaller and subordinate: a small aircraft circling low overhead trailing a puff of white powder; a single abandoned ball lying in the middle of the grass; a gate torn off its hinges at a corner. MOOD: tense, divided, sombre."
  },
  {
+  "id": "nz-x-prava-vodniho-toku",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se v roce 2017 stala ze zákona novozélandská řeka Whanganui?",
+  "answer": "Právnickou osobou",
+  "distractors": [
+   "Soukromým majetkem",
+   "Samostatným okresem",
+   "Hranicí dvou států"
+  ],
+  "quip_correct": "Správně. Řeka může podat žalobu, jen k soudu se špatně vejde.",
+  "quip_wrong": "Řeka to dotáhla mnohem dál než na mapu. Má práva, povinnosti a lidi, kteří za ni mluví.",
+  "explanation": "Maorové ji odjakživa berou jako svého předka. Jejím jménem jednají dva strážci, jednoho určuje kmen Whanganui a druhého stát.",
+  "about": "řece Whanganui",
+  "more_fact": "Nebyla na Novém Zélandu první. Už v roce 2014 získala stejné postavení lesnatá oblast Te Urewera, do té doby národní park. Od té chvíle úředně patří sama sobě.",
+  "irony_prompt": "One majestic winding green river rising up in the shape of a dignified lady with flowing water hair dominates the frame, sitting in a courtroom chair with a small leather briefcase on her lap and dripping on the polished floor. Smaller and subordinate: two guardians standing beside her, one Maori elder in a feather cloak and one official in a suit, a judge with rolled-up trousers and wet feet, a fish peeking from the briefcase. MOOD: dignified, witty, fresh."
+ },
+ {
+  "id": "nz-x-lodivod-v-cerne-vode",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč novozélandská vláda v roce 1904 vydala nařízení na ochranu jediného delfína, zvaného Pelorus Jack?",
+  "answer": "Pravidelně doprovázel lodě",
+  "distractors": [
+   "Zachránil tonoucí námořníky",
+   "Byl posledním svého druhu",
+   "Patřil dceři guvernéra"
+  ],
+  "quip_correct": "Ano. Lodivod bez platu, bez uniformy a nakonec s osobní ochrankou.",
+  "quip_wrong": "Dojemné, ale Jack si slávu vydřel prací. Nastupoval na směnu pokaždé, když zaslechl motor.",
+  "explanation": "Vítal parníky v Admirálském zálivu na severu Jižního ostrova. Nařízení přišlo poté, co na něj někdo z lodi Penguin zkusil vystřelit z pušky.",
+  "about": "Pelorusi Jackovi",
+  "more_fact": "Šlo o plískavici šedou, asi čtyřmetrovou a s bílou hlavou. Lidé ji naposledy viděli v roce 1912, nejspíš zemřela stářím. V průlivu French Pass jí v roce 2016 odhalili sochu.",
+  "irony_prompt": "One pale grey scarred dolphin with a blunt round head fills the frame, leaping ahead of an old steamship with a captain's cap on its head and a very serious professional expression, leading the way through choppy green water between steep hills. Smaller and subordinate: Edwardian passengers waving handkerchiefs from the railing, a sleepy helmsman with his feet up, a jealous seagull. MOOD: adventurous, proud, jolly."
+ },
+ {
+  "id": "nz-x-farmar-a-jeho-clun",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč farmář Bill Hamilton v 50. letech vyvinul člun, který místo lodního šroubu pohání proud vody?",
+  "answer": "Místní řeky jsou na šroub moc mělké",
+  "distractors": [
+   "Šroub mu plašil ovce na březích",
+   "Chtěl s ním překonat rychlostní rekord",
+   "Kov na šrouby byl na příděl"
+  ],
+  "quip_correct": "Přesně. Když řeka nemá hloubku, musí mít nápad majitel lodi.",
+  "quip_wrong": "Důvod byl praktičtější a ozýval se skřípáním o kameny na dně.",
+  "explanation": "Člun nasává vodu pod trupem a tryská ji dozadu, takže nemá dole nic, co by se urazilo. Hodil se na divoké řeky pod Jižními Alpami.",
+  "about": "Billu Hamiltonovi",
+  "more_fact": "V roce 1960 jeho čluny jako první vyjely proti proudu řeky Colorado skrz celý Grand Canyon. Za vynálezce se přesto nepovažoval a zásluhu žertem připisoval Archimédovi.",
+  "irony_prompt": "One small open wooden speedboat driven by a cheerful farmer in a flat cap and gumboots fills the frame, skimming over a braided river so shallow that the pebbles are barely wet, with a fat fountain of water shooting out of its back. Smaller and subordinate: a sheep standing ankle-deep in the middle of the river and looking surprised, a bent old propeller nailed above a shed door, snowy mountains far behind. MOOD: inventive, fast, cheerful."
+ },
+ {
+  "id": "nz-x-hlava-male-republiky",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Vesnice Whangamomona se v roce 1989 z recese prohlásila za republiku. Kdo jí vládl jako prezident od roku 1999?",
+  "answer": "Kozel jménem Billy Gumboot",
+  "distractors": [
+   "Socha ragbisty v životní velikosti",
+   "Papoušek z místní hospody",
+   "Beran, vítěz ve stříhání"
+  ],
+  "quip_correct": "Ano. Politik, který opravdu spásl všechno, co slíbil.",
+  "quip_wrong": "Silný kandidát, ale voliči dali hlas někomu s rohy, bradkou a pevným názorem na trávník.",
+  "explanation": "Vesnice se urazila, že ji úřady při změně hranic přesunuly z kraje Taranaki. Vyhlásila proto republiku, která má i vlastní pasy.",
+  "about": "republice Whangamomona",
+  "more_fact": "Dalším zvířetem v úřadu byl pudl Tai, který vládl v letech 2003–2004. Prvním prezidentem se stal člověk, Ian Kjestrup, jenž předem ani netušil, že kandiduje.",
+  "irony_prompt": "One self-important white goat with a long beard fills the frame, standing on the wooden balcony of a small country pub with a red sash across its chest and one hoof raised in greeting, a half-eaten bouquet hanging from its mouth. Smaller and subordinate: cheering villagers in rubber boots throwing hats, a poodle in a tiny top hat watching jealously, a sheep standing guard. MOOD: pompous, rustic, hilarious."
+ },
+ {
+  "id": "nz-x-posledni-dilo-mistra",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jakou stavbu navrhl vídeňský umělec Hundertwasser pro novozélandské městečko Kawakawa?",
+  "answer": "Veřejné záchodky",
+  "distractors": [
+   "Hasičskou zbrojnici",
+   "Autobusovou čekárnu",
+   "Městskou knihovnu"
+  ],
+  "quip_correct": "Správně. Konečně galerie, do které se spěchá.",
+  "quip_wrong": "Také užitečné, ale tady si umění vybralo mnohem naléhavější poslání.",
+  "explanation": "Otevřely se roku 1999. Zdi jsou z cihel bývalé banky a ze skleněných lahví, které sebrali místní, na střeše roste tráva a stavbou prochází živý strom.",
+  "about": "záchodcích v Kawakawě",
+  "more_fact": "Hundertwasser poblízku žil od 70. let a tohle byla poslední stavba, kterou dokončil za života. Zemřel v roce 2000 na lodi Queen Elizabeth 2 a pohřbili ho na jeho novozélandském pozemku pod tulipánovníkem.",
+  "irony_prompt": "One small whimsical building with wavy walls, fat colorful ceramic columns, glowing round bottle-glass windows and grass growing on its roof fills the frame like a palace, with a long queue of people in front hopping from foot to foot and admiring the architecture at the same time. Smaller and subordinate: a living tree growing straight through the roof, an art critic with crossed legs taking notes with his eyes, a duck queueing politely. MOOD: colorful, urgent, joyful."
+ },
+ {
+  "id": "nz-x-potupny-posledni-mic",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Nový Zéland mohl v kriketu roku 1981 posledním míčem srovnat s Austrálií. Jak tomu soupeř zabránil?",
+  "answer": "Nadhodil míč kutálením po zemi",
+  "distractors": [
+   "Vyměnil míč za lehčí z korku",
+   "Odešel ze hřiště kvůli dešti",
+   "Postavil všechny hráče do řady"
+  ],
+  "quip_correct": "Trefa. Kuželky jsou také sport, jen se obvykle nehrají uprostřed kriketu.",
+  "quip_wrong": "Podvod by se dal čekat promyšlenější. Tenhle byl po zemi, doslova, a navíc podle pravidel.",
+  "explanation": "Na remízu bylo potřeba šest bodů, tedy dálkový odpal, a ležící míč odpálit do výšky nejde. Kapitán Greg Chappell ten nadhoz nařídil svému bratrovi Trevorovi.",
+  "about": "nadhozu z roku 1981",
+  "more_fact": "Premiér Robert Muldoon to označil za zbabělost a dodal, že se k ní žluté dresy Australanů hodí. Kriketová federace pak takové nadhazování zakázala jako neslučitelné s duchem hry.",
+  "irony_prompt": "One small hard red leather ball rolling lazily along the grass like a bowling ball fills the frame, with a sly grin of shadow on it, while a cricket batsman in plain white clothes stares down at it in disbelief with his flat wooden bat hanging limp. Smaller and subordinate: a bowler tiptoeing away whistling, a set of bowling pins standing where the wickets should be, a sheep in the stands covering its eyes. MOOD: outraged, ironic, sunny."
+ },
+ {
+  "id": "nz-x-drat-v-povaze",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co Novozélanďané ocení na někom, kdo má „mentalitu drátu číslo 8“?",
+  "answer": "Že opraví cokoli z ničeho",
+  "distractors": [
+   "Že nikdy neustoupí ani o píď",
+   "Že mlčí, i když ho to bolí",
+   "Že dodrží každé pravidlo"
+  ],
+  "quip_correct": "Ano. Záruka propadla, návod chybí, ale jede to.",
+  "quip_wrong": "I drát se má kam ohnout. Právě v tom je ten novozélandský kompliment.",
+  "explanation": "Drát číslo 8 byl běžný materiál na ploty. Farmář daleko od obchodu jím spravil skoro všechno, a tak se stal symbolem vynalézavosti.",
+  "about": "drátu číslo 8",
+  "more_fact": "Po přechodu na metrickou soustavu v roce 1976 se mu úředně říká čtyřmilimetrový. Na plotech ho většinou nahradil tenčí a pevnější drát, v jazyce ale číslo osm zůstalo.",
+  "irony_prompt": "One wonderfully absurd farm tractor held together entirely by loops and springs of grey steel wire dominates the frame, puffing happily along with a garden chair as its seat and a teapot as its chimney, driven by a proud farmer in rubber boots. Smaller and subordinate: a big coil of plain wire hanging on a fence post, a sheep wearing wire spectacles, a wheel that is clearly a kitchen pan. MOOD: resourceful, cheerful, ramshackle."
+ },
+ {
+  "id": "nz-x-narodni-nouze-u-snidane",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jaký nedostatek Novozélanďané v roce 2012 překřtili na „Marmageddon“?",
+  "answer": "Došla jim kvasnicová pomazánka",
+  "distractors": [
+   "Došel jim pomerančový džem",
+   "Došlo jim máslo z pastvin",
+   "Došla jim čokoládová zmrzlina do kornoutů"
+  ],
+  "quip_correct": "Správně. Konec světa má barvu dehtu a maže se na toast.",
+  "quip_wrong": "Bez toho by se snídat dalo. Tady zmizelo něco černého, slaného a pro cizince nepochopitelného.",
+  "explanation": "Jediná linka na místní Marmite stála v Christchurchi a po zemětřesení z roku 2011 se musela zavřít. Zásoby v obchodech vydržely do března 2012.",
+  "about": "novozélandském Marmitu",
+  "more_fact": "Do regálů se pomazánka vrátila až po roce, v březnu 2013. Na nouzi si veřejně stýskal i premiér John Key. Novozélandský Marmite má přitom jinou recepturu než jeho britský jmenovec.",
+  "irony_prompt": "A square golden slice of toast with one last thin smear of glossy black sticky paste fills the frame, lying on a velvet cushion under a glass dome like a crown jewel, guarded by two stern men in pyjamas. Smaller and subordinate: an empty round jar with smooth bare sides being scraped by a desperate grandmother, a weeping child with a butter knife, a sheep offering a handkerchief. MOOD: tragicomic, solemn, cozy."
+ },
+ {
   "id": "nz-t-vcelar-na-everestu",
   "cc": "nz",
   "country": "Nový Zéland",

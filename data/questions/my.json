@@ -1958,5 +1958,173 @@
   "about": "závodě Le Tour de Langkawi",
   "more_fact": "Trasa se každý rok mění, ale pravidelně vede i přes hornaté vnitrozemí ostrova Borneo nebo poloostrova.",
   "irony_prompt": "A pack of cyclists fills the frame, their jerseys plain solid colors with no logos, numbers or markings of any kind, leaning hard into a curve on a steaming tropical road, sweat visible on their strained faces. Smaller and subordinate: heat haze shimmering above the asphalt, a water bottle mid-toss from a rider's hand. MOOD: intense, sweltering, determined."
+ },
+ {
+  "id": "my-x-zavod-do-oblak",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se ze stavby dvojčat Petronas v Kuala Lumpuru v 90. letech stal závod?",
+  "answer": "Každou věž stavěla jiná firma",
+  "distractors": [
+   "Sultán vypsal odměnu za rekord",
+   "Blížily se letní olympijské hry",
+   "Dělníci hlídali příchod monzunu"
+  ],
+  "quip_correct": "Přesně. Sourozenecká rivalita, jen s jeřáby a ve výšce přes čtyři sta metrů.",
+  "quip_wrong": "Motivace by to byla slušná. Stačilo ale postavit vedle sebe dva soupeře a nechat je koukat přes plot.",
+  "explanation": "Jednu věž vedlo japonské konsorcium, druhou jihokorejské. Korejci začali zhruba o měsíc později, a přesto vystoupali na rekordní výšku jako první.",
+  "about": "stavbě věží Petronas",
+  "more_fact": "Věže nesou hlavně z velmi pevného betonu, protože dovážet ocel by bylo drahé. Beton líp tlumí kývání ve větru, stavba je ale mnohem těžší. Titul nejvyšší budovy světa jim roku 2004 vzal Taipei 101.",
+  "irony_prompt": "Two unfinished silver skyscrapers shaped like twin rockets dominate the frame side by side, racing upwards like two sprinters, each leaning slightly forward with a little crane on top stretched out like an arm towards the finish. Smaller and subordinate: two tiny teams of builders in plain helmets glaring at each other across the gap, a foreman pouring concrete with one eye on the neighbours, a pigeon sitting exactly in the middle as a referee. MOOD: competitive, dizzy, humorous."
+ },
+ {
+  "id": "my-x-dzbanek-na-horach",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "K čemu horské tany, drobní savci z Bornea, používají džbánky masožravé rostliny Nepenthes lowii?",
+  "answer": "Jako záchod",
+  "distractors": [
+   "Jako hnízdo pro mláďata",
+   "Jako spižírnu na semena",
+   "Jako past na soupeře"
+  ],
+  "quip_correct": "Ano. A rostlina ještě děkuje. Tak dobré vztahy se sociálním zařízením má málokdo.",
+  "quip_wrong": "To by byl útulný domek. Skutečné využití je o dost důvěrnější a rostlina na něm vydělává.",
+  "explanation": "Tana slízává sladký nektar z víčka, sedí přitom obkročmo nad otvorem a nechá v něm trus. Dospělá rostlina z něj získá 57 až 100 % dusíku v listech.",
+  "about": "láčkovce a taně horské",
+  "more_fact": "Mladé rostliny loví hmyz jako ostatní láčkovky, na služby savců přejdou až v dospělosti. Trus tany horské zachytávají i další dva borneiské druhy, Nepenthes rajah a Nepenthes macrophylla.",
+  "irony_prompt": "One large green and burgundy pitcher plant shaped like a toilet bowl with a raised lid fills the frame, and a small brown pointy-nosed treeshrew sits on its rim like a gentleman on a throne, licking sweet drops from the lid with a relaxed expression. Smaller and subordinate: a second treeshrew waiting impatiently with crossed legs, a beetle politely looking away, a curled fern hanging like a paper roll. MOOD: cheeky, relaxed, lush."
+ },
+ {
+  "id": "my-x-lekar-proti-moru",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co při morové epidemii v Mandžusku v letech 1910–1911 prosadil lékař Wu Lien-teh, rodák z Penangu?",
+  "answer": "Nošení roušek z gázy a vaty",
+  "distractors": [
+   "Očkování kravskými neštovicemi",
+   "Mytí rukou v chlorovém vápně",
+   "Pití převařené vody s octem"
+  ],
+  "quip_correct": "Správně. Módní doplněk, který svět znovu objevil až o sto deset let později.",
+  "quip_wrong": "Rozumně to zní, jenže Wu si všiml, kudy ta nemoc opravdu cestuje: vzduchem.",
+  "explanation": "Pitva ho přesvědčila, že se plicní mor šíří vzduchem. Protože zem byla zmrzlá, prosadil i kremaci zemřelých a epidemie během několika měsíců skončila.",
+  "about": "Wu Lien-tehovi",
+  "more_fact": "Roku 1935 se stal prvním rodákem z Malajska navrženým na Nobelovu cenu za medicínu. Vystudoval jako první student čínského původu medicínu v Cambridgi a závěr života strávil jako praktický lékař v Ipohu.",
+  "irony_prompt": "One simple white mask of layered gauze and cotton with long ties dominates the frame, hanging on a wooden peg like a knight's shield, softly lit by a window with a snowy northern landscape behind it. Smaller and subordinate: a doctor's leather bag with plain bare sides, a pair of round spectacles on a folded white coat, a small potted palm from warm Penang. MOOD: calm, hopeful, dignified."
+ },
+ {
+  "id": "my-x-verse-ve-smycce",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V Baudelairově básni Harmonie večera se verše vracejí v další sloce. Odkud se tahle forma dostala do Francie?",
+  "answer": "Z malajské lidové poezie",
+  "distractors": [
+   "Z japonských dvorních básní",
+   "Z perských milostných písní",
+   "Ze staroindických eposů"
+  ],
+  "quip_correct": "Trefa. Pařížská melancholie na motivy rýmovaček z tropů.",
+  "quip_wrong": "Exotika správná, směr vedle. Tyhle kolotoče veršů se točily kolem Malackého průlivu.",
+  "explanation": "Malajský pantun berkait řetězí čtyřverší: druhý a čtvrtý verš se stane prvním a třetím v další sloce. Francouzům ho představil Victor Hugo roku 1829.",
+  "about": "malajském pantunu",
+  "more_fact": "Francouzi formě říkají „pantoum“, což se vysvětluje tiskovou chybou v Hugově sbírce Les Orientales. Skladatel Maurice Ravel po ní později pojmenoval jednu větu svého klavírního tria.",
+  "irony_prompt": "One melancholic 19th-century French poet with a high collar fills the frame, happily tangled in a long looping batik ribbon that keeps circling around him and returning to his own hands, while a smiling Malay grandmother with brown skin and a patterned headscarf holds the other end. Smaller and subordinate: a violin resting on a window ledge, a palm tree growing between Paris chimneys, a setting sun like an orange coin. MOOD: dreamy, musical, amused."
+ },
+ {
+  "id": "my-x-treti-misto-a-bolest",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se roku 2011 v Manchesteru stalo dráhovému cyklistovi Azizulhasnimu Awangovi, a přesto dojel pro bronz?",
+  "answer": "Při pádu mu lýtkem projela tříska z dráhy",
+  "distractors": [
+   "Při startu mu upadlo celé zadní kolo",
+   "V zatáčce mu na záda skočil soupeř",
+   "Při závěrečném spurtu mu praskla obě řídítka"
+  ],
+  "quip_correct": "Ano. Suvenýr z velodromu, který mu museli vzít až chirurgové.",
+  "quip_wrong": "To by bolelo taky, ale méně. Dráha je dřevěná a tentokrát si kus sebe nechala odvézt.",
+  "explanation": "Tříska měřila asi 20 centimetrů. Awang po hromadném pádu ve finále keirinu znovu nasedl, dojel třetí a teprve pak šel na operaci.",
+  "about": "Azizulhasnim Awangovi",
+  "more_fact": "V roce 2016 získal v Riu bronz, první olympijskou medaili malajsijské cyklistiky, a v Tokiu přidal stříbro. Titul mistra světa v keirinu má z roku 2017. Kvůli drobné postavě se mu říká Kapesní raketa.",
+  "irony_prompt": "One steep curved wooden cycling track of polished golden planks dominates the frame, with a single long sharp splinter standing up from it like a dragon's tooth, while a racing bicycle with plain black wheels leans over bravely and rolls past it towards the finish. Smaller and subordinate: a worried doctor with huge tweezers, a small bronze-colored cup with a smooth surface, a carpenter sheepishly hiding his sandpaper. MOOD: brave, tense, tongue-in-cheek."
+ },
+ {
+  "id": "my-x-drubezi-chuze",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Malajský obrat „kaki ayam“ znamená doslova „slepičí noha“. Co tím Malajsijci o člověku řeknou?",
+  "answer": "Že chodí bosý",
+  "distractors": [
+   "Že má křivé nohy",
+   "Že je zbabělý",
+   "Že škrábe jako kocour"
+  ],
+  "quip_correct": "Přesně. Slepice si boty taky nekupují a stěžovat je nikdo neslyší.",
+  "quip_wrong": "Uráží tě čeština, ne malajština. Tady jde jen o to, co má ten člověk na nohou. Tedy nic.",
+  "explanation": "Slovo kaki je noha a ayam slepice nebo kuře. Malajština z běžných věcí kolem domu skládá celou řadu ustálených obratů.",
+  "about": "malajských obratech",
+  "more_fact": "Noha se hodí i jinde: „kaki botol“, doslova „noha láhev“, je opilec. Slovo kaki totiž v hovoru označuje i člověka, který má v něčem velkou zálibu.",
+  "irony_prompt": "One elegant gentleman in a fine batik shirt and perfectly pressed trousers fills the frame, strutting down a village path with bright yellow three-toed chicken feet instead of shoes, completely at ease. Smaller and subordinate: a real hen walking behind him and proudly copying his step, a pair of polished leather shoes abandoned on a doorstep, a giggling child peeking from a window. MOOD: breezy, silly, warm."
+ },
+ {
+  "id": "my-x-najemnici-v-patrech",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč z některých domů v malajsijských městech zní z reproduktorů nahraný ptačí zpěv?",
+  "answer": "Láká ptáky, jejichž hnízda se jedí",
+  "distractors": [
+   "Plaší holuby, kteří špiní tržnice",
+   "Svolává hosty na snídani do jídelen",
+   "Uklidňuje slepice, aby víc nesly"
+  ],
+  "quip_correct": "Správně. Nájem se tu platí slinami a všichni jsou spokojení.",
+  "quip_wrong": "Kdepak. Majitelé si tu naopak opeřené podnájemníky pracně zvou, protože staví něco na talíř.",
+  "explanation": "Drobné salangany lepí hnízda z vlastních slin, které na vzduchu ztuhnou. Vývar z nich je v čínské kuchyni vyhlášená a velmi drahá lahůdka.",
+  "about": "jedlých hnízdech",
+  "more_fact": "Dřív se hnízda sbírala hlavně v jeskyních, třeba v Gomantongu a Niahu na Borneu. V historickém centru George Townu úřady ptačí farmy na konci roku 2010 vykázaly, vadily jim v památkově chráněných domech.",
+  "irony_prompt": "A small shallow cup-shaped white translucent nest woven from glossy strands fills the frame, served in a fine porcelain bowl of clear broth, while the tiny dark swiftlet who built it stands on the rim with wings on hips, demanding rent. Smaller and subordinate: an old gramophone horn pouring out musical curls, a tall windowless house with dozens of birds flying in, a cook holding a ladle apologetically. MOOD: comic, refined, curious."
+ },
+ {
+  "id": "my-x-zasilka-z-nebe",
+  "cc": "my",
+  "country": "Malajsie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Koho roku 1960 shodilo britské letectvo na padácích do odlehlé vesnice Bario v Sarawaku, aby pomohl proti krysám?",
+  "answer": "Kočky v proutěných koších",
+  "distractors": [
+   "Teriéry v dřevěných bednách",
+   "Fretky v plátěných pytlích",
+   "Sovy v bambusových klecích"
+  ],
+  "quip_correct": "Ano. Výsadkáři, kteří vždy dopadnou na všechny čtyři.",
+  "quip_wrong": "Odvážný plán, ale velení vsadilo na zvíře, které má přistávání v popisu práce.",
+  "explanation": "Dobové noviny psaly o 23 kočkách, které z letounu Beverley seskočily spolu se třemi tunami zásob. Do Baria v horách tehdy nevedla žádná silnice.",
+  "about": "kočičím výsadku",
+  "more_fact": "Kočky se sháněly v Kuchingu, hlavním městě Sarawaku, kterému se přezdívá Město koček. Pozdější vyprávění počet parašutistek nafoukla až na 14 000, pro takové číslo ale chybí doklady.",
+  "irony_prompt": "One dignified tabby cat in a round wicker basket fills the frame, floating down from a blue sky under a big plain white parachute with the stern face of a veteran paratrooper. Smaller and subordinate: several more baskets with cats drifting behind, a bulky grey transport plane with completely bare sides, a group of rats on a bamboo roof below hurriedly packing their bundles. MOOD: heroic, absurd, bright."
  }
 ]

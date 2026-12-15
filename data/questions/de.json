@@ -2471,5 +2471,173 @@
   "about": "okruhu Nürburgring",
   "more_fact": "Severní smyčka je veřejná: mimo závodní termíny se na ni za poplatek smějí pustit i běžná auta a výrobci tam často testují sériové modely na rekordy.",
   "irony_prompt": "A winding ribbon of asphalt tangled like spaghetti through a deep green forest fills the frame, with a tiny race car whose body is completely plain and unmarked speeding along it, a tiny sweating driver gripping the wheel and steam rising from the hood. Smaller and subordinate: a hare sprinting across the road, a marshal in orange overalls peeking from behind a tree, a moss-covered fern. MOOD: tense, green, darkly funny."
+ },
+ {
+  "id": "de-x-zdi-v-krateru",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se skrývá ve zdech kostela a starých domů bavorského Nördlingenu, který stojí v kráteru po dopadu asteroidu?",
+  "answer": "Miliony mikroskopických diamantů",
+  "distractors": [
+   "Drobná zrnka ryzího zlata z Rýna",
+   "Zkamenělé kosti jeskynních medvědů",
+   "Slabě radioaktivní žíly uranu"
+  ],
+  "quip_correct": "Bod pro tebe. Místní bydlí v největší klenotnici Evropy a stejně si na klenoty musí půjčit.",
+  "quip_wrong": "Tohle ve zdi nehledej. Ani s krumpáčem, zedníci v Nördlingenu to nemají rádi.",
+  "explanation": "Asteroid tu před 15 miliony let narazil do ložiska grafitu a obrovský tlak ho proměnil v diamanty. Jsou menší než 0,2 milimetru, takže na prsten to nebude.",
+  "about": "Nördlingenu",
+  "more_fact": "V roce 1970 tu NASA cvičila astronauty z Apolla 14, aby se před cestou na Měsíc naučili poznávat horniny z kráterů. Město má od ní půjčený pravý měsíční kámen.",
+  "irony_prompt": "A tall medieval stone church tower with a glittering, sparkling wall fills the frame, a tiny jeweller in an apron pressed flat against it with a magnifying glass, completely in love. Smaller and subordinate: a cat blinded by the glitter, a mason guarding his wheelbarrow of rubble like treasure, red rooftops in a wide round hollow. MOOD: playful, sunny, greedy."
+ },
+ {
+  "id": "de-x-reka-se-spatnou-orientaci",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se v suchých obdobích děje s Dunajem u jihoněmeckého Immendingenu?",
+  "answer": "Zmizí v podzemí a vyvěrá v povodí Rýna",
+  "distractors": [
+   "Otočí směr a teče zpátky do Černého lesa",
+   "Ohřeje se od horkých pramenů na 40 stupňů",
+   "Rozlije se do jezera většího než Bodamské"
+  ],
+  "quip_correct": "Přesně. I slavná evropská řeka si někdy řekne, že do Vídně se jí nechce.",
+  "quip_wrong": "Řeka má sice své nálady, ale tohle by jí neprošlo ani v Německu bez povolení.",
+  "explanation": "Voda se propadá puklinami ve vápenci a asi o dvanáct kilometrů dál vytéká v prameni Aachtopf. Odtud míří do Bodamského jezera a Rýnem k Severnímu moři.",
+  "about": "ztrácejícím se Dunaji",
+  "more_fact": "Dnů, kdy je koryto úplně suché, od konce 19. století výrazně přibylo. Geologové čekají, že si Rýn jednou horní tok Dunaje přivlastní celý a řeka bude začínat o kus dál.",
+  "irony_prompt": "A dry pebbly riverbed with one big swirling hole in the middle dominates the frame, the last stream of blue water sliding down it like into a bathtub drain. A bewildered boatman sits in his rowing boat stranded on the pebbles beside it. Smaller and subordinate: a duck peering into the hole, a fish with a tiny suitcase, green wooded hills. MOOD: absurd, gentle, summery."
+ },
+ {
+  "id": "de-x-prvni-vylet-autem",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kde Bertha Benzová v roce 1888 dokoupila palivo při první dálkové jízdě automobilem?",
+  "answer": "V lékárně",
+  "distractors": [
+   "U kováře",
+   "V pivovaru",
+   "Na poště"
+  ],
+  "quip_correct": "Sedí. Na kapky proti kašli se čekalo, až paní natankuje.",
+  "quip_wrong": "Tam by jí tehdy poradili nanejvýš koně.",
+  "explanation": "Čerpací stanice neexistovaly, a tak ve Wieslochu koupila ligroin, který se jinak prodával po lahvičkách. Městečko se dnes hlásí k první benzince světa.",
+  "about": "Bertě Benzové",
+  "more_fact": "Ucpaný přívod paliva cestou pročistila jehlicí do klobouku a podvazek jí posloužil jako izolace. U ševce si nechala přibít kůži na dřevěné brzdy, a vzniklo tak první brzdové obložení.",
+  "irony_prompt": "A three-wheeled wooden motor carriage from 1888 fills the frame, parked right at an old counter full of plain unmarked glass bottles, a determined lady in a long dress and big hat pouring a small bottle into the engine. Smaller and subordinate: an astonished bald chemist dropping his mortar, two teenage boys covered in soot, a horse looking offended. MOOD: cheeky, warm, triumphant."
+ },
+ {
+  "id": "de-x-silvestrovsky-skec",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím je zvláštní skeč Dinner for One, bez kterého se v Německu neobejde Silvestr?",
+  "answer": "Je celý anglicky a v Británii ho málokdo zná",
+  "distractors": [
+   "Vysílá se vždy živě a pokaždé s jiným koncem",
+   "Natočil se omylem během zkoušky zpravodajství",
+   "Hrají v něm členové tehdejší spolkové vlády"
+  ],
+  "quip_correct": "Trefa. Stejný postup jako každý rok, jen s bodem navíc.",
+  "quip_wrong": "To by Němci na Silvestra nepřipustili. Ten večer má svůj pořádek.",
+  "explanation": "Hamburská televize NDR ho natočila v roce 1963 s britskými komiky. Sluha v něm připíjí místo čtyř hostů, které jeho paní dávno přežila.",
+  "about": "skeči Dinner for One",
+  "more_fact": "Věta „stejný postup jako každý rok, Jamesi“ v Německu zlidověla. Vycpaná hlava tygra, o kterou sluha neustále zakopává, měla po stovkách představení srst sedřenou až na kost.",
+  "irony_prompt": "A wobbly elderly butler in tails tripping over a big tiger-skin rug fills the frame, a silver tray with four full glasses flying through the air above him. Smaller and subordinate: a dignified old lady at a long candlelit table with four empty chairs, the tiger head grinning, a burst of New Year fireworks in the window. MOOD: tipsy, elegant, hilarious."
+ },
+ {
+  "id": "de-x-koncert-na-dlouhe-lokte",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se do kostela v Halberstadtu sjíždějí posluchači na jedinou změnu akordu?",
+  "answer": "Hraje se tam skladba dlouhá 639 let",
+  "distractors": [
+   "Varhany tam ladí jen o přestupném roce",
+   "Akord tam podle víry přivolává déšť",
+   "Varhany tam umí zahrát jen tři akordy"
+  ],
+  "quip_correct": "Ano. A kdo přišel pozdě, stihne druhou větu jeho prapravnuk.",
+  "quip_wrong": "Kéž by. Takhle si na potlesk počkají až úplně jiné generace.",
+  "explanation": "Dílo Johna Cage má předepsané tempo „tak pomalu, jak je to možné“. V kostele svatého Burcharda zní od roku 2001 a skončit má v roce 2640.",
+  "about": "halberstadtském koncertu",
+  "more_fact": "Koncert začal pomlkou, takže první píšťaly se ozvaly až v únoru 2003. Délka odpovídá době mezi stavbou prvních varhan v tamním dómu kolem roku 1361 a rokem 2000.",
+  "irony_prompt": "A small wooden church organ with only a few pipes dominates the frame inside a bare stone church, thick cobwebs stretching from its keys to a patient audience whose beards have grown down to the floor. Smaller and subordinate: a snail crossing the keyboard, a listener knitting an endless scarf, a bird nest in one pipe. MOOD: patient, dreamy, absurd."
+ },
+ {
+  "id": "de-x-mesto-ohnutych-krku",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se bavorskému Herzogenaurachu přezdívalo město ohnutých krků?",
+  "answer": "Lidé si nejdřív prohlíželi cizí boty",
+  "distractors": [
+   "Místní hráli fotbal jen hlavičkami",
+   "Stály tam nejnižší dveře v celém Bavorsku",
+   "Všichni tam trénovali jízdu na kole"
+  ],
+  "quip_correct": "Správně. Seznámení tu začínalo u tkaniček a někdy u nich i skončilo.",
+  "quip_wrong": "Krky by to vysvětlilo, ale příčina ležela ještě o kus níž. Až na zemi.",
+  "explanation": "Znesváření bratři Adolf a Rudolf Dasslerovi tu vedli konkurenční značky Adidas a Puma. Podle obuvi se hned poznalo, kdo patří do kterého tábora.",
+  "about": "bratrech Dasslerových",
+  "more_fact": "Bratři zprvu vyráběli sportovní obuv společně. Po rozchodu v roce 1947 zkusil Rudolf značku Ruda, složenou ze začátku svého jména a příjmení, a teprve potom firmu přejmenoval.",
+  "irony_prompt": "Two stern Bavarian townsmen in plain clothes bent over so far that their noses almost touch each other's shoes fill the frame, one wearing plain bright blue sneakers, the other plain bright red ones. Smaller and subordinate: a dog with one blue and one red bootie, two brothers glaring from opposite windows, a half-timbered street. MOOD: suspicious, comic, small-town."
+ },
+ {
+  "id": "de-x-osli-most",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co Němci myslí slovem Eselsbrücke, doslova „oslí most“?",
+  "answer": "Pomůcku k zapamatování",
+  "distractors": [
+   "Násilný přechod k tématu",
+   "Zkratku pro lenivé chodce",
+   "Most zavřený kvůli opravě"
+  ],
+  "quip_correct": "Výborně. Osel v hlavě se občas hodí víc než diplom na zdi.",
+  "quip_wrong": "Čeština by možná souhlasila, jenže Němci si po tomhle mostě vodí úplně jiného osla.",
+  "explanation": "Osel se bojí i mělkého brodu, protože nevidí na dno, a tak se mu stavěly malé můstky. Oklika, která vede rychleji k cíli, dala jméno paměťovým říkankám.",
+  "about": "německém oslím mostě",
+  "more_fact": "Český oslí můstek je falešný přítel: znamená kostrbatý přechod od jedné věci k druhé. Latinské pons asinorum zase školákům označovalo Eukleidovu poučku o rovnoramenném trojúhelníku.",
+  "irony_prompt": "A stubborn grey donkey proudly trotting over a tiny wooden footbridge fills the frame, the bridge growing straight out of one ear of a sleepy student's giant head and into the other. Smaller and subordinate: a shallow brook below, a second donkey dipping one suspicious hoof, a knotted handkerchief on the railing. MOOD: clever, whimsical, light."
+ },
+ {
+  "id": "de-x-slzy-nad-poharem",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč podle cukráře z Mannheimu děti plakaly, když jim koncem 60. let přinesl nový zmrzlinový pohár?",
+  "answer": "Vypadal jako talíř špaget",
+  "distractors": [
+   "Byl posypaný pravým pepřem",
+   "Měl příchuť kysaného zelí",
+   "Roztál dřív, než ho načaly"
+  ],
+  "quip_correct": "Přesně tak. Kdo by taky chtěl po nedělním obědě ještě jednou nudle.",
+  "quip_wrong": "I z toho by se plakalo, ale tady slzy vyvolal čistě optický klam.",
+  "explanation": "Vanilková zmrzlina se protlačuje lisem na špecle, jahodová omáčka hraje rajčatovou a strouhaná bílá čokoláda sýr. Dezertu se říká Spaghettieis.",
+  "about": "zmrzlinových špagetách",
+  "more_fact": "První pokus Daria Fontanelly měl barvy italské vlajky: jahodovou, citronovou a pistáciovou. Otce tím nenadchl. V roce 2014 ho za vynález ocenilo město Mannheim.",
+  "irony_prompt": "A huge mound of long thin soft strands of pale vanilla ice cream, shaped like a tangled nest of noodles with red strawberry sauce poured over the top, fills the frame on a white plate. A small child beside it cries rivers while holding a fork. Smaller and subordinate: a proud ice-cream maker in a white cap, a sneaky dog licking the rim, one melting drop on the table. MOOD: sweet, funny, sunny."
  }
 ]

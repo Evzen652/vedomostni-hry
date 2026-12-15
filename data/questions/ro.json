@@ -2024,5 +2024,173 @@
   "about": "kultu osobnosti Ceaușesca",
   "more_fact": "Podobných titulů měl nasbíráno přes tři desítky, včetně 'Dunaje myšlenek' a 'Vůdce ze všech vůdců', vymýšlených dvorními novináři.",
   "irony_prompt": "A single oversized ornate golden picture frame hangs empty on a plain drab wall fills the frame, dominates the frame, its inside left completely blank and bare. Smaller and subordinate: a small dim ceiling light casting a dramatic shadow, a folding chair placed directly beneath the frame, a thin layer of dust visible on the frame's edge. MOOD: satirical, hollow, quietly ironic."
+ },
+ {
+  "id": "ro-x-mali-obri",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Dinosauři, jejichž kosti se našly v rumunském kraji Hațeg, byli nápadně malí. Jak se to vysvětluje?",
+  "answer": "Žili odříznutí na ostrově",
+  "distractors": [
+   "Žili během dlouhé doby ledové",
+   "Byla to samá mláďata",
+   "Živili se jen hmyzem"
+  ],
+  "quip_correct": "Správně. I z obra se stane trpaslík, když má k snídani jen jeden ostrov.",
+  "quip_wrong": "Kosti patřily dospělým kusům a zima jim nebyla. Těsno ale měli pořádné.",
+  "explanation": "Na konci druhohor byl kraj ostrovem v moři Tethys. Magyarosaurus tu měřil kolem šesti metrů, příbuzní z pevniny bývali i několikanásobně delší.",
+  "about": "trpasličích dinosaurech",
+  "more_fact": "Na stopu přivedla barona Franze Nopcsu jeho sestra, která na rodinném panství našla první kosti. Baron později dělal za první světové války špiona na Balkáně a jednou se dokonce nabídl za krále Albánie.",
+  "irony_prompt": "One tiny long-necked dinosaur no bigger than a pony fills the frame, standing proudly on a very small round tropical island and stretching on tiptoe to reach the only palm tree. Smaller and subordinate: a moustached baron in a pith helmet measuring it with a piece of string, a normal-sized turtle looking huge beside it, a much larger dinosaur waving from a distant coast. MOOD: adorable, prehistoric, amused."
+ },
+ {
+  "id": "ro-x-plavec-z-temesvaru",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Olympijský plavec Johnny Weissmuller se narodil na území dnešního Temešváru. Kterou rolí se proslavil v Hollywoodu?",
+  "answer": "Tarzanem",
+  "distractors": [
+   "Zorrem",
+   "Robinem Hoodem",
+   "Frankensteinem"
+  ],
+  "quip_correct": "Ano. Král džungle pocházel z Banátu, kde je na lianu potřeba nejdřív zasadit strom.",
+  "quip_wrong": "Tahle postava nosí moc oblečení. Plavci stačila bederní rouška a silné plíce.",
+  "explanation": "V letech 1932 až 1948 ho hrál ve dvanácti filmech. Do té doby stihl vyhrát pět olympijských zlatých v plavání za Spojené státy.",
+  "about": "Johnnym Weissmullerovi",
+  "more_fact": "Do Ameriky ho rodiče odvezli jako půlroční miminko. Aby směl za USA závodit, uváděl místo narození i datum svého mladšího bratra, který se na rozdíl od něj narodil až v Pensylvánii.",
+  "irony_prompt": "One muscular man in a leopard loincloth fills the frame, swinging on a long vine straight out of a jungle and diving headlong into a tidy swimming pool lane, with five gold medals with smooth bare faces flying around his neck. Smaller and subordinate: a chimpanzee with a stopwatch on a string, a stork from a village chimney watching in disbelief, a crocodile in a swimming cap. MOOD: heroic, splashy, silly."
+ },
+ {
+  "id": "ro-x-kletba-do-reky",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč skupina rumunských čarodějnic v lednu 2011 proklínala vládu a házela do Dunaje jedovatou mandragoru?",
+  "answer": "Stát jim začal danit příjmy",
+  "distractors": [
+   "Stát jim zakázal prodej bylin",
+   "Stát jim odmítl vyplatit důchod",
+   "Stát jim zavřel školu magie"
+  ],
+  "quip_correct": "Přesně. Proti daňovému přiznání zatím žádný lektvar nezabral.",
+  "quip_wrong": "Horší. Přišel nepřítel, kterého nezažene česnek ani stříbro: finanční úřad.",
+  "explanation": "Nový zákon zařadil čarodějnice, astrology a věštkyně mezi uznaná povolání, takže měly odvádět 16 procent z příjmu a k tomu pojistné.",
+  "about": "rumunských čarodějnicích",
+  "more_fact": "Jedna z protestujících slibovala ministrům lektvar z kočičího trusu a mrtvého psa. Jiné čarodějnice naopak zákon vítaly, protože z jejich řemesla konečně udělal oficiální povolání.",
+  "irony_prompt": "One furious witch in a flowered headscarf and many layered skirts dominates the frame, standing on a frozen river bank and hurling a screaming forked mandrake root into the water with all her might. Smaller and subordinate: a tiny man in a grey suit with an abacus hiding behind a tree, a black cat counting coins, a cauldron bubbling on the snow. MOOD: stormy, theatrical, comic."
+ },
+ {
+  "id": "ro-x-ptak-na-celnici",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Američtí celníci v roce 1926 neuznali Brâncușiho plastiku Pták v prostoru za umění. Kam ji zařadili?",
+  "answer": "Mezi kuchyňské a nemocniční potřeby",
+  "distractors": [
+   "Mezi součástky letadel a vzducholodí",
+   "Mezi lovecké a rybářské náčiní",
+   "Mezi vojenskou munici a výbušniny"
+  ],
+  "quip_correct": "Správně. A soud pak musel řešit, jestli má pták mít křídla.",
+  "quip_wrong": "Taky by to vysvětlilo ten tvar. Úředníci ale v lesklém bronzu viděli něco k plotně.",
+  "explanation": "Umění se dováželo bez cla, za kus kovu se platilo 40 procent. Fotograf Edward Steichen, který Ptáka koupil, se proto obrátil na soud.",
+  "about": "procesu s Ptákem v prostoru",
+  "more_fact": "Roku 1928 dal soud za pravdu umělci: sochu tvořil profesionál, nic praktického s ní dělat nejde a pták v ní nemusí být k poznání. Pro abstraktní umění to byl průlomový verdikt.",
+  "irony_prompt": "One tall slender polished bronze sculpture shaped like a smooth curved feather fills the frame, gleaming among hanging ladles, whisks and frying pans on a kitchen wall, while a customs officer in a peaked cap tries to stir soup with it. Smaller and subordinate: a bearded sculptor in a white smock fainting into a chair, a sparrow comparing itself with the bronze, a nurse holding a ladle in confusion. MOOD: elegant, absurd, dry."
+ },
+ {
+  "id": "ro-x-sestava-od-krale",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Hráči rumunské reprezentace nemohli jet na první fotbalové MS v roce 1930, protože jim zaměstnavatel nedal volno. Co pomohlo?",
+  "answer": "Král pohrozil, že firmu zavře",
+  "distractors": [
+   "Fanoušci se složili na jejich mzdu",
+   "Hráči předstírali nakažlivou nemoc",
+   "Za hráče odpracovali směny vojáci"
+  ],
+  "quip_correct": "Ano. Omluvenka od panovníka se na personálním neodmítá.",
+  "quip_wrong": "Dojemné, ale stačil jeden telefonát z hodně vysokého místa.",
+  "explanation": "Šlo o ropnou společnost v britských rukou. Karel II. nastoupil na trůn pár týdnů před turnajem a podle řady zdrojů vybral i samotné hráče.",
+  "about": "Rumunsku na MS 1930",
+  "more_fact": "Záložník Eisenbeisser dostal cestou domů zápal plic a spoluhráči doma ohlásili jeho smrt. Vrátil se ve chvíli, kdy matka chystala smuteční hostinu. Později startoval na olympiádě v krasobruslení.",
+  "irony_prompt": "One flamboyant young king in a crown, ermine cape and plain solid yellow football shirt dominates the frame, shouting into an old candlestick telephone while balancing an old brown leather football on his knee. Smaller and subordinate: a trembling factory director hiding under a desk, footballers with suitcases already tiptoeing towards a steamship, an oil derrick with a whistle on top. MOOD: bossy, festive, playful."
+ },
+ {
+  "id": "ro-x-slovo-z-erbu",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jméno Dracula vzniklo podle rytířského Dračího řádu. Co ale slovo „drac“ znamená v dnešní rumunštině?",
+  "answer": "Čert",
+  "distractors": [
+   "Upír",
+   "Kníže",
+   "Netopýr"
+  ],
+  "quip_correct": "Přesně. Tatínek si pořídil prestižní řád a synovi z něj zbyl ďábel v občance.",
+  "quip_wrong": "Na to se tu sází kvůli turistům. Slovník je v tomhle ještě o kus pekelnější.",
+  "explanation": "Otec Vlada Țepeše vstoupil do řádu roku 1431 a začalo se mu říkat Dracul. Přípona -a pak znamená syna, tedy „Draculův“.",
+  "about": "jménu Dracula",
+  "more_fact": "Dračí řád založil roku 1408 uherský král Zikmund Lucemburský, syn Karla IV., hlavně na obranu proti Osmanům. Rumunské „drac“ přitom vychází z latinského „draco“, které znamenalo draka.",
+  "irony_prompt": "One small red horned devil fills the frame, sitting smugly on a knight's throne and trying on a medieval helmet with a dragon-shaped crest, while the offended little green dragon next to him is being pushed off the armrest. Smaller and subordinate: a bat hanging from the chandelier with a bored look, a garlic braid used as a footrest, a moustached prince peeking round a curtain. MOOD: devilish, cheeky, gothic."
+ },
+ {
+  "id": "ro-x-obal-na-syr",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Do čeho balí rumunští pastýři z okolí Branu ostrý hnětený ovčí sýr brânză de burduf?",
+  "answer": "Do stromové kůry",
+  "distractors": [
+   "Do zelných listů",
+   "Do včelího vosku",
+   "Do horského sena"
+  ],
+  "quip_correct": "Ano. Obal, který se vrací do lesa sám, a sýr voní jako čerstvě nařezané prkno.",
+  "quip_wrong": "To by bylo jemnější. Místní dávají přednost chuti, při které máš pocit, že koušeš do lesa.",
+  "explanation": "Kůra jehličnanů se na válec ohýbá jen od května do července, kdy má dost mízy a nepraská. Sýr od ní chytne pryskyřičnou příchuť.",
+  "about": "sýru z kůry",
+  "more_fact": "Sýr se nejdřív nakrájí, osolí a prohněte rukama, proto se mu říká i „frământată“, tedy hnětený. Čím déle zraje, tím je ostřejší a slanější. Jiná verze se plní do ovčího žaludku nebo kůže.",
+  "irony_prompt": "One thick cylinder of crumbly pale yellow cheese wrapped in rough brown fir bark fills the frame, looking exactly like a small log, while a confused woodpecker taps on it and gets a beak full of cheese. Smaller and subordinate: a shepherd in a tall woolly hat laughing with a knife in hand, a sheep sniffing the bark, a squirrel hugging a slice. MOOD: rustic, fragrant, funny."
+ },
+ {
+  "id": "ro-x-stavby-na-ceste",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak inženýr Eugeniu Iordăchescu zachraňoval v 80. letech bukurešťské kostely určené ke zbourání?",
+  "answer": "Odvážel je vcelku po kolejích",
+  "distractors": [
+   "Vydával je za vojenské sklady",
+   "Zasypával je hlínou jako mohyly",
+   "Rozebíral je potají po cihlách"
+  ],
+  "quip_correct": "Přesně. Jediné kostely, které mohly mít zpoždění.",
+  "quip_wrong": "Opatrné, jenže on si troufl na víc. Zvedl celou stavbu i s věží a popojel.",
+  "explanation": "Budovu odřízl od základů, zpevnil podložím a posunul pomocí zvedáků a navijáků. Nápad dostal, když viděl číšníka nést tác plný sklenic.",
+  "about": "stěhování kostelů",
+  "more_fact": "První se roku 1982 stěhoval kostel Schitul Maicilor, asi o 245 metrů. Takhle zachránil kolem dvanácti kostelů a řadu dalších domů. Mnohé z nich dnes stojí schované mezi vysokými paneláky.",
+  "irony_prompt": "One whole old stone Orthodox church with a round dome dominates the frame, rolling along railway tracks on a giant round silver waiter's tray, with a calm engineer in a suit walking ahead and carrying it like a waiter on one hand in forced perspective. Smaller and subordinate: a priest leaning from the window and waving a handkerchief, a surprised tram waiting at a crossing, grey apartment blocks squeezing aside. MOOD: daring, gentle, wondrous."
  }
 ]

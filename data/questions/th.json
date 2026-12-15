@@ -2023,5 +2023,173 @@
   "about": "reformách krále Chulalongkorna",
   "more_fact": "Chulalongkorn během svých reforem také jako první thajský panovník podnikl oficiální cesty do Evropy, aby osobně poznal tamní vládní systémy.",
   "irony_prompt": "A pair of ornate royal slippers standing perfectly upright and dignified on a raised platform, fills the frame in warm palace light, as if freshly relieved of a heavy duty, dominating the scene. Smaller and subordinate: a discarded low floor cushion pushed off to one side, a shaft of light streaming through a tall palace window, a faint gold-trimmed curtain in the background. MOOD: dignified, quietly triumphant, formal."
+ },
+ {
+  "id": "th-x-chram-z-recyklace",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čeho postavili buddhističtí mniši v provincii Sisaket celý chrám?",
+  "answer": "Z pivních lahví",
+  "distractors": [
+   "Z rybích konzerv",
+   "Z lodních kontejnerů",
+   "Ze starých pneumatik"
+  ],
+  "quip_correct": "Ano. Mniši alkohol nepijí, zato z něj umějí vystavět střechu nad hlavou.",
+  "quip_wrong": "Recyklace souhlasí. Chybí už jen přiznat, po čem ty prázdné obaly zbyly.",
+  "explanation": "Lahve začali sbírat roku 1984, aby zmizely z okolí. Spotřebovali jich přes 1,5 milionu, hlavně zelených a hnědých, a drží je pohromadě beton.",
+  "about": "chrámu z milionu lahví",
+  "more_fact": "Z vršků od lahví skládají mniši mozaiky. Do roku 2009 vyrostlo stejným způsobem asi dvacet budov, mezi nimi modlitebny, obydlí mnichů, a dokonce i krematorium.",
+  "irony_prompt": "One sparkling Thai temple with steep curved roofs built entirely of green and brown glass bottles with plain bare sides fills the frame, glowing in the sun like an emerald. Smaller and subordinate: a serene monk in an orange robe placing the very last bottle on the roof tip, a villager sheepishly offering a wheelbarrow of empties, a cat admiring its green reflection. MOOD: serene, sparkling, ironic."
+ },
+ {
+  "id": "th-x-vypujcene-vlasy",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "K čemu makakové v thajském Lopburi používají lidské vlasy?",
+  "answer": "Čistí si jimi mezery mezi zuby",
+  "distractors": [
+   "Vystýlají si jimi noční pelíšky",
+   "Loví na ně mravence z mraveniště",
+   "Ovazují si jimi poraněné prsty"
+  ],
+  "quip_correct": "Správně. Zubař by je pochválil, majitelka culíku už méně.",
+  "quip_wrong": "Šikovné by to bylo, ale opice v Lopburi myslí hlavně na ústní hygienu.",
+  "explanation": "Zvyk mají opice žijící u svatyně Prang Sam Yot, v sousedních tlupách je vzácný. Vědci ho popsali v roce 2007.",
+  "about": "opicích z Lopburi",
+  "more_fact": "Studie z roku 2009 sledovala sedm opičích matek. Když se dívalo mládě, čistily si zuby déle, s přestávkami a víckrát dokola, jako by mu chtěly ukázat, jak se to dělá.",
+  "irony_prompt": "One dignified long-tailed macaque fills the frame, baring its teeth in front of a small round hand mirror and flossing them with one very long dark strand of hair stretched between both hands. Smaller and subordinate: a baby macaque copying the move with its mouth wide open, a tourist woman clutching her ponytail in alarm, old brick temple towers behind. MOOD: cheeky, hygienic, sunny."
+ },
+ {
+  "id": "th-x-kralovsky-vynalez",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Na co získal thajský král Bhúmibol v roce 2005 evropský patent?",
+  "answer": "Na umělé vyvolávání deště",
+  "distractors": [
+   "Na saxofon odolný proti vlhku",
+   "Na chlazený trůn do tropů",
+   "Na plachetnici pro říční kanály"
+  ],
+  "quip_correct": "Přesně. Poručil větru dešti, a měl na to i úřední papír.",
+  "quip_wrong": "Znělo by to královsky, jenže tenhle panovník mířil výš. Rovnou do mraků.",
+  "explanation": "Dvě letadla podle jeho postupu rozprašují látky zároveň do teplých i studených mraků v různých výškách. Metodě se říká Super Sandwich.",
+  "about": "královském dešti",
+  "more_fact": "Přihlášku podali u Evropského patentového úřadu v září 2003 a jako vynálezce je v ní uvedený sám král. Podle tehdejších zpráv to byl už jeho čtvrtý patent.",
+  "irony_prompt": "One plump grey rain cloud squeezed like a filling between two giant slices of fluffy white cloud dominates the frame, with fat raindrops dripping out of it onto thirsty green rice terraces. Smaller and subordinate: two small plain propeller planes circling it like flies, a farmer dancing in the mud with a straw hat turned upside down, a water buffalo under a golden royal parasol. MOOD: joyful, refreshing, inventive."
+ },
+ {
+  "id": "th-x-hrdinove-na-zdi",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo se objevuje na nástěnných malbách buddhistického Bílého chrámu v Čiang Rai?",
+  "answer": "Superman, Batman a Neo z Matrixu",
+  "distractors": [
+   "Napoleon, Caesar a Čingischán",
+   "Pelé, Maradona a boxer Muhammad Ali",
+   "Romeo, Hamlet a král Lear"
+  ],
+  "quip_correct": "Trefa. Cesta k nirváně vede kolem Gothamu.",
+  "quip_wrong": "Slavní jsou, ale na boj dobra se zlem si umělec povolal hrdiny v plášti.",
+  "explanation": "Malíř Čalermčai Kositpipat tu zobrazil zápas dobra a zla a buddhistické symboly spojil s dnešní popkulturou. Na stěnách je i Hello Kitty nebo Kung Fu Panda.",
+  "about": "Bílém chrámu v Čiang Rai",
+  "more_fact": "Nejhonosnější zlatá budova v areálu jsou veřejné záchody. Zlatá barva tu představuje tělo a touhu po penězích a majetku, kdežto bílá hlavní svatyně mysl.",
+  "irony_prompt": "One dazzling white Thai temple with flame-like spires fills the frame, and on its roof ridge an anonymous caped hero in a plain red cloak sits cross-legged in deep meditation, cape fluttering in the breeze. Smaller and subordinate: a painter on a ladder adding a little robot to the wall, a monk quietly imitating a flying pose, a tiny golden pavilion glittering to one side. MOOD: dazzling, playful, serene."
+ },
+ {
+  "id": "th-x-zvuk-ringu",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co tradičně provází celý zápas muay thai a s napětím v ringu zrychluje?",
+  "answer": "Hra živé kapely",
+  "distractors": [
+   "Zpěv sboru mnichů",
+   "Zvonění chrámových zvonů",
+   "Tleskání obou trenérů"
+  ],
+  "quip_correct": "Ano. Filmová hudba, ke které se akce vyrábí rovnou na místě.",
+  "quip_wrong": "Atmosféru by to mělo, ale tady má soundtrack na starosti parta s hobojem a bubny.",
+  "explanation": "Hudbě se říká sarama. Při úvodním rituálním tanci je pomalá a vznešená, během kol zrychluje a hudebníci ji přizpůsobují tomu, co se v ringu děje.",
+  "about": "hudbě při muay thai",
+  "more_fact": "Melodii vede pí, dechový nástroj podobný hoboji, rytmus dvojice bubnů klong khaek a malé činelky čing. Hráči z velké části improvizují a pro různá kola mají různé skladby.",
+  "irony_prompt": "One wildly puffing musician with bulging cheeks playing a wooden oboe fills the frame at the edge of a boxing ring, his notes of wind visibly pushing two small kickboxers into a faster and faster blur. Smaller and subordinate: a drummer with two long drums sweating more than the fighters, a lady with tiny cymbals staying perfectly calm, an exhausted referee mopping his brow. MOOD: energetic, rhythmic, funny."
+ },
+ {
+  "id": "th-x-tri-petky",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Na tvůj vtip přijde od thajského kamaráda zpráva „555“. Co tím říká?",
+  "answer": "Směje se",
+  "distractors": [
+   "Pláče",
+   "Zlobí se",
+   "Nudí se"
+  ],
+  "quip_correct": "Správně. Čím víc pětek, tím lepší vtip.",
+  "quip_wrong": "Opatrně s výkladem, kamarád se právě baví. Zkus si tu číslici říct nahlas thajsky.",
+  "explanation": "Pětka se thajsky řekne „há“, takže tři za sebou znějí jako „hahaha“. Kdo se směje hodně, přidá další.",
+  "about": "thajském smíchu v číslicích",
+  "more_fact": "V Číně si na to dej pozor. Tamní pětka „wu“ zní jako vzlykání, takže tatáž zpráva „555“ tam znamená, že někdo pláče. Dvě země, stejné číslo, opačná nálada.",
+  "irony_prompt": "One young Thai man rolling on the floor with uncontrollable laughter fills the frame, holding his belly with one hand and his phone with a dark blank screen in the other, with the five fingers of three cheerful friends' hands raised above him. Smaller and subordinate: a laughing gecko upside down on the wall, a spilled bowl of round noodles, a grandmother giggling behind a fan. MOOD: hilarious, friendly, bright."
+ },
+ {
+  "id": "th-x-vidlicka-v-zaloze",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "K čemu u thajského stolu slouží vidlička?",
+  "answer": "K přihrnování jídla na lžíci",
+  "distractors": [
+   "K napichování kousků masa",
+   "K nabírání rýže ze společné mísy",
+   "K obracení masa na grilu"
+  ],
+  "quip_correct": "Ano. Vidlička jako asistentka, která do úst nikdy nesmí.",
+  "quip_wrong": "Evropan by to tak dělal. Thajec by zdvořile mlčel a myslel si svoje.",
+  "explanation": "Hlavním příborem je lžíce v pravé ruce, vidlička v levé jí jen pomáhá. Strkat si ji do pusy se u stolu nehodí.",
+  "about": "thajském stolování",
+  "more_fact": "Hůlky Thajci berou do ruky hlavně u nudlových polévek a čínských jídel. Na rýži ani na smažené nudle pad thai je obvykle nečekej, ty se jedí lžící a vidličkou.",
+  "irony_prompt": "A shallow round plate with a neat dome of white rice and green curry fills the frame, where a proud silver spoon with a tiny crown is being loaded by a humble fork that sweeps rice towards it like a servant with a broom. Smaller and subordinate: a pair of chopsticks sulking on the edge of the table, a small round lime half, a hungry cat watching the procession. MOOD: elegant, playful, appetising."
+ },
+ {
+  "id": "th-x-slon-na-zerdi",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co podle tradovaného příběhu přimělo krále Vadžirávudha zrušit siamskou vlajku s bílým slonem?",
+  "answer": "Uviděl ji viset vzhůru nohama",
+  "distractors": [
+   "Spletl si ji s vlajkou nepřítele",
+   "Slon na ní působil moc hubeně",
+   "Posvátný slon to ráno uhynul"
+  ],
+  "quip_correct": "Přesně. Slon na zádech a s nohama k nebi státu na vážnosti nepřidá.",
+  "quip_wrong": "Panovníka potrápilo něco prostšího: poddaný, který ji v dobré víře špatně pověsil.",
+  "explanation": "Nový vzor z vodorovných pruhů je souměrný, takže se obráceně pověsit nedá. Zavedl ho 28. září 1917.",
+  "about": "siamské vlajce se slonem",
+  "more_fact": "První pruhovaná verze byla jen červenobílá, modrý střed přibyl až potom. Vysvětlení jsou dvě: modrá je barvou soboty, kdy se král narodil, a ladila s vlajkami spojenců z první světové války.",
+  "irony_prompt": "One dignified white elephant hanging upside down from a tall flagpole by a red cloth fills the frame, legs pointing at the sky and an expression of deeply offended patience. Smaller and subordinate: a Siamese king in a white uniform tilting his head sideways to look at it, an embarrassed villager still holding the rope, a small bird sitting on the elephant's foot. MOOD: dignified, embarrassed, comical."
  }
 ]

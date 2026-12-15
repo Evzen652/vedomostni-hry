@@ -1980,5 +1980,173 @@
   "about": "výrobě saúdskoarabské vlajky",
   "more_fact": "Podobný požadavek na oboustranně správně čitelný text mají jen málokteré další státní vlajky na světě, což výrobu citelně prodražuje.",
   "irony_prompt": "A single green flag caught mid-flutter, its two fabric layers slightly separated at one flowing edge to hint at how it is sewn, drawn large and dynamic, fills the frame. Smaller and subordinate: a faint blurred sewing needle and thread resting nearby. MOOD: clever, dignified, dynamic."
+ },
+ {
+  "id": "sa-x-pisek-z-dovozu",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Saúdská Arábie má písku plnou poušť, a přesto stavební písek dováží. Proč?",
+  "answer": "Pouštní zrnka jsou do betonu moc hladká",
+  "distractors": [
+   "Pouštní písek zbarvuje beton do ruda",
+   "Těžbu písku z dun zakazuje náboženství",
+   "Z rozpálených dun se písek nedá nabírat"
+  ],
+  "quip_correct": "Ano. Vozit písek na Saharu je přísloví, vozit ho do Arábie je byznys.",
+  "quip_wrong": "Stavbaři by to i přetrpěli. Potíž je v tom, že vítr ta zrnka tisíce let leštil jako klenotník.",
+  "explanation": "Vítr pouštní zrna obrousí do oblých kuliček, které v betonu špatně drží. Hranatější zrna vznikají ve vodě, v řekách nebo na mořském dně.",
+  "about": "pouštním písku",
+  "more_fact": "Stejnou potíž mají i Spojené arabské emiráty a Katar. Mezi dodavateli stavebního písku do Saúdské Arábie se v obchodních statistikách objevují Čína, Turecko, Španělsko nebo Austrálie.",
+  "irony_prompt": "One gigantic golden desert dune fills the frame, and at its foot a proud delivery man wheels in a single tiny wheelbarrow of ordinary grey sand while an Arab builder in a white robe and hard hat welcomes it with open arms like a treasure. Smaller and subordinate: a puzzled dromedary looking from the dune to the wheelbarrow, a small child with a plastic bucket, a half-built wall of plain bare concrete. MOOD: absurd, sunny, good-humoured."
+ },
+ {
+  "id": "sa-x-princuv-plan",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Odkud chtěl v 70. letech saúdský princ Muhammad al-Fajsal přivézt své zemi pitnou vodu?",
+  "answer": "Z ledové hory odtažené od Antarktidy",
+  "distractors": [
+   "Z tankerů naplněných v ústí Amazonky",
+   "Z potrubí položeného po dně od Nilu",
+   "Z jezera ukrytého pod Prázdnou čtvrtí"
+  ],
+  "quip_correct": "Přesně. Nejtěžší kostka ledu, jakou si kdy kdo objednal k pouštnímu vedru.",
+  "quip_wrong": "To by bylo skoro rozumné. Princ myslel ve větším a výrazně chladnějším měřítku.",
+  "explanation": "Jeho firma uvažovala o stomilionové tuně ledu zabalené do plachtoviny a plastu, aby cestou tolik netála. Plán nakonec ztroskotal i na nezájmu vlády.",
+  "about": "princi s ledovou horou",
+  "more_fact": "Roku 1977 zaplatil princ část konference o využití ledových hor na univerzitě v americké Iowě. Nechal tam dovézt přes tunu ledu z Aljašky a kusy z něj skončily ve sklenicích hostů.",
+  "irony_prompt": "One colossal glittering white iceberg wrapped like a parcel in canvas and thick ropes dominates the frame, gliding past a line of hot golden dunes behind one very small straining tugboat. Smaller and subordinate: an elegant Arab prince in white robes on the deck holding out an empty glass, a bewildered penguin sunbathing on the ice, a dromedary on the shore wearing a woolly scarf. MOOD: grandiose, refreshing, comical."
+ },
+ {
+  "id": "sa-x-vyrazeni-krasavci",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč porotci v prosinci 2021 vyřadili ze saúdské soutěže krásy přes 40 velbloudů?",
+  "answer": "Majitelé jim píchali botox",
+  "distractors": [
+   "Majitelé jim nasadili paruky",
+   "Majitelé je půjčili z cirkusu",
+   "Majitelé podplatili porotce"
+  ],
+  "quip_correct": "Trefa. Přirozený půvab holt při takových výhrách nestačí.",
+  "quip_wrong": "I to by stálo za titulek. Skutečný podvod ale vypadal spíš jako z kliniky pro filmové hvězdy.",
+  "explanation": "Podvody odhalovala speciální technika. Není divu, že to někdo zkoušel: na výhrách se na festivalu krále Abd al-Azíze rozdělovalo asi 66 milionů dolarů.",
+  "about": "velbloudí soutěži krásy",
+  "more_fact": "Nebyla to premiéra. Už v roce 2018 vyloučili na stejném festivalu z téhož důvodu dvanáct velbloudů. Pořadatelé pak ohlásili přísné tresty za každé umělé vylepšování zvířat.",
+  "irony_prompt": "One extremely vain dromedary with absurdly plump shiny lips and a perfectly smooth forehead fills the frame, posing with half-closed eyes on a red carpet in the desert. Smaller and subordinate: a judge in a white robe inspecting the lips through a magnifying glass, a guilty owner hiding a hand mirror behind his back, a plain scruffy camel rolling its eyes. MOOD: glamorous, cheeky, sunny."
+ },
+ {
+  "id": "sa-x-reziserka-v-ukrytu",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Odkud musela Hajfá al-Mansúrová řídit natáčení filmu Wadjda v ulicích Rijádu?",
+  "answer": "Z dodávky, přes vysílačku",
+  "distractors": [
+   "Z hotelu, přes videohovor",
+   "Z ulice, převlečená za muže",
+   "Z minaretu, s dalekohledem"
+  ],
+  "quip_correct": "Správně. Režie na dálku dřív, než to začalo být v módě.",
+  "quip_wrong": "Filmově by to vypadalo skvěle, jenže skutečnost byla těsnější a měla čtyři kola.",
+  "explanation": "Na veřejnosti se tehdy nesměla volně stýkat s mužskými členy štábu, a tak herce sledovala na monitoru. Wadjda je první celovečerní film natočený celý v Saúdské Arábii.",
+  "about": "natáčení filmu Wadjda",
+  "more_fact": "Film vypráví o desetileté dívce, která touží po zeleném kole, ačkoli se to na holku nesluší. Saúdská Arábie ho vyslala do boje o Oscara jako svůj vůbec první snímek v historii.",
+  "irony_prompt": "One dusty plain white van with bare sides parked in a sunny Arabian street dominates the frame, and from the gap between its curtains pokes a woman's determined hand gripping a walkie-talkie like a conductor's baton. Smaller and subordinate: a film camera on a tripod with a confused cameraman listening to his own radio, a small green bicycle leaning on a mud wall, a curious goat stepping into the shot. MOOD: determined, playful, warm."
+ },
+ {
+  "id": "sa-x-vitezny-kop",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Karatista Tárik Hamdí vedl v Tokiu olympijské finále 4:1. Čím o zlato přišel?",
+  "answer": "Poslal soupeře kopem do bezvědomí",
+  "distractors": [
+   "Začal slavit dřív, než zazněl gong",
+   "Odmítl se před zápasem uklonit",
+   "Nastoupil s páskem špatné barvy"
+  ],
+  "quip_correct": "Ano. Jediný sport, kde se dá prohrát tím, že vyhraješ moc důkladně.",
+  "quip_wrong": "Kdepak, s chováním problém nebyl. Potíž byla v tom, že útok zasáhl až příliš přesně.",
+  "explanation": "V olympijském karate se údery mají krotit, a tak ho rozhodčí diskvalifikovali. Íránec Sadžád Gandžzáde se o svém zlatu dozvěděl, až když se v zákulisí probral.",
+  "about": "olympijském finále v karate",
+  "more_fact": "Hamdí odjel domů se stříbrem a verdikt přijal bez protestů. Karate mělo v Tokiu na olympiádě premiéru a hned v dalším programu, v Paříži 2024, už zase chybělo.",
+  "irony_prompt": "One huge plain golden medal disc with a completely smooth face hangs in the middle and dominates the frame, floating just out of reach of an anonymous karate fighter in a bare white suit seen from behind, frozen in a perfect high kick into empty air. Smaller and subordinate: a referee covering his eyes, a tiny bird knocked off balance by the breeze of the kick, an empty winners' podium with smooth blank steps. MOOD: ironic, bittersweet, dynamic."
+ },
+ {
+  "id": "sa-x-jmeno-metropole",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Rijád leží uprostřed pouštní plošiny. Co znamená jeho arabské jméno?",
+  "answer": "Zahrady",
+  "distractors": [
+   "Hradby",
+   "Karavany",
+   "Písky"
+  ],
+  "quip_correct": "Ano. Realitní kancelář by to nevymyslela líp.",
+  "quip_wrong": "Logické, ale zakladatelé byli větší optimisté a mysleli na něco, co kvete.",
+  "explanation": "Slovo je množné číslo od „rawda“, zahrada nebo louka. Do zdejších sníženin stékala dešťová voda a na jaře se tu všechno zazelenalo.",
+  "about": "jménu Rijádu",
+  "more_fact": "Starší osada na tom místě se jmenovala Hadžr. Jméno Rijád se prosadilo v 17. století a zahrnulo to, co z ní zbylo, i s okolními pozemky a ovocnými sady.",
+  "irony_prompt": "One enthusiastic Arab gardener in a white robe and straw hat fills the frame, lovingly watering a single tiny green sprout in the middle of an endless dry desert as if it were a royal park. Smaller and subordinate: a lone deck chair with a parasol beside the sprout, a camel staring at the sprout with its mouth open, a distant shimmering skyline of plain towers. MOOD: hopeful, sunny, tongue-in-cheek."
+ },
+ {
+  "id": "sa-x-pole-v-pousti",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kolem roku 1990 patřila Saúdská Arábie k velkým vývozcům pšenice. Proč pak její pěstování utlumila?",
+  "answer": "Docházela jí prastará podzemní voda",
+  "distractors": [
+   "Úrodu jí rok co rok sežraly sarančata",
+   "Pole musela ustoupit ropným vrtům",
+   "Mouka z ní se nehodila na arabský chléb"
+  ],
+  "quip_correct": "Trefa. Vyvážet vodu z pouště převlečenou za mouku je geniální jen na chvíli.",
+  "quip_wrong": "Na vině nebyl škůdce ani vrtná věž. Došlo to, co v poušti dochází jako první.",
+  "explanation": "Pole zavlažovaly zásoby, které se deštěm neobnovují. Sklizeň vyrostla ze 148 tisíc tun v roce 1981 na 4,1 milionu v roce 1993, dotace byly štědré.",
+  "about": "pšenici z pouště",
+  "more_fact": "Od roku 2008 stát výkup rok po roce snižoval a v sezoně 2015/2016 domácí program skončil. Už o dva roky později ale podporu pěstitelů v omezené podobě zase obnovil.",
+  "irony_prompt": "One enormous round loaf of flat golden bread shaped like a thick disc fills the frame, lying on desert sand with a single bent drinking straw stuck through it deep into the ground, sucking up the last drops of water. Smaller and subordinate: a perfect green circle of wheat field in the distance, a farmer in a white robe shaking an empty jug, a thirsty camel queuing behind him. MOOD: ironic, sun-baked, thoughtful."
+ },
+ {
+  "id": "sa-x-dar-na-palube",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jaký osobní dar dostal král Ibn Saúd od prezidenta Roosevelta při setkání na křižníku v únoru 1945?",
+  "answer": "Jeden z jeho invalidních vozíků",
+  "distractors": [
+   "Jeden z jeho plstěných klobouků",
+   "Album z jeho sbírky známek",
+   "Štěně jeho skotského teriéra"
+  ],
+  "quip_correct": "Přesně. Diplomacie na kolečkách, a to doslova.",
+  "quip_wrong": "Milé, ale král ocenil věc mnohem praktičtější, kterou jeho hostitel dobře znal z každodenního života.",
+  "explanation": "Král vozík označoval za svůj nejcennější majetek. Schůzka proběhla na lodi Quincy ve Velkém Hořkém jezeře, kterým vede Suezský průplav.",
+  "about": "setkání Ibn Saúda s Rooseveltem",
+  "more_fact": "Vozík byl na krále malý, a tak mu Američané v srpnu 1945 poslali větší. Ibn Saúd na oplátku prezidenta obdaroval mimo jiné dýkou zdobenou drahokamy, která je dnes v Rooseveltově knihovně.",
+  "irony_prompt": "One simple old wooden wheelchair tied with a big red ribbon dominates the frame, standing in the sunshine on the plain grey deck of a warship and placed on a precious oriental carpet like a throne. Smaller and subordinate: a jewelled curved dagger resting on a velvet cushion beside it, a sailor saluting the chair, calm blue water with desert shores behind. MOOD: dignified, warm, quietly amusing."
  }
 ]

@@ -2047,5 +2047,173 @@
   "about": "Malance",
   "more_fact": "Nejslavnější Malanku slaví tradičně Bukovina, kde se kolem Černivců koná velký festival s průvodem masek a hudbou.",
   "irony_prompt": "A big shaggy carnival goat figure with huge curved horns and big hooves dances on its hind legs in the snow and fills the frame; the costume is made only of straw, fur and ribbons.\nSmaller and subordinate: a tiny red devil mask peeking from behind a fence; a bear costume sitting on a bench; falling snowflakes.\nMOOD: festive, wild, funny"
+ },
+ {
+  "id": "ua-x-rosnicky-ze-zony",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se rosničky z okolí Černobylu liší od těch, které žijí mimo uzavřenou zónu?",
+  "answer": "Mají tmavší, někdy až černou kůži",
+  "distractors": [
+   "Mají o jeden prst víc na nohou",
+   "Jsou větší, skoro jako ropucha",
+   "Ve tmě slabě, ale viditelně světélkují"
+  ],
+  "quip_correct": "Ano. Žádné komiksové mutace, jen opalovací krém z vlastních zásob.",
+  "quip_wrong": "To je scénář z béčkového filmu. Příroda to vyřešila nenápadněji, barvou.",
+  "explanation": "Tmavé barvivo melanin pohlcuje část záření. Tmavší žáby tak po havárii nejspíš přežívaly lépe a během desítky generací převládly.",
+  "about": "černobylských rosničkách",
+  "more_fact": "Vědci v letech 2017–2019 prohlédli přes dvě stě samců z dvanácti rybníků. Barva nesouvisí s dnešní úrovní záření, ale s tím, jak zasažené bylo místo hned po havárii v roce 1986.",
+  "irony_prompt": "One glossy coal-black tree frog sitting on a reed fills the frame, looking cool and self-confident as if wearing an elegant evening suit, next to its bright green cousin who stares in envy. Smaller and subordinate: a dragonfly admiring its reflection in the black skin, birch trees growing through an old fence, a calm pond. MOOD: cool, quiet, surprising."
+ },
+ {
+  "id": "ua-x-spisovatel-ze-lvova",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Spisovatel narozený roku 1836 ve Lvově nechtěně propůjčil své příjmení psychiatrům. Který pojem po něm vznikl?",
+  "answer": "Masochismus",
+  "distractors": [
+   "Sadismus",
+   "Donchuánství",
+   "Bovarysmus"
+  ],
+  "quip_correct": "Správně. Nesmrtelnost, o jakou žádný autor svého vydavatele neprosí.",
+  "quip_wrong": "Tohle jméno má na svědomí někdo jiný. Lvovský autor psal raději o mužích, kteří si o trápení říkali sami.",
+  "explanation": "Leopold von Sacher-Masoch proslul novelou Venuše v kožichu. Psychiatr Krafft-Ebing po něm pojem pojmenoval ještě za jeho života a autor s tím nesouhlasil.",
+  "about": "Leopoldu von Sacher-Masochovi",
+  "more_fact": "Lvov dnes svého rodáka připomíná bronzovou sochou a kavárnou, kterou část radních považovala za ostudu. Jeho prapraneteří byla britská zpěvačka a herečka Marianne Faithfullová.",
+  "irony_prompt": "One dignified 19th-century gentleman with a moustache and bow tie fills the frame, sitting in a velvet armchair completely wrapped in an enormous fur coat that hugs him a little too tightly, his face showing suspicious delight. Smaller and subordinate: a chair cushion made of a cactus, a pair of shoes one size too small, a smug white cat. MOOD: elegant, cheeky, ironic."
+ },
+ {
+  "id": "ua-x-odpoved-napadnikovi",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co na Ukrajině tradičně dostal do ruky nápadník, kterého dívka odmítla?",
+  "answer": "Dýni",
+  "distractors": [
+   "Cibuli",
+   "Koště",
+   "Podkovu"
+  ],
+  "quip_correct": "Ano. Zlomené srdce, ale aspoň je z čeho uvařit polévku.",
+  "quip_wrong": "Hodilo by se to taky, jenže odmítnutí mělo být pořádně velké, kulaté a vidět přes celou vesnici.",
+  "explanation": "Rčení „dát dýni“ dodnes znamená odmítnout nabídku k sňatku a v přeneseném smyslu jakékoli rázné ne. Samotný zvyk byl vzácný už koncem 19. století.",
+  "about": "dýni pro nápadníka",
+  "more_fact": "Na námluvy se proto podle tradice chodilo raději až po setmění, aby sousedé neviděli, s čím se ženich vrací. Kdo uspěl, tomu dívka místo dýně přinesla vyšívané ručníky a šátek za opasek.",
+  "irony_prompt": "One crestfallen young Ukrainian man in an embroidered shirt fills the frame, walking away from a whitewashed cottage while hugging a gigantic heavy orange pumpkin almost bigger than himself. Smaller and subordinate: a girl watching from behind a curtain, two matchmakers pretending to look at the sky, a goose following hopefully. MOOD: bittersweet, funny, rustic."
+ },
+ {
+  "id": "ua-x-podminka-pro-pevce",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co musel v 19. století splňovat muž, aby ho ukrajinský cech potulných pěvců přijal mezi kobzary?",
+  "answer": "Být slepý",
+  "distractors": [
+   "Být svobodný",
+   "Být kozák",
+   "Být sirotek"
+  ],
+  "quip_correct": "Přesně. Cech, ve kterém rozhodoval jen sluch, hmat a paměť na stovky veršů.",
+  "quip_wrong": "To by cechu nestačilo. Šlo o víc než o hudbu, byla to záchranná síť pro ty, kdo nemohli na pole.",
+  "explanation": "Cech tak chránil obživu lidí, kteří nemohli pracovat na poli. Učeň chodil s mistrem zhruba tři roky a hru na nástroj se učil hmatem.",
+  "about": "kobzarech",
+  "more_fact": "Uchazeče čekala zkouška před ostatními mistry a tajný obřad. Cechy měly i vlastní utajenou řeč, které nezasvěcení nerozuměli, a každý cech se staral o svůj kostel.",
+  "irony_prompt": "One dignified old Ukrainian minstrel with a long white moustache and gently closed eyes dominates the frame, sitting under a tree and playing a round-bodied many-stringed wooden lute, golden threads of sound rising from it and turning into galloping horses. Smaller and subordinate: a young guide boy dozing at his feet, a walking staff, a listening stork. MOOD: dignified, warm, timeless."
+ },
+ {
+  "id": "ua-x-medaile-za-milion",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Volodymyr Kličko roku 2012 vydražil své olympijské zlato za milion dolarů na charitu. Co udělal kupec?",
+  "answer": "Hned mu medaili vrátil",
+  "distractors": [
+   "Nechal ji roztavit na prsteny",
+   "Věnoval ji muzeu v Kyjevě",
+   "Vyzval ho k boji o druhou"
+  ],
+  "quip_correct": "Ano. Milion za pět minut vlastnictví, to nezvládá ani pražská realitka.",
+  "quip_wrong": "To by byla škoda i drzost. Skutečný kupec si medaili skoro ani nestihl potěžkat.",
+  "explanation": "Jeho zástupce po dražbě oznámil, že medaile má zůstat v rodině Kličkových. Peníze šly nadaci obou bratrů, která podporuje děti a sport.",
+  "about": "Kličkově medaili",
+  "more_fact": "Zlato v supertěžké váze získal v Atlantě v roce 1996, když ve finále porazil boxera z tichomořské Tongy. Kdo byl ten štědrý kupec, se veřejnost nedozvěděla.",
+  "irony_prompt": "One enormous boxing glove with a plain red surface gently offering a small smooth blank golden medal back to another equally enormous hand fills the frame, like a shy gift exchange. Smaller and subordinate: a heap of plain green banknotes with blank faces, a tiny auctioneer frozen with his wooden hammer in the air, a teddy bear applauding. MOOD: generous, surprised, touching."
+ },
+ {
+  "id": "ua-x-cesta-na-obloze",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Ukrajinci říkají Mléčné dráze „Čumacká cesta“. Kdo byli čumáci?",
+  "answer": "Kupci, kteří vozili sůl z Krymu",
+  "distractors": [
+   "Mniši, kteří počítali hvězdy",
+   "Pastevci, kteří ztratili mléko",
+   "Kozáci, kteří táhli na Istanbul"
+  ],
+  "quip_correct": "Trefa. Nejstarší navigace pro kamiony, jen s volským pohonem.",
+  "quip_wrong": "Hezká pověst, ale jména cest dávají hlavně ti, kdo po nich vozí náklad. Třeba něco do polévky.",
+  "explanation": "Hvězdný pás jim v noci ukazoval směr na jih. Jezdili na vozech tažených páry volů, nejvíc v 17. století, a ukončila to až konkurence železnice.",
+  "about": "čumácích",
+  "more_fact": "Podle jedné verze pověsti jsou hvězdy vlastně sůl, kterou kupci cestou z vozů vytrousili. Kromě soli vozili také sušené ryby a obilí a objevují se i v básních Tarase Ševčenka.",
+  "irony_prompt": "One wooden ox cart overloaded with a mountain of sparkling white salt fills the frame, drawn by two sleepy grey oxen straight up into the night sky, the salt trickling from the back and turning into the glittering band of the Milky Way. Smaller and subordinate: a moustached Ukrainian carter snoring on top, a dog trotting among the stars, a thirsty moon. MOOD: dreamy, starry, whimsical."
+ },
+ {
+  "id": "ua-x-krmivo-nebo-poklad",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Šlechtic Jurij Kulčyckyj podle legendy dostal po obléhání Vídně roku 1683 pytle kávy. Za co ji vojáci měli?",
+  "answer": "Za krmivo pro velbloudy",
+  "distractors": [
+   "Za střelný prach do děl",
+   "Za semena otrávených bobů",
+   "Za trus osmanských koní"
+  ],
+  "quip_correct": "Ano. Vídeňská kavárenská kultura začíná omylem ve stájích.",
+  "quip_wrong": "Až tak podezřelé jim to nepřipadalo. Spíš je mrzelo, že k tomu nezbyl ten, kdo to obvykle žere.",
+  "explanation": "Rodák z Kulčyc u Sambiru prošel tureckým ležením v převleku a přinesl zprávu o blížící se pomoci. Pověst mu připisuje i první vídeňskou kavárnu.",
+  "about": "Juriji Kulčyckém",
+  "more_fact": "Historici dnes první vídeňskou kavárnu připisují Arménu Johannesi Theodatovi, který ji otevřel roku 1685. Socha s konvicí v ruce ale ve Vídni patří Kulčyckému, a to od roku 1885.",
+  "irony_prompt": "One haughty camel fills the frame, sitting at a small marble table in a Viennese salon and sipping from a tiny porcelain cup of coffee with its lips daintily pursed, an open sack of oval brown beans beside it. Smaller and subordinate: a moustached nobleman in Ottoman disguise pouring from a copper pot, a soldier scratching his head, a croissant on a plate. MOOD: elegant, absurd, caffeinated."
+ },
+ {
+  "id": "ua-x-zakladatel-z-dalky",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo roku 1869 založil osadu, ze které vyrostl dnešní Doněck?",
+  "answer": "Podnikatel z Walesu",
+  "distractors": [
+   "Generál z Petrohradu",
+   "Bankéř z Vídně",
+   "Hejtman ze Záporoží"
+  ],
+  "quip_correct": "Přesně. Ragby se tam neujalo, vysoké pece ano.",
+  "quip_wrong": "Znělo by to logičtěji. Jenže uhlí a ocel tehdy nejlíp uměli na druhém konci Evropy, v deštivých údolích.",
+  "explanation": "John Hughes připlul s osmi loděmi vybavení a asi stovkou havířů a hutníků, hlavně z jižního Walesu. Osada dostala jméno po něm: Juzovka.",
+  "about": "Johnu Hughesovi",
+  "more_fact": "Hughes pro své lidi platil nemocnici, školy, lázně, čajovny i anglikánský kostel. V roce 1924 se z Juzovky stalo Stalino a dnešní jméno nese město od roku 1961.",
+  "irony_prompt": "One stout Victorian Welsh industrialist with bushy side whiskers and a bowler hat dominates the frame, standing in endless golden steppe grass and planting a small smoking brick chimney into the soil like a tree seedling. Smaller and subordinate: a puzzled sheep, a teapot steaming on a lump of coal, a line of tiny ships on the far horizon. MOOD: ambitious, windy, quirky."
  }
 ]

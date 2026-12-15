@@ -71,3 +71,14 @@ node scripts/obsah/priprav-kontext.js     # 1× na začátku a po každé vlně 
   (`scripts/batch-irony-images.js`, kontrola očima přes `scripts/ilustrace/*`); pořadí je
   vždy **prompty → `npm run lint-irony` → teprve obrázky**.
 - **Nenasazuje.** Nasazení je postup z `docs/nasazeni.md` (migrace → obsah → kód).
+
+## Dávka těžších otázek bez dětských
+
+Zadání je `ZADANI-TEZSI.md` (8 otázek na zemi, jen obtížnost 2 a 3). Přejímka:
+
+```
+node scripts/obsah/prijmi.js --pocet=8 --bez-deti --vse
+node scripts/obsah/prijmi.js --pocet=8 --bez-deti --vse --zapis
+```
+
+Před zápisem projít duplicity mezi zeměmi: přejímka vidí vždycky jen jednu.

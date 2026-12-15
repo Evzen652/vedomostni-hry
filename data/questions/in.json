@@ -1852,6 +1852,174 @@
   "irony_prompt": "A grand audience hall fills the frame with a ruler seated on a low cushioned platform, surrounded by a circle of scholars in wildly different robes and headgear all talking at once and gesturing at each other. Smaller and subordinate: a servant carrying a tray of cups between them; an ornate carved column with an inlaid floral pattern; a peacock strolling unbothered across the marble floor. MOOD: lively, curious, warmly chaotic."
  },
  {
+  "id": "in-x-kopce-meni-barvu",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co zhruba jednou za dvanáct let zbarví horské louky na jihu Indie do modra?",
+  "answer": "Hromadný rozkvět keřů kurindži",
+  "distractors": [
+   "Rojení milionů modrých motýlů",
+   "Pyl nesený větrem z čajovníků",
+   "Plíseň, kterou přinese dlouhý monzun"
+  ],
+  "quip_correct": "Zmeškat to znamená čekat dalších dvanáct let. I vlaky mají lepší interval.",
+  "quip_wrong": "Motýli by to nezvládli a čajovníky kvetou bíle. Tohle představení má na svědomí trpělivý keř.",
+  "explanation": "Keř roste celé roky bez květů, pak vykvete skoro všude naráz, vydá semena a uhyne. Odtud se odvozuje i jméno pohoří Nílgiri, Modré hory.",
+  "about": "kurindži",
+  "more_fact": "Horský kmen Muthuvanů podle rozkvětů tradičně počítá věk. Kdo jich zažil pět, tomu je kolem šedesáti. Keři ubírají místo hlavně čajové plantáže a vysazené eukalypty.",
+  "irony_prompt": "Rolling mountain slopes completely covered in violet-blue blossoms dominate the frame, with a single giant flowering bush in front stretching and yawning as if waking from a twelve-year nap.\nSmaller and subordinate: a stocky wild goat with a flower on its nose, an old man happily counting on his fingers, a bee fainting from overwork.\nMOOD: joyful, sleepy, lush."
+ },
+ {
+  "id": "in-x-otazka-z-paluby",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jaká dětsky prostá otázka přivedla fyzika Č. V. Rámana na lodi ve Středozemním moři ke stopě Nobelovy ceny?",
+  "answer": "Proč je moře modré",
+  "distractors": [
+   "Proč loď neklesne ke dnu",
+   "Proč je mořská voda slaná",
+   "Proč se na vlnách dělá pěna"
+  ],
+  "quip_correct": "Ostatní cestující se opalovali. On si na palubu vzal spektroskop a pokazil všem klid.",
+  "quip_wrong": "Na to už tehdy odpověď znali. Rámana popuzovalo vysvětlení, že jde jen o odraz oblohy.",
+  "explanation": "V roce 1921 zjistil, že barvu tvoří samy molekuly vody, které rozptylují světlo. Na výzkum rozptylu navázal objevem, za který dostal cenu roku 1930.",
+  "about": "Č. V. Rámanovi",
+  "more_fact": "Byl prvním Asiatem s Nobelovou cenou za přírodní vědy. Ramanova spektroskopie dnes podle rozptýleného světla pozná, z čeho věc je, a pomáhá třeba odhalit padělané léky nebo pigmenty na obrazech.",
+  "irony_prompt": "A serious Indian scientist in a turban and 1920s suit leaning so far over a ship's railing that his shoes leave the deck fills the frame, peering through a tiny glass prism at dazzling blue waves.\nSmaller and subordinate: fellow passengers dozing in deckchairs, a dolphin staring back at him with equal curiosity, a small rainbow falling across his moustache.\nMOOD: curious, sparkling, funny."
+ },
+ {
+  "id": "in-x-ctveronozi-farnici",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Která zvířata žijí po tisících v chrámu Karní Máty v Rádžasthánu a poutníci je krmí mlékem jako posvátná?",
+  "answer": "Krysy",
+  "distractors": [
+   "Kobry",
+   "Opice",
+   "Veverky"
+  ],
+  "quip_correct": "Vstup naboso je povinný. Odvážnější návštěvníci tomu říkají masáž chodidel.",
+  "quip_wrong": "Ty mají v Indii ctitelů taky dost, ale tenhle chrám patří někomu s delším ocasem a horší pověstí.",
+  "explanation": "Podle víry jsou převtělenými příbuznými světice Karní Máty. Ochutnat jídlo, ze kterého už krysa ukousla, se tu bere jako požehnání.",
+  "about": "chrámu Karní Máty",
+  "more_fact": "Mezi asi dvaceti tisíci tmavými zvířaty žije jen pár bílých a spatřit je znamená veliké štěstí. Kdo by krysu neúmyslně zabil, má chrámu darovat její podobu ze stříbra.",
+  "irony_prompt": "One plump white rat sitting like royalty on a tiny velvet cushion in front of an ornate carved marble doorway dominates the frame, surrounded by brown rats bowing around a wide silver bowl of milk.\nSmaller and subordinate: a barefoot pilgrim frozen on tiptoe, a cat outside the gate staring in disbelief, a garland of marigolds.\nMOOD: regal, reverent, cheeky."
+ },
+ {
+  "id": "in-x-tajna-stavba",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Silniční inspektor Nek Chand osmnáct let tajně budoval v Čandígarhu zahradu plnou soch. Z čeho?",
+  "answer": "Z odpadu a stavební suti",
+  "distractors": [
+   "Z mramoru z císařských hrobek",
+   "Z hlíny a slámy z okolních polí",
+   "Ze dřeva poražených mangovníků"
+  ],
+  "quip_correct": "Úřad osmnáct let nic netušil. Nejlepší doklad, že se státní pozemky mají občas obejít.",
+  "quip_wrong": "Na to by mu inspektorský plat nestačil. Materiál ležel všude kolem a nikdo ho nechtěl.",
+  "explanation": "Sbíral trosky vesnic zbouraných při stavbě města a po nocích z nich skládal postavy. Když se na to roku 1975 přišlo, hrozilo zahradě zbourání.",
+  "about": "Skalní zahradě v Čandígarhu",
+  "more_fact": "Veřejnost se zahrady zastala, a tak místo trestu dostal Chand plat a desítky dělníků. Stojí na okraji města, které Le Corbusier navrhl do posledního pravého úhlu a kde se bez povolení nesmělo stavět nic.",
+  "irony_prompt": "A whole army of quirky human and animal statues made of broken crockery, colourful bangles and rubble fills the frame, all holding one finger to their lips, with a shy man in a plain work shirt adding the last one by lantern light.\nSmaller and subordinate: a wheelbarrow of cracked teacups, a strict concrete tower block in the moonlit distance, a stray dog posing among the statues.\nMOOD: secretive, magical, mischievous."
+ },
+ {
+  "id": "in-x-trening-zapasniku",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Na čem předvádějí gymnasté tradičního indického sportu mallakhamb své sestavy?",
+  "answer": "Na svislém dřevěném kůlu",
+  "distractors": [
+   "Na hřbetě jdoucího slona",
+   "Na ramenou spoluhráčů",
+   "Na dvojici houpacích kruhů"
+  ],
+  "quip_correct": "Jóga, u které se nedá usnout na podložce. Podložka totiž stojí na výšku.",
+  "quip_wrong": "Slon má volno a kruhy jsou z jiné tělocvičny. Tady stačí jeden kus dřeva a žádný strach z výšek.",
+  "explanation": "Jméno se skládá ze slov zápasník a sloup. Kůl původně nahrazoval soupeře zápasníkům, kteří si na něm cvičili chvaty a sílu.",
+  "about": "mallakhambu",
+  "more_fact": "Kůl se natírá ricinovým olejem, takže kdo se nedrží celým tělem, sjede dolů. V dalších variantách se cvičí na visícím kůlu nebo na laně. Svět sport poprvé viděl při olympiádě v Berlíně 1936.",
+  "irony_prompt": "A wiry Indian gymnast balanced horizontally on the rounded top of a tall smooth vertical wooden pole fills the frame, calmly meditating as if lying on a sofa.\nSmaller and subordinate: a big moustached wrestler hugging the bottom of the pole and sliding down, a small pot of shiny oil, a monkey watching with professional envy.\nMOOD: acrobatic, serene, funny."
+ },
+ {
+  "id": "in-x-domek-z-kolonie",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Slovo bungalov přivezli Angličané z Indie. Co původně označovalo?",
+  "answer": "Dům v bengálském stylu",
+  "distractors": [
+   "Stan vojenského velitele",
+   "Přístřešek pro nosiče čaje",
+   "Altán v zahradě maharádži"
+  ],
+  "quip_correct": "Od bengálské chýše k pronájmu u Máchova jezera. Slova mají taky svůj pád.",
+  "quip_wrong": "Maharádža ani velitel v tom nebydleli. Stačí si to slovo říct nahlas a poslechnout si, jaký kraj v něm zní.",
+  "explanation": "Vychází ze slova bangla, tedy bengálský. Koloniální úředníci si oblíbili přízemní domy s doškovou střechou a v 17. století převzali i název.",
+  "about": "slově bungalov",
+  "more_fact": "Indie zásobila Evropu i dalšími slovy z domácnosti. Z hindštiny pochází třeba anglické označení pro postýlku cot nebo veranda, kterou do ní nejspíš zanesli Portugalci.",
+  "irony_prompt": "A low cosy single-storey house with a huge curved thatched roof and a shady porch dominates the frame, strolling along on two sturdy little legs with a travelling hat on its chimney and a tiger cub riding on the roof.\nSmaller and subordinate: a palm tree waving goodbye with a handkerchief, a British gentleman running after it with a teacup, a grey rainy coast ahead.\nMOOD: whimsical, cosy, adventurous."
+ },
+ {
+  "id": "in-x-ostra-hadanka",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Odkud pochází název vindaloo, jednoho z nejostřejších jídel indických restaurací?",
+  "answer": "Z portugalského masa ve víně a česneku",
+  "distractors": [
+   "Z hindského výrazu pro hořící bramboru",
+   "Z perského názvu pro jídlo odvážných",
+   "Z přezdívky jednoho londýnského kuchaře"
+  ],
+  "quip_correct": "Ikona indické kuchyně má evropský rodný list. Portugalci přivezli recept, Indie přidala výstrahu.",
+  "quip_wrong": "Brambora zní lákavě, hindsky je to opravdu alú. Jenže tohle slovo připlulo na karavele.",
+  "explanation": "Základem je carne de vinha d'alhos, maso naložené ve víně a česneku. V portugalské Goe k němu přibylo místní koření, ocet a chilli.",
+  "about": "vindaloo",
+  "more_fact": "V Goe se tradičně vaří z vepřového a pálivost není to hlavní, důležitější je kyselost octa. Z jídla na sázky udělaly vindaloo až britské restaurace, které do něj navíc často přidávají brambory.",
+  "irony_prompt": "A round copper pot of glossy deep-red stew with square chunks of meat dominates the frame, small flames dancing on its surface, and a Portuguese sailor proudly stirs it with an oar while his own moustache smoulders.\nSmaller and subordinate: cloves of garlic and dried red chillies climbing aboard a tiny caravel, a fainted tourist with a glass of milk, a potato looking guilty.\nMOOD: fiery, festive, comic."
+ },
+ {
+  "id": "in-x-kopie-z-majsuru",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kterou zbraň z indického Majsúru si Britové po vítězství roku 1799 odvezli domů a okopírovali?",
+  "answer": "Rakety v železném pouzdře",
+  "distractors": [
+   "Pušky nabíjené zezadu",
+   "Děla tažená párem velbloudů",
+   "Miny ukryté v kokosech"
+  ],
+  "quip_correct": "Vyhrát válku a pak opsat od poraženého domácí úkol. I to patří k vojenskému umění.",
+  "quip_wrong": "Takovou Majsúr neměl. Britové se divili něčemu, co syčelo, letělo vysoko a končilo nevyzpytatelně.",
+  "explanation": "Železná trubka unesla vyšší tlak než papír nebo bambus, a raketa proto doletěla mnohem dál. V Anglii z ní vyšel konstruktér William Congreve.",
+  "about": "majsúrských raketách",
+  "more_fact": "Po pádu pevnosti Šrírangapattana našli Britové stovky raket připravených k použití a tisíce prázdných pouzder. Vylepšené Congreveovy rakety pak nasadili ve válkách s Napoleonem.",
+  "irony_prompt": "A slender iron tube rocket tied to a long bamboo pole standing upright like a museum treasure dominates the frame, while a British officer in a red coat crawls around it with a measuring string and a guilty expression.\nSmaller and subordinate: an Indian craftsman with folded arms watching him copy, a carved wooden tiger, a peacock with slightly smoky tail feathers.\nMOOD: sly, curious, colourful."
+ },
+ {
   "id": "in-t-autor-knihy-dzungli",
   "cc": "in",
   "country": "Indie",

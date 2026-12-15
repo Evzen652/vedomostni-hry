@@ -167,11 +167,19 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   NASAZENO (`master` = `f6a7493`, nasazení `647ed101`). **Past převzetí:** lokální D1 neměla 5 migrací z 9.–15. 12. (`/api/denni` 500
   „no such table: denni“) — po `git pull` z druhého počítače projít `migrations/` lokálně.
 
-- **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE.** Hráč: „je tam strašně moc textu“,
+- **2026-12-13 — +400 TĚŽŠÍCH OTÁZEK, žádná dětská. Fond 6 212 → 6 612. NEHRAJÍ SE, dokud nemají ilustraci.**
+  50 zemí po 8 (bez cz, ru, hu, it, nl, kde je těžkých nejvíc), každá země 6× obtížnost 3 a 2× obtížnost 2,
+  id `<cc>-x-<slug>`. Zadání `scripts/obsah/ZADANI-TEZSI.md`, přejímka `prijmi.js --pocet=8 --bez-deti`.
+  - Na ilustraci teď čeká **2 018 otázek** (chybí klíč ke Gemini a kredit). `irony_prompt` mají všechny nové.
+  - **Po agentech projít duplicity MEZI zeměmi**, sami je nevidí: losos na suši byl v Japonsku i Norsku,
+    maraton Šizóa Kanakuriho v Japonsku i Švédsku. Přejímka hlídá jen jednu zemi.
+  - Limit WebSearch (200 dotazů) je společný pro všechny agenty jedné session; deset agentů ho vyčerpá.
+- **2026-12-13 — ÚVOD MÁ MÁLO TEXTU a přepínač jazyků se NEUKAZUJE. NASAZENO (`e0cf2de`, nasazení `6e30d5e3`).** Hráč: „je tam strašně moc textu“,
   k jazykům „to tam zatím vůbec nedávej“. Na kartě je jen datum, „Dnešních 10 otázek“, Hrát
   a Přihlásit se (i „Asi 5 minut, bez přihlášení“ hráč zrušil jako zbytečné); limit, půlnoc a vítěz patří do pravidel a k výsledku. Nic dalšího tam nepřidávat
   (hlídá `test:offline`). Pod nadpisem je jedna věta na přání hráče (cestování + „každý den deset nových otázek“),
   vidí ji i přihlášený. Hostitel s bublinou na úvodu není, jen při hře. 
+  **Pravidla mají od 15. 12. velblouda u odbavení** (`kviz-pravidla-siroky.jpg`, Gemini od hráče, ořez na 1100×535; bobr zmizel). NASAZENO 15. 12. (`master` `241c18e`, nasazení `36d69d68`, spolu se sloučením 13 commitů z druhého počítače). Po výměně obrázku zvednout `VERZE` v `sw.js` (teď v5), obrázky jsou v cache napořád.
   Obrázky jsou NAD textem přes celou šířku rámečku (`assets/kviz-*-siroky.jpg`): výřezy ze širokých ilustrací
   k otázkám (turista, Fangio u vítěze, bobr u pravidel), protože čtvercové malby na pruh nestačí.
   `KVIZ_JAZYKY` je vypnuté na produkci i v lokálním `.dev.vars`.

@@ -2605,5 +2605,173 @@
   "about": "worcesterské omáčce",
   "more_fact": "Omáčka se vyrábí z kvašených ančoviček, tamarindu, octa, cibule a česneku a v sudech zraje asi osmnáct měsíců, než se plní do lahví.",
   "irony_prompt": "A squat round glass bottle filled with thin dark brown sauce, its glass smooth and completely bare, with a plain black cap fills the frame, peeking out from a pile of dusty cellar barrels covered in cobwebs, looking smug like a hidden treasure with a tiny spider sitting on its cap. Smaller and subordinate: a lantern glowing softly; a small forgotten clay jar; a pair of old spectacles hung on a barrel tap. MOOD: dusty, sly, cozy."
+ },
+ {
+  "id": "gb-x-domy-s-tajemstvim",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se skrývá za fasádou domů číslo 23 a 24 v londýnské ulici Leinster Gardens?",
+  "answer": "Nic, jsou to kulisy nad tratí metra",
+  "distractors": [
+   "Poslední funkční plynárna ve čtvrti Soho",
+   "Sklad korunovačních kočárů krále",
+   "Tajný vchod do vládního krytu"
+  ],
+  "quip_correct": "Trefa. Nejtišší sousedé v Londýně, jen občas pod nimi projede vlak.",
+  "quip_wrong": "Tajný vládní kryt by měl aspoň zvonek. Tady se nedočká ani pošťák.",
+  "explanation": "První metro jezdilo na páru a potřebovalo místa pod širým nebem, kde lokomotivy vypustí kouř. Díru v řadě domů zakryla atrapa.",
+  "about": "falešných domech v Londýně",
+  "more_fact": "Průčelí má osmnáct slepých oken a dveře bez otvoru na poštu. Sehrálo si i malou roli v seriálu Sherlock a stará se o něj londýnský dopravní podnik.",
+  "irony_prompt": "An elegant white Victorian house front, thin as cardboard and propped up from behind with wooden beams, dominates the frame, seen from the side so the trick is obvious, with a steam locomotive puffing smoke in the pit behind it. Smaller and subordinate: a postman knocking hopefully at the door, a cat walking around the edge, a neighbour raising his teacup. MOOD: sly, theatrical, charming."
+ },
+ {
+  "id": "gb-x-cestovatelka-z-oxfordu",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se žlutý sicilský starček z oxfordské botanické zahrady rozšířil po celé Británii?",
+  "answer": "Podél kolejí, štěrk mu připomínal lávu",
+  "distractors": [
+   "V hřívách univerzitních jezdeckých koní",
+   "V kytkách na kloboucích absolventů",
+   "Po řekách s loděmi na převoz uhlí"
+  ],
+  "quip_correct": "Ano. Černý pasažér, kterého žádný průvodčí nevysadil.",
+  "quip_wrong": "Kůň by ho daleko nedonesl. Rostlina ze sopky si počkala na pohodlnější dopravu.",
+  "explanation": "Pochází ze svahů Etny a do Oxfordu ho přivezli kolem roku 1700. Kamenité lože trati mu vyhovovalo a průvan za vlaky roznášel semena.",
+  "about": "oxfordském starčku",
+  "more_fact": "Botanik George Druce popsal, jak mu semínka vlétla oknem do vagonu u Oxfordu, vznášela se v kupé a vystoupila až v Tilehurstu. Jízdenku podle všeho neměla.",
+  "irony_prompt": "A cheerful yellow daisy-like flower wearing a traveller's cap fills the frame, leaning out of a steam train window with a tiny suitcase whose sides are smooth and bare, fluffy seeds streaming behind. Smaller and subordinate: a smoking volcano far in the background, a puzzled conductor, more yellow flowers sprouting between the rails. MOOD: adventurous, sunny, witty."
+ },
+ {
+  "id": "gb-x-posledni-prani-filozofa",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se podle jeho vlastního přání stalo s tělem filozofa Jeremyho Benthama, který zemřel roku 1832?",
+  "answer": "Sedí oblečené ve vitríně univerzity",
+  "distractors": [
+   "Bylo pohřbeno vestoje pod parlamentem",
+   "Leží v sudu rumu v Britském muzeu",
+   "Vypustili ho na voru do Temže"
+  ],
+  "quip_correct": "Správně. Tak důslednou docházku na fakultu nemá ani rektor.",
+  "quip_wrong": "Sud rumu se k Britům hodí, ale tohle byl filozof. Ten chtěl být i po smrti užitečný na očích.",
+  "explanation": "Uvnitř je kostra obalená vycpávkou a oblečená do jeho šatů. Hlava je vosková, protože uchování té pravé dopadlo dost děsivě.",
+  "about": "Jeremym Benthamovi",
+  "more_fact": "Traduje se, že Bentham chodí na schůze vedení University College London a zapisují ho jako přítomného bez hlasu. Pravda je to jen u dvou výročních schůzí.",
+  "irony_prompt": "A cheerful wax figure of an eighteenth-century gentleman with long white hair, wide straw hat and walking stick fills the frame, sitting comfortably in an open wooden cabinet as if waiting for a lecture to begin. Smaller and subordinate: a sleepy student bowing to him, a pigeon on his hat, a cup of tea placed politely at his feet. MOOD: eccentric, polite, amused."
+ },
+ {
+  "id": "gb-x-pojistka-pro-panovnika",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Koho si Buckinghamský palác symbolicky nechává u sebe, dokud se panovník nevrátí ze zahájení parlamentu?",
+  "answer": "Poslance jako rukojmí",
+  "distractors": [
+   "Kočího jako svědka",
+   "Biskupa jako zpovědníka",
+   "Premiéra jako poručníka"
+  ],
+  "quip_correct": "Přesně. Únos s čajem, sušenkami a zaručeným propuštěním do oběda.",
+  "quip_wrong": "Premiéra by možná nikdo nechtěl zpátky. Zástava musí být někdo, o koho druhá strana stojí.",
+  "explanation": "Zvyk připomíná spor Karla I. s parlamentem, který krále stál hlavu. V dnešní podobě je ale možná mnohem mladší, než se traduje.",
+  "about": "zahájení britského parlamentu",
+  "more_fact": "Nedůvěra je vzájemná. Když královský posel zvaný Černá hůl přijde pro poslance, zabouchnou mu dveře před nosem a on na ně musí třikrát zaklepat.",
+  "irony_prompt": "A dignified gentleman in a formal suit, tied loosely to a golden armchair with a silk ribbon and happily eating a scone, dominates the frame inside a lavish palace room. Smaller and subordinate: a royal guard in a tall black fur hat pouring him tea, a corgi keeping watch, a golden carriage leaving through the window view. MOOD: absurd, courteous, royal."
+ },
+ {
+  "id": "gb-x-prosba-po-potlesku",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "O co herci v Londýně tradičně žádají diváky na konci hry Past na myši od Agathy Christie?",
+  "answer": "Aby nikomu neprozradili vraha",
+  "distractors": [
+   "Aby hlasovali, kdo má být viníkem",
+   "Aby zatleskali ve stoje mrtvole",
+   "Aby zpátky vrátili rekvizity"
+  ],
+  "quip_correct": "Ano. Nejlépe střežené tajemství, které zná pár milionů lidí.",
+  "quip_wrong": "Hlasování by detektiva urazilo. Christie měla viníka vybraného už v roce 1952.",
+  "explanation": "Hra se v Londýně uvádí od roku 1952 a na tak dlouhou dobu ji zastavila až pandemie. Žádná jiná hra se nehrála tak dlouho.",
+  "about": "Pasti na myši",
+  "more_fact": "Práva na hru věnovala Agatha Christie svému vnukovi Mathewovi k devátým narozeninám. Jiní kluci dostali kolo, on jeden z nejvýnosnějších kusů divadelních dějin.",
+  "irony_prompt": "A giant wooden mousetrap on a theatre stage under a spotlight fills the frame, with a tiny mouse in a detective's cape standing on it and pressing a finger to its lips. Smaller and subordinate: a full audience with zipped mouths, a heavy red velvet curtain, a pair of shoes sticking out from behind a sofa. MOOD: secretive, theatrical, playful."
+ },
+ {
+  "id": "gb-x-napad-za-volantem",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co přivedlo rozhodčího Kena Astona po vyhroceném zápase mistrovství světa 1966 na žluté a červené karty?",
+  "answer": "Semafor na londýnské ulici",
+  "distractors": [
+   "Partie karet v hospodě",
+   "Vlajky na závodech formule 1",
+   "Barvy podzimního listí"
+  ],
+  "quip_correct": "Správně. Jediná zácpa v dějinách, která fotbalu prospěla.",
+  "quip_wrong": "Karetní partie by dávala smysl podle názvu. Aston ale zrovna řídil a musel zastavit.",
+  "explanation": "Žlutá znamená zpomal, červená konec. Po čtvrtfinále Anglie s Argentinou chtěl signál, kterému hráč porozumí bez ohledu na jazyk.",
+  "about": "žlutých a červených kartách",
+  "more_fact": "Poprvé se s kartami hrálo na mistrovství 1970 v Mexiku. Žlutých tam padla spousta, červenou za celý turnaj neviděl nikdo. První přišla až o čtyři roky později.",
+  "irony_prompt": "A tall three-lamp traffic light wearing a black referee shirt and a whistle fills the frame, sternly pointing a striped arm at a guilty-looking football player in a plain solid white shirt. Smaller and subordinate: an old British car waiting at the crossing, a football rolling over the zebra stripes, a pigeon covering its eyes. MOOD: strict, comic, lively."
+ },
+ {
+  "id": "gb-x-mesto-ktere-internet-nechtel",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč si obyvatelé anglického města Scunthorpe nemohli v roce 1996 založit účet u internetové služby AOL?",
+  "answer": "Filtr našel v názvu města sprosté slovo",
+  "distractors": [
+   "Název měl na formulář příliš mnoho znaků",
+   "Systém město považoval za skotský hrad",
+   "Město nemělo telefonní ústřednu"
+  ],
+  "quip_correct": "Ano. Počítač si prohlédl adresu, zrudl a odmítl spolupracovat.",
+  "quip_wrong": "Znaků má název jen deset. Potíž byla v tom, které čtyři z nich stojí vedle sebe.",
+  "explanation": "Firma to obešla po svém: ve svém systému město přejmenovala na Sconthorpe. Podobným omylům filtrů se od té doby říká scunthorpský problém.",
+  "about": "scunthorpském problému",
+  "more_fact": "Stejnou smůlu měli lidé z Penistone a Lightwateru. O pár let později přehnaně slušný filtr Googlu skrýval ve výsledcích i firmy, které měly Scunthorpe v názvu.",
+  "irony_prompt": "A prudish robot butler with bright red blushing cheeks fills the frame, covering its glowing eyes with both metal hands in front of a perfectly innocent small English town. Smaller and subordinate: a polite old couple with umbrellas looking confused, a church steeple wearing a fig leaf, a shocked goose. MOOD: prudish, silly, good-natured."
+ },
+ {
+  "id": "gb-x-spor-o-piskot",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč úřady v roce 1991 řešily u britského soudu, jestli je piškot Jaffa Cake dort, nebo sušenka?",
+  "answer": "Sušenka s čokoládou podléhá dani",
+  "distractors": [
+   "Dort se nesměl prodávat v krabici",
+   "Sušenka smí mít jen hranatý tvar",
+   "Dorty se nesměly vyvážet z ostrovů"
+  ],
+  "quip_correct": "Přesně. Nejvážnější debata o piškotu, jakou kdy daňoví úředníci vedli.",
+  "quip_wrong": "Na tvaru nikomu nezáleželo. Berní úřad zajímalo, co mu z každého kousnutí kápne.",
+  "explanation": "Rozhodlo se pro dort. Jedním z argumentů bylo, že starý Jaffa Cake ztvrdne jako dort, kdežto sušenka časem změkne.",
+  "about": "Jaffa Cakes",
+  "more_fact": "Výrobce dal kvůli sporu upéct obří Jaffa Cake, aby bylo vidět, že jde o pořádný dort, jen obvykle hodně malý. Dorty mají v Británii nulovou DPH.",
+  "irony_prompt": "One small round flat disc of golden sponge topped with a shiny dome of dark chocolate and orange jelly, shaped like a tiny flying saucer, fills the frame, sitting in the witness box of a grand courtroom. Smaller and subordinate: a judge in a white curly wig licking his fingers, a nervous square biscuit on the bench, a spoon taking an oath. MOOD: solemn, ridiculous, tasty."
  }
 ]

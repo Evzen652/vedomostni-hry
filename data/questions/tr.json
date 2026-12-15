@@ -1959,5 +1959,173 @@
   "about": "rakiji",
   "more_fact": "Rakı se tradičně pije pomalu k mezím zvaným meze, tedy k malým talířkům sýra, oliv a zeleniny rozprostřeným po celém stole.",
   "irony_prompt": "A tall narrow cylinder glass fills the frame with clear liquid being poured from above, transforming mid-stream into a cloudy milky white swirl. Smaller and subordinate: a small plate of olives beside the glass, a few water droplets on the tablecloth. MOOD: refined, atmospheric."
+ },
+ {
+  "id": "tr-x-vojaci-u-trabzonu",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co složilo roku 401 př. n. l. u dnešního Trabzonu Xenofontovy vojáky tak, že se neudrželi na nohou?",
+  "answer": "Omamný med z pěnišníků",
+  "distractors": [
+   "Zkvašené mléko divokých oslic",
+   "Kouř z hořících makovic",
+   "Zkažené víno z amfor"
+  ],
+  "quip_correct": "Ano. Přežili Peršany a porazila je snídaně.",
+  "quip_wrong": "Také by to šlo, ale viník měl křídla a pracoval v úlu.",
+  "explanation": "Nektar zdejších pěnišníků obsahuje látky, které snižují tlak a motají hlavu. Vojáci se do druhého dne probrali. Turci tomu říkají deli bal, šílený med.",
+  "about": "šíleném medu",
+  "more_fact": "V 18. století se ho od Černého moře vyváželo do Evropy asi 25 tun ročně. Přidával se do piva a jiných nápojů, aby měly větší sílu, a Francouzi mu říkali „miel fou“.",
+  "irony_prompt": "One dripping golden honeycomb as big as a shield fills the frame, hugged by a dizzy ancient Greek soldier with crossed eyes and a crooked bronze helmet who is sliding slowly to the ground with a blissful smile. Smaller and subordinate: a smug bee leaning on a purple rhododendron blossom, two more soldiers sitting back to back and giggling, a bear wisely walking away. MOOD: dizzy, sunny, mischievous."
+ },
+ {
+  "id": "tr-x-let-nad-bosporem",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím podle cestovatele Evliyi Çelebiho vzlétl roku 1633 nad Istanbul Lagari Hasan?",
+  "answer": "Raketou na střelný prach",
+  "distractors": [
+   "Drakem taženým koňmi",
+   "Košem zavěšeným na čápech",
+   "Balonem plným horkého kouře"
+  ],
+  "quip_correct": "Správně. Vesmírný program bez helmy, zato s nejvyšším posvěcením.",
+  "quip_wrong": "Na takové opatrnosti si Lagari nepotrpěl. Sedl si rovnou na výbušninu.",
+  "explanation": "Mělo to být při oslavě narození dcery sultána Murada IV. Raketa prý spolykala přes 60 kilogramů prachu a letec přistál v moři. Doklady kromě Evliyova cestopisu chybějí.",
+  "about": "Lagarim Hasanovi",
+  "more_fact": "Před startem podle Evliyi oznámil, že si letí promluvit s Ježíšem, a po přistání sultánovi vyřídil jeho pozdravy. Dostal za to stříbro a místo v osmanské jízdě.",
+  "irony_prompt": "One daring Ottoman man with a big turban and flying moustache fills the frame, riding astride a wooden rocket with seven little wings and a roaring tail of sparks above the domes of old Istanbul. Smaller and subordinate: a sultan on a terrace holding on to his turban, a startled seagull with smoking feathers, a rowing boat waiting below with a dry towel. MOOD: daring, explosive, joyful."
+ },
+ {
+  "id": "tr-x-zkouska-zenicha",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co může turecká dívka při námluvách nasypat nápadníkovi do kávy místo cukru?",
+  "answer": "Sůl",
+  "distractors": [
+   "Popel",
+   "Hořčici",
+   "Střelný prach"
+  ],
+  "quip_correct": "Trefa. Manželství se zkouší nanečisto, hned po prvním loku.",
+  "quip_wrong": "Tak krutá ta zkouška není. Stačí běžná věc z kuchyně, která jen vypadá jako cukr.",
+  "explanation": "Když kávu vypije s úsměvem, má prý dobrou povahu a trpělivost. Rodina ženicha přitom přišla žádat o ruku, a zkoušený je nakonec on.",
+  "about": "kávě při námluvách",
+  "more_fact": "Vzkaz se dá poslat i pěnou. V některých krajích znamená káva podaná bez ní, že nápadník nemá šanci. Tureckou kávovou kulturu zapsalo UNESCO mezi nehmotné dědictví lidstva.",
+  "irony_prompt": "One small round porcelain coffee cup held in trembling fingers dominates the frame, and above it the face of a sweating young Turkish suitor in his best suit who smiles heroically with one eye twitching. Smaller and subordinate: the bride-to-be hiding a giggle behind a silver tray, a stern future father-in-law with a huge moustache watching closely, a white cat licking its lips and grimacing. MOOD: romantic, tense, funny."
+ },
+ {
+  "id": "tr-x-trpelivy-cvicitel",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která zvířata se snaží vycvičit muž na nejslavnějším obraze Osmana Hamdiho Beje z roku 1906?",
+  "answer": "Želvy",
+  "distractors": [
+   "Kočky",
+   "Čápy",
+   "Opice"
+  ],
+  "quip_correct": "Ano. Povolání pro člověka, který nikam nespěchá, a žáci ještě míň.",
+  "quip_wrong": "S těmi by to aspoň mělo spád. Malíř si ale chtěl postěžovat na tempo celé říše.",
+  "explanation": "Cvičitel drží flétnu ney, pět svěřenců ho ale ignoruje a žvýká listí. Obraz se vykládá jako satira na pomalé a neúspěšné reformy Osmanské říše.",
+  "about": "obrazu Osmana Hamdiho Beje",
+  "more_fact": "Roku 2004 se plátno prodalo za 3,5 milionu dolarů a dnes visí v muzeu Pera v Istanbulu. O rok mladší a menší verzi věnoval malíř paši z příbuzenstva.",
+  "irony_prompt": "One weary bearded Ottoman trainer in a long red robe fills the frame, bending over with a flute behind his back and staring down at five tortoises on the floor that chew green leaves and ignore him completely. Smaller and subordinate: one tortoise facing the wrong way, a small drum gathering dust, a snail overtaking the whole group. MOOD: patient, resigned, gently satirical."
+ },
+ {
+  "id": "tr-x-trest-pro-klub",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo směl roku 2011 na zápas Fenerbahçe s Manisasporem, když klub pykal za výtržnosti fanoušků?",
+  "answer": "Jen ženy a děti do 12 let",
+  "distractors": [
+   "Jen příznivci hostujícího týmu",
+   "Jen policisté se svými rodinami",
+   "Jen důchodci se zvláštní vstupenkou"
+  ],
+  "quip_correct": "Přesně. Trest, po kterém se na stadion konečně dalo vzít babičku.",
+  "quip_wrong": "Federace to vymyslela chytřeji: vynechala právě tu skupinu, se kterou byly potíže.",
+  "explanation": "Vstup měly zdarma a přišlo jich přes 41 tisíc. Do té doby se v Turecku za stejné prohřešky hrálo před prázdnými tribunami.",
+  "about": "zápase pro ženy a děti",
+  "more_fact": "Pár mužů se dovnitř stejně dostalo a zápas skončil 1:1. Federace pokus označila za úspěch a brzy zvedla věk dětí, které mohou na fotbal zdarma, z dvanácti na patnáct let.",
+  "irony_prompt": "One tiny fierce Turkish grandmother in a flowered headscarf standing on a stadium seat and roaring through cupped hands dominates the frame, surrounded by a huge cheering crowd of women and children with no flags anywhere. Smaller and subordinate: a burly man in an unconvincing wig trying to blend in, a toddler with a drum bigger than himself, an astonished goalkeeper covering his ears. MOOD: exuberant, joyful, loud."
+ },
+ {
+  "id": "tr-x-krocan-a-zemepis",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Krocan se anglicky řekne „turkey“ jako Turecko. Po které zemi ho pojmenovali Turci?",
+  "answer": "Po Indii",
+  "distractors": [
+   "Po Číně",
+   "Po Egyptě",
+   "Po Maroku"
+  ],
+  "quip_correct": "Ano. Pták z Ameriky, kterého si celý svět přehazuje jako horký brambor.",
+  "quip_wrong": "Zmatek máš správný, jen jiný směr. Turci ukázali prstem dál na východ.",
+  "explanation": "Turecky se krocan řekne „hindi“ a to slovo původně znamenalo „indický“. Pták přitom pochází ze Severní Ameriky.",
+  "about": "jménech pro krocana",
+  "more_fact": "Francouzské „dinde“ vzniklo z „poule d'Inde“, slepice z Indie, a Švédové ho nazvali po indickém Kalikatu. Anglické jméno patřilo nejdřív perličkám, které přišly přes Osmanskou říši.",
+  "irony_prompt": "One very confused plump turkey with a spread tail fills the frame, standing at a desert crossroads with a small suitcase tied with string, a red fez on its head and an Indian silk shawl around its neck. Smaller and subordinate: an Ottoman merchant pointing one way, an English sailor pointing the other way, a guineafowl laughing behind a rock. MOOD: confused, colourful, witty."
+ },
+ {
+  "id": "tr-x-sultanuv-dezert",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která nečekaná surovina patří do sladkého mléčného pudinku tavuk göğsü, oblíbeného u sultánů?",
+  "answer": "Kuřecí prsa",
+  "distractors": [
+   "Ovčí mozeček",
+   "Rybí jikry",
+   "Uzený lilek"
+  ],
+  "quip_correct": "Správně. Oběd i moučník v jedné misce, palácová logistika na úrovni.",
+  "quip_wrong": "Odvážný tip, ale palác sáhl po něčem, co běžně čekáš vedle rýže, ne pod skořicí.",
+  "explanation": "Maso se uvaří doměkka a roztrhá na jemňounká vlákna, takže pudink jen zhoustne a zvláční. Jméno dezertu to ostatně turecky přiznává.",
+  "about": "sladkém pudinku z kuřete",
+  "more_fact": "Podobnou sladkost znala i středověká Evropa: blancmange, „bílé jídlo“ z kuřete, mléka a rýže, se objevuje i v Canterburských povídkách. Maso z něj vymizelo až časem.",
+  "irony_prompt": "A smooth white rectangular slab of milk pudding dusted with brown cinnamon fills the frame on a golden palace plate, with a proud hen in a tiny turban sitting on top of it as if on a throne. Smaller and subordinate: a surprised sultan with a spoon halfway to his mouth, a cook with a finger on his lips, a rooster fainting in the doorway. MOOD: regal, surprising, sweet."
+ },
+ {
+  "id": "tr-x-povel-ke-vzpoure",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím dávali osmanští janičáři najevo, že se bouří proti sultánovi?",
+  "answer": "Převrátili kotel na polévku",
+  "distractors": [
+   "Oholili si dlouhé kníry",
+   "Obrátili koně čelem vzad",
+   "Zapálili své plstěné čepice"
+  ],
+  "quip_correct": "Ano. Reklamace jídla, po které občas skončila celá vláda.",
+  "quip_wrong": "Uniforma i vousy zůstaly na místě. Nespokojenost se tu odjakživa vařila v kuchyni.",
+  "explanation": "Kotel byl pro každou jednotku posvátný. Když o něj přišla v bitvě, zbavili její důstojníky funkce, a odmítnout sultánovo jídlo znamenalo odmítnout i jeho.",
+  "about": "janičářích a jejich kotlích",
+  "more_fact": "Kuchyně dala jméno i hodnostem: velitel oddílu se nazýval „çorbacı“, polévkář. Na plstěné čepici měli vojáci vpředu pouzdro na lžíci. Sbor zrušil roku 1826 sultán Mahmud II.",
+  "irony_prompt": "One gigantic copper cauldron tipped on its side fills the frame, with a wave of thick orange soup rolling out across a palace courtyard while a moustached Ottoman soldier in a tall white felt hat stands beside it with folded arms. Smaller and subordinate: a worried vizier lifting the hem of his robe, a wooden spoon tucked in the front of the soldier's hat, a very happy stray cat. MOOD: defiant, theatrical, humorous."
  }
 ]

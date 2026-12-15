@@ -1782,6 +1782,174 @@
   "irony_prompt": "A tall flat wall painted intense hot pink fills the frame under a deep blue sky, meeting a second wall of burnt orange at a sharp corner, with a still rectangular pool at their base mirroring both perfectly. Smaller and subordinate: a single slab of wood serving as a bridge across the water; a shaft of sunlight cutting a hard diagonal on the pink; a lone horse standing calmly in the reflection. MOOD: serene, saturated, minimal."
  },
  {
+  "id": "mx-x-prehlednuty-rekord",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Největší pyramida světa podle objemu stojí v mexické Cholule. Proč ji návštěvníci snadno přehlédnou?",
+  "answer": "Zarostla a vypadá jako kopec",
+  "distractors": [
+   "Celá leží pod hladinou jezera",
+   "Zakryla ji tribuna stadionu",
+   "Stojí uvnitř vojenské základny"
+  ],
+  "quip_correct": "Přesně. Světový rekord v objemu i v nenápadnosti, obojí v jedné hromadě trávy.",
+  "quip_wrong": "Tak složité to není. Stačí pár set let nesekat trávník a schováš i rekordmanku.",
+  "explanation": "Objem se odhaduje na 4,45 milionu krychlových metrů, zatímco Cheopsova pyramida má asi 2,5 milionu. Na výšku je ale skromná, proto tolik neupoutá.",
+  "about": "pyramidě v Cholule",
+  "more_fact": "Španělé na jejím vrcholu postavili poutní kostel Panny Marie Pomocné. Archeologové pak od roku 1931 prokopali útrobami pyramidy asi osm kilometrů chodeb, z nichž je veřejnosti otevřený jen krátký úsek.",
+  "irony_prompt": "One enormous sleepy green grassy hill shaped suspiciously like a stepped pyramid fills the frame, with a small yellow domed church balanced on its very top like a hat, while a tourist in the foreground stands with his back to it and peers through binoculars in the wrong direction. Smaller and subordinate: a goat grazing on one of the steps, a corner of ancient stone peeking out of the grass, a local boy laughing behind his hand. MOOD: sunny, sly, good-natured."
+ },
+ {
+  "id": "mx-x-kvety-bez-lusku",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč vanilka převezená z Mexika do Evropy a na tropické ostrovy dlouho jen kvetla a nedávala lusky?",
+  "answer": "Chyběl jí domácí opylovač",
+  "distractors": [
+   "Chyběla jí sopečná půda",
+   "Vozily se jen samčí rostliny",
+   "Škodil jí slaný mořský vzduch"
+  ],
+  "quip_correct": "Ano. Orchidej si přivezli, ale na jejího kurýra v podobě hmyzu zapomněli.",
+  "quip_wrong": "Zahradníci zkoušeli ledacos. Květ ale na nic z toho nečekal, čekal na návštěvu s křídly.",
+  "explanation": "Samičí a samčí část květu dělí blanka, takže se sám neopylí. Rychlý ruční způsob vymyslel roku 1841 na Réunionu dvanáctiletý otrok Edmond Albius.",
+  "about": "opylování vanilky",
+  "more_fact": "Albiusův trik s tenkou tyčinkou a pohybem palce se používá dodnes, protože téměř všechna pěstovaná vanilka se opyluje ručně. Vanilka je přitom orchidej, jedna z mála, které skončily v kuchyni.",
+  "irony_prompt": "One large pale yellow-green vanilla orchid flower on a climbing vine fills the frame, leaning on its stem like a bored guest waiting at a party with an empty chair beside it, glancing sideways for a bee that never comes. Smaller and subordinate: a puzzled European gardener in a straw hat scratching his head, a tiny thin wooden stick lying ready on the windowsill, a snail yawning. MOOD: patient, elegant, gently comic."
+ },
+ {
+  "id": "mx-x-koren-velke-zmeny",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Mexický chemik Luis Miramontes vyrobil roku 1951 hormon pro budoucí antikoncepční pilulku. Z jaké rostliny surovina pocházela?",
+  "answer": "Z divokého jamu",
+  "distractors": [
+   "Z modré agáve",
+   "Z kaktusu nopálu",
+   "Z kakaových bobů"
+  ],
+  "quip_correct": "Správně. Sexuální revoluci odstartovala hlíza, kterou by leckdo minul bez povšimnutí.",
+  "quip_wrong": "Z téhle rostliny umí Mexiko kouzlit také, ale tentokrát se kopalo hlouběji, až ke kořenům.",
+  "explanation": "Místní hlíze se říká barbasco a obsahuje diosgenin, z něhož se dají vyrábět hormony. Látka se jmenuje norethisteron a vznikla ve firmě Syntex v Mexico City.",
+  "about": "Luisi Miramontesovi",
+  "more_fact": "Miramontes byl tehdy teprve mladý student chemie a jeho jméno dlouho zůstávalo ve stínu nadřízených, hlavně Carla Djerassiho. Poptávka firmy po jamu zároveň rozběhla v mexickém venkově celý obchod s barbascem.",
+  "irony_prompt": "One huge knobbly brown wild yam root, long and lumpy with hairy rootlets, fills the frame sitting proudly on a velvet cushion in a 1950s laboratory, while a tiny young chemist in a white coat bows to it. Smaller and subordinate: a plain glass flask with a few sparkling white crystals, a farmer's muddy boots by the door, a curious hen on the lab stool. MOOD: surprised, dignified, playful."
+ },
+ {
+  "id": "mx-x-betlem-na-jednu-noc",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Z čeho lidé v Oaxace každý rok 23. prosince soutěžně vyřezávají betlémy, svaté i celé scény?",
+  "answer": "Z obřích ředkviček",
+  "distractors": [
+   "Z bloků mýdla",
+   "Z kukuřičných klasů",
+   "Ze zmrzlého ovoce"
+  ],
+  "quip_correct": "Trefa. Jediná galerie, kde hrozí, že exponát skončí v salátu.",
+  "quip_wrong": "Škoda, i to by šlo. Oaxaca ale vsadila na zeleninu, která ti jinak jen pálí na chlebu.",
+  "explanation": "Trhovci kdysi vyřezávali přerostlou zeleninu, aby přilákali kupce na vánočním trhu. Roku 1897 z toho starosta udělal oficiální soutěž.",
+  "about": "Noci ředkviček",
+  "more_fact": "Pro soutěž se pěstují zvláštní obři, kteří mohou měřit přes půl metru a k jídlu se nehodí. Ředkvičky do Mexika přivezli až španělští misionáři v 16. století.",
+  "irony_prompt": "One gigantic bright red radish with white flesh, long and twisted like a body with leafy green hair, fills the frame, half carved into a solemn bearded king who looks rather offended, while a tiny sculptor on a ladder works on his nose with a small knife. Smaller and subordinate: a donkey made of radish peel, a real donkey trying to nibble it, an old woman holding up a candle. MOOD: festive, absurd, proud."
+ },
+ {
+  "id": "mx-x-beton-v-dzungli",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co přimělo básníka Edwarda Jamese, aby v džungli u Xilitly začal stavět surrealistickou zahradu z betonu?",
+  "answer": "Mráz mu zničil tisíce orchidejí",
+  "distractors": [
+   "Prohrál velkou sázku s Dalím",
+   "Úřady mu zakázaly kácet stromy",
+   "Povodeň mu odplavila celé sídlo"
+  ],
+  "quip_correct": "Ano. Uražený zahradník si pořídil květiny, kterým stačí zednická lžíce.",
+  "quip_wrong": "Znělo by to surrealisticky dost. Ve skutečnosti za to může počasí, které si z tropů udělalo legraci.",
+  "explanation": "Mrazivá vlna kolem roku 1962 mu pobila sbírku, a tak chtěl rostliny, které nezmrznou. V areálu Las Pozas pak přibývaly sloupy, květy a schody do nikam.",
+  "about": "zahradě Las Pozas",
+  "more_fact": "James byl bohatý mecenáš surrealistů a se Salvadorem Dalím vymyslel pohovku ve tvaru rtů i telefon s humrem. Stavbu zahrady platil také z prodeje své sbírky obrazů a po jeho smrti zůstala nedokončená.",
+  "irony_prompt": "One towering concrete orchid flower as tall as a house dominates the frame in a lush green jungle, with a spiral staircase wrapped around its stem leading to nowhere, while a bearded eccentric gentleman in a poncho waters it with a small watering can. Smaller and subordinate: a wilted real orchid with frost on its petals, a parrot sitting on a concrete petal, a bricklayer shrugging. MOOD: dreamy, stubborn, whimsical."
+ },
+ {
+  "id": "mx-x-druhe-povolani-kanonyra",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Hugo Sánchez střílel góly za Real Madrid a slavil je saltem. Jaký obor má vystudovaný?",
+  "answer": "Zubní lékařství",
+  "distractors": [
+   "Leteckou techniku",
+   "Mořskou biologii",
+   "Klasickou filologii"
+  ],
+  "quip_correct": "Přesně. Obránci se ho báli na hřišti, pacienti by se ho báli i v křesle.",
+  "quip_wrong": "Kdepak, jeho druhý obor se provozuje v bílém plášti a s vrtačkou v ruce.",
+  "explanation": "Titul získal na univerzitě UNAM, když už hrál za její klub Pumas. Praxi si nikdy neotevřel, ligové brankáře vrtal raději na hřišti.",
+  "about": "Hugu Sánchezovi",
+  "more_fact": "Oslavná salta odkazovala na jeho sestru Herlindu, gymnastku, která závodila na olympiádě v Montrealu 1976. V sezoně 1989/90 nastřílel 38 ligových gólů a všechny prvním dotekem.",
+  "irony_prompt": "One dentist's chair standing exactly on the penalty spot of a sunny football pitch fills the frame, with a nervous round black-and-white patched soccer football lying in it wearing a paper bib, while an anonymous figure in a white coat does a somersault in the air above it, face hidden by the spin. Smaller and subordinate: a goalkeeper holding his cheek, a giant toothbrush leaning on the goalpost, a small mirror on the grass. MOOD: acrobatic, cheeky, bright."
+ },
+ {
+  "id": "mx-x-hovor-pres-udoli",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč si Mazatékové v horách státu Oaxaca dokážou popovídat pouhým pískáním?",
+  "answer": "Jejich řeč rozlišuje slova výškou tónu",
+  "distractors": [
+   "Převzali pastýřskou abecedu od Španělů",
+   "Jejich jazyk nemá žádné samohlásky",
+   "Naučili se to od ptáků chovaných v klecích"
+  ],
+  "quip_correct": "Správně. Když nosí význam melodie, hlásky si klidně můžou vzít volno.",
+  "quip_wrong": "Hezká představa, ale ten trik je přímo v jejich řeči, nemuseli si nic vymýšlet ani půjčovat.",
+  "explanation": "Pískání zachová melodii vět a zbytek napoví souvislost. Hodí se na dálku, ale dá se tak dohodnout i celý obchod na trhu.",
+  "about": "mazatécké pískané řeči",
+  "more_fact": "Nejvíc pískají mladí muži, kteří tak vedou i složité rozhovory. Ženy to obvykle nedělají. Malí kluci se ho učí zároveň s mluvením a pískání slouží i k tomu, aby se neskákalo do řeči ostatním.",
+  "irony_prompt": "One broad-shouldered young Mazatec man with black hair and a straw hat fills the frame on a misty mountain path, whistling with two fingers so that a long curling ribbon of colored air flies from his lips across a deep green valley. Smaller and subordinate: a tiny man on the opposite slope cupping his ear and laughing, a jealous songbird with an open beak, a donkey rolling its eyes. MOOD: breezy, cheerful, mysterious."
+ },
+ {
+  "id": "mx-x-jmeno-na-taliri",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Po kom se jmenuje salát Caesar, který se zrodil ve 20. letech v mexické Tijuaně?",
+  "answer": "Po restauratérovi z Itálie",
+  "distractors": [
+   "Po vojevůdci ze starého Říma",
+   "Po herci z Hollywoodu",
+   "Po generálovi mexické armády"
+  ],
+  "quip_correct": "Ano. Julius je v tom nevinně, ten měl s ostrými předměty jiné potíže.",
+  "quip_wrong": "Kdepak, tenhle Caesar nevelel legiím ani kameře, ale kuchyni plné hladových Američanů.",
+  "explanation": "Caesar Cardini ho prý smíchal 4. července 1924 z toho, co v přeplněném podniku zbylo. Američané tam jezdili i kvůli tomu, že doma měli prohibici.",
+  "about": "salátu Caesar",
+  "more_fact": "Podle Cardiniho dcery v původní zálivce nebyly ančovičky, chuť dodávala worcesterská omáčka. Listy se podávaly vcelku, aby se daly vzít za řapík a jíst rukama. O autorství se ale hlásili i další lidé.",
+  "irony_prompt": "A wide round wooden bowl full of long crisp whole green lettuce leaves, small golden bread cubes and curled cheese shavings fills the frame, and a moustached 1920s Italian cook in a white apron stands over it wearing a laurel wreath made of lettuce and raising his salad spoon like a conqueror. Smaller and subordinate: a marble Roman bust looking offended, a hungry couple in jazz-age clothes, an egg rolling along the counter. MOOD: theatrical, hungry, sunny."
+ },
+ {
   "id": "mx-t-checo-za-volantem",
   "cc": "mx",
   "country": "Mexiko",

@@ -1829,6 +1829,174 @@
   "irony_prompt": "A small round metal tray fills the frame, heaped with a teetering mountain of coins, steadied from below by one slim hand. Smaller and subordinate: a folded white cloth over a forearm at the frame's edge; a thin apron pocket hanging open and completely empty; a plate of half-eaten food pushed aside on the table behind. MOOD: absurd, weary, wry."
  },
  {
+  "id": "us-x-tiche-mestecko",
+  "cc": "us",
+  "country": "USA",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím je zvláštní složení obyvatel městečka Colma kousek od San Franciska?",
+  "answer": "Mrtvých je tam asi tisíckrát víc než živých",
+  "distractors": [
+   "Psů je tam asi desetkrát víc než dospělých lidí",
+   "Žijí tam jen bývalí trestanci z Alcatrazu",
+   "Nikdo tam nesmí bydlet déle než jeden rok"
+  ],
+  "quip_correct": "Ano. Sousedé jsou tišší než kdekoli jinde v Kalifornii.",
+  "quip_wrong": "To by tam bylo živo. Colma má přesně opačný problém, i když si na hluk nikdo nestěžuje.",
+  "explanation": "San Francisco roku 1900 zakázalo pohřbívat na drahých pozemcích a později vystěhovalo i staré hřbitovy. V Colmě jich je sedmnáct.",
+  "about": "městečku Colma",
+  "more_fact": "Místní heslo zní „Je skvělé být v Colmě naživu“. Odpočívá tu Levi Strauss, otec džínů, i pistolník Wyatt Earp a od roku 1947 má městečko také vlastní hřbitov pro domácí mazlíčky.",
+  "irony_prompt": "One tiny cheerful yellow wooden house with a smoking chimney dominates the frame, completely surrounded by endless neat rows of smooth bare rounded gravestones rolling over green hills like a crowd of quiet neighbours. Smaller and subordinate: a lone resident in a bathrobe waving politely over his fence, a lawnmower, a raven perched on the mailbox. MOOD: quiet, sunny, darkly funny."
+ },
+ {
+  "id": "us-x-stehovani-z-vysky",
+  "cc": "us",
+  "country": "USA",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak v roce 1948 správci přírody v Idahu dostali do odlehlých hor desítky bobrů?",
+  "answer": "Shodili je z letadla na padácích",
+  "distractors": [
+   "Poslali je poštou v poštovním vlaku",
+   "Spustili je po řece na vorech",
+   "Nalákali je na vozy s jablky"
+  ],
+  "quip_correct": "Přesně. Výsadkáři, kteří si po dopadu rovnou postaví základnu.",
+  "quip_wrong": "Bylo by to důstojnější, jenže do těch hor nevedlo skoro nic. Kromě nebe.",
+  "explanation": "Cestu na mulách bobři snášeli špatně, přehřívali se a nežrali. Letělo jich 76 v bednách, které se při dopadu samy otevřely, a přežili všichni až na jednoho.",
+  "about": "bobřích výsadkářích",
+  "more_fact": "Bedny předem zkoušel bobr Geronimo, kterého shazovali znovu a znovu. Za odměnu letěl prvním ostrým letem i s třemi samicemi. Zapomenutý film z akce našla historička v archivu až v roce 2015.",
+  "irony_prompt": "One very serious plump beaver in aviator goggles hanging under a big white army parachute fills the frame, paws folded, floating down towards a pine valley with a shining creek. Smaller and subordinate: more tiny beavers under parachutes in the distance, an open wooden crate swinging, an astonished moose looking up. MOOD: heroic, absurd, adventurous."
+ },
+ {
+  "id": "us-x-veliceny-bankrotar",
+  "cc": "us",
+  "country": "USA",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se roku 1859 v San Francisku sám prohlásil zkrachovalý obchodník Joshua Norton?",
+  "answer": "Císařem Spojených států",
+  "distractors": [
+   "Papežem Divokého západu",
+   "Admirálem Tichého oceánu",
+   "Králem všech zlatokopů"
+  ],
+  "quip_correct": "Správně. Žádná kampaň, žádné volby a přízeň lidu až do smrti.",
+  "quip_wrong": "Na to byl příliš skromný, nebo naopak málo. Norton mířil rovnou nad prezidenta.",
+  "explanation": "Přišel o majetek při spekulaci s rýží. San Francisco na hru přistoupilo: některé restaurace braly jeho vlastní bankovky a strážníci mu na ulici salutovali.",
+  "about": "císaři Nortonovi",
+  "more_fact": "Dekretem zrušil Kongres, který ho ignoroval, a opakovaně nařizoval postavit most do Oaklandu. Ten se opravdu otevřel v roce 1936. Na Nortonův pohřeb v roce 1880 přišlo podle novin přes deset tisíc lidí.",
+  "irony_prompt": "One majestic bearded man in a shabby blue military uniform with big golden epaulettes and a tall beaver hat with a feather fills the frame, solemnly inspecting a San Francisco street as if it were his palace hall. Smaller and subordinate: a policeman saluting with a smile, two street dogs walking as his royal guard, a patched umbrella carried like a sceptre. MOOD: regal, tender, eccentric."
+ },
+ {
+  "id": "us-x-strop-nad-verandou",
+  "cc": "us",
+  "country": "USA",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč lidé na americkém Jihu podle tradice natírají stropy verand světle modrou barvou?",
+  "answer": "Aby dovnitř nemohli duchové",
+  "distractors": [
+   "Aby se dům líp prodával",
+   "Aby uctili barvu Konfederace",
+   "Aby se večer líp svítilo"
+  ],
+  "quip_correct": "Ano. Zabezpečení domu za cenu jedné plechovky barvy.",
+  "quip_wrong": "Kdepak, nic pozemského v tom není. Nátěr míří na návštěvy, které neklepou.",
+  "explanation": "Pověra pochází od Gullahů, potomků zotročených Afričanů z pobřeží Karolíny a Georgie. Přízraky prý nepřekročí vodu a modrá je má zmást.",
+  "about": "modrých stropech verand",
+  "more_fact": "Odstínu se říká „haint blue“, podle jižanského výrazu pro ducha. Barva se podle tradice získávala z indiga, které se pěstovalo na tamních plantážích, a dnes ji prodávají běžné obchody s nátěry.",
+  "irony_prompt": "One plump confused white ghost hovering at the edge of a Southern wooden porch fills the frame, dipping its toe upwards towards the watery pale blue ceiling as if testing the temperature of a swimming pool. Smaller and subordinate: an old Black lady in a rocking chair calmly sipping iced tea, a sleepy hound, Spanish moss hanging from an oak. MOOD: spooky, sleepy, charming."
+ },
+ {
+  "id": "us-x-farmar-s-vidlemi",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kdo stál modelem přísnému farmáři s vidlemi na slavném obraze Americká gotika?",
+  "answer": "Malířův zubař",
+  "distractors": [
+   "Malířův otec",
+   "Malířův farář",
+   "Malířův soused"
+  ],
+  "quip_correct": "Přesně. Najednou je jasné, proč z toho pohledu bolí stolička.",
+  "quip_wrong": "Logické, jenže Grant Wood si vybral tvář, kterou znal zespodu, z křesla a s pusou dokořán.",
+  "explanation": "Jmenoval se Byron McKeeby. Žena vedle něj je malířova sestra Nan a nepředstavuje manželku, ale farmářovu dceru. Každý z nich pózoval zvlášť.",
+  "about": "Americké gotice",
+  "more_fact": "Obraz získal v Chicagu bronz a tři sta dolarů. Iowané se nejdřív urazili, že je malíř ukázal jako zachmuřené puritány. Domek s gotickým oknem, který ho inspiroval, stojí v městečku Eldon dodnes.",
+  "irony_prompt": "One stern bald thin old man in round glasses, a dark jacket over overalls and a white dentist's coat on top fills the frame, holding upright a pitchfork whose three prongs end in tiny dental mirrors, a small white wooden house with a pointed window behind him. Smaller and subordinate: a nervous cow with its mouth open wide, a toothbrush growing in a flower pot, a hen covering its beak. MOOD: stern, deadpan, comical."
+ },
+ {
+  "id": "us-x-uprava-micku",
+  "cc": "us",
+  "country": "USA",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se v nejvyšší baseballové lize potírají nové míčky, aby nadhazovačům neklouzaly?",
+  "answer": "Bahnem z tajného místa u řeky",
+  "distractors": [
+   "Voskem ze svíček z Vermontu",
+   "Práškem z drcených lastur",
+   "Popelem ze spálených dubových pálek"
+  ],
+  "quip_correct": "Ano. Miliardový byznys stojí na kýblu bláta z New Jersey.",
+  "quip_wrong": "Zní to vznešeněji než skutečnost. Ta se nabírá lopatou a chlapík, který ji nabírá, o tom lže i náhodným chodcům.",
+  "explanation": "Nový míček je moc hladký a lesklý. Ve 30. letech trenér Lena Blackburne objevil jemné bahno u řeky Delaware a od 50. let ho používaly všechny týmy.",
+  "about": "baseballovém bahnu",
+  "more_fact": "Přesné místo zná jen rodinná firma, která bahno těží. Majitel sesbírá zhruba 450 kilogramů ročně, nechá je přes zimu uležet, a když ho někdo načapá, vymlouvá se třeba na hnojivo pro zahrádku.",
+  "irony_prompt": "One gleaming white baseball with red stitching lounging in a wooden tub of smooth dark river mud like a guest in a luxury spa fills the frame, two slices of cucumber resting on it. Smaller and subordinate: a secretive man in rubber boots sneaking through reeds with a shovel and bucket, a suspicious heron, a row of clean balls waiting their turn. MOOD: relaxed, secretive, silly."
+ },
+ {
+  "id": "us-x-prijmeni-rancera",
+  "cc": "us",
+  "country": "USA",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Slovo maverick, tedy nezávislý rebel, vzniklo z příjmení texaského majitele stád. Co Samuel Maverick nedělal?",
+  "answer": "Neznačkoval svůj dobytek",
+  "distractors": [
+   "Nenosil nikdy revolver",
+   "Neplatil žádné daně ze stáda",
+   "Nezdravil místní šerify"
+  ],
+  "quip_correct": "Trefa. Stačilo zapomenout na jednu povinnost a je z toho životní postoj.",
+  "quip_wrong": "Na rebela dobrý tip, ale za slávou stojí obyčejná nedbalost. Poznat to bylo na zadku každé krávy.",
+  "explanation": "Toulavému teleti bez vypáleného znaku se v Texasu začalo říkat „maverick“. Od zvířat se výraz přenesl na lidi, kteří nepatří do žádného stáda.",
+  "about": "slově maverick",
+  "more_fact": "Smysl pro slova v rodině zůstal. Vnuk Maury Maverick, texaský kongresman, vymyslel v roce 1944 výraz „gobbledygook“ pro nesrozumitelnou úřední hatmatilku, která mu připomínala hudrování krocana.",
+  "irony_prompt": "One rebellious young longhorn calf with sunglasses and a smooth unmarked brown hide fills the frame, standing proudly alone with its head held high while a whole herd behind it walks in the opposite direction. Smaller and subordinate: a puzzled cowboy scratching his head with a cold branding iron, a tumbleweed, a vulture nodding in respect. MOOD: defiant, dusty, cool."
+ },
+ {
+  "id": "us-x-zelenina-u-soudu",
+  "cc": "us",
+  "country": "USA",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč Nejvyšší soud USA v roce 1893 řešil, jestli je rajče ovoce, nebo zelenina?",
+  "answer": "Ze zeleniny se platilo clo",
+  "distractors": [
+   "Ovoce se nesmělo dávat na pizzu",
+   "Vojáci měli nárok jen na zeleninu",
+   "Zelenina se nesměla prodávat v neděli"
+  ],
+  "quip_correct": "Ano. Botanika skončila tam, kde začaly celní sazby.",
+  "quip_wrong": "Hezká kuchařská zápletka, ale nejvyšší soudci se probudí až tehdy, když jde o peníze státu.",
+  "explanation": "Dovozce John Nix tvrdil, že rajče je plod, tedy ovoce beze cla. Soud jednomyslně rozhodl proti němu: lidé ho jedí k hlavnímu chodu, ne jako dezert.",
+  "about": "rajčeti před soudem",
+  "more_fact": "Soudce Gray připustil, že botanicky jde o plod, stejně jako u okurky, dýně nebo fazolí. Rozhodla ale běžná řeč. Na rozsudek se v roce 2005 odvolávali i zákonodárci v New Jersey, když chtěli rajče za státní zeleninu.",
+  "irony_prompt": "One big shiny round red tomato with a worried expression fills the frame, sitting in a carved wooden witness chair in a grand courtroom and raising a tiny green leaf as if taking an oath. Smaller and subordinate: a stern judge in a black robe with a napkin tucked under his chin, a banana and a carrot sitting on opposite benches, a customs officer counting coins. MOOD: solemn, absurd, witty."
+ },
+ {
   "id": "us-t-nejvic-olympijskych-zlatych",
   "cc": "us",
   "country": "USA",

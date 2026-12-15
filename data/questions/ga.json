@@ -1914,5 +1914,173 @@
   "about": "vstupu Gabonu do Commonwealthu",
   "more_fact": "Vstupem do Commonwealthu získal Gabon přístup k novým vzdělávacím a obchodním programům, aniž by se musel vzdát svého francouzského jazyka a tradic.",
   "irony_prompt": "A ceremonial flagpole fills the frame, two different national flags raised side by side against a bright sky. Smaller and subordinate: a small formal delegation standing at attention below; a red carpet leading toward a building entrance; pigeons scattering near the flagpole's base. MOOD: ceremonial, surprising, wry."
+ },
+ {
+  "id": "ga-x-obyvatele-jeskyne",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč mají někteří trpasličí krokodýli v gabonských jeskyních Abanda podle vědců oranžovou kůži?",
+  "answer": "Louhuje ji netopýří trus ve vodě",
+  "distractors": [
+   "Žerou oranžové jeskynní kraby",
+   "Obarvila ji rez ze starých železných dolů",
+   "Vylíhli se z vajec bez pigmentu"
+  ],
+  "quip_correct": "Ano. Lázeňský pobyt, po kterém člověk netouží, ale barvu to chytne.",
+  "quip_wrong": "Krabí dieta funguje u plameňáků. Tihle krokodýli spíš celé roky sedí v něčem horším.",
+  "explanation": "Voda plná guana je silně žíravá a kůži časem vybělí dooranžova. Nejvýraznější barvu mají velcí dospělí samci.",
+  "about": "oranžových krokodýlech",
+  "more_fact": "Ve tmě se krokodýli živí netopýry a jeskynními cvrčky. Vychází jim to dobře: mladí z jeskyní bývají v lepší kondici než jejich příbuzní venku v pralese.",
+  "irony_prompt": "A chubby bright orange dwarf crocodile lounging in a dark cave pool as if in a luxury spa fills the frame, with a towel wrapped around its head and a blissful smile. Smaller and subordinate: a row of embarrassed bats hanging from the ceiling, a cricket holding a tray, an ordinary grey-green crocodile staring in shock from the entrance. MOOD: smug, steamy, hilarious."
+ },
+ {
+  "id": "ga-x-pad-do-pasti",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co zachránilo roku 1895 britskou cestovatelku Mary Kingsleyovou, když v gabonském pralese spadla do jámy s kůly?",
+  "answer": "Tlustá dlouhá sukně",
+  "distractors": [
+   "Pevný kožený korzet",
+   "Srolovaný stan na zádech",
+   "Klobouk z korku"
+  ],
+  "quip_correct": "Přesně. Viktoriánská móda konečně k něčemu byla.",
+  "quip_wrong": "Korzet tentokrát jen škrtil. Kůly zastavilo to, co doma všichni považovali za nepraktické.",
+  "explanation": "Past na zvěř byla hluboká přes čtyři metry. Kingsleyová pak v knize chválila požehnání dobré sukně, které člověk docení právě na kůlech.",
+  "about": "Mary Kingsleyové",
+  "more_fact": "Z řeky Ogooué přivezla ryby, které věda do té doby neznala, a tři druhy dostaly jméno po ní. Po návratu na podzim 1895 objížděla Británii s přednáškami o životě v západní Africe.",
+  "irony_prompt": "A Victorian lady explorer in an enormous thick black wool skirt fills the frame, sitting calmly at the bottom of a jungle pit on top of wooden stakes as if on a garden cushion, sipping tea. Smaller and subordinate: two worried guides peering over the edge, a monkey lowering a vine, a small umbrella stuck in the mud. MOOD: unflappable, witty, adventurous."
+ },
+ {
+  "id": "ga-x-otazka-pred-oltarem",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co si musí snoubenci v Gabonu vybrat pro úřady, když uzavírají manželství?",
+  "answer": "Zda chtějí monogamii, nebo polygamii",
+  "distractors": [
+   "Zda budou žít u rodičů nevěsty či ženicha",
+   "Která z rodin pojmenuje první dítě",
+   "Jakým jazykem budou mluvit doma"
+  ],
+  "quip_correct": "Správně. Takovou otázku je lepší probrat doma, ne až před oddávajícím.",
+  "quip_wrong": "Bydlení u tchyně by taky stálo za kolonku. Úřad ale zajímá ještě choulostivější věc.",
+  "explanation": "Volba patří do oddacího listu vedle majetkového režimu. Kdo zvolí polygamii, má automaticky oddělené jmění.",
+  "about": "gabonských svatbách",
+  "more_fact": "Vojáci měli volbu užší. Dekret z roku 1976 jim předepisoval manželství s jedinou partnerkou a na výjimku potřebovali zvláštní povolení příslušného úřadu.",
+  "irony_prompt": "A nervous Gabonese groom with dark skin in an elegant suit fills the frame, sweating as he stands between a single chair on one side and a very long row of chairs on the other. Smaller and subordinate: his bride in a white dress with raised eyebrow and folded arms, a calm mayor with a sash, a chicken settling on one of the spare chairs. MOOD: tense, warm, comic."
+ },
+ {
+  "id": "ga-x-spor-o-starou-masku",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se starší francouzský pár v roce 2023 soudil s vetešníkem kvůli gabonské masce ngil?",
+  "answer": "Koupil ji za 150 eur a vydražil za miliony",
+  "distractors": [
+   "Vrátil jim místo originálu zručný padělek",
+   "Rozřezal ji a prodával po kouskách",
+   "Přetřel ji lakem a zničil tím celou její cenu"
+  ],
+  "quip_correct": "Ano. Úklid půdy je nejdražší domácí práce na světě.",
+  "quip_wrong": "Padělek by byl aspoň zločin jako z filmu. Tady stačil poctivý podpis pod mizernou cenou.",
+  "explanation": "V dražbě v Montpellier vynesla 4,2 milionu eur. Soud v Alès prodej uznal, protože si prodávající cenu měli nechat ověřit.",
+  "about": "masce ngil",
+  "more_fact": "Masky ngil nosili členové tajného spolku lidu Fang, který dohlížel na pořádek a spravedlnost. Dochovalo se jich asi tucet a Gabon u soudu žádal, aby se tahle vrátila domů.",
+  "irony_prompt": "A long narrow pale wooden African mask with a calm heart-shaped face dominates the frame, resting on a velvet cushion in a dusty attic under a beam of golden light. Smaller and subordinate: an elderly couple clutching their heads in disbelief, a flea market cart with a broken lamp, a moth flying out of an empty purse. MOOD: ironic, hushed, rueful."
+ },
+ {
+  "id": "ga-x-triumf-v-libreville",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč bylo tak dojemné, že Zambie vyhrála africký fotbalový šampionát 2012 právě v gabonské metropoli Libreville?",
+  "answer": "Nedaleko zahynul její tým z roku 1993",
+  "distractors": [
+   "Celý tým tvořili kluci z jedné vesnice",
+   "Trenér se tam narodil v den výkopu",
+   "Hrála celý turnaj bez náhradníků"
+  ],
+  "quip_correct": "Správně. Některé tituly váží víc než samotný pohár.",
+  "quip_wrong": "Kluci z jedné vesnice by byli hezká pohádka. Skutečný příběh je mnohem smutnější i silnější.",
+  "explanation": "Letadlo s reprezentací se po mezipřistání zřítilo do moře krátce po startu. Finále 2012 rozhodly až penalty, 8:7 nad Pobřežím slonoviny.",
+  "about": "zambijském triumfu",
+  "more_fact": "Hvězda devadesátých let Kalusha Bwalya do osudného letadla nenastoupil. V roce 2012 přijel do Gabonu jako šéf zambijského fotbalového svazu a titul viděl na vlastní oči.",
+  "irony_prompt": "A single old leather football wrapped in a garland of white flowers fills the frame, resting on a quiet sandy beach at sunrise while gentle waves reach toward it. Smaller and subordinate: a plain golden cup with a smooth bare surface standing in the sand behind, a row of footprints leading to the water, one green and orange scarf folded beside the ball. MOOD: quiet, respectful, hopeful."
+ },
+ {
+  "id": "ga-x-dve-mesta-jedno-jmeno",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jméno gabonského Libreville znamená totéž co název jiné africké metropole. Ve které zemi ta druhá leží?",
+  "answer": "V Sierra Leone",
+  "distractors": [
+   "V Libérii",
+   "V Namibii",
+   "V Rovníkové Guineji"
+  ],
+  "quip_correct": "Ano. Freetown a Libreville, jedno svobodné město ve dvou slovnících.",
+  "quip_wrong": "Libérie láká, svobodu má přímo v názvu státu. Její Monrovia se ale jmenuje po americkém prezidentovi.",
+  "explanation": "Freetown i Libreville znamenají „svobodné město“. V obou případech jde o připomínku lidí osvobozených z otroctví.",
+  "about": "názvech afrických měst",
+  "more_fact": "Druhé nejznámější gabonské město Port-Gentil nic „milého“ neslibuje, ačkoli to francouzsky tak zní. Nese jen příjmení koloniálního správce Émila Gentila.",
+  "irony_prompt": "Two identical twin parrots in different hats, one in a French beret and one in a British bowler, dominate the frame, perched beak to beak on the same broken chain and staring at each other in surprise. Smaller and subordinate: a palm-lined harbour on the left, a cotton tree on the right, a small rowing boat between them. MOOD: surprised, bright, cheerful."
+ },
+ {
+  "id": "ga-x-plod-na-ktery-se-zapomina",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se podle tradice jmenuje sladký gabonský plod oubli, tedy francouzsky „zapomnění“?",
+  "answer": "Děti po něm zapomenou na mateřské mléko",
+  "distractors": [
+   "Opilci po něm zapomenou na palmové víno",
+   "Lovci po něm zapomenou cestu z pralesa",
+   "Sběrači zapomínají, kde keř roste"
+  ],
+  "quip_correct": "Správně. Nejsladší konec kojení v dějinách.",
+  "quip_wrong": "Zapomenout na palmové víno? Tak sladké zase nic není. Plod prý přebije jen maminku.",
+  "explanation": "Dužina obsahuje bílkovinu brazzein, která je až dvoutisíckrát sladší než cukr a nemá skoro žádné kalorie. Popsali ji v roce 1994.",
+  "about": "plodu oubli",
+  "more_fact": "Gorily nížinné mají v genu pro vnímání sladkého dvě mutace a vědci je nikdy neviděli plody oubli jíst. Rostlina sladkost jen předstírá a gorila jí na to neskočí.",
+  "irony_prompt": "One large round bright red berry, shaped like a smooth ball with juicy pulp showing where a bite is missing, fills the frame, hugged blissfully by a chubby Gabonese toddler with dark skin. Smaller and subordinate: a forgotten clay milk jug lying on its side, a gorilla turning away unimpressed, an ant wearing a napkin. MOOD: sweet, dreamy, funny."
+ },
+ {
+  "id": "ga-x-bitva-o-gabon",
+  "cc": "ga",
+  "country": "Gabon",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proti komu bojovali v listopadu 1940 v Gabonu vojáci generála de Gaulla?",
+  "answer": "Proti Francouzům věrným Vichy",
+  "distractors": [
+   "Proti Španělům z Rovníkové Guineje",
+   "Proti německému Afrikakorpsu",
+   "Proti italským výsadkářům"
+  ],
+  "quip_correct": "Přesně tak. Válka o to, která Francie je ta pravá, se vedla i na rovníku.",
+  "quip_wrong": "Afrikakorps by musel z pouště přes půl kontinentu. Soupeř tu mluvil stejným jazykem.",
+  "explanation": "Libreville padlo 10. listopadu a Port-Gentil o dva dny později. Svobodná Francie tak získala celou Francouzskou rovníkovou Afriku.",
+  "about": "bitvě o Gabon",
+  "more_fact": "U Libreville se utkaly i dvě sesterské lodě. Savorgnan de Brazza, plující pro Svobodnou Francii, rozstřílela na vrak vichystickou Bougainville, postavenou podle stejných plánů.",
+  "irony_prompt": "Two identical empty officer's kepis placed at opposite ends of one long bare wooden table dominate the frame, a deep crack running through the table exactly between them, jungle and sea visible through an open window behind. Smaller and subordinate: a folded map with a completely bare back, a single palm leaf, a calm grey ship on the horizon. MOOD: sombre, tense, reflective."
  }
 ]
