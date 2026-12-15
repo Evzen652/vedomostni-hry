@@ -2038,5 +2038,257 @@
   "explanation": "Mauzoleum v Ágře nechal postavit císař Šáhdžahán pro svou ženu Mumtáz Mahal. Stavba trvala přes dvacet let.",
   "about": "stavbě Tádž Mahalu",
   "more_fact": "Bílý mramor se vozil z lomů v Makráně, vzdálených stovky kilometrů. Na stavbě prý pracovalo přes tisíc slonů."
+ },
+ {
+  "id": "in-t-autor-knihy-dzungli",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který spisovatel narozený v Bombaji napsal Knihu džunglí o chlapci Mauglím?",
+  "answer": "Rudyard Kipling",
+  "distractors": [
+   "Roald Dahl",
+   "Daniel Defoe",
+   "Jules Verne"
+  ],
+  "quip_correct": "Vlci, medvěd a panter vychovají kluka líp než leckterá školka. A ještě ho naučí zákon džungle zpaměti.",
+  "quip_wrong": "Dobrý vypravěč, špatná džungle. Ten pravý strávil v Indii dětství a pak se k ní celý život vracel aspoň na papíře.",
+  "explanation": "Kipling prožil v Indii prvních šest let, mluvil hindustánsky dřív než anglicky a k rodičům ho prý musel posílat sluha s napomenutím, ať mluví „anglicky s tatínkem“. Knihu napsal o mnoho let později ve Vermontu.",
+  "about": "Rudyardu Kiplingovi",
+  "more_fact": "Jméno Rudyard dostal po jezeře v Anglii, u kterého se jeho rodiče seznámili. Nobelovu cenu za literaturu převzal roku 1907 ve dvaačtyřiceti, dodnes jako nejmladší v té kategorii.",
+  "irony_prompt": "A Victorian gentleman with a bushy moustache and round spectacles sitting at a small wooden desk right in the middle of a lush jungle fills the frame, scribbling into a notebook with bare pages while wild animals crowd around reading over his shoulder. Smaller and subordinate: a tiger raising a paw as if to correct him; a monkey stealing his inkpot; an elephant holding a parasol over his head. MOOD: lush, literary, playful."
+ },
+ {
+  "id": "in-t-naramek-pro-bratra",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co dá v Indii sestra bratrovi o svátku Rakšábandhan?",
+  "answer": "Náramek z barevných nití",
+  "distractors": [
+   "Klíče od rodinného domu",
+   "Slib, že mu nebude brát věci",
+   "Talíř se slanými sladkostmi"
+  ],
+  "quip_correct": "Za jeden náramek ji bratr musí celý život chránit. Nejvýhodnější obchod v historii Indie.",
+  "quip_wrong": "To by se hodilo, ale zvyk je mnohem vychytralejší. Sestra dá málo a dostane víc.",
+  "explanation": "Sestra uváže bratrovi na zápěstí ozdobnou nit zvanou rákhí a on jí na oplátku slíbí ochranu a dá dárek nebo peníze. Náramek nemusí dostat jen pokrevní bratr, svátek umí udělat bratry i ze sousedů.",
+  "about": "svátku Rakšábandhan",
+  "more_fact": "Roku 1905 vyzval básník Rabíndranáth Thákur hinduisty a muslimy, aby si navzájem uvazovali rákhí na protest proti rozdělení Bengálska. Svátek rodiny se tak stal na den svátkem celé země.",
+  "irony_prompt": "A tiny smug girl tying a sparkling woven bracelet onto the wrist of an enormous muscular older brother fills the frame, his other arm already loaded with gift boxes for her. Smaller and subordinate: a younger brother hiding behind a curtain; a plate of round orange sweets; a parrot wearing a matching bracelet. MOOD: sweet, cheeky, festive."
+ },
+ {
+  "id": "in-t-chleba-na-stene",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kam přilepí indický pekař placku naan, aby se upekla?",
+  "answer": "Na vnitřní stěnu hliněné pece",
+  "distractors": [
+   "Na dno rozpálené železné pánve",
+   "Na rozpálený kámen u ohniště",
+   "Na plech nad otevřeným uhlím"
+  ],
+  "quip_correct": "Placka, která drží na zdi líp než leckterá tapeta. A když spadne, je to pro kuchaře ostuda celé ulice.",
+  "quip_wrong": "Takhle by se upekla taky, jen by neměla ty puchýřky a typickou kouřovou vůni. Trik je v hodně zvláštní peci.",
+  "explanation": "Tandúr je baňatá hliněná pec rozpálená na stovky stupňů. Pekař těsto plácne na její stěnu, za pár minut ho nabodne háčkem a vytáhne.",
+  "about": "placce naan",
+  "more_fact": "Slovo naan pochází z perštiny a znamená prostě chléb. Kdo si tedy objedná „chléb naan“, žádá vlastně o chléb chléb.",
+  "irony_prompt": "A long flat teardrop-shaped bread clinging with both little hands to the inside wall of a glowing round clay oven, looking terrified but determined, fills the frame. Smaller and subordinate: a baker's bare arm reaching in with a long iron hook; a second bread already golden and cheering; a cat napping on the warm oven lid. MOOD: hot, dramatic, funny."
+ },
+ {
+  "id": "in-t-cislo-z-niceho",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Historie",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co indičtí matematici jako první zavedli jako plnohodnotné číslo, se kterým se dá počítat?",
+  "answer": "Nulu",
+  "distractors": [
+   "Zlomek",
+   "Číslo pí",
+   "Nekonečno"
+  ],
+  "quip_correct": "Nic, a přitom to změnilo všechno. Bez ní by se z milionu stal jen jeden a hromada mezer.",
+  "quip_wrong": "S tím si hráli i jinde a dřív. Indie přidala něco, co vypadá jako nic, a přesto to mělo vlastní pravidla.",
+  "explanation": "Brahmagupta v 7. století sepsal, co se stane, když k nule něco přičteš, odečteš nebo jí násobíš. Prázdné místo v číslech se dřív jen vynechávalo nebo označovalo tečkou.",
+  "about": "nule",
+  "more_fact": "Číslice 0 až 9 říkáme arabské, protože k nám dorazily přes arabské učence. V Evropě se dlouho nedůvěřovaly: Florencie je roku 1299 zakázala v účetnictví, prý kvůli snadnému falšování.",
+  "irony_prompt": "A plump, very proud round zero fills the frame, sitting on a royal cushion while a long row of other digits bows to it. Smaller and subordinate: a robed scholar scratching his head over an abacus; a donkey carrying a bag of beads; a lone candle. MOOD: majestic, clever, absurd."
+ },
+ {
+  "id": "in-t-nejdestivejsi-vesnice",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím drží rekord indická vesnice Mawsynram v horách státu Méghálaja?",
+  "answer": "Spadne tam nejvíc deště na světě",
+  "distractors": [
+   "Je to nejvýš položená vesnice světa",
+   "Je tam nejsilnější vítr na pevnině",
+   "Nebyl tam nikdy naměřený mráz"
+  ],
+  "quip_correct": "Na dovolenou tam nikdo nebalí plavky, protože se koupe celý rok, i když nechce.",
+  "quip_wrong": "Jejím trumfem není výška ani vítr. Spíš to, že tam ani pračka nemusí mít vodovod.",
+  "explanation": "Za rok tam napadá kolem dvanácti metrů srážek, tedy asi dvacetkrát víc než v Praze. Vlhký vzduch od Bengálského zálivu narazí do kopců a vyprší se rovnou na ně.",
+  "about": "vesnici Mawsynram",
+  "more_fact": "Místní nosí na zádech knup, deštník z bambusu a listí ve tvaru želvího krunýře, takže mají volné ruce. Na střechy se prý dává tráva, aby nebubnování deště nebylo slyšet tolik.",
+  "irony_prompt": "A cheerful villager under a huge woven turtle-shell rain hood fills the frame, wading calmly through a torrential downpour while carrying a basket of tea leaves. Smaller and subordinate: a fish swimming past at head height; a cloud with a guilty face; a goat wearing a tiny raincoat. MOOD: soggy, cheerful, lush."
+ },
+ {
+  "id": "in-a-nezastavitelny-vuz",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Angličtina říká nezastavitelné drtivé síle juggernaut. Odkud to slovo pochází?",
+  "answer": "Od obřího chrámového vozu boha Džagannátha",
+  "distractors": [
+   "Od jména slavného válečného slona",
+   "Od kanonu, který dobyl Dillí",
+   "Od první indické parní lokomotivy"
+  ],
+  "quip_correct": "Bůh si jednou za rok vyjede na projížďku a svět z toho má slovo pro buldozery.",
+  "quip_wrong": "Slon by se na to hodil, ale za slovo vděčí něčemu ještě těžšímu. A taky posvátnějšímu.",
+  "explanation": "V Purí se každý rok vyveze socha boha na voze vysokém jako dům, který táhnou tisíce poutníků. Evropští cestovatelé o něm šířili přehnané historky, že se pod jeho kola vrhají věřící.",
+  "about": "slově juggernaut",
+  "more_fact": "Vozy se na každou slavnost stavějí znovu ze dřeva a po ní rozeberou. Chrámová kuchyně, která poutníky živí, prý denně nakrmí desítky tisíc lidí v hliněných hrncích na dřevěném ohni.",
+  "irony_prompt": "A colossal wooden temple chariot with towering striped canopies and huge wheels fills the frame, pulled by thousands of joyful pilgrims on thick ropes. Smaller and subordinate: a tiny European traveller frantically scribbling in a notebook with bare pages; a sacred cow riding on the chariot's step; a monkey steering from the top. MOOD: joyful, enormous, chaotic."
+ },
+ {
+  "id": "in-a-muz-co-pohnul-horou",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Dašrath Mándžhí z chudé vesnice v Biháru se roku 1960 pustil do práce, kterou dokončil až po dvaadvaceti letech. Co udělal?",
+  "answer": "Proklestil kladivem a dlátem cestu skrz horu",
+  "distractors": [
+   "Vykopal sám studnu hlubokou jako věž",
+   "Vysázel na holé pláni celý les",
+   "Postavil školu z kamenů z řeky"
+  ],
+  "quip_correct": "Kdo ještě tvrdí, že nemá čas na posilovnu, ať si přečte jeho životopis.",
+  "quip_wrong": "Úctyhodné, ale jeho protivník byl tvrdší. Nešlo o vodu ani stromy, šlo o kámen, a hodně kamene.",
+  "explanation": "Jeho žena se zranila na stezce přes skalnatý hřbet a lékař byl daleko. Sám s kladivem a dlátem pak prosekal průrvu dlouhou asi sto deset metrů, která cestu do města zkrátila o desítky kilometrů.",
+  "about": "Dašrathu Mándžhím",
+  "more_fact": "Vesničané se mu léta posmívali, že je blázen. Po jeho smrti o něm vznikl film i poštovní známka a stát tudy později postavil silnici.",
+  "irony_prompt": "A thin determined old man with a white beard and a simple hammer and chisel standing in a deep straight canyon carved through a rocky ridge fills the frame, a cheerful village bustling through it behind him. Smaller and subordinate: a goat climbing the old dangerous path above and looking jealous; a water jar on his shoulder; a single flower growing from the rock. MOOD: stubborn, heroic, warm."
+ },
+ {
+  "id": "in-a-chram-krys",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V chrámu Karní Máty v rádžasthánském Déšnoku mají výsadní postavení zvláštní obyvatelé. Kdo?",
+  "answer": "Tisíce krys",
+  "distractors": [
+   "Stovky želv",
+   "Tisíce holubů",
+   "Stovky koček"
+  ],
+  "quip_correct": "Jediný chrám, kde se kočka nedostane přes ochranku. A jídlo okousané krysou je čest, ne reklamace.",
+  "quip_wrong": "Ti by tu měli smůlu. Zdejší hostitelé mají ocásky, ostré zoubky a velmi dobrou chuť.",
+  "explanation": "Věřící je považují za převtělené členy rodu světice a krmí je mlékem a sladkostmi. Zahlédnout bílou krysu prý přináší štěstí, a když člověk nějakou zašlápne, má ji nahradit sochou ze zlata nebo stříbra.",
+  "about": "chrámu Karní Máty",
+  "more_fact": "Návštěvníci musí jít bosí, takže se jim krysy klidně prohánějí přes nohy. Okna a dvory chrání sítě, aby se k hostům nedostali dravci.",
+  "irony_prompt": "A huge silver bowl of milk fills the frame, surrounded by hundreds of happy little brown rats sipping in a perfect circle like a family dinner. Smaller and subordinate: one rare white rat wearing a tiny marigold garland; a barefoot visitor tiptoeing with comic caution; a frustrated cat peeking through a net. MOOD: holy, crowded, funny."
+ },
+ {
+  "id": "in-a-zahrada-z-odpadu",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Silniční úředník Nek Čand začal roku 1957 tajně tvořit sochařskou zahradu, kterou dnes vidí tisíce lidí denně. Z čeho ji postavil?",
+  "answer": "Ze střepů a odpadu ze zbouraných vesnic",
+  "distractors": [
+   "Z kamenů, které nosily slony z hor",
+   "Z mramoru ukradeného z paláce",
+   "Z písku, který sám ztvrdil v peci"
+  ],
+  "quip_correct": "Recyklace dřív, než to bylo cool. Úřady ho za to chtěly nejdřív zbourat i se sochami.",
+  "quip_wrong": "Mramor by se snadno postrádal, slony taky. Jeho poklad ležel u cesty a nikdo ho nechtěl.",
+  "explanation": "Osmnáct let ji budoval v noci v chráněném lese u Čandígarhu, kde se stavět nesmělo. Když ji úředníci objevili, místo demolice mu dali plat a padesát dělníků.",
+  "about": "Skalní zahradě v Čandígarhu",
+  "more_fact": "Tisíce postaviček mají na sobě nalámané talíře, náramky, obkládačky i zásuvky. Socha z jeho zahrady stojí dnes i ve Washingtonu v dětském muzeu.",
+  "irony_prompt": "A whimsical army of little dancing figures covered in mosaic of broken plates, glass bangles and tiles fills the frame, marching out of a forest clearing. Smaller and subordinate: a startled official in a sola topi dropping his clipboard; a bicycle loaded with junk leaning on a rock; a peacock made of toilet bowls. MOOD: magical, scrappy, triumphant."
+ },
+ {
+  "id": "in-a-mars-levneji-nez-film",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Indická sonda Mangalján doletěla roku 2014 k Marsu. S čím se často srovnával její rozpočet?",
+  "answer": "S hollywoodským filmem o vesmíru",
+  "distractors": [
+   "S cenou nové rychlíkové tratě",
+   "S ročním platem fotbalové hvězdy",
+   "S cenou jednoho stíhacího letadla"
+  ],
+  "quip_correct": "Do vesmíru doopravdy za méně peněz, než stálo do něj jen naoko. Kameraman by se měl začít bát.",
+  "quip_wrong": "I tohle by sedělo, jenže porovnání, které obletělo svět, mířilo na filmové studio. Bylo to vtipnější a ještě k tomu pravda.",
+  "explanation": "Mise stála asi 74 milionů dolarů, zatímco film Gravitace přes sto milionů. Indie se tak jako první země dostala k Marsu hned napoprvé.",
+  "about": "sondě Mangalján",
+  "more_fact": "Fotka vědkyň v pestrých sárí, jak slaví v řídicím středisku, obletěla svět a změnila představu, jak vypadají lidé od raket. Sonda vydržela u Marsu přes sedm let místo plánovaného půlroku.",
+  "irony_prompt": "A small golden space probe wearing a cheerful garland of marigolds fills the frame, cheekily circling a red planet while waving to a far-off film camera with a director slumped in his chair. Smaller and subordinate: a tiny moon wearing sunglasses; a cup of masala tea floating weightless; a wallet with moths flying out. MOOD: plucky, cosmic, cheeky."
+ },
+ {
+  "id": "in-a-kari-od-portugalcu",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ostré kari vindaloo z Goy si turisté často vykládají jako jídlo s bramborami. Odkud se doopravdy vzal jeho název?",
+  "answer": "Z portugalské marinády s vínem a česnekem",
+  "distractors": [
+   "Z hindského slova pro velmi pálivé",
+   "Ze jména kuchaře, který ho vymyslel",
+   "Z dávné zkratky britských námořníků"
+  ],
+  "quip_correct": "Brambory v tom nikdo nehledal, jen anglické menu omylem. A ještě dnes je tam někdo přidává, aby to sedělo.",
+  "quip_wrong": "Kdepak, ani žádný kuchař, ani námořníci. Za vším stojí koloniální kuchyně, kde se míchaly dva světy.",
+  "explanation": "Portugalci si do Goy přivezli vepřové nakládané ve víně a česneku, vinha d'alhos. Místní kuchaři víno nahradili octem a přidali chilli, které mimochodem do Indie dovezli taky Portugalci.",
+  "about": "kari vindaloo",
+  "more_fact": "Hindské slovo alu znamená brambora, a tak britské restaurace začaly do jídla brambory dávat. Kuchařská chyba tak přežila déle než portugalská kolonie.",
+  "irony_prompt": "A steaming clay bowl of fiery dark red stew fills the frame, with a portly Portuguese sailor in a feathered hat and a Goan cook with brown skin both claiming it and pulling the bowl in opposite directions. Smaller and subordinate: a confused potato sneaking into the bowl with a ladder; a garlic bulb sweating; a chilli pepper lighting a candle. MOOD: spicy, quarrelsome, comic."
+ },
+ {
+  "id": "in-a-ostepar-a-zelezny",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Oštěpař Nírádž Čópra získal v Tokiu 2021 historicky první olympijské zlato pro Indii v atletice. Koho si později vybral za trenéra?",
+  "answer": "Jana Železného",
+  "distractors": [
+   "Usaina Bolta",
+   "Ivana Lendla",
+   "Jaromíra Jágra"
+  ],
+  "quip_correct": "Indie má miliardu lidí, ale na oštěp si nakonec stejně musela zavolat do Česka.",
+  "quip_wrong": "Velká jména, jenže s oštěpem by nadělali víc škody než užitku. Nejlepší trenér na tuhle disciplínu je od nás.",
+  "explanation": "Čópra byl v dětství obézní a rodiče ho poslali sportovat, aby zhubl. Železný, držitel světového rekordu, ho začal trénovat na konci roku 2024 a v roce 2025 Ind poprvé hodil přes 90 metrů.",
+  "about": "Nírádžovi Čóprovi",
+  "more_fact": "Po tokijském zlatu vyhlásila indická atletická federace 7. srpen dnem oštěpu. Armádní stadion v Puné, kde trénoval, dnes nese jeho jméno.",
+  "irony_prompt": "A slim Indian javelin thrower with brown skin and wavy black hair fills the frame, launching a javelin so far that it skewers a passing cloud, while a stern bearded coach nods approvingly. Smaller and subordinate: a cricket ball looking jealous; a crowd raising hands with no flags anywhere; a small boy proudly holding a toy javelin. MOOD: soaring, proud, playful."
  }
 ]

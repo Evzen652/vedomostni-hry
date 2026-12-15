@@ -1992,5 +1992,257 @@
   "explanation": "Velkou pětku tvoří lev, slon, nosorožec, levhart a buvol.",
   "about": "Velké pětce",
   "more_fact": "Název vymysleli lovci. Šlo o pět zvířat, která bylo nejnebezpečnější lovit pěšky, velikost nerozhodovala."
+ },
+ {
+  "id": "za-t-rodak-z-bloemfonteinu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který autor slavných fantasy knih se narodil v jihoafrickém Bloemfonteinu?",
+  "answer": "J. R. R. Tolkien",
+  "distractors": [
+   "George R. R. Martin",
+   "Terry Pratchett",
+   "C. S. Lewis"
+  ],
+  "quip_correct": "Jednou, tam a zase zpátky. On zvládl jen to zpátky, a to mu byly tři roky.",
+  "quip_wrong": "Dobrá police v knihovně, špatný kontinent. Hledáme pána, který vymyslel jazyky a k nim teprve lidi, co jimi mluví.",
+  "explanation": "Otec tam pracoval v bance a matka s dětmi se vrátila do Anglie, když byly Johnovi tři. Z Afriky si pamatoval hlavně horko a jednoho velkého pavouka.",
+  "about": "Tolkienovi",
+  "more_fact": "Jako batole ho na zahradě kousl jedovatý pavouk a chůva ránu vysála. Obří pavoučice Odula v Pánu prstenů s tím podle Tolkiena prý nesouvisí, tolik pavouků v knihách ale nebude náhoda.",
+  "irony_prompt": "A solemn little toddler in a sunhat with big hairy feet, smoking a bubble pipe, fills the frame, sitting before a tiny round green door in the dry African savanna. Smaller and subordinate: a giraffe bending down to ring the doorbell; a big friendly spider knitting on the doorframe; a dragon-shaped cloud. MOOD: whimsical, warm, storybook."
+ },
+ {
+  "id": "za-t-ostrov-tulenu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Na kterém ostrově u Kapského Města strávil Nelson Mandela většinu svého věznění?",
+  "answer": "Na Robben Islandu",
+  "distractors": [
+   "Na Svaté Heleně",
+   "Na Dassen Islandu",
+   "Na Ostrově prince Edwarda"
+  ],
+  "quip_correct": "Vězni tu po nocích tajně studovali a ostrovu říkali univerzita. Přijímačky byly nepříjemné, zato absolventi řídili stát.",
+  "quip_wrong": "Na Svaté Heleně seděl Napoleon a ostatní ostrovy patří ptákům. Ten správný je na dohled od pláží Kapského Města.",
+  "explanation": "Mandela tu prožil osmnáct ze svých sedmadvaceti let za mřížemi. Dnes je z věznice muzeum a řadu prohlídek vedli bývalí političtí vězni.",
+  "about": "Robben Islandu",
+  "more_fact": "Jméno dali ostrovu Nizozemci podle tuleňů, kteří se tu vyvalovali. Dnes ostrov obývají hlavně tučňáci a daňci a od mola je vidět Stolová hora.",
+  "irony_prompt": "A single open cell window in a thick stone wall fills the frame, its bars bent into the shape of an open book, a bright view of the sea and a flat mountain beyond. Smaller and subordinate: a penguin standing attentively like a student; a stack of closed books with bare covers; a small green plant growing from a tin. MOOD: hopeful, quiet, bright."
+ },
+ {
+  "id": "za-t-podlaha-v-lanovce",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Místa",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Co během jízdy udělá podlaha v kabině lanovky na Stolovou horu?",
+  "answer": "Otočí se s cestujícími dokola",
+  "distractors": [
+   "Zprůhlední jako okenní tabule",
+   "Nakloní se podle sklonu kopce",
+   "Zahřeje cestujícím studené nohy"
+  ],
+  "quip_correct": "Výhled pro všechny a konec strkání loktem. Teď ještě to samé zavést v kině za vysokým pánem.",
+  "quip_wrong": "To by bylo pro odvážné. Tady stačí stát, koukat a nechat se servírovat krajině jako dort.",
+  "explanation": "Každý cestující tak za pár minut jízdy uvidí město, oceán i skálu, aniž by se pohnul z místa. Kdo se ale chytí madla na stěně, zůstane stát, zatímco podlaha pod ním odjíždí.",
+  "about": "lanovce na Stolovou horu",
+  "more_fact": "Kabina veze ve spodku až čtyři tisíce litrů vody jako závaží proti větru. Když fouká moc, jízdy se ruší, takže nejslavnější výhled Afriky často prohraje s obyčejným průvanem.",
+  "irony_prompt": "A round glass cable-car cabin spinning like a merry-go-round above a flat-topped mountain fills the frame, tourists inside smeared into a happy twirling ring. Smaller and subordinate: one man clinging to the wall while his shoes travel on without him; a seagull getting dizzy; a furry little dassie waving from a rock. MOOD: dizzy, sunny, giddy."
+ },
+ {
+  "id": "za-t-slovo-od-volu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Které slovo pro dlouhý a namáhavý pochod přírodou převzal celý svět z afrikánštiny?",
+  "answer": "Trek",
+  "distractors": [
+   "Safari",
+   "Maraton",
+   "Expedice"
+  ],
+  "quip_correct": "Původně ho dřeli voli, dnes si za to lidé připlácejí a kupují k tomu boty za pět tisíc.",
+  "quip_wrong": "Jedno je svahilsky, jedno řecky, jedno latinsky. Afrikánština přidala to nejkratší, ať na něj zbyde dech.",
+  "explanation": "Sloveso trek znamenalo táhnout, hlavně když volské spřežení táhlo povoz. Do angličtiny se dostalo přes búrské osadníky v 19. století a odtud mezi batůžkáře.",
+  "about": "slově trek",
+  "more_fact": "Ten samý výraz má v názvu i seriál Star Trek. Vesmírná loď Enterprise tak vlastně podniká výpravu, kterou jihoafričtí sedláci znali jako pár týdnů za volským zadkem.",
+  "irony_prompt": "A dignified ox wearing expensive modern hiking boots, a headlamp and a huge backpack fills the frame, standing heroically on a mountain pass. Smaller and subordinate: an exhausted human tourist being pulled on a wooden wagon behind it; a folding cup of steaming tea on the ox's horn; a marmot-like dassie pointing the way. MOOD: heroic, ironic, fresh."
+ },
+ {
+  "id": "za-t-zraloci-baletky",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím proslavili velcí bílí žraloci zátoku False Bay u Kapského Města?",
+  "answer": "Při lovu vyletí celí nad hladinu",
+  "distractors": [
+   "Loví zásadně jen za úplňku",
+   "Připlouvají se krmit až na pláž",
+   "Plavou kolem lodí pozpátku"
+  ],
+  "quip_correct": "Tuna svalů ve vzduchu jako baletka. Jen publikum tleská z velmi bezpečné vzdálenosti.",
+  "quip_wrong": "Tak dobře vychovaní nejsou. Zato mají smysl pro velký nástup, hlavně když nad nimi plave lachtan.",
+  "explanation": "Žralok vystartuje z hloubky kolmo vzhůru a lachtana zasáhne takovou rychlostí, že sám vylétne z vody. Hlavním jevištěm byl ostrůvek Seal Island se svou lachtaní kolonií.",
+  "about": "žralocích ve False Bay",
+  "more_fact": "Kolem roku 2018 žraloci ze zátoky skoro zmizeli. Hlavní podezřelí jsou Port a Starboard, dvojice kosatek s ohnutými ploutvemi, které se specializují na žraločí játra.",
+  "irony_prompt": "A great white shark leaping completely out of the ocean in a perfect ballet pose, wearing a frilly pink tutu, fills the frame against a sunset. Smaller and subordinate: a seal on a rock holding up a fish as applause; a small boat of tourists with dropped jaws; a pelican covering its eyes with one wing. MOOD: graceful, shocking, hilarious."
+ },
+ {
+  "id": "za-a-diamant-postou",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Roku 1905 našli v jihoafrickém dole největší diamant světa. Jak ho nakonec dopravili do Londýna?",
+  "answer": "Poštou v obyčejné krabici",
+  "distractors": [
+   "V lodním trezoru s detektivy",
+   "V podpatku kapitánovy boty",
+   "V kožichu ministrova psa"
+  ],
+  "quip_correct": "Půl kila diamantu se známkou. A tobě se bojí nechat na poště i boty z e-shopu.",
+  "quip_wrong": "Tohle je přesně to, co si měli zloději myslet. Detektivové na lodi svědomitě hlídali bezcennou napodobeninu.",
+  "explanation": "Kámen Cullinan vážil 3 106 karátů, tedy přes půl kila. Na parník putovala s velkou slávou jeho kopie v kapitánově sejfu, zatímco originál šel jako doporučená zásilka.",
+  "about": "diamantu Cullinan",
+  "more_fact": "V Amsterdamu ho rozdělili na devět velkých kamenů a skoro stovku malých. Dva největší dnes zdobí britské královské žezlo a korunu.",
+  "irony_prompt": "A dented little brown cardboard box tied with string, light blazing out of its one torn corner, fills the frame on a wooden post-office counter, its surface plain and bare. Smaller and subordinate: a sleepy postman about to toss it on a heap; four serious detectives far away guarding a lump of glass; a cat batting the string. MOOD: sneaky, glittering, deadpan."
+ },
+ {
+  "id": "za-a-rekord-z-osme-drahy",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jihoafričan Wayde van Niekerk zaběhl v Riu 2016 světový rekord na 400 metrů. Co bylo na tom běhu zvláštní?",
+  "answer": "Běžel v krajní dráze a soupeře neviděl",
+  "distractors": [
+   "Běžel bosý, protože mu praskla tretra",
+   "Běžel sám, protože ostatní vzdali",
+   "Běžel v dešti a celou dobu pozpátku"
+  ],
+  "quip_correct": "Nikdo před ním, všichni za ním, netušil nic. Tak se běhá, když máš pocit, že tě někdo honí.",
+  "quip_wrong": "Drama by to bylo slušné. Stačilo mu ale nejhorší místo na startu, o které nikdo nestojí.",
+  "explanation": "V osmé dráze běžec startuje nejvíc vpředu, takže po celý závod neví, jak si vedou ostatní. Časem 43,03 vteřiny smazal rekord Michaela Johnsona starý sedmnáct let.",
+  "about": "Waydeovi van Niekerkovi",
+  "more_fact": "Trénovala ho Ans Bothaová, prababička po sedmdesátce. Pořadatelé v Riu ji prý nejdřív nechtěli pustit k svěřenci, protože nevypadala jako trenérka světového rekordmana.",
+  "irony_prompt": "A sprinter in a plain green vest and shorts, running flat out alone at the outer edge of the track and glancing anxiously over his shoulder, fills the frame. Smaller and subordinate: seven rivals tiny and far behind in a cloud of dust; a cheerful great-grandmother with a whistle and knitting by the track; a tortoise cheering with both feet. MOOD: breathless, triumphant, funny."
+ },
+ {
+  "id": "za-a-ryba-z-pravniku",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kurátorka malého muzea v East Londonu si roku 1938 všimla v rybářském úlovku podivné modré ryby. Proč byla světovou senzací?",
+  "answer": "Měla být desítky milionů let vyhynulá",
+  "distractors": [
+   "Měla v břiše poklad ze ztracené lodi",
+   "Měla místo ploutví čtyři krátké nohy",
+   "Měla dýchat výhradně suchý vzduch"
+  ],
+  "quip_correct": "Šedesát šest milionů let se nehlásila a pak ji potkáš na trhu vedle makrel. Někteří příbuzní jsou prostě takoví.",
+  "quip_wrong": "To by stačilo do novin, tahle ryba ale šokovala i profesory. Jako by ti na dveře zaklepal dinosaurus.",
+  "explanation": "Latimérii znala věda jen ze zkamenělin a měla za to, že zmizela spolu s dinosaury. Jméno dostala po své objevitelce Marjorii Courtenay-Latimerové, která ji domů vezla taxíkem, i když řidič protestoval.",
+  "about": "latimérii",
+  "more_fact": "Na druhý kus se čekalo čtrnáct let, přestože byla vypsaná odměna sto liber. U Komor ji místní rybáři mezitím znali odjakživa, jen jim nepřišla zajímavá, protože nechutná.",
+  "irony_prompt": "A big ancient blue fish with fleshy fins and a monocle, sitting upright among ordinary mackerels on a fishmonger's ice, fills the frame, looking mildly offended. Smaller and subordinate: a young curator dropping her umbrella in shock; a stuffed dinosaur skeleton waving from behind like an old friend; a fisherman shrugging. MOOD: astonished, dignified, absurd."
+ },
+ {
+  "id": "za-a-kralovna-pocasi",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jihoafrický národ Balobedu má královnu, která nosí titul Modžadži. Jakou moc jí tradice přisuzuje?",
+  "answer": "Umí přivolat déšť",
+  "distractors": [
+   "Umí mluvit s krokodýly",
+   "Umí zastavit zemětřesení",
+   "Umí uhodnout den smrti"
+  ],
+  "quip_correct": "Jediná hlava státu, u které se dá za mokrou dovolenou opravdu stěžovat na správném místě.",
+  "quip_wrong": "Užitečné, ale na suchém severu země by to sklizeň nezachránilo. Tam chtějí od panovnice něco mokřejšího.",
+  "explanation": "Titul dědí ženy a sousední vládci kvůli němu Balobedu raději nechávali na pokoji, včetně obávaných Zuluů. Jihoafrický stát její postavení oficiálně uznal na konci roku 2024.",
+  "about": "dešťové královně",
+  "more_fact": "Kolem královského sídla roste chráněný les prastarých cykasů, které lidé uctívají spolu s panovnicí. Některé tyto rostliny pamatují celé generace královen a svým vzhledem dobu dinosaurů.",
+  "irony_prompt": "A regal young African queen in bright beads and wrapped cloth fills the frame, calmly wringing a fluffy white cloud like a wet towel above a cracked dry field. Smaller and subordinate: a frog already opening a tiny umbrella; a farmer dancing in rubber boots; giant palm-like cycads leaning in. MOOD: majestic, playful, refreshing."
+ },
+ {
+  "id": "za-a-slavny-a-nevi-o-tom",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Americký zpěvák Rodriguez doma propadl a bydlel v Detroitu z ruky do úst. Co o sobě zjistil až v devadesátých letech?",
+  "answer": "Že je v Jihoafrické republice hvězda",
+  "distractors": [
+   "Že je v Jihoafrické republice ženatý",
+   "Že v Jihoafrické republice zdědil důl",
+   "Že ho v Jihoafrické republice hledají"
+  ],
+  "quip_correct": "Fanoušci ho tam stavěli nad Elvise, a on mezitím na stavbách bořil zdi. Jeho agent by potřeboval vysvětlit pár věcí.",
+  "quip_wrong": "To by byl taky pořádný dopis z ciziny. Skutečnost byla ale lepší a hlavně se při ní zpívalo.",
+  "explanation": "Pašované nahrávky se tam hrály na každém večírku a fanoušci věřili, že zpěvák je dávno po smrti. Roku 1998 přiletěl, čekaly ho limuzíny a vyprodané haly.",
+  "about": "Sixtu Rodriguezovi",
+  "more_fact": "Příběh zachytil dokument Pátrání po Sugar Manovi, který získal Oscara. Rodriguez na předávání nepřijel, protože nechtěl filmařům krást pozornost. Honoráře z koncertů prý z velké části rozdal rodině a přátelům.",
+  "irony_prompt": "A modest construction worker with long dark hair, sunglasses and a dusty guitar, opening his humble front door, fills the frame, facing a red carpet unrolled right to his boots. Smaller and subordinate: a crowd of fainting fans with no flags anywhere; a giraffe in a chauffeur's cap beside a limousine; a hammer still in his back pocket. MOOD: disbelieving, joyful, warm."
+ },
+ {
+  "id": "za-a-omacka-s-opici",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V jihoafrické restauraci ti k masu nabídnou „monkey gland sauce“, omáčku z opičích žláz. Co v ní je doopravdy?",
+  "answer": "Čatní, kečup a worcester",
+  "distractors": [
+   "Vnitřnosti a červené víno",
+   "Banány a burákové máslo",
+   "Opičí tuk a pálivé chilli"
+  ],
+  "quip_correct": "Žádná opice nepřišla k úhoně, jen pár cizinců o chuť k jídlu. Pojmenovat kečup hůř už nejde.",
+  "quip_wrong": "Uf, tak zlé to není. Je to jen grilovací omáčka, kterou křtil někdo s velmi zvláštním smyslem pro humor.",
+  "explanation": "Podle jedné historky ji smíchali francouzští kuchaři v johannesburském hotelu Carlton, když je štvalo, že hosté topí jídlo v kečupu a čatní. Název má odkazovat na dobovou módu léčby opičími žlázami.",
+  "about": "omáčce monkey gland",
+  "more_fact": "Tu módu zavedl chirurg Serge Voronoff, který ve dvacátých letech voperovával bohatým pánům kousky opičích varlat kvůli mládí. Nemládli, ale koktejl se po tom jmenuje taky.",
+  "irony_prompt": "A cheerful monkey chef in a tall white hat fills the frame, theatrically pouring thick glossy reddish-brown sauce over a juicy flat round steak and winking. Smaller and subordinate: a pale tourist hiding behind a napkin; a tomato and an onion taking a bow together; a second monkey reading the guest's face with opera glasses. MOOD: mischievous, saucy, silly."
+ },
+ {
+  "id": "za-a-mince-bez-ceny",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jihoafrická zlatá mince Krügerrand je platné platidlo, ale něco na ní marně hledáš. Co?",
+  "answer": "Údaj, kolik je to peněz",
+  "distractors": [
+   "Rok, kdy ji razili",
+   "Jméno země, která ji vydala",
+   "Kolik obsahuje zlata"
+  ],
+  "quip_correct": "Mince, která ti do očí neřekne, kolik stojí. Jako menu v restauraci, kam si neměl nikdo sedat.",
+  "quip_wrong": "Tohle všechno na ní najdeš. Chybí jen ten úplně nejzákladnější detail, kvůli kterému mince obvykle vznikají.",
+  "explanation": "Od roku 1967 se razí s přesně jednou trojskou uncí zlata, takže její hodnota se mění každý den podle ceny kovu. Zákonným platidlem je, jen s ní v pekárně nikdo nezaplatí rád.",
+  "about": "minci Krügerrand",
+  "more_fact": "Pravá zlatá mince je kvůli příměsi mědi načervenalá a tvrdší než čisté zlato. V USA ji už několik let po sobě někdo anonymně hází do vánočních kasiček Armády spásy.",
+  "irony_prompt": "One huge reddish-gold coin with a smooth, completely bare face and little shrugging arms and legs fills the frame, standing on a bakery counter. Smaller and subordinate: a confused baker scratching his head with a bread roll; a springbok antelope peeking over the counter; a set of scales with the coin's hat on it. MOOD: puzzled, shiny, deadpan."
  }
 ]

@@ -2031,5 +2031,257 @@
   "explanation": "Makakové červenolící žijí v Japonsku a v horách u Nagana se v zimě chodí ohřívat do horkých pramenů. Severněji než oni nežije žádná jiná opice.",
   "about": "japonských sněžných opicích",
   "more_fact": "Údolí, kde se koupou, se jmenuje Džigokudani, tedy Pekelné údolí. Do lázně u horského hostince prý začátkem šedesátých let vlezlo první opičí mládě a ostatní to od něj okoukali."
+ },
+ {
+  "id": "jp-t-studio-s-vetrem",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Umění",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Jak se jmenuje japonské animační studio, které natočilo filmy Cesta do fantazie a Můj soused Totoro?",
+  "answer": "Studio Ghibli",
+  "distractors": [
+   "Studio Pierrot",
+   "Toei Animation",
+   "Studio Madhouse"
+  ],
+  "quip_correct": "Ručně kreslené filmy s bytostmi, které tě obejmou a pak tě vtáhnou do lázní pro duchy. Klasika.",
+  "quip_wrong": "Tahle studia jsou známá taky, ale z nich nevyšla obří chlupatá kočka s autobusem. Ten pravý má jméno po větru.",
+  "explanation": "Studio založili Hajao Mijazaki a Isao Takahata roku 1985. Film Cesta do fantazie dostal Oscara a dodnes patří k nejúspěšnějším japonským filmům.",
+  "about": "studiu Ghibli",
+  "more_fact": "Jméno pochází z italského názvu pro horký saharský vítr a nesl ho i jeden italský letoun. Mijazaki se na předávání Oscarů nedostavil kvůli protestu proti válce v Iráku.",
+  "irony_prompt": "A cosy wooden animator's desk by an open window fills the frame, a sudden gust of wind lifting hundreds of hand-painted drawings of clouds, meadows and little seaplanes into the air like a flock of birds. Smaller and subordinate: a grey-haired artist in an apron laughing and reaching for them; a teacup trembling; a cat chasing one drawing across the floor. MOOD: magical, breezy, nostalgic."
+ },
+ {
+  "id": "jp-t-hmyz-a-pokemoni",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jaký koníček z dětství přivedl Satošiho Tadžiriho na nápad vytvořit Pokémony?",
+  "answer": "Chytání hmyzu",
+  "distractors": [
+   "Sbírání známek",
+   "Kreslení komiksů",
+   "Krmení koček"
+  ],
+  "quip_correct": "Původně jen brouk ve sklenici, nakonec sto miliard dolarů. Takhle to dopadne, když dítě nepustíš ven.",
+  "quip_wrong": "Taky dobré, ale lov do kapsy začal u něčeho, co bzučí a leze. Spolužáci mu dokonce dali přezdívku.",
+  "explanation": "Tadžiri jako kluk chytal hmyz v lesích na okraji Tokia a spolužáci mu říkali Doktor Brouk. Když lesy zastavěli, chtěl dětem dát možnost lovit a sbírat aspoň ve hře.",
+  "about": "Pokémonech",
+  "more_fact": "Výměna Pokémonů mezi hráči ho napadla při pohledu na kabel propojující dvě herní konzole. Představil si v něm brouka, který přechází z jedné ruky do druhé.",
+  "irony_prompt": "A small boy with a butterfly net and a glass jar fills the frame, peering into a bush where tiny colourful glowing creatures with stubby legs and big eyes are hiding. Smaller and subordinate: a beetle with lightning bolts on its back; a startled grasshopper; a game cartridge half buried in leaves. MOOD: curious, playful, nostalgic."
+ },
+ {
+  "id": "jp-t-vanoce-s-kuretem",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co si v Japonsku spousta rodin objednává na Vánoce týdny dopředu?",
+  "answer": "Smažené kuře z fastfoodu",
+  "distractors": [
+   "Pečeného kapra na másle",
+   "Krocana s rýžovou nádivkou",
+   "Svařené víno se sake"
+  ],
+  "quip_correct": "Svátky bez Ježíška, zato s plukovníkem Sandersem. Reklama, která se stala tradicí.",
+  "quip_wrong": "Takový stůl by byl spíš u nás. Japonci si vánoce půjčili s jinou vůní, krocana nebylo kde koupit.",
+  "explanation": "Kampaň Kentucky na Vánoce spustil řetězec roku 1974 a trefila se: krocan se v Japonsku sehnat nedal a kuře v kyblíku znělo americky. Fronty u pobočky se o Vánocích táhnou za roh.",
+  "about": "vánočním kuřeti v Japonsku",
+  "more_fact": "Vánoce v Japonsku nejsou státní svátek a slaví je hlavně páry jako večer pro zamilované. Socha zakladatele řetězce dostává před svátky čepici Santy.",
+  "irony_prompt": "A glossy bucket heaped with golden crispy fried drumsticks shaped like little clubs decorated like a Christmas tree with tinsel and a star fills the frame, a Japanese family bowing to it respectfully. Smaller and subordinate: a confused reindeer holding a chopstick; a long queue snaking around a snowy corner; a Christmas cake with strawberries. MOOD: festive, absurd, cosy."
+ },
+ {
+  "id": "jp-t-hora-pod-vlnou",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Která hora se schovává malá v pozadí pod obří vlnou na Hokusaiově rytině Velká vlna u Kanagawy?",
+  "answer": "Fudži",
+  "distractors": [
+   "Kilimandžáro",
+   "Ararat",
+   "Matterhorn"
+  ],
+  "quip_correct": "Nejvyšší hora Japonska, a v tomhle obraze vypadá jako ozdoba na dortu. Vlna má zjevně velké sebevědomí.",
+  "quip_wrong": "Ty jsou daleko od Japonska. Hokusai ji maloval pořád dokola, z jedné strany, z druhé, zdálky i zblízka.",
+  "explanation": "Rytina z doby kolem roku 1830 patří do série Třicet šest pohledů na horu Fudži. Hokusai byl tou horou tak posedlý, že ji umístil do každého obrazu série.",
+  "about": "Velké vlně",
+  "more_fact": "Hokusai během života změnil jméno přes třicetkrát a stěhoval se prý přes devadesátkrát, protože nesnášel úklid. Zemřel v devětaosmdesáti a litoval, že nedostal ještě pět let.",
+  "irony_prompt": "A gigantic curling blue wave with clawlike white foam fills the frame edge-to-edge, cropped so tightly that no border or margin is visible anywhere, a tiny snowcapped mountain peeking shyly from beneath it. Smaller and subordinate: three slim rowing boats with terrified rowers; a cat on one boat calmly washing its paw; spray shaped like birds. MOOD: dramatic, iconic, wry."
+ },
+ {
+  "id": "jp-t-probuzeni-godzilly",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co podle prvního filmu z roku 1954 probudilo monstrum Godzillu?",
+  "answer": "Pokusy s atomovými bombami",
+  "distractors": [
+   "Velké zemětřesení u Tokia",
+   "Rybáři, kteří vylovili jeho vejce",
+   "Kometa, která spadla do moře"
+  ],
+  "quip_correct": "Lidstvo si zahrávalo s atomem, a příroda poslala ještěra velikosti mrakodrapu jako odpověď.",
+  "quip_wrong": "To by bylo dramatické, ale tvůrci mysleli na skutečnou hrozbu své doby. Japonsko mělo s atomem bolestné zkušenosti.",
+  "explanation": "Film vznikl jen pár měsíců poté, co americké jaderné testy v Pacifiku zasáhly radioaktivním spadem posádku japonské rybářské lodi. Godzilla byl symbol strachu, ne jen monstrum.",
+  "about": "Godzille",
+  "more_fact": "V roce 2015 dostal Godzilla v tokijské čtvrti Šindžuku čestné občanství a funkci velvyslance cestovního ruchu. Jeho hlava vykukuje ze střechy hotelu.",
+  "irony_prompt": "A tiny wooden fishing boat floating on a calm sea fills the frame, while beneath the surface an enormous dark shadow shaped like a spiky-backed dinosaur slowly wakes up, one huge sleepy eye opening under the hull. Smaller and subordinate: a startled fisherman dropping his catch; seagulls fleeing; a cinema ticket fluttering in the wind. MOOD: ominous, cinematic, slightly comic."
+ },
+ {
+  "id": "jp-a-chram-kazdych-dvacet-let",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Hlavní svatyně v Ise patří k nejposvátnějším místům Japonska. Co se s ní děje každých dvacet let?",
+  "answer": "Postaví se znovu vedle staré",
+  "distractors": [
+   "Natře se novou barvou",
+   "Přenese se na jiný ostrov",
+   "Zaplaví se mořskou vodou"
+  ],
+  "quip_correct": "Památka, která je zároveň nejstarší a nejnovější. Kunsthistorik by z toho dostal kopřivku.",
+  "quip_wrong": "To by byla rekonstrukce, Japonci ale chtějí něco jiného. Celá stavba se z nového dřeva postaví úplně od začátku.",
+  "explanation": "Tradice trvá přes 1 300 let a staví se přesně stejným postupem a z nového cypřišového dřeva. Naposledy se svatyně přestavěla roku 2013, už po dvaašedesáté.",
+  "about": "svatyni v Ise",
+  "more_fact": "Dřevo ze staré svatyně se nevyhodí, ale rozešle se do jiných svatyní po celé zemi. Řemeslníci tak předávají techniku každé nové generaci.",
+  "irony_prompt": "Two identical wooden shrines with thatched roofs standing side by side in a forest fills the frame, one weathered and grey, the other gleaming new, with a carpenter mid-bow between them. Smaller and subordinate: a fox spirit comparing the two with a magnifying glass; a stack of fresh cedar logs; a priest yawning after twenty years of waiting. MOOD: serene, timeless, wry."
+ },
+ {
+  "id": "jp-a-vojak-v-dzungli",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Japonský voják Hiró Onoda bojoval v džungli na filipínském ostrově Lubang ještě dlouho po konci války. Kdy se vzdal?",
+  "answer": "Roku 1974",
+  "distractors": [
+   "Roku 1949",
+   "Roku 1955",
+   "Roku 1962"
+  ],
+  "quip_correct": "Třicet let válčil, protože mu nikdo nedal správný rozkaz. Loajalita, která by zahanbila každou korporaci.",
+  "quip_wrong": "Odhadoval bys ostražitě, ale Onoda byl ještě ostražitější. Nevěřil letákům, ani novinám, nevěřil nikomu.",
+  "explanation": "Válka skončila roku 1945, ale Onoda letáky považoval za nepřátelský trik. Vzdal se, až když za ním do džungle přiletěl jeho bývalý velitel a osobně mu rozkaz zrušil.",
+  "about": "Hiró Onodovi",
+  "more_fact": "Našel ho mladý japonský dobrodruh, který vyrazil hledat Onodu, pandu a sněžného muže. Prvního našel, na zbytek už neměl štěstí.",
+  "irony_prompt": "A thin weathered soldier in a patched uniform hiding under a huge tropical leaf in a jungle fills the frame, suspiciously eyeing a bright paper airplane caught on a branch. Smaller and subordinate: a smiling young backpacker with a camera and a panda plush; a parrot imitating a bugle; a rusty rifle used as a washing line. MOOD: stubborn, absurd, bittersweet."
+ },
+ {
+  "id": "jp-a-cokoladka-pro-stesti",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč dostávají japonští studenti před zkouškami jako talisman čokoládovou tyčinku KitKat?",
+  "answer": "Její jméno zní jako „určitě vyhraješ“",
+  "distractors": [
+   "Obsahuje směs, která podporuje paměť",
+   "Je to oficiální snack ministerstva",
+   "Přináší štěstí kvůli zlatému obalu"
+  ],
+  "quip_correct": "Celá strategie vzdělávání: čokoláda a slovní hříčka. A ono to funguje, aspoň na náladu.",
+  "quip_wrong": "Ministerstvo ani zázračná směs v tom nejsou. Stačí poslech, japonská výslovnost a trocha pověry.",
+  "explanation": "Japonsky se KitKat vyslovuje kitto katto, což zní jako kitto kacu, tedy určitě vyhraješ. Firma to v reklamách využila a balení i dovolila poslat poštou jako přání.",
+  "about": "tyčince KitKat",
+  "more_fact": "V Japonsku vyšlo přes tři sta příchutí, od zeleného čaje přes wasabi až po sójovou omáčku. Z tyčinky se tak stal suvenýr, který si turisté vozí domů v kufrech.",
+  "irony_prompt": "A rectangular chocolate wafer bar with little arms and legs, wearing a plain white sweatband, fills the frame, cheering on a nervous student at a desk while pumping its fist like a coach. Smaller and subordinate: a pile of textbooks with bare covers; a cat holding a cup of green tea; a small paper good-luck charm hanging from the lamp. MOOD: cheerful, studious, funny."
+ },
+ {
+  "id": "jp-a-omluva-za-vlak",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za co se roku 2017 veřejně omluvila japonská železniční společnost Tsukuba Express?",
+  "answer": "Vlak odjel o dvacet vteřin dřív",
+  "distractors": [
+   "Vlak přijel o minutu později",
+   "Průvodčí zapomněl pozdravit",
+   "Ve vlaku chyběl jeden ručník"
+  ],
+  "quip_correct": "Dvacet vteřin a celostátní omluva. České dráhy by s tím měřítkem psaly omluvy každých pět minut.",
+  "quip_wrong": "Pozdě se v Japonsku moc nejezdí, takže tohle by nebyla novinka. Skandál byl v opačném směru.",
+  "explanation": "Vlak odjel ze stanice v 9:44:20 místo ve 9:44:40. Firma se omluvila za „velkou nepříjemnost“, ačkoli si nikdo nestěžoval.",
+  "about": "omluvě za vlak",
+  "more_fact": "Pokud vlak v Japonsku přijede o pět minut později, dostanou cestující potvrzení o zpoždění pro šéfa nebo školu. Takové papírky jsou tam vzácnost.",
+  "irony_prompt": "A sleek white bullet train fills the frame, its conductor bowing deeply out of the open door in apology while a single passenger runs after the train with a briefcase. Smaller and subordinate: a pigeon checking a pocket watch; a station master crying into a handkerchief; a cherry blossom petal falling slowly. MOOD: polite, absurd, precise."
+ },
+ {
+  "id": "jp-a-anglicky-samuraj",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Anglický lodivod William Adams ztroskotal roku 1600 u Japonska. Čím se tam nakonec stal?",
+  "answer": "Samurajem a rádcem šóguna",
+  "distractors": [
+   "Vězněm v klášteře",
+   "Mnichem v chrámu",
+   "Rybářem na severu"
+  ],
+  "quip_correct": "Přišel jako trosečník a odešel jako šlechtic. Nejlepší pracovní nabídka v historii plavby.",
+  "quip_wrong": "Takový konec by se nabízel, ale Adams měl štěstí. Japonský vládce v něm viděl užitečného cizince.",
+  "explanation": "Šógun Tokugawa Iejasu si ho oblíbil pro znalosti stavby lodí a navigace. Adams dostal panství, meče a jméno Miura Andžin, což znamená lodivod z Miury.",
+  "about": "Williamu Adamsovi",
+  "more_fact": "Adamsův příběh inspiroval román Šógun i seriály podle něj. Domů do Anglie se už nikdy nevrátil a v Japonsku se znovu oženil.",
+  "irony_prompt": "A sunburnt English sailor with a ginger beard wearing samurai armour and two swords fills the frame, standing on a beach next to a shipwreck and bowing awkwardly. Smaller and subordinate: a crab wearing a tiny samurai helmet; a stern shogun on a horse nodding; a broken ship's wheel. MOOD: adventurous, comic, grand."
+ },
+ {
+  "id": "jp-a-prvni-roman",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co napsala na začátku 11. století japonská dvorní dáma Murasaki Šikibu?",
+  "answer": "Dílo pokládané za první román světa",
+  "distractors": [
+   "Nejstarší kuchařskou knihu",
+   "První příručku o zahradách",
+   "Nejstarší sbírku vtipů"
+  ],
+  "quip_correct": "Tisíc let stará telenovela o lásce, intrikách a krásných rukávech. Dějiny literatury začaly drbem.",
+  "quip_wrong": "Užitečná témata, ale ona psala o vzdychání a intrikách u císařského dvora. Na kuchyni by neměla čas.",
+  "explanation": "Příběh prince Gendžiho má přes 50 kapitol a stovky postav. Postavy mají spíš popisná jména podle vzhledu nebo rodiny než skutečná jména.",
+  "about": "Murasaki Šikibu",
+  "more_fact": "Murasaki je pseudonym podle fialové barvy a skutečné jméno autorky neznáme. Japonská bankovka v hodnotě 2 000 jenů ukazuje scénu z jejího románu.",
+  "irony_prompt": "An elegant court lady in many-layered silk kimono sitting at a low desk fills the frame, surrounded by stacks of closed scrolls and paper fans, smiling slyly as if gossiping. Smaller and subordinate: a prince peeking from behind a screen; a cat chasing a falling fan; a cup of tea steaming. MOOD: elegant, witty, romantic."
+ },
+ {
+  "id": "jp-a-ohtani-dve-role",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Čím se japonský baseballista Šóhei Ótani vymyká v americké lize MLB?",
+  "answer": "Je hvězdou na nadhozu i na pálce",
+  "distractors": [
+   "Hraje bez rukavice na obou rukou",
+   "Nikdy nevynechal jediný zápas",
+   "Odehrál sezónu bez jediné chyby"
+  ],
+  "quip_correct": "Jako kdyby fotbalista chytal a zároveň dával góly. Japonsko poslalo do Ameriky superhrdinu.",
+  "quip_wrong": "Takové rekordy by byly kuriózní, ale jeho skutečný talent je ještě vzácnější. Zvládne obě klíčové pozice.",
+  "explanation": "V roce 2024 jako první v historii ligy dosáhl padesáti homerunů a padesáti ukradených met. Ligovým MVP byl už čtyřikrát a pokaždé jednomyslně.",
+  "about": "Šóhei Ótanim",
+  "more_fact": "Jeho smlouva s Los Angeles Dodgers stála 700 milionů dolarů, ale většinu z ní dostane až později. Japonsko ho bere jako národní hrdinu i v reklamách.",
+  "irony_prompt": "A tall baseball player in a plain blue uniform with no logo fills the frame, simultaneously pitching a ball with one arm and swinging a bat with the other, creating a blur of motion. Smaller and subordinate: a confused umpire scratching his head; a hot dog vendor fainting; a little boy in the stands holding a glove. MOOD: superhuman, energetic, funny."
  }
 ]
