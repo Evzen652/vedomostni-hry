@@ -1664,7 +1664,7 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(/id="kz-sec"/.test(SRC_KVIZ) && /sec\.textContent = Math\.max\(0, Math\.ceil\(zbyva \/ 1000\)\)/.test(SRC_KVIZ),
     "kvíz: u otázky chybí odpočet vteřin číslem");
   kontrola(/zamkni\(T\("Odesílám…"\)\)/.test(SRC_KVIZ), "kvíz: po kliknutí chybí stav „Odesílám…“");
-  kontrola(/max-width: 767px\)"\)\.matches[\s\S]{0,300}scrollIntoView\(\{ block: "end"/.test(SRC_KVIZ),
+  kontrola(/max-width: 767px\)"\)\.matches[\s\S]{0,900}scrollIntoView\(\{ block: "end"/.test(SRC_KVIZ),
     "kvíz: na telefonu se po odpovědi neposune k „Další otázka“");
   kontrola(/var u = uspesnost && uspesnost\[n\]/.test(SRC_KVIZ) && !/vezmi\("\/odhaleni\/"\)\]\)[\s\S]{0,40}maA/.test(SRC_KVIZ) && /T\("Trefilo \{p\} % hráčů"/.test(SRC_KVIZ),
     "kvíz: rozbor neukazuje úspěšnost otázky");
@@ -1681,6 +1681,49 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     "kvíz nebo online neposílá do rámu text otázky, takže by vlajka prozradila odpověď");
   kontrola(/\.kz-play \.qz-picframe:not\(\.revealed\) \{[^}]*height: 120px/.test(css),
     "kvíz: rám u otázky na telefonu není nízký");
+
+  // VÝSLEDEK DENNÍ DESÍTKY (hráč 2026-12-15): kostičky mají čísla a vedou na otázku, přehled
+  // se nejmenuje „Rozbor“, bublina hostitele neleží přes datum a výzva k přihlášení láká.
+  kontrola(/class="dn-tecky" role="group"/.test(SRC_KVIZ) && /data-n="' \+ \(i \+ 1\)/.test(SRC_KVIZ)
+    && /#dn-q-" \+ b\.dataset\.n/.test(SRC_KVIZ) && /id="dn-q-' \+ \(i \+ 1\)/.test(SRC_KVIZ),
+    "výsledek dne: kostičky nemají číslo nebo nevedou na otázku");
+  kontrola(/denni \? T\("Dnešní otázky a odpovědi"\)/.test(SRC_KVIZ), "výsledek dne: přehled otázek se zase jmenuje Rozbor");
+  kontrola(/\.qz-end\.dn-vysledek \{[^}]*padding-top: 96px/.test(css), "výsledek dne: bublina hostitele leží přes datum");
+  kontrola(/dn-ulozobr/.test(SRC_KVIZ) && /dn-ulozmisto/.test(SRC_KVIZ) && /dn-vyhody/.test(SRC_KVIZ)
+    && /\.kz-karta\.dn-ulozit \{[^}]*flex-direction: column/.test(css),
+    "výsledek dne: výzva k přihlášení přišla o obrázek, místo nebo důvody, nebo se karta rozjela do řádku");
+  kontrola(/\.dn-rozbor \.zk-rev \{[^}]*grid-template-columns: 300px/.test(css), "výsledek dne: obrázky v přehledu otázek jsou zase malé");
+
+  // OBRÁZKOVÁ OTÁZKA (pilot 2026-12-15): obrázek je zadání, vlajka přijde až po odpovědi.
+  const obrId = new RegExp((SRC.match(/const jeObrazkova = q => \/(.*?)\/\.test/) || [0, "^$"])[1]);
+  kontrola(obrId.test("gb-o-kamenny-kruh") && !obrId.test("gb-q-stonehenge") && !obrId.test("cz-k-o-necem"),
+    "jeObrazkova nepozná id obrázkové otázky, nebo bere i běžné");
+  const ram = SRC.slice(SRC.indexOf("function ramHtml("), SRC.indexOf("window.ZKGlobe"));
+  const obrVetev = ram.slice(0, ram.indexOf("const zdroj"));
+  kontrola(/if \(jeObrazkova\(q\)\)/.test(obrVetev) && /class="qz-obr" src="img\//.test(obrVetev) && !/data-src/.test(obrVetev),
+    "obrázková otázka nemá obrázek u zadání, nebo se stahuje až po odpovědi");
+  // Obrázek zůstává i po odpovědi a vlajka ho nestřídá (hráč 2026-12-15).
+  kontrola(!/vlajkaHtml/.test(obrVetev) && !/\.qz-picframe\.obr[^{]*\.qz-obr \{[^}]*opacity: 0/.test(css),
+    "obrázková otázka: obrázek po odpovědi mizí nebo ho střídá vlajka");
+  kontrola(/\.qz-play:has\(\.qz-picframe\.obr:not\(\.revealed\)\) \.qz-misto\.qz-misto \{[^}]*display: none/.test(css),
+    "obrázková otázka: karta ukazuje zemi už u otázky (u „Ve které zemi…?“ je to odpověď)");
+  // Na 768–899 px je rám jinak pod kartou; obrázková otázka ho musí mít nad odpověďmi.
+  kontrola(/\(min-width: 768px\) and \(max-width: 899px\) \{\s*\.qz-play:has\(\.qz-picframe\.obr\) \{ display: flex; flex-direction: column; \}[\s\S]{0,500}\.qz-picframe \{ order: 2; \}[\s\S]{0,120}\.qz-box \{ order: 3; \}/.test(css),
+    "obrázková otázka: na tabletu je obrázek až pod odpověďmi");
+  // Server: stejné pravidlo pro id; skladba dne je 6 klasických + 3 obrázkové + 1 výběr
+  // (chování hlídá test:pool, tady jen to, že obrázkové mají v seznamu kandidátů přednost).
+  const denniSrc = fs.readFileSync(path.join(process.cwd(), "functions/_lib/denni.js"), "utf8");
+  kontrola(/const OBRAZKOVA = '\[a-z\]\[a-z\]-o-\*'/.test(denniSrc) && /NEJVYS = \{ vyber: 1, obr: 3 \}/.test(denniSrc)
+    && /sestav\(\[\.\.\.v\.results, \.\.\.o\.results, \.\.\.k\.results\]\)/.test(denniSrc),
+    "denní desítka: obrázkové otázky nemají přednost, nebo se změnil jejich počet na den");
+  // Každá obrázková otázka má svůj obrázek a id neprozrazuje odpověď (hlídá i validate).
+  const QD = path.join(process.cwd(), "data/questions");
+  const obrazkove = fs.readdirSync(QD).flatMap(f => JSON.parse(fs.readFileSync(path.join(QD, f), "utf8"))).filter(q => obrId.test(q.id));
+  kontrola(obrazkove.length >= 10, "pilot obrázkových otázek zmizel z dat", "nalezeno " + obrazkove.length);
+  for (const q of obrazkove) {
+    kontrola(fs.existsSync(path.join(process.cwd(), "img", q.id + ".jpg")), "obrázková otázka bez obrázku: " + q.id);
+    kontrola(!q.kids && q.online_only !== true, "obrázková otázka je dětská nebo serverová: " + q.id);
+  }
 }
 
 
@@ -1705,6 +1748,85 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     "soukromi.html: chybí klíč kz_upozorneni_vyp");
   kontrola(!/T\("Začínáme"\)/.test(SRC_KVIZ.slice(SRC_KVIZ.indexOf("function stavVecera"), SRC_KVIZ.indexOf("function odpocetText"))) &&
     /esc\(stavVecera\(k\)\)/.test(SRC_KVIZ), "úvod: u běžícího večera se neukazuje stav kola");
+}
+
+// ------------------------------------------------------------------ výběr z více možností
+// (2026-12-15) Obrázková hádanka s deseti dlaždicemi. Databáze se kvůli ní neměnila, takže
+// všechno stojí na třech dohodách, které nic jiného nehlídá: otázka se pozná podle počtu
+// špatných možností, pořadí je objekt { k, p } a odpověď hráče bitová maska.
+{
+  console.log("\nVýběr z více možností");
+  const srv = fs.readFileSync(path.join(process.cwd(), "functions/_lib/denni.js"), "utf8").replace(/\r\n/g, "\n");
+  const od = srv.indexOf("export const ODDELOVAC"), po = srv.indexOf("export const limitS");
+  kontrola(od > 0 && po > od, "denni.js: nenašel jsem blok funkcí výběru");
+  const blok = srv.slice(od, po).replace(/export /g, "");
+  const V = new Function("optionsFor",
+    blok + "; return { ODDELOVAC, vyberZ, jeVyber, poradiVyberu, moznosti, spravneIndexy, tipyZMasky };")(
+    (q, order) => { const d = JSON.parse(q.distractors); return order.map(s => (s === 0 ? q.answer : d[s - 1])); });
+
+  const bezna = { answer: "A", distractors: JSON.stringify(["b", "c", "d"]) };
+  const hadanka = { answer: ["A1", "A2, s čárkou", "A3"].join(V.ODDELOVAC), distractors: JSON.stringify(["n1", "n2", "n3", "n4"]) };
+  kontrola(V.vyberZ(bezna) === null, "běžná otázka se třemi distraktory se nesmí brát jako výběr");
+  const v = V.vyberZ(hadanka);
+  kontrola(v && v.ano.length === 3 && v.ano[1] === "A2, s čárkou" && v.ne.length === 4, "výběr se nerozložil na správné a špatné (čárka v názvu nesmí dělit)");
+  kontrola(!V.jeVyber([0, 1, 2, 3]) && V.jeVyber({ k: 3, p: [0] }), "jeVyber: pole je běžná otázka, objekt výběr");
+  kontrola(JSON.stringify(V.moznosti(bezna, [1, 0, 2, 3])) === '["b","A","c","d"]', "moznosti: běžná otázka se musí skládat jako dřív");
+
+  for (let pokus = 0; pokus < 50; pokus++) {
+    const order = V.poradiVyberu(3, 7);
+    const m = V.moznosti(hadanka, order), spravne = V.spravneIndexy(order);
+    if (order.k !== 3 || order.p.slice().sort().join() !== "0,1,2,3,4,5,6") { kontrola(false, "poradiVyberu není permutace 0..6"); break; }
+    if (spravne.length !== 3 || spravne.some(i => !v.ano.includes(m[i])) || m.filter(x => v.ano.includes(x)).length !== 3) {
+      kontrola(false, "spravneIndexy neukazují na správné možnosti", JSON.stringify({ order, m, spravne })); break;
+    }
+    const maska = spravne.reduce((a, i) => a | (1 << i), 0);
+    if (JSON.stringify(V.tipyZMasky(order, maska)) !== JSON.stringify(spravne)) { kontrola(false, "maska se nerozloží zpět na tytéž indexy"); break; }
+    if (pokus === 49) kontrola(true, "");
+  }
+  kontrola(V.tipyZMasky({ k: 3, p: [0, 1, 2, 3, 4, 5, 6] }, null) === null, "bez odpovědi musí být tipy null, ne prázdný seznam");
+
+  // Server: body podílem, správně jen úplná odpověď, strop počtu označených, delší limit.
+  kontrola(/points = Math\.round\(score\(true, ms, limit\) \* nalezeno \/ order\.k\)/.test(srv), "výběr: body nejsou podíl z plného zisku");
+  kontrola(/correct = nalezeno === order\.k \? 1 : 0/.test(srv), "výběr: jako správná se má počítat jen úplná odpověď");
+  kontrola(/tip\.length > order\.k/.test(srv) && /new Set\(tip\)\.size !== tip\.length/.test(srv), "výběr: chybí strop počtu označených nebo kontrola opakování");
+  kontrola(/vyber !== Array\.isArray\(tip\)/.test(srv), "tvar odpovědi se nekontroluje proti typu otázky");
+  kontrola(/LIMIT_VYBER_S = 60/.test(srv) && /lhuta = \(s, n, otevreno_at\) => otevreno_at \+ limitS\(s, n\) \* 1000/.test(srv), "výběr nemá vlastní delší limit");
+  const qn = fs.readFileSync(path.join(process.cwd(), "functions/api/denni/[den]/q/[n].js"), "utf8");
+  kontrola(!/spravne|correct/.test(qn.slice(qn.indexOf("return json({"))), "otázka dne nesmí v payloadu nést správné možnosti");
+
+  // Ostatní losování otázku s deseti možnostmi nesmí dostat, kreslí jen A–D.
+  const pool = fs.readFileSync(path.join(process.cwd(), "functions/_lib/pool.js"), "utf8");
+  kontrola(/const cast = \(rezim, sloupec\) => jenCtyri\(sloupec\)/.test(pool), "pool.js: online losování nevynechává výběr z více možností");
+  for (const f of ["functions/_lib/kviz.js", "functions/_lib/parta.js", "functions/api/daily/index.js"]) {
+    kontrola(/\$\{jenCtyri\(\)\}/.test(fs.readFileSync(path.join(process.cwd(), f), "utf8")), f + ": losování nevynechává výběr z více možností");
+  }
+  const { hratelnaOffline, maMoznosti } = require("./hratelne.js");
+  const vzor = { id: "cz-o-plna-hospoda", type: "vyber", distractors: ["a", "b", "c", "d"] };
+  kontrola(!hratelnaOffline(vzor), "výběr z více možností nesmí do offline hry (umí ho jen server)");
+  kontrola(maMoznosti(vzor) && !maMoznosti({ type: "choice", distractors: ["a", "b", "c", "d"] }) && maMoznosti({ type: "choice", distractors: ["a", "b", "c"] }),
+    "maMoznosti: do databáze smí tři distraktory, nebo výběr s víc než třemi");
+
+  // Hra: seznam místo jednoho čísla, limit z otázky, zisk podle bodů, šipka s nezlomitelnou mezerou.
+  kontrola(/Array\.isArray\(pick\) \? \{ n: n, picks: pick \} : \{ n: n, pick: pick \}/.test(SRC_KVIZ), "kviz.js: výběr se neposílá jako seznam picks");
+  kontrola(/\(q\.limit_s \|\| K\.limit_s\) \* 1000/.test(SRC_KVIZ), "kviz.js: proužek času nebere limit z otázky");
+  kontrola(/'<div class="qz-hl points kz-body">' \+ \(ja\.points > 0/.test(SRC_KVIZ), "kviz.js: zisk bodů se má řídit body, ne úplnou správností");
+  kontrola(/vybrane\(\)\.length >= q\.vyber\.kolik\) return;/.test(SRC_KVIZ), "kviz.js: jde označit víc možností, než je správných");
+  kontrola(/id="kz-hotovo" type="button" disabled>' \+ T\("Hotovo"\) \+ "\\u00a0" \+ handArrowSvg\(false\)/.test(SRC_KVIZ), "kviz.js: Hotovo má mít malovanou šipku za nezlomitelnou mezerou a začínat zablokované");
+  const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8");
+  kontrola(/\.kz-vyber \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/.test(css), "quiz.css: dlaždice výběru nejsou ve dvou sloupcích s minmax(0, 1fr)");
+  kontrola(/\.qz-play:has\(\.kz-vyber\) \.qz-picframe\.obr \{ position: sticky/.test(css), "quiz.css: obrázek hádanky se na telefonu nepřichytí nahoře");
+  // Telefon (2026-12-15): Hotovo leželo pod okrajem a po odpovědi zajely dlaždice pod obrázek.
+  kontrola(/\.kz-vyberakce \{[^}]*position: sticky; bottom: 0/.test(css), "quiz.css: počítadlo a Hotovo se na telefonu nedrží u spodní hrany");
+  kontrola(/ram\.getBoundingClientRect\(\)\.top - 6, kde = document\.getElementById\("quiz-root"\);\s*if \(o > 0 && kde\) kde\.scrollTop \+= o;/.test(SRC_KVIZ), "kviz.js: hádanka se na telefonu neotevře posunutá k obrázku");
+  kontrola(/dl\.style\.scrollMarginTop = \(ram\.offsetHeight \+ 16\) \+ "px";\s*dl\.scrollIntoView/.test(SRC_KVIZ), "kviz.js: po odpovědi se vyhodnocené dlaždice neposunou pod obrázek");
+  // Zvětšení obrázku klepnutím (2026-12-15), jen u výběru: tlačítko vzniká v zapojVyber.
+  const zv = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function zapojVyber"), SRC_KVIZ.indexOf("function zavriLupu"));
+  kontrola(/lupa\.className = "kz-lupabtn"; lupa\.textContent = T\("Zvětšit"\)/.test(zv) && /ram\.addEventListener\("click", function \(\) \{ otevriLupu\(/.test(zv),
+    "kviz.js: obrázek hádanky nejde zvětšit klepnutím");
+  kontrola((SRC_KVIZ.match(/otevriLupu\(/g) || []).length === 2, "kviz.js: zvětšení obrázku má být jen u výběru (jedno volání v zapojVyber)");
+  kontrola(/casovace = \[\]; zavriLupu\(\); \}/.test(SRC_KVIZ), "kviz.js: konec otázky nezavře zvětšený obrázek");
+  kontrola(/if \(e\.key === "Escape"\) \{ e\.preventDefault\(\); zavriLupu\(\); \}/.test(SRC_KVIZ), "kviz.js: zvětšený obrázek nejde zavřít klávesou Escape");
+  kontrola(/\.kz-lupaplocha img \{[^}]*height: 100%; width: auto; max-width: none; margin: auto/.test(css), "quiz.css: zvětšený obrázek na telefonu nemá plnou výšku s posouváním do stran");
 }
 
 console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"

@@ -2600,5 +2600,45 @@
   "about": "válce Huéscaru s Dánskem",
   "more_fact": "Mír slavnostně stvrdili 11. listopadu 1981 starosta a dánský velvyslanec a část hostů dorazila převlečená za Vikingy. Za celou dobu se nikomu nic nestalo a partnerským městem Huéscaru je dnes Kolding.",
   "irony_prompt": "A sleepy village guard in a faded Napoleonic uniform covered in cobwebs, snoring on a chair with a sunflower growing out of his rusty cannon, dominates the frame. Smaller and subordinate: a friendly Viking in a costume helmet tapping him on the shoulder with a bouquet, a goat wearing a tricorn hat, a white sunlit Andalusian village. MOOD: drowsy, absurd, friendly."
+ },
+ {
+  "id": "es-o-misky-na-trhu",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které koření z obrázku je nejdražší na světě?",
+  "answer": "Tenké červené nitky",
+  "distractors": [
+   "Žlutý jemný prášek",
+   "Stočené hnědé svitky",
+   "Hnědé hvězdičky"
+  ],
+  "quip_correct": "Správně. Ne nadarmo si tu misku prodavač hlídá rukou.",
+  "quip_wrong": "Tohle se prodává po hrstech. Po špetkách a na lékárnických vahách se váží ty červené nitky.",
+  "explanation": "Červené nitky jsou šafrán, sušené blizny krokusu. Každý květ má jen tři a trhají se ručně, proto je šafrán dražší než jakékoli jiné koření.",
+  "about": "šafránu",
+  "more_fact": "Na kilogram šafránu je potřeba zhruba 150 000 květů. Španělský šafrán z kraje La Mancha má chráněné označení původu a barví na zlato pravou paellu."
+ },
+ {
+  "id": "es-o-jester-na-schodech",
+  "cc": "es",
+  "country": "Španělsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě hlídá schody tenhle mozaikový ještěr?",
+  "answer": "V Barceloně",
+  "distractors": [
+   "V Lisabonu",
+   "Ve Valencii",
+   "V Seville"
+  ],
+  "quip_correct": "Správně. Nejfotografovanější plaz Katalánska.",
+  "quip_wrong": "Kachlíky má rádo i tohle město. Ještěr ze střepů ale sedí v Barceloně.",
+  "explanation": "Ještěr stojí v parku Güell, který navrhl Antoni Gaudí. Mozaice z rozbitých kachlíků se katalánsky říká trencadís.",
+  "about": "parku Güell",
+  "more_fact": "Park měl být původně luxusní čtvrtí se šedesáti vilami. Postavily se jen dvě a z neúspěšného projektu se stal městský park."
  }
 ]

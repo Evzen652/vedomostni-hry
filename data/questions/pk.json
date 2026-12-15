@@ -2107,5 +2107,25 @@
   "about": "kočáru místokrále",
   "more_fact": "Indičtí prezidenti v něm jezdili na přehlídku ke Dni republiky až do roku 1984, pak ho z bezpečnostních důvodů nahradilo auto. Na oslavy se vrátil v roce 2024 po čtyřiceti letech.",
   "irony_prompt": "One splendid gold-trimmed black open horse carriage dominates the frame, with two stiff moustached officers in turbans standing on either side of it, both staring upwards at one tiny shining coin spinning in the air. Smaller and subordinate: the horses also watching the coin, a monkey reaching out to steal it, a servant with a polishing cloth holding his breath. MOOD: suspenseful, elegant, ironic."
+ },
+ {
+  "id": "pk-o-ruzovy-dul",
+  "cc": "pk",
+  "country": "Pákistán",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se těží v tomhle růžovém dole?",
+  "answer": "Sůl",
+  "distractors": [
+   "Růženín",
+   "Měď",
+   "Mramor"
+  ],
+  "quip_correct": "Správně. Tahle růžová končí v mlýncích po celém světě.",
+  "quip_wrong": "Vedle. Stěny toho dolu se dají olíznout.",
+  "explanation": "Je to důl Khewra v Pákistánu, odkud pochází růžová sůl prodávaná jako himálajská. Uvnitř stojí i malá mešita ze solných cihel.",
+  "about": "solném dole Khewra",
+  "more_fact": "Podle pověsti ložisko objevili koně z vojska Alexandra Velikého, když začali olizovat kameny."
  }
 ]

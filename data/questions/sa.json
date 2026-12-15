@@ -2148,5 +2148,47 @@
   "about": "setkání Ibn Saúda s Rooseveltem",
   "more_fact": "Vozík byl na krále malý, a tak mu Američané v srpnu 1945 poslali větší. Ibn Saúd na oplátku prezidenta obdaroval mimo jiné dýkou zdobenou drahokamy, která je dnes v Rooseveltově knihovně.",
   "irony_prompt": "One simple old wooden wheelchair tied with a big red ribbon dominates the frame, standing in the sunshine on the plain grey deck of a warship and placed on a precious oriental carpet like a throne. Smaller and subordinate: a jewelled curved dagger resting on a velvet cushion beside it, a sailor saluting the chair, calm blue water with desert shores behind. MOOD: dignified, warm, quietly amusing."
+ },
+ {
+  "id": "sa-o-struny-na-polstari",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje nástroj, na který muž na obrázku hraje?",
+  "answer": "Úd",
+  "distractors": [
+   "Mandolína",
+   "Sitár",
+   "Balalajka"
+  ],
+  "quip_correct": "Správně. Dědeček všech louten.",
+  "quip_wrong": "Podobné bříško má, ale je to jiný nástroj. Tomuhle bez pražců se říká úd.",
+  "explanation": "Úd má hruškovité tělo a krátký krk bez pražců. Je základem tradiční arabské hudby.",
+  "about": "arabské loutně",
+  "more_fact": "Z arabského „al-úd“ vzniklo evropské slovo loutna. Samotné úd znamená dřevo."
+ },
+ {
+  "id": "sa-o-bazar",
+  "cc": "sa",
+  "country": "Saúdská Arábie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět příběhů z Tisíce a jedné noci se schovalo na bazaru?",
+  "answer": "Aladinova lampa · Ali Baba a čtyřicet loupežníků · Sindibád námořník · Létající koberec · Šeherezáda",
+  "distractors": [
+   "Malý Muk",
+   "Kalif čáp",
+   "Zlatá rybka",
+   "Kouzelná flétna",
+   "Krysař"
+  ],
+  "quip_correct": "Všech pět. Sultán by tě nechal vyprávět ještě tisíc nocí.",
+  "quip_wrong": "Nějaký příběh se schoval mezi koberci. Bazar se vyplatí projít ještě jednou.",
+  "explanation": "Mladík u stánku s lampami vyvolal džina, mezi džbány vykukuje z jednoho loupežník a nad střechami nese obří pták námořníka. Nad stánky letí chlapec s princeznou na koberci a vpravo nahoře vypráví Šeherezáda ospalému sultánovi.",
+  "about": "příbězích na bazaru",
+  "more_fact": "Aladin ani Ali Baba v nejstarších arabských rukopisech Tisíce a jedné noci nejsou. Přidal je až francouzský překladatel Antoine Galland na začátku 18. století."
  }
 ]

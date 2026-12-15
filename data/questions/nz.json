@@ -1992,5 +1992,45 @@
   "about": "novozélandském Marmitu",
   "more_fact": "Do regálů se pomazánka vrátila až po roce, v březnu 2013. Na nouzi si veřejně stýskal i premiér John Key. Novozélandský Marmite má přitom jinou recepturu než jeho britský jmenovec.",
   "irony_prompt": "A square golden slice of toast with one last thin smear of glossy black sticky paste fills the frame, lying on a velvet cushion under a glass dome like a crown jewel, guarded by two stern men in pyjamas. Smaller and subordinate: an empty round jar with smooth bare sides being scraped by a desperate grandmother, a weeping child with a butter knife, a sheep offering a handkerchief. MOOD: tragicomic, solemn, cozy."
+ },
+ {
+  "id": "nz-o-zvirata-u-vody",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které zvíře na obrázku nežije volně v Austrálii?",
+  "answer": "Kivi",
+  "distractors": [
+   "Klokan",
+   "Koala",
+   "Emu"
+  ],
+  "quip_correct": "Správně. Ten kufřík tam nestojí náhodou.",
+  "quip_wrong": "Tohle zvíře je v Austrálii doma. Zabloudil ten malý s dlouhým zobákem a kufříkem.",
+  "explanation": "Kivi žije jen na Novém Zélandu, přes moře vzdáleném zhruba dva tisíce kilometrů. Je to nelétavý noční pták velký asi jako slepice.",
+  "about": "ptáku kivi",
+  "more_fact": "Kivi má nozdry až na špičce zobáku a potravu hledá čichem. Samice snáší vejce, které váží až pětinu jejího těla."
+ },
+ {
+  "id": "nz-o-dvirka-v-kopci",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi leží tahle filmová vesnice?",
+  "answer": "Na Novém Zélandu",
+  "distractors": [
+   "V Irsku",
+   "Ve Skotsku",
+   "Na Islandu"
+  ],
+  "quip_correct": "Správně. Ovce na kopci nebyly kulisa.",
+  "quip_wrong": "Zelených kopců je tam taky dost. Kulatá dvířka ale filmaři zapustili do farmy na Novém Zélandu.",
+  "explanation": "Hobitín pro Pána prstenů vyrostl na ovčí farmě u městečka Matamata na Severním ostrově.",
+  "about": "filmovém Hobitíně",
+  "more_fact": "Po prvním natáčení kulisy z větší části zbourali. Natrvalo je postavili až pro trilogii Hobit a od té doby se tudy provází."
  }
 ]

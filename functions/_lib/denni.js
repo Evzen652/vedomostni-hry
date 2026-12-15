@@ -10,7 +10,7 @@
  * Kdo dohrál, může odpovědi prozradit ostatním a smazáním úložiště jde hrát znovu. Hraje
  * se o slávu, takže je to nepříjemnost, ne problém (stejně jako u živého kvízu).
  */
-import { shuffledOrder, correctIndex, score, limitIp } from './game.js';
+import { shuffledOrder, correctIndex, optionsFor, score, limitIp } from './game.js';
 import { currentUser } from './auth.js';
 import { konflikt } from './pool.js';
 import { podminkaPrekladu, preloz } from './jazyky.js';
@@ -27,6 +27,37 @@ const HOSTU_Z_IP_ZA_HODINU = 300;        // mobilní síť má za jednou adresou
 const HOST_DRZIME_DNU = 90;
 
 const dva = x => String(x).padStart(2, '0');
+
+// ------------------------------------------------------------------ výběr z více možností
+// (2026-12-15) Obrázková hádanka „Na obrázku se schovalo 6 filmů. Které?“: deset možností,
+// hráč jich označí několik. Databáze se kvůli tomu NEMĚNÍ:
+//  - otázka se pozná podle dat: má víc než tři špatné možnosti (`distractors`) a správné
+//    jsou v `answer` oddělené „ · “;
+//  - pořadí možností je v `denni.orders` objekt { k, p } místo pole čtyř čísel: `p` je
+//    zamíchané pořadí zdrojů a zdroj menší než `k` je správná možnost;
+//  - odpověď hráče je v `denni_odpovedi.pick` bitová maska označených možností.
+export const ODDELOVAC = ' · ';
+export const LIMIT_VYBER_S = 60;
+/** Rozloží otázku s výběrem na správné a špatné možnosti; u běžné otázky vrací null. */
+export function vyberZ(q) {
+  const ne = JSON.parse(q.distractors);
+  return ne.length > 3 ? { ano: String(q.answer).split(ODDELOVAC), ne } : null;
+}
+export const jeVyber = order => !Array.isArray(order);
+export function poradiVyberu(k, celkem) {
+  const p = Array.from({ length: celkem }, (_, i) => i);
+  for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  return { k, p };
+}
+/** Možnosti tak, jak je hráč vidí. Funguje pro oba typy otázek. */
+export function moznosti(q, order) {
+  if (!jeVyber(order)) return optionsFor(q, order);
+  const v = vyberZ(q), vse = v ? [...v.ano, ...v.ne] : [];
+  return order.p.map(src => vse[src]);
+}
+export const spravneIndexy = order => order.p.map((src, i) => (src < order.k ? i : -1)).filter(i => i >= 0);
+export const tipyZMasky = (order, maska) => (maska == null ? null : order.p.map((_, i) => i).filter(i => maska & (1 << i)));
+export const limitS = (s, n) => (jeVyber(s.orders[n]) ? LIMIT_VYBER_S : LIMIT_S);
 
 /** Serverový čas. Lokálně ho smí test posunout hlavičkou `x-ted` (ms), v produkci nikdy. */
 export function ted(request, env) {
@@ -69,9 +100,15 @@ export async function zajistiSadu(env, den, now) {
   if (je) return je;
   const ids = await vyber(env);
   if (!ids) return null;
+  // Otázka s výběrem má vlastní tvar pořadí; může to být jen obrázková, takže se čte nejvýš jedna.
+  const orders = [];
+  for (const id of ids) {
+    const v = JE_OBRAZKOVA.test(id) && vyberZ(await env.DB.prepare('SELECT answer, distractors FROM questions WHERE id = ?').bind(id).first());
+    orders.push(v ? poradiVyberu(v.ano.length, v.ano.length + v.ne.length) : shuffledOrder());
+  }
   const r = await env.DB.prepare(
     'INSERT OR IGNORE INTO denni (den, question_ids, orders, created_at) VALUES (?, ?, ?, ?)')
-    .bind(den, JSON.stringify(ids), JSON.stringify(ids.map(() => shuffledOrder())), now).run();
+    .bind(den, JSON.stringify(ids), JSON.stringify(orders), now).run();
   if (r.meta.changes) {
     const stare = posunDen(den, -HOST_DRZIME_DNU);
     await env.DB.batch([
@@ -92,18 +129,32 @@ export async function zajistiSadu(env, den, now) {
  * míval dvě tři české. Když fond podmínky nesplní, postupně se uvolní.
  */
 async function vyber(env) {
-  const kandidati = (await env.DB.prepare(
-    `SELECT id, cc, band, difficulty FROM questions
-      WHERE band != 'deti' AND id NOT IN (SELECT question_id FROM kviz_pouzite)${BEZ_RYCHLE}${podminkaPrekladu(env)}
-      ORDER BY RANDOM() LIMIT 150`).all()).results;
-  return sestav(kandidati);
+  // `typ`: 'vyber' = obrázková hádanka s deseti možnostmi, 'obr' = obrázková se čtyřmi, jinak klasická.
+  const dotaz = (typ, limit) => env.DB.prepare(
+    `SELECT id, cc, band, difficulty, '${typ}' AS typ FROM questions
+      WHERE band != 'deti' AND id ${typ === 'klas' ? 'NOT ' : ''}GLOB '${OBRAZKOVA}'
+        ${typ === 'klas' ? '' : `AND json_array_length(distractors) ${typ === 'vyber' ? '>' : '='} 3`}
+        AND id NOT IN (SELECT question_id FROM kviz_pouzite)${BEZ_RYCHLE}${podminkaPrekladu(env)}
+      ORDER BY RANDOM() LIMIT ${limit}`).all();
+  // Skladba dne (hráč, 2026-12-15): 6 klasických s vlajkou, 3 hádání z obrázku a 1 výběr
+  // z více možností. Obrázkové stojí v seznamu první, takže je `sestav` bere přednostně;
+  // bere se jich víc, než je potřeba, kdyby některá vypadla kvůli zemi nebo konfliktu.
+  // Když obrázkové dojdou, místa zaplní klasické.
+  const [v, o, k] = await Promise.all([dotaz('vyber', 4), dotaz('obr', 12), dotaz('klas', 150)]);
+  return sestav([...v.results, ...o.results, ...k.results]);
 }
-export function sestav(kandidati) {
+// Id obrázkové otázky je `<cc>-o-<slug>`, stejné pravidlo má `jeObrazkova` v quiz.js.
+const OBRAZKOVA = '[a-z][a-z]-o-*';
+const JE_OBRAZKOVA = /^[a-z]{2}-o-/;
+/** Kolik jich den nejvýš má. Zbytek do deseti jsou klasické otázky s vlajkou. */
+export const NEJVYS = { vyber: 1, obr: 3 };
+export function sestav(kandidati, nahoda = Math.random) {
   const vybrane = [];
   for (const [zeme, pasma] of [[true, true], [true, false], [false, false]]) {
     for (const q of kandidati) {
       if (vybrane.length >= POCET) break;
       if (vybrane.includes(q) || vybrane.some(v => konflikt(v.id, q.id))) continue;
+      if (NEJVYS[q.typ] != null && vybrane.filter(v => v.typ === q.typ).length >= NEJVYS[q.typ]) continue;
       if (zeme && vybrane.some(v => v.cc === q.cc)) continue;
       const lehka = q.band === 'starsi';
       if (pasma && vybrane.filter(v => (v.band === 'starsi') === lehka).length >= (lehka ? LEHCICH : POCET - LEHCICH)) continue;
@@ -112,7 +163,25 @@ export function sestav(kandidati) {
   }
   if (vybrane.length < POCET) return null;
   const vaha = q => (q.band === 'starsi' ? 0 : 3) + (+q.difficulty || 1);
-  return vybrane.sort((a, b) => vaha(a) - vaha(b)).map(q => q.id);
+  const podle = typ => vybrane.filter(q => (typ ? q.typ === typ : !NEJVYS[q.typ])).sort((a, b) => vaha(a) - vaha(b));
+  return seradDen(podle(), podle('obr'), podle('vyber'), nahoda).map(q => q.id);
+}
+/**
+ * Pořadí dne: klasické od lehčích k těžším, mezi ně náhodně obrázkové tak, aby nestály
+ * dvě za sebou, a výběr z více možností až na konec (trvá minutu a je to tečka dne).
+ * Místa pro obrázkové: z n − k + 1 pozic se vylosuje k a i-tá se posune o i, takže mezi
+ * dvěma vždy zůstane aspoň jedna klasická.
+ */
+export function seradDen(klas, obr, vyber, nahoda = Math.random) {
+  const n = klas.length + obr.length, k = obr.length;
+  const volne = Array.from({ length: Math.max(n - k + 1, k) }, (_, i) => i);
+  for (let i = volne.length - 1; i > 0; i--) { const j = Math.floor(nahoda() * (i + 1)); [volne[i], volne[j]] = [volne[j], volne[i]]; }
+  const mista = new Set(volne.slice(0, k).sort((a, b) => a - b).map((p, i) => Math.min(p + i, n - 1)));
+  // Když je klasických málo (k > n − k + 1), vedle sebe se obrázkové dostat musí; pak se jen doplní.
+  for (let i = 0; mista.size < k; i++) mista.add(i);
+  const a = [...klas], b = [...obr].sort(() => nahoda() - 0.5), ven = [];
+  for (let i = 0; i < n; i++) ven.push(mista.has(i) ? b.shift() : a.shift());
+  return [...ven, ...vyber];
 }
 
 /**
@@ -144,9 +213,10 @@ export async function odpovediHrace(env, den, hrac) {
   return (await env.DB.prepare('SELECT * FROM denni_odpovedi WHERE den = ? AND hrac = ? ORDER BY q_index')
     .bind(den, hrac).all()).results;
 }
-export const lhuta = otevreno_at => otevreno_at + LIMIT_S * 1000;
-const uzavrena = (o, now) => o.pick != null || now > lhuta(o.otevreno_at) + TOLERANCE_MS;
-export const hotove = (odpovedi, now) => odpovedi.filter(o => uzavrena(o, now)).map(o => o.q_index);
+/** Do kdy jde na otázku odpovědět. Otázka s výběrem má delší limit, proto je potřeba sada. */
+export const lhuta = (s, n, otevreno_at) => otevreno_at + limitS(s, n) * 1000;
+const uzavrena = (s, o, now) => o.pick != null || now > lhuta(s, o.q_index, o.otevreno_at) + TOLERANCE_MS;
+export const hotove = (s, odpovedi, now) => odpovedi.filter(o => uzavrena(s, o, now)).map(o => o.q_index);
 
 /** Smí se v tomhle dni ještě hrát? Cizí dny a budoucnost ne, po půlnoci jen dohrání. */
 export function hraSmi(den, now, rozehrano) {
@@ -168,25 +238,46 @@ export async function zapisHrace(env, request, den, { me, host, hrac }, zdroj, n
 }
 
 /** Když má hráč za sebou všech deset, označí den za dohraný. Vrací true, když dohráno je. */
-export async function dokonci(env, den, hrac, now) {
-  const o = await odpovediHrace(env, den, hrac);
-  if (hotove(o, now).length < POCET) return false;
+export async function dokonci(env, s, hrac, now) {
+  const den = s.den, o = await odpovediHrace(env, den, hrac);
+  if (hotove(s, o, now).length < POCET) return false;
   const r = await env.DB.prepare(
     'UPDATE denni_hraci SET dokonceno_at = ?, cas_ms = ? WHERE den = ? AND hrac = ? AND dokonceno_at IS NULL')
-    .bind(now, o.reduce((s, x) => s + (x.pick == null ? LIMIT_S * 1000 : x.ms), 0), den, hrac).run();
+    .bind(now, o.reduce((soucet, x) => soucet + (x.pick == null ? limitS(s, x.q_index) * 1000 : x.ms), 0), den, hrac).run();
   if (r.meta.changes) pamet.clear();
   return true;
 }
 
-export async function zapisOdpoved(env, s, hrac, n, pick, now) {
+export async function zapisOdpoved(env, s, hrac, n, tip, now) {
+  const order = s.orders[n], vyber = jeVyber(order);
+  // Tvar odpovědi musí sedět s typem otázky: seznam u výběru, jedno číslo jinde.
+  if (vyber !== Array.isArray(tip)) return { chyba: 'odpověď nemá tvar, který tahle otázka čeká', stav: 400 };
+  if (vyber && (!tip.length || tip.length > order.k || new Set(tip).size !== tip.length ||
+      tip.some(i => !Number.isInteger(i) || i < 0 || i >= order.p.length))) {
+    return { chyba: 'vyber 1 až ' + order.k + ' možností', stav: 400 };
+  }
+  if (!vyber && (!Number.isInteger(tip) || tip < 0 || tip > 3)) return { chyba: 'pick musí být 0 až 3', stav: 400 };
   const o = await env.DB.prepare('SELECT otevreno_at, pick FROM denni_odpovedi WHERE den = ? AND hrac = ? AND q_index = ?')
     .bind(s.den, hrac, n).first();
   if (!o) return { chyba: 'otázka ještě nebyla otevřená', stav: 409 };
   if (o.pick != null) return { chyba: 'na tuhle otázku už bylo odpovězeno', stav: 409 };
-  if (now > lhuta(o.otevreno_at) + TOLERANCE_MS) return { chyba: 'čas na odpověď vypršel', stav: 410 };
-  const ms = Math.min(LIMIT_S * 1000, Math.max(0, now - o.otevreno_at));
-  const correct = pick === correctIndex(s.orders[n]) ? 1 : 0;
-  const points = score(!!correct, ms, LIMIT_S);
+  if (now > lhuta(s, n, o.otevreno_at) + TOLERANCE_MS) return { chyba: 'čas na odpověď vypršel', stav: 410 };
+  const limit = limitS(s, n);
+  const ms = Math.min(limit * 1000, Math.max(0, now - o.otevreno_at));
+  let pick, correct, points;
+  if (vyber) {
+    // Body jsou podíl z plného zisku podle počtu nalezených. Špatně označená možnost nic
+    // neodečítá: označit jich jde nejvýš tolik, kolik je správných, takže hádání naslepo
+    // se trestá samo. Jako správná (kostička, „X z 10“) se počítá jen úplná odpověď.
+    const nalezeno = tip.filter(i => order.p[i] < order.k).length;
+    pick = tip.reduce((m, i) => m | (1 << i), 0);
+    correct = nalezeno === order.k ? 1 : 0;
+    points = Math.round(score(true, ms, limit) * nalezeno / order.k);
+  } else {
+    pick = tip;
+    correct = pick === correctIndex(order) ? 1 : 0;
+    points = score(!!correct, ms, limit);
+  }
   // `pick IS NULL` je zámek: při dvojkliku se zapíše jen první odpověď.
   const r = await env.DB.prepare(
     `UPDATE denni_odpovedi SET pick = ?, ms = ?, correct = ?, points = ?
@@ -211,10 +302,15 @@ export async function odhaleni(env, s, n, hrac, lang, now) {
   const h = await hracDne(env, s.den, hrac);
   const o = await env.DB.prepare('SELECT pick, correct, points, ms FROM denni_odpovedi WHERE den = ? AND hrac = ? AND q_index = ?')
     .bind(s.den, hrac, n).first();
+  const order = s.orders[n], vyber = jeVyber(order);
+  const tipy = vyber ? tipyZMasky(order, o ? o.pick : null) : null;
   return {
-    n, correct_index: correctIndex(s.orders[n]), correct_answer: q.answer,
+    n, correct_index: vyber ? null : correctIndex(order), correct_answer: q.answer,
+    ...(vyber ? { vyber: { kolik: order.k, spravne: spravneIndexy(order), tipy,
+                           nalezeno: tipy ? tipy.filter(i => order.p[i] < order.k).length : 0 } } : {}),
     quip_correct: q.quip_correct, quip_wrong: q.quip_wrong,
     explanation: q.explanation, more_fact: q.more_fact, about: q.about,
+    // U výběru je `pick` jen příznak „odpověděl“ (maska klientovi nic neříká), tipy jsou ve `vyber`.
     ja: { pick: o ? o.pick : null, correct: !!(o && o.correct), points: o ? o.points : 0, ms: o ? o.ms : null, score: h ? h.score : 0 },
     server_now: now,
   };

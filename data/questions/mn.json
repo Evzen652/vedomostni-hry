@@ -2042,5 +2042,25 @@
   "about": "princezně Chutulun",
   "more_fact": "Byla Čingischánovou prapravnučkou a s otcem Kajduem jezdila do bitev. Považuje se za předobraz Turandot. V opeře ovšem nápadníci neskládají soupeřku na lopatky, ale luští tři hádanky.",
   "irony_prompt": "One strong smiling Mongol princess in a splendid red robe and boots fills the frame, effortlessly holding a large bewildered prince upside down above her head. Smaller and subordinate: a huge herd of horses grazing behind her, a queue of nervous suitors quietly tiptoeing away, her father on a throne peacefully eating an apple. MOOD: triumphant, bold, funny."
+ },
+ {
+  "id": "mn-o-naklad-na-zadech",
+  "cc": "mn",
+  "country": "Mongolsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co veze velbloud na obrázku na zádech?",
+  "answer": "Složenou jurtu",
+  "distractors": [
+   "Koberce na trh",
+   "Rybářské sítě",
+   "Seno pro ovce"
+  ],
+  "quip_correct": "Správně. Dům na jedno naložení.",
+  "quip_wrong": "Vedle. Ta mříž jsou stěny domu, který stojí opodál už postavený.",
+  "explanation": "Mongolská jurta, ger, se dá rozebrat a naložit na zvířata. Stěny tvoří skládací dřevěná mříž, na kterou přijde plsť.",
+  "about": "stěhování jurty",
+  "more_fact": "Sehraná rodina jurtu rozloží nebo postaví za hodinu až dvě. Dveře se tradičně otáčejí k jihu."
  }
 ]

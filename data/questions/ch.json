@@ -2516,5 +2516,45 @@
   "about": "švýcarském omylu v Lichtenštejnsku",
   "more_fact": "Lichtenštejnsko nemá armádu od roku 1868, takže bránit se nebylo jak. První nehoda to nebyla: v prosinci 1985 zapálily švýcarské střely při cvičení les patřící lichtenštejnské obci a Švýcarsko platilo miliony.",
   "irony_prompt": "A long single file of lost soldiers in plain green uniforms dominates the frame, tiptoeing embarrassedly through a tiny moonlit mountain garden past a sleeping garden gnome. Smaller and subordinate: the leader turning a folded plain sheet upside down with a torch; an old lady in a nightcap offering them cookies from a window; a small castle on the hill with one light on. MOOD: sheepish, silent, comic."
+ },
+ {
+  "id": "ch-o-spicata-hora",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se jmenuje hora na obrázku?",
+  "answer": "Matterhorn",
+  "distractors": [
+   "Mont Blanc",
+   "Eiger",
+   "Grossglockner"
+  ],
+  "quip_correct": "Správně. Nejfotografovanější zub Alp, pozná ho i ten, kdo hory vidí jen na čokoládě.",
+  "quip_wrong": "Alpských velikánů je řada, tenhle osamělý jehlan má ale tvar, který se s ničím neplete. Tedy skoro.",
+  "explanation": "Matterhorn měří 4 478 metrů. První výstup se podařil roku 1865 a při sestupu čtyři ze sedmi horolezců zahynuli.",
+  "about": "Matterhornu",
+  "more_fact": "Na vrcholu stojí od roku 1902 železný kříž. Horští vůdci ho nahoru vynesli po dílech."
+ },
+ {
+  "id": "ch-o-zvire-ve-skale",
+  "cc": "ch",
+  "country": "Švýcarsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě je do skály vytesaný tenhle umírající lev?",
+  "answer": "V Lucernu",
+  "distractors": [
+   "V Bernu",
+   "V Curychu",
+   "V Ženevě"
+  ],
+  "quip_correct": "Správně. Nejsmutnější kočka ve Švýcarsku.",
+  "quip_wrong": "Tohle město má ve znaku jiné zvíře. Lev odpočívá ve skále v Lucernu.",
+  "explanation": "Lví památník připomíná švýcarské gardisty, kteří roku 1792 padli při obraně paláce Tuileries v Paříži.",
+  "about": "Lvím památníku",
+  "more_fact": "Mark Twain o něm napsal, že je to nejsmutnější a nejdojemnější kus kamene na světě."
  }
 ]

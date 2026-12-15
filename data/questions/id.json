@@ -2083,5 +2083,25 @@
   "about": "ostrově Run",
   "more_fact": "Run patří k souostroví Banda a měří jen asi tři kilometry. Byla to jedna z prvních anglických držav v Asii vůbec, hodnota ostrova ale klesla, když se muškátovník začal pěstovat i jinde ve světě.",
   "irony_prompt": "A smug 17th-century Dutch merchant in a big lace collar dominates the frame, cuddling one single gigantic nutmeg like a baby while carelessly handing away a long narrow green island on a silver tray.\nSmaller and subordinate: an English gentleman hiding a grin behind his hat, a tiny palm-covered islet, a beaver peeking off the edge of the tray.\nMOOD: ironic, smug, colourful."
+ },
+ {
+  "id": "id-o-blok-na-listu",
+  "cc": "id",
+  "country": "Indonésie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje indonéská potravina na obrázku?",
+  "answer": "Tempeh",
+  "distractors": [
+   "Tofu",
+   "Seitan",
+   "Halloumi"
+  ],
+  "quip_correct": "Správně. Boby, které drží pohromadě plíseň.",
+  "quip_wrong": "Vedle. V bloku jsou vidět celé boby, a to umí jen tempeh.",
+  "explanation": "Tempeh jsou sójové boby, které ušlechtilá plíseň spojí do pevného bloku. Pochází z Jávy.",
+  "about": "tempehu",
+  "more_fact": "Tofu se dělá ze sójového mléka, tempeh z celých bobů. Proto v něm zůstává víc vlákniny a chutná oříškově."
  }
 ]

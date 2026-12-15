@@ -2057,5 +2057,45 @@
   "about": "hnědém sýru",
   "more_fact": "Přísně vzato to ani sýr není: vaří se ze syrovátky, smetany a mléka, dokud cukr nezkaramelizuje. Smetanu do něj roku 1863 přidala děvečka Anne Hov a pomohla tím celému údolí z bídy. V 87 letech za to dostala královskou medaili.",
   "irony_prompt": "One giant block of caramel brown cheese, shaped like a brick with melting dripping edges, fills the frame as it sits blazing on the back of a small delivery lorry at the mouth of a rocky mountain tunnel. Smaller and subordinate: a firefighter calmly holding out a slice of bread on a long fork, a goat on the rock looking deeply offended, a snowy fjord behind. The lorry is seen exactly side-on and painted one plain solid colour. MOOD: absurd, warm, cheerful."
+ },
+ {
+  "id": "no-o-mustek-nad-mestem",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Nad kterým městem stojí tenhle skokanský můstek?",
+  "answer": "Nad Oslem",
+  "distractors": [
+   "Nad Lillehammerem",
+   "Nad Bergenem",
+   "Nad Trondheimem"
+  ],
+  "quip_correct": "Správně. Z nájezdu je vidět město i fjord.",
+  "quip_wrong": "Skáče se i tam. Tenhle můstek ale stojí na kopci nad hlavním městem.",
+  "explanation": "Můstek se jmenuje Holmenkollen a stojí na kopci nad Oslem. Je z něj vidět celé město i fjord.",
+  "about": "můstku Holmenkollen",
+  "more_fact": "Skáče se tu od roku 1892. Můstek od té doby mnohokrát přestavěli, naposledy před mistrovstvím světa 2011."
+ },
+ {
+  "id": "no-o-domy-v-pristavu",
+  "cc": "no",
+  "country": "Norsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě stojí tahle řada dřevěných kupeckých domů?",
+  "answer": "V Bergenu",
+  "distractors": [
+   "V Oslu",
+   "V Kodani",
+   "V Tallinnu"
+  ],
+  "quip_correct": "Správně. Dřevo, štíty a racek s rybou.",
+  "quip_wrong": "Barevné domy u vody má i tohle město. Dřevěné štíty hanzovních kupců ale stojí v Bergenu.",
+  "explanation": "Nábřeží se jmenuje Bryggen a bývalo obchodní stanicí německé hanzy. Je na seznamu UNESCO.",
+  "about": "nábřeží Bryggen",
+  "more_fact": "Domy několikrát vyhořely. Dnešní podoba pochází hlavně z obnovy po velkém požáru roku 1702."
  }
 ]

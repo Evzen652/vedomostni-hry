@@ -2060,5 +2060,25 @@
   "about": "Velascu Ibarrovi",
   "more_fact": "Celé období dokončil jen jednou, v letech 1952 až 1956. Ze zbývajících čtyř prezidentství ho pokaždé odstranila armáda, naposledy v roce 1972. Vystudoval přitom práva a psal knihy.",
   "irony_prompt": "A single ornate colonial balcony dominates the frame, a skinny elderly politician in a black suit and round glasses on it with one finger raised dramatically, leaning so far out that the railing bends. Smaller and subordinate: a tiny crowd below with hats in the air, a general on the street quietly sawing the balcony post, a pigeon covering its ears. MOOD: theatrical, satirical, sunny."
+ },
+ {
+  "id": "ec-o-ctyri-klobouky",
+  "cc": "ec",
+  "country": "Ekvádor",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který klobouk z obrázku se vyrábí v Ekvádoru, i když nese jméno jiné země?",
+  "answer": "Světlý slaměný s černou stuhou",
+  "distractors": [
+   "Široký s vyšívaným okrajem",
+   "Červený s černým střapcem",
+   "Černý tvrdý s kulatým vrškem"
+  ],
+  "quip_correct": "Přesně. Nejslavnější zeměpisný omyl v dějinách kloboučnictví.",
+  "quip_wrong": "Tenhle klobouk o svém původu nelže. Zmatek v zeměpise dělá ten slaměný.",
+  "explanation": "Panamský klobouk se odjakživa plete v Ekvádoru z vláken palmy toquilla. Jméno dostal, protože se do světa vyvážel přes panamské přístavy.",
+  "about": "panamském klobouku",
+  "more_fact": "Na nejjemnější kusy z městečka Montecristi padne i několik měsíců práce. Pletení těchto klobouků je od roku 2012 na seznamu nehmotného dědictví UNESCO."
  }
 ]

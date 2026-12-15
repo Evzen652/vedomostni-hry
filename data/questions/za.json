@@ -1972,5 +1972,25 @@
   "about": "jihoafrických walkie talkies",
   "more_fact": "Stejný smysl pro humor má i „smiley“, vařená ovčí hlava. Jméno dostala podle úšklebku, který se zvířeti při vaření udělá. V kapské čtvrti Langa ji prodavačky nejdřív opalují rozžhaveným železem.",
   "irony_prompt": "One cheeky live rooster fills the frame, strutting on long yellow feet down a sunny township street and chatting loudly into a small plain hand-held radio with an antenna. Smaller and subordinate: a three-legged iron pot steaming over a fire, a round white mound of thick smooth maize porridge on a tin plate, a hen gossiping into her own radio. MOOD: cheeky, smoky, lively."
+ },
+ {
+  "id": "za-o-fotaky-v-prachu",
+  "cc": "za",
+  "country": "Jihoafrická republika",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které zvíře z africké Velké pětky na obrázku chybí?",
+  "answer": "Buvol",
+  "distractors": [
+   "Hroch",
+   "Gepard",
+   "Žirafa"
+  ],
+  "quip_correct": "Správně. Jeden z fotoaparátů čekal marně.",
+  "quip_wrong": "Tohle zvíře do Velké pětky nepatří. Na obrázku chybí buvol.",
+  "explanation": "Velkou pětku tvoří lev, slon, nosorožec, levhart a buvol.",
+  "about": "Velké pětce",
+  "more_fact": "Název vymysleli lovci. Šlo o pět zvířat, která bylo nejnebezpečnější lovit pěšky, velikost nerozhodovala."
  }
 ]

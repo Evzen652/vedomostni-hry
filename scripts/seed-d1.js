@@ -20,7 +20,7 @@ const sql = v => (v == null ? 'NULL' : "'" + String(v).replace(/'/g, "''") + "'"
 // Otázka bez ilustrace se nehraje nikde (pravidlo v hratelne.js). db:sync to hlídal
 // odjakživa, seed ne — a živý kvíz pak z lokální databáze vybral otázku bez obrázku
 // (zjištěno 2026-11-06 při ručním průchodu: img/sa-t-delka-vlady.jpg → 404).
-const { maIlustraci } = require('./hratelne.js');
+const { maIlustraci, maMoznosti } = require('./hratelne.js');
 
 const rows = [];
 const seen = new Set();
@@ -30,7 +30,7 @@ for (const file of fs.readdirSync(SRC).filter(f => f.endsWith('.json'))) {
   for (const q of JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8'))) {
     if (!maIlustraci(q)) { bezObrazku++; continue; }
     if (seen.has(q.id)) { skipped++; continue; }
-    if (!Array.isArray(q.distractors) || q.distractors.length !== 3) { skipped++; continue; }
+    if (!maMoznosti(q)) { skipped++; continue; }
     seen.add(q.id);
     rows.push('(' + [
       sql(q.id), sql(q.cc), sql(q.country), sql(band(q)), sql(q.section),

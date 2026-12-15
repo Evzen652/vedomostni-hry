@@ -1963,11 +1963,48 @@
 .dn-hotovo b { font-weight: 900; }
 .dn-serie { margin: 0; font-size: 15px; font-weight: 700; color: var(--teal); }
 .dn-prihlaseni { width: 100%; margin-top: 10px; }
-.dn-tecky { display: flex; justify-content: center; gap: 8px; margin: 18px 0 0; }
-.dn-tecky i { width: 22px; height: 22px; border-radius: 7px; background: var(--coral); }
-.dn-tecky i.ok { background: var(--ok); }
-.dn-srovnani { margin: 22px 0 6px; font-size: 20px; font-weight: 800; color: var(--teal); }
-.dn-ulozit { margin: 34px auto 0; }
+/* Kostičky s výsledkem: očíslované a klikací (2026-12-15), holé barevné čtverečky hráč nečetl. */
+.dn-tecky { display: flex; justify-content: center; gap: 7px; margin: 18px 0 0; }
+.dn-tecky button { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 10px; background: var(--coral);
+  color: #fff; font: 800 15px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 2px 0 rgba(60, 50, 41, .18); }
+.dn-tecky button.ok { background: var(--ok); }
+.dn-tecky button:hover { transform: translateY(-2px); }
+.dn-tecky button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.dn-teckypopis { margin-top: 10px; }
+@media (max-width: 420px) { .dn-tecky { gap: 4px; } .dn-tecky button { width: 29px; height: 34px; border-radius: 8px; font-size: 14px; } }
+.dn-srovnani { margin: 26px 0 6px; font-size: 20px; font-weight: 800; color: var(--teal); }
+/* Bublina hostitele je na výsledku vlevo nahoře a ležela přes datum (hráč 15. 12.). */
+.qz-end.dn-vysledek { padding-top: 96px; justify-content: flex-start; }
+@media (max-width: 767px) { .qz-end.dn-vysledek { padding-top: 118px; } }
+/* Výzva k přihlášení: obrázek vítěze přes celou šířku karty, velké místo, tři důvody, formulář. */
+/* `.kz-karta` je od 720 px řádek (obrázek vedle textu); tady je vždy sloupec, proto dvě třídy. */
+.kz-karta.dn-ulozit { margin: 34px auto 0; padding: 0; overflow: hidden; width: min(560px, 100%);
+  flex-direction: column; align-items: stretch; gap: 0; }
+.dn-ulozobr { display: block; flex: none; width: 100%; aspect-ratio: 1100 / 419; object-fit: cover; }
+.dn-ulozit .kz-obsah { flex: none; box-sizing: border-box; padding: 22px 24px 24px; }
+.dn-ulozit .kz-stitek { margin: 0; }
+.dn-ulozmisto { margin: 2px 0 0; font: 800 26px 'Nunito', sans-serif; color: var(--ink); line-height: 1.1; }
+.dn-ulozmisto b { font-size: 58px; font-weight: 900; color: var(--coral); }
+.dn-uloznadpis { margin: 0; font: 900 26px 'Nunito', sans-serif; color: var(--ink); }
+.dn-uloztext { margin: 10px 0 0; max-width: 26em; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.dn-vyhody { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.dn-vyhody li { padding: 7px 13px; border-radius: 999px; background: rgba(47, 125, 120, .1); color: #1f5f5c;
+  font: 700 13.5px 'Nunito', sans-serif; }
+.dn-ulozit .kz-prihlaska { margin-top: 22px; }
+.dn-ulozit .kz-prihlaska > .kz-tichy { margin-bottom: 10px; color: var(--ink); }
+.kz-souhlas a { color: var(--teal); }
+/* Přehled otázek po denní desítce: velký obrázek vlevo, na telefonu přes celou šířku nahoře. */
+.dn-rozbor.zk-revlist { max-width: 760px; gap: 16px; margin-top: 54px; }
+.dn-rozbor.zk-revlist > h3 { font-size: 22px; margin-bottom: 4px; }
+.dn-rozbor .zk-rev { grid-template-columns: 300px minmax(0, 1fr); gap: 18px; padding: 14px; scroll-margin: 20px; transition: box-shadow .3s ease; }
+.dn-rozbor .zk-revpic { border-radius: 12px; }
+.dn-rozbor .zk-revq { font-size: 17px; }
+.dn-rozbor .zk-rev.dn-zvyrazni { box-shadow: 0 0 0 3px var(--teal); }
+@media (max-width: 640px) {
+  .dn-rozbor .zk-rev { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .dn-rozbor .zk-revtxt { display: flex; }
+  .dn-rozbor .zk-revq, .dn-rozbor .zk-revtags, .dn-rozbor .kz-revexpl, .dn-rozbor .zk-revwhy { grid-column: auto; }
+}
 .dn-poradi { width: min(560px, 100%); margin: 44px auto 0; display: flex; flex-direction: column; gap: 18px; }
 .dn-prepinac { display: flex; justify-content: center; gap: 10px; }
 .dn-prepinac button { min-height: 44px; padding: 8px 18px; border-radius: 12px; border: 1.5px solid var(--teal); background: none;
@@ -1982,7 +2019,6 @@
 .dn-domu .kz-datum { margin-top: 6px; }
 @media (max-width: 767px) { .dn-domu .kz-hero { width: 104px; height: 104px; } .dn-domu .kz-karta { margin-top: 22px; } }
 .dn-vysledek > .kz-odpocet { margin: 34px 0 14px; }
-.dn-ulozit .kz-prihlaska { margin-top: 10px; }
 .dn-misto { margin: 10px 0 0; font-size: 17px; color: var(--ink); }
 .dn-vcera { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; width: min(520px, 100%); box-sizing: border-box;
   margin-top: 22px; padding: 14px 18px; text-align: left; }
@@ -2073,3 +2109,92 @@
 .qz-shell:has(.kz-play) > .qz-host { display: none; }
 .kz-play > .qz-top { padding-top: 24px; }
 @media (max-width: 767px) { .kz-play > .qz-top { padding-top: 18px; } }
+
+/* OBRÁZKOVÁ OTÁZKA (pilot 2026-12-15, `jeObrazkova` v quiz.js): obrázek je zadání, takže je
+   vidět už u otázky, a ZŮSTÁVÁ i po odpovědi (hráč: „ty obrázky neměň za vlajku, nech to tam“).
+   Vlajka v rámu není vůbec, zemi po odpovědi řekne řádek v kartě. Obrázek stojí V TOKU,
+   takže rám má jeho výšku v obou stavech a po odpovědi se nic nepohne.
+   Selektory mají `.qz-play` navíc, aby přebily pravidla rámu o výšce a poměru na všech šířkách. */
+.qz-play .qz-picframe.obr,
+.qz-play .qz-picframe.obr.revealed { height: auto; aspect-ratio: auto; flex: 0 0 auto; }
+.qz-picframe.obr .qz-obr { display: block; position: relative; width: 100%; height: auto; }
+/* Na 768–899 px je rám jinak POD kartou. U obrázkové otázky by tak zadání leželo až pod
+   odpověďmi (viděno při zkoušce 2026-12-15), proto tu jde nahoru stejně jako na telefonu. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .qz-play:has(.qz-picframe.obr) { display: flex; flex-direction: column; }
+  .qz-play:has(.qz-picframe.obr) > .qz-picwrap { display: contents; }
+  .qz-play:has(.qz-picframe.obr) .qz-top { order: 1; }
+  .qz-play:has(.qz-picframe.obr) .qz-picframe { order: 2; }
+  .qz-play:has(.qz-picframe.obr) .qz-box { order: 3; }
+  .qz-play:has(.qz-picframe.obr) .qz-extra { order: 4; }
+  /* Přes celou šířku by měl obrázek ~480 px a čtvrtá odpověď by spadla pod okraj. Zmenšuje
+     se CELÝ, neořezává: u hádanky může být odpověď v rohu (kivi s kufříkem). */
+  .qz-picframe.obr .qz-obr { width: auto; max-width: 100%; max-height: 40vh; margin: 0 auto; }
+}
+/* Země u otázky „Ve které zemi…?“ by byla nápověda: do odpovědi se neukáže nikde,
+   ani na 768–899 px, kde ji karta jinak nese pořád. */
+.qz-play:has(.qz-picframe.obr:not(.revealed)) .qz-misto.qz-misto { display: none; }
+
+/* VÝBĚR Z VÍCE MOŽNOSTÍ (2026-12-15): obrázková hádanka s deseti dlaždicemi, hráč jich
+   označí několik a potvrdí „Hotovo“. Dva sloupce na každé šířce, jinak by deset možností
+   pod čtvercovým obrázkem odjelo daleko pod okraj telefonu. */
+.kz-vyber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kz-volba { background: #fff; border: 1.8px solid #dccdb0; border-radius: 12px; padding: 9px 8px; min-height: 52px;
+  font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 650; line-height: 1.25; color: var(--ink);
+  box-shadow: 0 3px 0 #e3d5b8; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; text-align: center; min-width: 0; overflow-wrap: anywhere;
+  transition: transform .1s, box-shadow .1s, opacity .15s; }
+.kz-volba:hover:not(:disabled):not(.plno) { transform: translateY(-2px); box-shadow: 0 5px 0 #e3d5b8; }
+.kz-volba.vybrano { border-color: var(--teal); background: #e3f1ee; box-shadow: 0 3px 0 var(--teal); }
+.kz-volba.vybrano:hover:not(:disabled) { box-shadow: 0 5px 0 var(--teal); }
+.kz-volba.plno { opacity: .5; cursor: default; }
+.kz-volba:disabled { cursor: default; }
+.kz-volba small { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.kz-volba.ok { border-color: var(--ok); background: #eef6ee; box-shadow: 0 3px 0 var(--ok); }
+.kz-volba.ok small { color: #2f6b45; }
+.kz-volba.bad { border-color: var(--bad); background: #fbeeec; box-shadow: 0 3px 0 var(--bad); }
+.kz-volba.bad small { color: #a8402f; }
+/* Přehlédnutá správná: zelený čárkovaný obrys bez výplně, ať se neplete s nalezenou. */
+.kz-volba.chybi { border-color: var(--ok); border-style: dashed; box-shadow: none; }
+.kz-volba.chybi small { color: #2f6b45; }
+.kz-volba.mimo { opacity: .5; box-shadow: none; }
+/* Počítadlo patří k dlaždicím (14), tlačítko je odchod z otázky (větší odstup shora). */
+.kz-vyberakce { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
+.kz-vyberpocet { font-size: 15px; font-weight: 700; color: var(--ink); }
+.kz-vyberakce .qz-next { flex: 0 0 auto; min-width: 150px; min-height: 48px; }
+.kz-vyberakce .qz-next:disabled { opacity: .4; cursor: not-allowed; }
+/* Zvětšení obrázku hádanky klepnutím. Štítek v rohu říká, že to jde; celý rám je tlačítko. */
+.kz-luparam { cursor: zoom-in; }
+.kz-lupabtn { position: absolute; right: 10px; bottom: 10px; z-index: 2; background: rgba(255,250,240,.94);
+  border: 1.5px solid #dccdb0; border-radius: 999px; padding: 5px 13px; font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 750; color: var(--ink); box-shadow: 0 2px 0 #e3d5b8; cursor: zoom-in; }
+.kz-lupa { position: fixed; inset: 0; z-index: 13; background: #28201a; display: flex;
+  flex-direction: column; cursor: zoom-out; }
+/* Telefon: obrázek na plnou výšku, do stran se posouvá prstem. margin: auto místo
+   justify-content, jinak by levý kraj přetečeného obrázku nešel doscrollovat. */
+.kz-lupaplocha { flex: 1; min-height: 0; overflow: auto; display: flex; -webkit-overflow-scrolling: touch; }
+.kz-lupaplocha img { flex: 0 0 auto; display: block; height: 100%; width: auto; max-width: none; margin: auto; }
+/* Nápověda patří k tlačítku (6 px), od obrázku ji dělí větší odstup. */
+.kz-lupatip { flex: 0 0 auto; align-self: center; margin-top: 12px; font-size: 13px; font-weight: 650; color: #e9dcc3; }
+.kz-lupazavri { flex: 0 0 auto; align-self: center; margin: 6px 0 16px; min-height: 44px; padding: 8px 28px;
+  background: var(--paper2); border: 1.5px solid #dccdb0; border-radius: 999px; font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 750; color: var(--ink); cursor: pointer; }
+@media (min-width: 768px) {
+  .kz-lupaplocha { padding: 24px 24px 0; }
+  .kz-lupatip { display: none; }
+  .kz-lupazavri { margin-top: 14px; }
+  .kz-lupaplocha img { height: auto; max-height: 100%; max-width: 100%; border-radius: 12px; }
+}
+/* Telefon: hráč hledá v obrázku a zároveň vybírá z dlaždic, které se pod něj na obrazovku
+   nevejdou. Obrázek proto při posouvání drží nahoře a je nižší, ať pod ním zbude místo. */
+@media (max-width: 767px) {
+  .qz-play:has(.kz-vyber) .qz-picframe.obr { position: sticky; top: 6px; z-index: 3; }
+  .qz-play:has(.kz-vyber) .qz-picframe.obr .qz-obr { width: auto; max-width: 100%; max-height: 34vh; margin: 0 auto; }
+  /* Sevřené dlaždice: pod přichyceným obrázkem se musí vejít otázka, všech pět řad i Hotovo. */
+  .kz-vyber { gap: 8px; }
+  .kz-volba { min-height: 46px; padding: 6px; font-size: 15px; }
+  /* Počítadlo a Hotovo drží u spodní hrany: pod záhlavím, obrázkem a pěti řadami dlaždic by
+     jinak ležely pod okrajem a hráč by nevěděl, čím výběr potvrdit. Přechod místo ostré hrany. */
+  .kz-vyberakce { margin: 4px -20px -24px; padding: 16px 20px 14px; position: sticky; bottom: 0; z-index: 2;
+    background: linear-gradient(to bottom, rgba(255,250,240,0), var(--paper2) 16px); border-radius: 0 0 18px 18px; }
+}

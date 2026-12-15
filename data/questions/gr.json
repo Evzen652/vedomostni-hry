@@ -2317,5 +2317,91 @@
   "about": "řecké kávě",
   "more_fact": "Vaří se v malé konvičce s dlouhou rukojetí zvané briki a sladkost se hlásí rovnou při objednávce, protože cukr se přidává už do konvičky. Sketos je bez cukru, metrios středně a glykos hodně sladká.",
   "irony_prompt": "A small long-handled brass coffee pot pouring thick dark coffee into a tiny white cup fills the frame, the pot wearing a hastily glued-on curly moustache and a blue tasselled cap like a bad disguise.\nSmaller and subordinate: two old men at a tavern table staring suspiciously at their cups, a cube of rosy jelly sweet on a saucer, a cat with one raised eyebrow.\nMOOD: sly, cosy, amused."
+ },
+ {
+  "id": "gr-o-chram-na-kopci",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se jmenuje chrám na obrázku?",
+  "answer": "Parthenón",
+  "distractors": [
+   "Pantheon",
+   "Erechtheion",
+   "Artemidin chrám"
+  ],
+  "quip_correct": "Přesně tak. Dva a půl tisíce let a pořád drží fazonu, i když už bez střechy.",
+  "quip_wrong": "Sloupy má kdejaký antický chrám, tenhle ale kraluje kopci nad Athénami.",
+  "explanation": "Parthenón stojí na athénské Akropoli a byl zasvěcen bohyni Athéně. Dokončen byl v 5. století před naším letopočtem.",
+  "about": "Parthenónu",
+  "more_fact": "Sloupy nejsou rovné: uprostřed jsou lehce vypouklé a naklánějí se dovnitř. Stavitelé tím vyrovnali optický klam, aby chrám působil dokonale rovně."
+ },
+ {
+  "id": "gr-o-plne-koupaliste",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět řeckých bájí se schovalo na koupališti?",
+  "answer": "Ikaros · Sisyfos · Medúza · Narcis · Odysseus a Sirény",
+  "distractors": [
+   "Král Midas",
+   "Prométheus",
+   "Tantalos",
+   "Orfeus",
+   "Théseus a Mínótauros"
+  ],
+  "quip_correct": "Všech pět. Na Olympu by ti dali permanentku.",
+  "quip_wrong": "Bohové se dívají a kroutí hlavou. Koupaliště se vyplatí obejít ještě jednou.",
+  "explanation": "Na skokanské věži stojí Ikaros s křídly, ze kterých kape vosk, a po schodech na tobogán valí balvan Sisyfos. Medúza proměnila sousedy na dece v kámen, Narcis se zhlíží v hladině a Odysseus je přivázaný k plavčíkově židli, aby neskočil za Sirénami. Navíc tudy jde Achilles s obvázanou patou.",
+  "about": "bájích na koupališti",
+  "more_fact": "Sirény v řeckých bájích nebyly mořské panny, ale ženy s ptačími křídly. Rybí ocas jim přimalovali až ve středověku."
+ },
+ {
+  "id": "gr-o-zverolekar",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět bájných tvorů čeká u zvěrolékaře?",
+  "answer": "Kentaur · Pegas · Kerberos · Kyklop · Mínótauros",
+  "distractors": [
+   "Fénix",
+   "Jednorožec",
+   "Hydra",
+   "Sfinga",
+   "Gryf"
+  ],
+  "quip_correct": "Všech pět. Zvěrolékař by ti dal přednost v pořadníku.",
+  "quip_wrong": "Nějaký tvor se schoval mezi kočkami. Čekárna se vyplatí projít ještě jednou.",
+  "explanation": "Uprostřed stojí kentaur s obvázaným kopytem a vpravo bílý okřídlený Pegas s křídlem na pásce. Tříhlavý pes Kerberos má tři límce, na lavici se mačká jednooký Kyklop s ovečkou a vlevo sedí Mínótauros s klubkem červené nitě.",
+  "about": "bájných tvorech u zvěrolékaře",
+  "more_fact": "Klubko nitě dala Théseovi Ariadna, aby trefil z labyrintu ven. Mínótaura pak hrdina zabil a nit ho dovedla zpátky."
+ },
+ {
+  "id": "gr-o-statek",
+  "cc": "gr",
+  "country": "Řecko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět Ezopových bajek se schovalo na statku?",
+  "answer": "Liška a vrána · Želva a zajíc · Mravenec a cvrček · Liška a hrozny · Vlk v rouše beránčím",
+  "distractors": [
+   "Lev a myš",
+   "Městská a venkovská myš",
+   "Pes a jeho stín",
+   "Husa se zlatými vejci",
+   "Žába a vůl"
+  ],
+  "quip_correct": "Všech pět. A ponaučení si nech na večer.",
+  "quip_wrong": "Nějaká bajka se schovala ve vinici. Statek se vyplatí projít ještě jednou.",
+  "explanation": "Vlevo nahoře drží vrána sýr a liška pod stromem ji chválí. Dole dobíhá želva do cíle, zatímco zajíc spí pod olivou, cvrček hraje na housličky u mraveniště, ve vinici vyskakuje liška po hroznech a mezi ovcemi na stráni se schovává vlk v ovčí kůži.",
+  "about": "bajkách na statku",
+  "more_fact": "Ezop byl podle tradice otrok, kterého jeho bajky proslavily natolik, že ho pán propustil na svobodu."
  }
 ]

@@ -2035,5 +2035,47 @@
   "about": "Shetlandách",
   "more_fact": "Rok předtím dal král stejně do zástavy Orkneje, a to za 50 tisíc zlatých, kdežto Shetlandy ocenil na 8 tisíc. V Lerwicku se severská minulost připomíná každý leden spálením makety vikingské lodě.",
   "irony_prompt": "An embarrassed medieval king in a fur-trimmed cloak handing over a silver tray with a small green rocky island on it, sheep and all, fills the frame. Smaller and subordinate: a bride in a medieval gown rolling her eyes, a smug red-bearded groom reaching out, an empty wooden money chest with a moth flying out. MOOD: awkward, regal, witty."
+ },
+ {
+  "id": "dk-o-kreslo-v-hale",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje slavné dánské křeslo na obrázku?",
+  "answer": "Vejce",
+  "distractors": [
+   "Labuť",
+   "Mušle",
+   "Tulipán"
+  ],
+  "quip_correct": "Správně. Snídaně na stolku vedle napovídala.",
+  "quip_wrong": "Vedle. Napovídal kalíšek na stolku vedle křesla.",
+  "explanation": "Křeslo Vejce navrhl roku 1958 architekt Arne Jacobsen pro kodaňský hotel SAS.",
+  "about": "křesle Vejce",
+  "more_fact": "Jacobsen pro hotel navrhl úplně všechno, od budovy po příbory a kliky. Z téže zakázky pochází i jeho druhé slavné křeslo, Labuť."
+ },
+ {
+  "id": "dk-o-pristav",
+  "cc": "dk",
+  "country": "Dánsko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět Andersenových pohádek se schovalo v přístavu?",
+  "answer": "Malá mořská víla · Ošklivé káčátko · Princezna na hrášku · Císařovy nové šaty · Statečný cínový vojáček",
+  "distractors": [
+   "Sněhová královna",
+   "Palečka",
+   "Děvčátko se sirkami",
+   "Sněhurka",
+   "Slavík"
+  ],
+  "quip_correct": "Všech pět. Kodaň by ti postavila sochu hned vedle víly.",
+  "quip_wrong": "Nějaká pohádka odplula. Přístav se vyplatí projít ještě jednou.",
+  "explanation": "Na kameni sedí mořská víla, za řadou žlutých kachňat plave šedé káčátko a opodál labuť. Na vozíku s hromadou matrací nemůže spát princezna, v průvodu kráčí král jen ve spodkách a po vodě pluje na papírové lodičce jednonohý cínový vojáček.",
+  "about": "pohádkách v přístavu",
+  "more_fact": "Socha Malé mořské víly v kodaňském přístavu je vysoká jen 125 cm. Turisté bývají překvapení, jak je malá."
  }
 ]

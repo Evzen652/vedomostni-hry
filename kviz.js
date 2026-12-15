@@ -98,7 +98,7 @@ window.ZKKviz = (function () {
       }, function () { return { status: 0, body: null }; });
   }
 
-  function zastav() { casovace.forEach(function (t) { clearTimeout(t); clearInterval(t); }); casovace = []; }
+  function zastav() { casovace.forEach(function (t) { clearTimeout(t); clearInterval(t); }); casovace = []; zavriLupu(); }
   function za(ms, fn) { casovace.push(setTimeout(fn, Math.max(0, ms))); }
   function kazdych(ms, fn) { casovace.push(setInterval(fn, ms)); }
   function pripojeno(el) { return el && el.isConnected; }
@@ -1259,9 +1259,9 @@ window.ZKKviz = (function () {
           '<span class="kz-sec" id="kz-sec"></span></div>' +
         '<div class="qz-meta"><span class="qz-misto">' + esc(ZKJazyk.zeme(q.cc, q.country)) + " · " + esc(T(q.section)) + " ·</span> " + (window.ZKDiff ? window.ZKDiff.html(q) : "") + "</div>" +
         '<div class="qz-q">' + esc(q.question) + "</div>" +
-        '<div class="qz-ans">' + q.options.map(function (o, i) {
+        (q.vyber ? vyberHtml(q) : '<div class="qz-ans">' + q.options.map(function (o, i) {
           return '<button class="qz-a" data-i="' + i + '">' + esc(o) + "<small>" + "ABCD"[i] + "</small></button>";
-        }).join("") + "</div>" +
+        }).join("") + "</div>") +
         '<p class="kz-stav" id="kz-stav" aria-live="polite"></p>' +
       "</div>" + picframe(q) + "</div>";
     if (window.ZKPicframe) { window.ZKPicframe.wire(); }
@@ -1274,15 +1274,21 @@ window.ZKKviz = (function () {
     var prubeh = body.querySelector("#kz-prubeh");
     var sec = body.querySelector("#kz-sec");
     var otevreno = q.otevreno || ted();
-    var celkem = Math.max(1, Math.min(K.limit_s * 1000, q.lhuta - otevreno));
+    // Limit posílá server u každé otázky: výběr z více možností má delší než zbytek dne.
+    var celkem = Math.max(1, Math.min((q.limit_s || K.limit_s) * 1000, q.lhuta - otevreno));
     kazdych(100, function () {
       if (!pripojeno(bar)) return;
       var zbyva = q.lhuta - ted();
       bar.style.width = Math.max(0, Math.min(100, zbyva / celkem * 100)) + "%";
       if (sec) { sec.textContent = Math.max(0, Math.ceil(zbyva / 1000)) + " s"; sec.classList.toggle("malo", zbyva <= 5000); }
       if (pripojeno(prubeh)) prubeh.textContent = prubehText(q);
-      if (zbyva <= 0 && stav.n === q.n && stav.tip == null && !stav.vyprselo) vyprselo(q.n);
+      if (zbyva <= 0 && stav.n === q.n && stav.tip == null && !stav.vyprselo) {
+        // Výběr: co hráč stihl označit, se odešle samo (server bere odpověď ještě chvilku po limitu).
+        var oznacene = q.vyber ? vybrane() : [];
+        if (oznacene.length) odpovez(q.n, oznacene); else vyprselo(q.n);
+      }
     });
+    if (q.vyber) zapojVyber(q);
     body.querySelectorAll("#qz-box .qz-a").forEach(function (b) {
       b.addEventListener("click", function () { odpovez(q.n, +b.dataset.i); });
     });
@@ -1290,16 +1296,104 @@ window.ZKKviz = (function () {
     if (q.muj_tip != null) { stav.tip = q.muj_tip; zamkni(); odhal(q.n); }
     else if (ted() >= q.lhuta) vyprselo(q.n);
     else {
-      var prvni = body.querySelector("#qz-box .qz-a");
+      var prvni = body.querySelector("#qz-box .qz-a, #qz-box .kz-volba");
       if (prvni) prvni.focus({ preventScroll: true });
     }
   }
+
+  // ------------------------------------------------------------------ výběr z více možností
+  // (2026-12-15) Obrázková hádanka: deset dlaždic, hráč jich označí několik a potvrdí „Hotovo“.
+  // Kolik jich je správně, říká zadání i počítadlo; víc jich označit nejde, takže hádání
+  // naslepo se trestá samo a server za špatně označenou nic neodečítá.
+  function vyberHtml(q) {
+    return '<div class="kz-vyber" role="group" aria-label="' + T("Možnosti") + '">' + q.options.map(function (o, i) {
+      return '<button type="button" class="kz-volba" data-i="' + i + '" aria-pressed="false">' + esc(o) + "</button>";
+    }).join("") + "</div>" +
+      '<div class="kz-vyberakce"><span class="kz-vyberpocet" id="kz-pocet"></span>' +
+      '<button class="qz-next" id="kz-hotovo" type="button" disabled>' + T("Hotovo") + "\u00a0" + handArrowSvg(false) + "</button></div>";
+  }
+  function vybrane() {
+    return [].map.call(body.querySelectorAll("#qz-box .kz-volba.vybrano"), function (b) { return +b.dataset.i; });
+  }
+  function zapojVyber(q) {
+    var volby = body.querySelectorAll("#qz-box .kz-volba"), pocet = body.querySelector("#kz-pocet"), hotovo = body.querySelector("#kz-hotovo");
+    // Telefon: záhlaví nad obrázkem bere místo, které chybí páté řadě dlaždic. Otázka se proto
+    // otevře posunutá tak, že obrázek stojí u horní hrany (tam ho drží i position: sticky).
+    var ram = body.querySelector(".qz-picframe.obr");
+    if (ram && window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
+      // Hned to nejde: dokud se obrázek nestáhl, rám nemá výšku a stránka není kam posunout.
+      var posun = function () { if (pripojeno(ram) && !body.querySelector(".kz-volba:disabled")) {
+        // Jen o vzdálenost rámu od horní hrany: scrollIntoView na přichyceném prvku přejede
+        // a schová pod obrázek i proužek s časem.
+        var o = ram.getBoundingClientRect().top - 6, kde = document.getElementById("quiz-root");
+        if (o > 0 && kde) kde.scrollTop += o;
+      } };
+      var obr = ram.querySelector("img");
+      if (obr && !obr.complete) obr.addEventListener("load", posun);
+      za(80, posun);
+    }
+    // Zvětšení klepnutím (hráč 2026-12-15, jen u tohoto typu): postavy vzadu mají na telefonu
+    // kolem 40 px a co dělají, není poznat. Rám zůstává i po odpovědi, takže jde zvětšit i potom.
+    if (ram) {
+      var lupa = document.createElement("button");
+      lupa.type = "button"; lupa.className = "kz-lupabtn"; lupa.textContent = T("Zvětšit");
+      ram.appendChild(lupa);
+      ram.classList.add("kz-luparam");
+      ram.addEventListener("click", function () { otevriLupu(ram.querySelector("img")); });
+    }
+    var prekresli = function () {
+      var n = vybrane().length, plno = n >= q.vyber.kolik;
+      pocet.textContent = T("Vybráno {n} z {k}", { n: n, k: q.vyber.kolik });
+      hotovo.disabled = !n;
+      // Plný výběr: zbylé dlaždice zešednou, ať je vidět, proč na klepnutí nereagují.
+      volby.forEach(function (b) { b.classList.toggle("plno", plno && !b.classList.contains("vybrano")); });
+    };
+    volby.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (stav.tip != null || stav.vyprselo) return;
+        var je = b.classList.contains("vybrano");
+        if (!je && vybrane().length >= q.vyber.kolik) return;
+        b.classList.toggle("vybrano", !je);
+        b.setAttribute("aria-pressed", je ? "false" : "true");
+        prekresli();
+      });
+    });
+    hotovo.addEventListener("click", function () { var v = vybrane(); if (v.length) odpovez(q.n, v); });
+    prekresli();
+  }
+  // Obrázek přes celou obrazovku. Na telefonu má plnou VÝŠKU a posouvá se do stran: na šířku
+  // displeje by byl stejně velký jako v rámu. Čas otázky běží dál; konec otázky lupu zavře (zastav).
+  function zavriLupu() { var l = document.querySelector(".kz-lupa"); if (l) l.remove(); }
+  function otevriLupu(img) {
+    if (!img || !img.getAttribute("src")) return;
+    zavriLupu();
+    var ov = document.createElement("div");
+    ov.className = "kz-lupa";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-label", T("Zvětšený obrázek"));
+    ov.innerHTML = '<div class="kz-lupaplocha"><img src="' + esc(img.getAttribute("src")) + '" alt=""></div>' +
+      '<span class="kz-lupatip">' + T("Posouvej prstem do stran") + "</span>" +
+      '<button type="button" class="kz-lupazavri">' + T("Zavřít") + "</button>";
+    ov.addEventListener("click", zavriLupu);
+    ov.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); zavriLupu(); }
+    });
+    document.getElementById("qz-shell").appendChild(ov);
+    var plocha = ov.querySelector(".kz-lupaplocha"), velky = plocha.querySelector("img");
+    var naStred = function () { plocha.scrollLeft = (plocha.scrollWidth - plocha.clientWidth) / 2; };
+    if (velky.complete) naStred(); else velky.addEventListener("load", naStred);
+    ov.querySelector(".kz-lupazavri").focus();
+  }
+  // „4 ze 6“: před čtyřkou, šestkou a sedmičkou se čte „ze“.
+  function zPoctu(a, b) { return a + (b === 4 || b === 6 || b === 7 ? " ze " : " z ") + b; }
 
   function zamkni(text) {
     body.querySelectorAll("#qz-box .qz-a").forEach(function (b, i) {
       b.disabled = true;
       if (i === stav.tip) b.classList.add("kz-tip");
     });
+    body.querySelectorAll("#qz-box .kz-volba, #kz-hotovo").forEach(function (b) { b.disabled = true; });
     var st = body.querySelector("#kz-stav");
     if (st) st.textContent = text || "";
   }
@@ -1318,7 +1412,8 @@ window.ZKKviz = (function () {
     zamkni(T("Odesílám…"));
     say("");
     var posli = function (pokus) {
-      req(cesta() + "/odpoved" + jazykParam(), { method: "POST", body: { n: n, pick: pick } }).then(function (r) {
+      // Výběr z více možností posílá seznam označených, běžná otázka jedno číslo.
+      req(cesta() + "/odpoved" + jazykParam(), { method: "POST", body: Array.isArray(pick) ? { n: n, picks: pick } : { n: n, pick: pick } }).then(function (r) {
         if (stav.n !== n) return;
         if (r.status === 0 && pokus < 2) return za(600, function () { posli(pokus + 1); });
         // Odpověď rovnou nese odhalení (server 2026-12-09), čekat se na nic nemusí.
@@ -1365,12 +1460,26 @@ window.ZKKviz = (function () {
       else if (i === ja.pick) { b.classList.add("bad"); if (s) s.textContent = T("Tvůj tip"); }
       else if (s) s.remove();
     });
+    // Výběr: zeleně nalezené, červeně špatně označené, zelený obrys u přehlédnutých.
+    // Štítek v dlaždici nese totéž slovem, barva není jediný nosič.
+    var vyb = a.vyber, tipy = vyb && vyb.tipy ? vyb.tipy : [];
+    if (vyb) {
+      box.querySelectorAll(".kz-volba").forEach(function (b, i) {
+        b.disabled = true;
+        var spravna = vyb.spravne.indexOf(i) >= 0, moje = tipy.indexOf(i) >= 0;
+        b.classList.remove("vybrano", "plno");
+        b.classList.add("odhaleno", spravna && moje ? "ok" : moje ? "bad" : spravna ? "chybi" : "mimo");
+        if (spravna || moje) b.insertAdjacentHTML("afterbegin", "<small>" + (spravna && moje ? T("Máš") : moje ? T("Není tam") : T("Uteklo ti")) + "</small>");
+      });
+      var akce = box.querySelector(".kz-vyberakce"); if (akce) akce.remove();
+    }
     var st = box.querySelector("#kz-stav"); if (st) st.remove();
     var bar = box.querySelector(".kz-casrow") || box.querySelector("#kz-timer"); if (bar) bar.remove();
     // JEDEN HLAS HOSTITELE: verdikt patří do bubliny pod odpověďmi spolu s hláškou,
     // horní bublina u odhalení mlčí (konzultace person 2026-12-07).
     say("");
-    var verdikt = trefa ? T("Správně!") : ja.pick == null ? T("Tahle ti utekla.") : T("Tentokrát vedle.");
+    var verdikt = trefa ? T("Správně!") : ja.pick == null ? T("Tahle ti utekla.")
+      : vyb ? T("Nalezeno {p}.", { p: zPoctu(vyb.nalezeno, vyb.kolik) }) : T("Tentokrát vedle.");
     if (window.ZKPicframe) window.ZKPicframe.reveal();
     var stary = stav.score || 0;
     stav.score = ja.score || 0;
@@ -1383,7 +1492,8 @@ window.ZKKviz = (function () {
     var posledniVKole = poradiKola(Math.floor(a.n / K.na_kolo)).every(function (m) { return m === a.n || jeHotovo(m); });
     // Bublina je řeč hostitele, takže bez uvozovek; verdikt tučně na začátku.
     box.insertAdjacentHTML("beforeend",
-      '<div class="qz-hl points kz-body">' + (trefa
+      // Body jsou i za částečný výběr, proto se řídí ziskem, ne tím, jestli je odpověď celá správně.
+      '<div class="qz-hl points kz-body">' + (ja.points > 0
         ? ICO_STAR + " " + N(ja.points, '<b id="kz-zisk">+{n}</b> bod', '<b id="kz-zisk">+{n}</b> body', '<b id="kz-zisk">+{n}</b> bodů')
         : T("Bez bodů")) + "</div>" +
       '<div class="qz-quipbox kz-hlas"><div class="qz-ht"><b>' + verdikt + "</b>" +
@@ -1414,6 +1524,14 @@ window.ZKKviz = (function () {
     if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
       za(1500, function () {
         if (!pripojeno(d)) return;
+        // Hádanka s výběrem: sjet k tlačítku by vyhodnocené dlaždice schovalo za přichycený obrázek
+        // a hráč by neviděl, co mu uteklo. Posune se tak, aby dlaždice stály hned pod obrázkem.
+        var dl = body.querySelector(".kz-vyber"), ram = body.querySelector(".qz-picframe.obr");
+        if (dl && ram) {
+          dl.style.scrollMarginTop = (ram.offsetHeight + 16) + "px";
+          dl.scrollIntoView({ block: "start", behavior: "smooth" });
+          return;
+        }
         if (d.getBoundingClientRect().bottom > window.innerHeight - 8) d.scrollIntoView({ block: "end", behavior: "smooth" });
       });
     }
@@ -1461,7 +1579,8 @@ window.ZKKviz = (function () {
   function vice(a) {
     var ov = document.createElement("div");
     ov.className = "qz-cardov";
-    ov.innerHTML = '<div class="qz-cardbox"><div class="qz-cardbody"><h3>' + esc(a.correct_answer || T("Více")) + "</h3>" +
+    // U výběru je „správná odpověď“ výčet šesti názvů, do nadpisu se nehodí.
+    ov.innerHTML = '<div class="qz-cardbox"><div class="qz-cardbody"><h3>' + (a.vyber ? viceO(a.about) : esc(a.correct_answer || T("Více"))) + "</h3>" +
       "<p>" + esc(a.more_fact) + "</p>" + '<button class="qz-go" data-close="1">' + T("Zpět") + "</button></div></div>";
     ov.addEventListener("click", function (e) { if (e.target === ov || e.target.dataset.close) ov.remove(); });
     document.getElementById("qz-shell").appendChild(ov);
@@ -1507,19 +1626,21 @@ window.ZKKviz = (function () {
   function rozborHtml(kolo, polozky) {
     polozky = (polozky || []).filter(Boolean);
     if (!polozky.length) return "";
-    var trefy = 0;
+    var trefy = 0, denni = !kolo && !!(K && K.denni);
     // Položky jdou v hráčově pořadí (nactiRozbor bere poradiKola), číslo je tedy pořadí v seznamu.
     var karty = polozky.map(function (p, i) {
       var q = p.q, a = p.a, ja = a.ja || {};
       var ok = !!ja.correct;
       if (ok) trefy++;
       var tip = ja.pick != null && q.options ? q.options[ja.pick] : null;
+      // Výběr z více možností: tip je výčet označených.
+      if (a.vyber) tip = a.vyber.tipy && q.options ? a.vyber.tipy.map(function (x) { return q.options[x]; }).join(" · ") : null;
       // Hodnota za dvojtečkou začíná velkým písmenem (CLAUDE.md), proto velke().
       var stitky = '<span class="zk-tag ok">✓ ' + esc(velke(a.correct_answer)) + "</span>" +
         (ok ? "" : tip == null ? '<span class="zk-tag miss">' + T("Bez tipu") + "</span>"
           : '<span class="zk-tag miss">' + T("Tvůj tip: {tip}", { tip: esc(velke(tip)) }) + "</span>") +
         (a.odpovedelo ? '<span class="zk-tag soft kz-uspesnost">' + T("Trefilo {p} % hráčů", { p: Math.round((a.trefilo || 0) / a.odpovedelo * 100) }) + "</span>" : "");
-      return '<article class="zk-rev ' + (ok ? "ok" : "miss") + '">' +
+      return '<article class="zk-rev ' + (ok ? "ok" : "miss") + '"' + (denni ? ' id="dn-q-' + (i + 1) + '"' : "") + ">" +
         '<div class="zk-revpic"><img src="img/' + esc(q.id) + '.jpg" alt="" loading="lazy" onerror="this.remove()">' +
           '<span class="zk-revno" aria-label="' + (ok ? T("Správně") : T("Špatně")) + '">' + (ok ? "✓" : "✕") + "</span></div>" +
         '<div class="zk-revtxt">' +
@@ -1530,7 +1651,9 @@ window.ZKKviz = (function () {
             esc(a.more_fact) + "</p></details>" : "") +
         "</div></article>";
     }).join("");
-    return '<section class="zk-revlist kz-rozbor"><h3>' + (kolo ? T("Rozbor {kolo}. kola", { kolo: kolo }) : T("Rozbor")) + ' <span class="zk-revsum">' +
+    // Denní desítka: „Rozbor“ je školní slovo (hráč 15. 12.), a obrázky jsou tu velké (.dn-rozbor).
+    return '<section class="zk-revlist kz-rozbor' + (denni ? " dn-rozbor" : "") + '"><h3>' +
+      (denni ? T("Dnešní otázky a odpovědi") : kolo ? T("Rozbor {kolo}. kola", { kolo: kolo }) : T("Rozbor")) + ' <span class="zk-revsum">' +
       T("{t} z {n} správně", { t: trefy, n: polozky.length }) + "</span></h3>" + karty + "</section>";
   }
 
@@ -2043,8 +2166,8 @@ window.ZKKviz = (function () {
   }
 
   function kresliVysledekDne(d) {
-    var ja = d.ja, celkem = K.pocet_otazek;
-    var trefy = d.rozbor.map(function (p) { return !!p.a.ja.correct; });
+    var ja = d.ja, celkem = K.pocet_otazek, poPulnoci = ted() >= K.konec_at;
+    var trefy =d.rozbor.map(function (p) { return !!p.a.ja.correct; });
     // „Trefilo 100 % hráčů“ od jednoho člověka nic neříká; úspěšnost až od pěti odpovědí.
     d.rozbor.forEach(function (p) { if (p.a.odpovedelo < 5) p.a.odpovedelo = 0; });
     say(ja.spravne >= 8 ? T("No teda! Tenhle svět znáš.") : ja.spravne >= 5 ? T("Slušná cesta. Mapu držíš správnou stranou nahoru.")
@@ -2053,13 +2176,28 @@ window.ZKKviz = (function () {
       '<div class="qz-screen qz-end kz-wrap dn-vysledek">' +
       '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
       "<h2>" + T("{t} z {n} správně", { t: ja.spravne, n: celkem }) + "</h2>" +
-      '<p class="dn-tecky" role="img" aria-label="' + T("{t} z {n} správně", { t: ja.spravne, n: celkem }) + '">' +
-        trefy.map(function (t) { return '<i class="' + (t ? "ok" : "bad") + '"></i>'; }).join("") + "</p>" +
+      // Kostičky jsou očíslované a klikací (hráč 15. 12.: „co mi ty kostičky ukazují?“):
+      // číslo je pořadí otázky, barva výsledek, klepnutí sjede na otázku v přehledu dole.
+      '<div class="dn-tecky" role="group" aria-label="' + T("Tvoje odpovědi popořadě") + '">' +
+        trefy.map(function (t, i) {
+          return '<button type="button" class="' + (t ? "ok" : "bad") + '" data-n="' + (i + 1) + '" aria-label="' +
+            T("Otázka {n}", { n: i + 1 }) + ": " + (t ? T("Správně") : T("Špatně")) + '">' + (i + 1) + "</button>";
+        }).join("") + "</div>" +
+      '<p class="kz-tichy dn-teckypopis">' + T("Tvoje odpovědi popořadě. Klepni na číslo a uvidíš otázku.") + "</p>" +
       '<p class="dn-srovnani">' + esc(srovnani(ja)) + "</p>" +
       '<p class="kz-tichy">' + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") +
         (d.serie > 1 ? " · " + serieText(d.serie) : "") + "</p>" +
       (d.poradi.ja ? '<p class="dn-misto">' + T("Dnešní místo: <b>{misto}.</b> z {pocet}", { misto: ja.misto, pocet: ja.v_poradi }) + "</p>" : "") +
-      (d.host ? '<section class="kz-karta dn-ulozit"><div class="kz-obsah"><p class="kz-stitek">' + T("Ulož si výsledek") + "</p>" +
+      // Výzva k přihlášení má být lákavá, ne formulář (hráč 15. 12.: „musí to být atraktivní,
+      // abych měl chuť se registrovat“): vítěz v autě, velké místo a co za to hráč dostane.
+      (d.host ? '<section class="kz-karta dn-ulozit"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
+        '<div class="kz-obsah">' +
+        (poPulnoci ? '<p class="dn-uloznadpis">' + T("Zítra o vítěze dne") + "</p>"
+          : '<p class="kz-stitek">' + T("V dnešním pořadí by to bylo") + "</p>" +
+            '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) + "</p>" +
+            '<p class="dn-uloztext">' + T("Bez přezdívky ho ale nikdo neuvidí. Zapiš se do půlnoci a hraješ o vítěze dne.") + "</p>") +
+        '<ul class="dn-vyhody"><li>' + T("Místo v pořadí dne i týdne") + "</li><li>" + T("Šance na vítěze dne") + "</li><li>" +
+          T("Dny v řadě, které nezmizí") + "</li></ul>" +
         '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>' : "") +
       '<section class="kz-pochlub"><h3>' + T("Pochlub se") + '</h3><p class="kz-tichy">' + T("Obrázek s tvým výsledkem. Odpovědi neprozrazuje.") + "</p>" +
         '<img class="kz-kartanahled" id="kz-kartaja" alt="' + T("Karta s tvým výsledkem") + '"><div class="kz-akce" id="kz-kartaakce"></div></section>' +
@@ -2081,9 +2219,17 @@ window.ZKKviz = (function () {
     body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.addEventListener("click", function () { kresliPoradi(b.dataset.p); }); });
     kresliPoradi("poradi");
     var login = body.querySelector("#dn-prihlaska");
-    if (login) prihlasovani(login, (ted() >= K.konec_at ? T("Přihlas se a výsledky najdeš pod svou přezdívkou.")
-      : T("Teď by to bylo <b>{misto}. místo</b>. Přihlas se do půlnoci, ať se počítá.", { misto: ja.misto })) +
-      (d.serie > 1 ? " " + T("S profilem ti zůstanou i dny v řadě.") : ""));
+    if (login) prihlasovani(login, T("Stačí e-mail. Přezdívku si zvolíš hned potom."));
+    // Kostička sjede na svou otázku v přehledu a krátce ji zvýrazní.
+    body.querySelectorAll(".dn-tecky button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var cil = body.querySelector("#dn-q-" + b.dataset.n);
+        if (!cil) return;
+        cil.scrollIntoView({ behavior: "smooth", block: "center" });
+        cil.classList.add("dn-zvyrazni");
+        za(1600, function () { cil.classList.remove("dn-zvyrazni"); });
+      });
+    });
     var od = body.querySelector("#kz-odpocet");
     var odpocet = function () {
       if (!pripojeno(od)) return;

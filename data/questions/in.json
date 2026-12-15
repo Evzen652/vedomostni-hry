@@ -2018,5 +2018,25 @@
   "about": "majsúrských raketách",
   "more_fact": "Po pádu pevnosti Šrírangapattana našli Britové stovky raket připravených k použití a tisíce prázdných pouzder. Vylepšené Congreveovy rakety pak nasadili ve válkách s Napoleonem.",
   "irony_prompt": "A slender iron tube rocket tied to a long bamboo pole standing upright like a museum treasure dominates the frame, while a British officer in a red coat crawls around it with a measuring string and a guilty expression.\nSmaller and subordinate: an Indian craftsman with folded arms watching him copy, a carved wooden tiger, a peacock with slightly smoky tail feathers.\nMOOD: sly, curious, colourful."
+ },
+ {
+  "id": "in-o-leseni-u-kopule",
+  "cc": "in",
+  "country": "Indie",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kterou slavnou stavbu na obrázku právě stavějí?",
+  "answer": "Tádž Mahal",
+  "distractors": [
+   "Hagii Sofii",
+   "Skalní dóm",
+   "Baziliku svatého Petra"
+  ],
+  "quip_correct": "Správně. Sloni na stavbě napověděli.",
+  "quip_wrong": "Kopuli má taky, sloni ji ale nestavěli. Tohle je Tádž Mahal.",
+  "explanation": "Mauzoleum v Ágře nechal postavit císař Šáhdžahán pro svou ženu Mumtáz Mahal. Stavba trvala přes dvacet let.",
+  "about": "stavbě Tádž Mahalu",
+  "more_fact": "Bílý mramor se vozil z lomů v Makráně, vzdálených stovky kilometrů. Na stavbě prý pracovalo přes tisíc slonů."
  }
 ]

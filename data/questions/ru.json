@@ -4507,5 +4507,68 @@
   "about": "přejmenování Petrohradu",
   "more_fact": "Jméno se ještě dvakrát změnilo: od roku 1924 byl Leningrad a od roku 1991 se městu znovu říká Sankt-Petěrburg.",
   "irony_prompt": "A huge foaming German beer stein is being lifted away by a little crane from a cobblestone quay while a glass of tea in a metal holder is lowered into its place, the crane swapping them and dominating the frame; the stein's surface is bare and the tea glass plain. Smaller and subordinate: a slender golden spire far behind; a small ship on the river; a seagull watching the swap. MOOD: patriotic, wry, playful"
+ },
+ {
+  "id": "ru-o-barevne-kopule",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se jmenuje chrám s pestrými kopulemi na obrázku?",
+  "answer": "Chrám Vasila Blaženého",
+  "distractors": [
+   "Chrám Krista Spasitele",
+   "Chrám svatého Sávy",
+   "Chrám Alexandra Něvského"
+  ],
+  "quip_correct": "Trefa. Kopule jako z cukrárny, a přitom je to památník vyhrané války.",
+  "quip_wrong": "Zlatých kopulí je na východě plno, pruhované a kostkované jsou jen jedny.",
+  "explanation": "Stojí na Rudém náměstí v Moskvě od 16. století. Tvoří ho devět kaplí na společném základu.",
+  "about": "chrámu Vasila Blaženého",
+  "more_fact": "Pestré barvy dostal až během dalších staletí. Původně byl podle historiků mnohem střídmější a kopule měl zlaté."
+ },
+ {
+  "id": "ru-o-dva-chramy",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě stojí tyhle dva chrámy vedle sebe?",
+  "answer": "V Kazani",
+  "distractors": [
+   "V Istanbulu",
+   "V Sarajevu",
+   "V Jeruzalémě"
+  ],
+  "quip_correct": "Správně. Půlměsíc a kříž za jednou hradbou.",
+  "quip_wrong": "Dvě víry vedle sebe žijí i tam. Tahle dvojice ale stojí v kremlu na Volze.",
+  "explanation": "V kazaňském kremlu stojí mešita Kul Šarif hned vedle pravoslavného chrámu Zvěstování. Kazaň je hlavní město Tatarstánu.",
+  "about": "kazaňském kremlu",
+  "more_fact": "Mešita je nová, otevřeli ji roku 2005. Původní zanikla, když město roku 1552 dobylo vojsko Ivana Hrozného."
+ },
+ {
+  "id": "ru-o-zimni-trh",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Které čtyři ruské pohádky se schovaly na zimním trhu?",
+  "answer": "Baba Jaga · Mrazík · O veliké řepě · Koloboček",
+  "distractors": [
+   "Popelka",
+   "Sněhová královna",
+   "Zlatovláska",
+   "Perníková chaloupka",
+   "Malý Muk",
+   "Kocour v botách"
+  ],
+  "quip_correct": "Všechny čtyři. Děda Mráz ti nadělí i bez básničky.",
+  "quip_wrong": "Nějaká pohádka zapadla sněhem. Trh se vyplatí projít ještě jednou.",
+  "explanation": "Nad stánky letí Baba Jaga v hmoždíři a u lesa stojí její chaloupka na kuří nožce. Na zamrzlém rybníku zmrazuje Děda Mráz louži holí, vpravo tahá celá rodina se psem a kočkou obří řepu a po cestě se kutálí kulatý bochánek přímo k lišce.",
+  "about": "pohádkách na zimním trhu",
+  "more_fact": "Mrazík z roku 1964 se v Česku vysílá každé Vánoce. V Rusku přitom tak slavný není jako u nás."
  }
 ]

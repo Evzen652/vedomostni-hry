@@ -1,6 +1,7 @@
-import { optionsFor, correctIndex, json, fail } from '../../../_lib/game.js';
+import { correctIndex, json, fail } from '../../../_lib/game.js';
 import { jazykPozadavku, preloz } from '../../../_lib/jazyky.js';
-import { ted, kdo, prevezmi, sada, odpovediHrace, dokonci, dohrali, poradiDne, lepsi, tyden, tabulka, pondeli, serie, konecDne } from '../../../_lib/denni.js';
+import { ted, kdo, prevezmi, sada, odpovediHrace, dokonci, dohrali, poradiDne, lepsi, tyden, tabulka, pondeli, serie, konecDne,
+         moznosti, jeVyber, spravneIndexy, tipyZMasky } from '../../../_lib/denni.js';
 
 /**
  * GET /api/denni/:den/vysledek — hráčův výsledek, pořadí dne a týdne a rozbor všech deseti
@@ -13,7 +14,7 @@ export async function onRequestGet({ params, request, env }) {
   await prevezmi(env, k.me, k.host, now);
   const s = await sada(env, params.den);
   if (!s) return fail('den nenalezen', 404);
-  if (!(await dokonci(env, s.den, k.hrac, now))) return fail('výsledek bude po dohrání všech otázek', 425);
+  if (!(await dokonci(env, s, k.hrac, now))) return fail('výsledek bude po dohrání všech otázek', 425);
 
   const den = await dohrali(env, s.den);
   // Paměť workeru nemusí čerstvý výsledek ještě znát, proto se vlastní řádek bere z databáze.
@@ -33,9 +34,11 @@ export async function onRequestGet({ params, request, env }) {
   for (let n = 0; n < s.question_ids.length; n++) {
     const id = s.question_ids[n], q = await preloz(env, otazky[id], id, lang), o = moje[n], st = stat[n];
     if (!q) continue;
+    const order = s.orders[n], vyber = jeVyber(order);
     rozbor.push({
-      q: { n, id, question: q.question, options: optionsFor(q, s.orders[n]) },
-      a: { n, correct_index: correctIndex(s.orders[n]), correct_answer: q.answer, explanation: q.explanation,
+      q: { n, id, question: q.question, options: moznosti(q, order) },
+      a: { n, correct_index: vyber ? null : correctIndex(order), correct_answer: q.answer, explanation: q.explanation,
+           ...(vyber ? { vyber: { kolik: order.k, spravne: spravneIndexy(order), tipy: tipyZMasky(order, o ? o.pick : null) } } : {}),
            more_fact: q.more_fact, about: q.about, trefilo: st ? st.trefilo : 0, odpovedelo: st ? st.odpovedelo : 0,
            ja: { pick: o ? o.pick : null, correct: !!(o && o.correct) } },
     });

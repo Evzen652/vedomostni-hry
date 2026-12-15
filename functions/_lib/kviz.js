@@ -17,7 +17,7 @@
  */
 import { shuffledOrder, correctIndex } from './game.js';
 import { podminkaPrekladu, preloz } from './jazyky.js';
-import { bezKonfliktu, REZERVA } from './pool.js';
+import { bezKonfliktu, REZERVA, jenCtyri } from './pool.js';
 import { RYCHLA_HRA } from './rychla-hra.js';
 
 // Otázky rychlé hry jsou veřejně na webu i s odpověďmi (2026-11-09), takže je kvíz nesmí
@@ -158,7 +158,7 @@ export async function vyberOtazky(env, pocet) {
   const preklad = podminkaPrekladu(env);
   const kandidati = (await env.DB.prepare(
     `SELECT id, band, difficulty FROM questions
-      WHERE band != 'deti'
+      WHERE band != 'deti'${jenCtyri()}
         AND id NOT IN (SELECT question_id FROM kviz_pouzite)${BEZ_RYCHLE}${preklad}
       ORDER BY RANDOM() LIMIT ?`).bind(pocet + 4 * REZERVA).all()).results;
   const ids = bezKonfliktu(kandidati.map(r => r.id), pocet);

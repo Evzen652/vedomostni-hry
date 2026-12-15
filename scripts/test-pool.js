@@ -117,6 +117,28 @@ const q = (id, online_only) => ({ id, band: "dospeli", online_only });
     kontrola(/bezKonfliktu\(/.test(dailySrc), "denní pětka nevybírá přes bezKonfliktu");
   }
 
+  // 6) Skladba denní desítky (2026-12-15): 6 klasických, 3 obrázkové, které nestojí za sebou,
+  //    a výběr z více možností jako poslední. Když obrázkové nejsou, je to deset klasických.
+  {
+    const { sestav } = await import("../functions/_lib/denni.js");
+    const zeme = "abcdefghijklmnopqrstuvwxyz".split("").flatMap(x => ["x", "y", "z"].map(y => x + y));
+    let spatne = "", mista = new Set();
+    for (let beh = 0; beh < 300 && !spatne; beh++) {
+      let i = 0;
+      const o = (typ, band) => ({ id: `${zeme[i]}-${typ === "klas" ? "q" : "o"}-sklad${i}`, cc: zeme[i++], band, difficulty: band === "starsi" ? 2 : 3, typ });
+      const kand = [...Array(4)].map(() => o("vyber", "dospeli")).concat([...Array(12)].map(() => o("obr", "dospeli")),
+        [...Array(60)].map((_, j) => o("klas", j % 2 ? "starsi" : "dospeli")));
+      const typy = (sestav(kand) || []).map(id => kand.find(k => k.id === id).typ);
+      typy.forEach((t, j) => { if (t === "obr") mista.add(j); });
+      if (typy.length !== 10 || typy[9] !== "vyber" || typy.filter(t => t === "obr").length !== 3
+        || typy.filter(t => t === "klas").length !== 6 || typy.some((t, j) => t === "obr" && typy[j + 1] === "obr")) spatne = typy.join(" ");
+    }
+    kontrola(!spatne, "denní desítka nemá skladbu 6 klasických + 3 obrázkové (ne za sebou) + výběr na konci: " + spatne);
+    kontrola(mista.size >= 6, "obrázkové otázky stojí pořád na stejných místech, pořadí se nelosuje (" + [...mista].join(",") + ")");
+    const jenKlas = [...Array(40)].map((_, j) => ({ id: `${zeme[j]}-q-jen${j}`, cc: zeme[j], band: j % 2 ? "starsi" : "dospeli", difficulty: 2, typ: "klas" }));
+    kontrola((sestav(jenKlas) || []).length === 10, "bez obrázkových otázek se denní desítka nesestaví");
+  }
+
   console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"
                             : "VŠE V POŘÁDKU: " + ok + " kontrol"));
   process.exit(chyb ? 1 : 0);

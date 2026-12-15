@@ -2104,5 +2104,25 @@
   "about": "sbírce zlata",
   "more_fact": "Lidé nosili i zlaté prstýnky, které děti v Koreji dostávají k prvním narozeninám, vyznamenání a sportovci své medaile. Zlato se roztavilo do slitků a prodalo do zahraničí za víc než dvě miliardy dolarů.",
   "irony_prompt": "One enormous glittering heap of gold rings, chains and tiny baby rings dominates the frame, and a small old Korean couple stands before it holding hands, gently placing their two wedding rings on the very top. Smaller and subordinate: an athlete adding a plain round gold medal, a long patient queue, warm light reflected on the faces. MOOD: generous, proud, touching."
+ },
+ {
+  "id": "kr-o-ctvero-na-stole",
+  "cc": "kr",
+  "country": "Jižní Korea",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které hůlky z obrázku jsou korejské?",
+  "answer": "Ploché kovové se lžící",
+  "distractors": [
+   "Dlouhé dřevěné s tupým koncem",
+   "Krátké lakované se špičkou",
+   "Bambusové spojené nahoře"
+  ],
+  "quip_correct": "Správně. Kov a lžíce po boku, to je korejský stůl.",
+  "quip_wrong": "Tyhle patří k jinému stolu. Korejské poznáš podle kovu a lžíce vedle.",
+  "explanation": "V Koreji se jí plochými kovovými hůlkami a k nim vždycky patří lžíce na rýži a polévku. Dlouhé tupé hůlky jsou čínské, krátké špičaté japonské.",
+  "about": "korejských hůlkách",
+  "more_fact": "Souprava hůlek a lžíce se korejsky jmenuje sudžo. Zvednout misku s rýží k ústům, jak je běžné v Japonsku, se u korejského stolu nehodí."
  }
 ]

@@ -2639,5 +2639,47 @@
   "about": "zmrzlinových špagetách",
   "more_fact": "První pokus Daria Fontanelly měl barvy italské vlajky: jahodovou, citronovou a pistáciovou. Otce tím nenadchl. V roce 2014 ho za vynález ocenilo město Mannheim.",
   "irony_prompt": "A huge mound of long thin soft strands of pale vanilla ice cream, shaped like a tangled nest of noodles with red strawberry sauce poured over the top, fills the frame on a white plate. A small child beside it cries rivers while holding a fork. Smaller and subordinate: a proud ice-cream maker in a white cap, a sneaky dog licking the rim, one melting drop on the table. MOOD: sweet, funny, sunny."
+ },
+ {
+  "id": "de-o-zamek-na-skale",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Jak se jmenuje zámek na obrázku?",
+  "answer": "Neuschwanstein",
+  "distractors": [
+   "Hohenzollern",
+   "Lichtenstein",
+   "Hohenschwangau"
+  ],
+  "quip_correct": "Ano. Zámek, který vypadá jako z pohádky, protože pohádky pak vypadaly jako on.",
+  "quip_wrong": "Německo má romantických hradů plné kopce, kreslené filmy si ale vypůjčily tenhle.",
+  "explanation": "Neuschwanstein stojí v Bavorsku u města Füssen. Stavět se začal roku 1869 a nikdy nebyl úplně dokončen.",
+  "about": "zámku Neuschwanstein",
+  "more_fact": "Král Ludvík II. v něm bydlel jen 172 dní. Sedm týdnů po jeho smrti už zámkem procházeli první platící návštěvníci."
+ },
+ {
+  "id": "de-o-detske-hriste",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět pohádek bratří Grimmů si hraje na hřišti?",
+  "answer": "Červená Karkulka · Perníková chaloupka · Žabí král · Brémští muzikanti · Locika",
+  "distractors": [
+   "Sněhurka",
+   "Šípková Růženka",
+   "Popelka",
+   "Kocour v botách",
+   "Princezna na hrášku"
+  ],
+  "quip_correct": "Všech pět. Bratři Grimmové by ti podepsali čítanku.",
+  "quip_wrong": "Nějaká pohádka se schovala za skluzavkou. Hřiště se vyplatí obejít ještě jednou.",
+  "explanation": "Za skluzavkou čeká vlk na Karkulku, děti ujídají z perníkové chaloupky a u fontány sedí princezna se zlatým míčkem a žábou v korunce. Osel, pes, kočka a kohout stojí na sobě jako Brémští muzikanti a po copu na prolézačce šplhá princ za Locikou.",
+  "about": "pohádkách na hřišti",
+  "more_fact": "Brémští muzikanti do Brém nikdy nedorazili. Po cestě vyhnali loupežníky z chaloupy v lese a zůstali bydlet tam."
  }
 ]

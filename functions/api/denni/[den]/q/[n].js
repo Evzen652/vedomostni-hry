@@ -1,6 +1,6 @@
-import { optionsFor, json, fail } from '../../../../_lib/game.js';
+import { json, fail } from '../../../../_lib/game.js';
 import { jazykPozadavku, preloz } from '../../../../_lib/jazyky.js';
-import { ted, kdo, sada, hracDne, hraSmi, zapisHrace, lhuta, konecDne, POCET, LIMIT_S } from '../../../../_lib/denni.js';
+import { ted, kdo, sada, hracDne, hraSmi, zapisHrace, lhuta, konecDne, moznosti, jeVyber, tipyZMasky, limitS, POCET } from '../../../../_lib/denni.js';
 
 /**
  * GET /api/denni/:den/q/:n — otázka dne. Prvním otevřením se hráč do dne zapíše a otázce
@@ -29,10 +29,13 @@ export async function onRequestGet({ params, request, env }) {
   const q = await preloz(env, await env.DB.prepare(
     'SELECT id, cc, question, answer, distractors, country, section, band, difficulty FROM questions WHERE id = ?').bind(id).first(), id, lang);
   if (!q) return fail('otázka nenalezena', 404);
+  const order = s.orders[n], vyber = jeVyber(order);
   return json({
-    n, total: POCET, kolo: 1, v_kole: n + 1, limit_s: LIMIT_S, server_now: now, lang,
-    otevreno: o.otevreno_at, lhuta: lhuta(o.otevreno_at), kolo_do: konecDne(s.den),
+    n, total: POCET, kolo: 1, v_kole: n + 1, limit_s: limitS(s, n), server_now: now, lang,
+    otevreno: o.otevreno_at, lhuta: lhuta(s, n, o.otevreno_at), kolo_do: konecDne(s.den),
     id: q.id, cc: q.cc, country: q.country, section: q.section, difficulty: q.difficulty || 1, kids: false,
-    question: q.question, options: optionsFor(q, s.orders[n]), muj_tip: o.pick,
+    question: q.question, options: moznosti(q, order), muj_tip: o.pick,
+    // Výběr z více možností: kolik jich je správně, smí hráč vědět (je to v zadání), které ne.
+    ...(vyber ? { vyber: { kolik: order.k, tipy: tipyZMasky(order, o.pick) } } : {}),
   });
 }

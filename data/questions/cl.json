@@ -2061,5 +2061,45 @@
   "about": "projektu Cybersyn",
   "more_fact": "Velín měl sedm otočných křesel s tlačítky v opěrkách a obrazovky na stěnách. Sedmička prý byla ideální počet lidí pro tvořivou debatu. Nový režim roku 1973 projekt zastavil a místnost zanikla.",
   "irony_prompt": "One futuristic white swivel armchair with glowing orange buttons on its armrest dominates the frame, standing in a hexagonal retro 1970s control room like the throne of a spaceship captain. Smaller and subordinate: an old-fashioned teleprinter machine in the corner spitting out an endless blank paper ribbon; a factory worker with a hard hat nervously pressing one button; a cup of tea left on the other armrest. MOOD: retro-futuristic, optimistic, wry."
+ },
+ {
+  "id": "cl-o-kamenne-hlavy",
+  "cc": "cl",
+  "country": "Chile",
+  "section": "Místa",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Na kterém ostrově stojí tyhle kamenné sochy?",
+  "answer": "Na Velikonočním ostrově",
+  "distractors": [
+   "Na Galapágách",
+   "Na Tahiti",
+   "Na Madagaskaru"
+  ],
+  "quip_correct": "Sedí. Nejosamělejší sochy světa, a stejně je zná každý.",
+  "quip_wrong": "Tihle pánové hledí na úplně jiný kus oceánu.",
+  "explanation": "Sochám se říká moai a na ostrově jich je kolem devíti set. Ostrov patří Chile, i když leží přes 3 500 kilometrů od pevniny.",
+  "about": "sochách moai",
+  "more_fact": "Většina soch stojí zády k moři a dívá se do vnitrozemí, na vesnice, které měly chránit."
+ },
+ {
+  "id": "cl-o-dva-na-skale",
+  "cc": "cl",
+  "country": "Chile",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která země má tahle dvě zvířata ve státním znaku?",
+  "answer": "Chile",
+  "distractors": [
+   "Peru",
+   "Bolívie",
+   "Argentina"
+  ],
+  "quip_correct": "Správně. Jelen a kondor drží štít spolu.",
+  "quip_wrong": "Andy má i tahle země, její znak ale vypadá jinak. Jelena s kondorem má Chile.",
+  "explanation": "Štít chilského znaku drží z jedné strany jelen huemul a z druhé kondor andský.",
+  "about": "chilském znaku",
+  "more_fact": "Huemul je ohrožený jelen z jižních And a ve volné přírodě ho uvidí málokdo. Obě zvířata mají na znaku zlatou korunku."
  }
 ]

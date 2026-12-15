@@ -2011,5 +2011,25 @@
   "about": "modré na semaforu",
   "more_fact": "Na významu zelené pro volno se státy dohodly ve vídeňské úmluvě o dopravních značkách. Japonsko ji nepodepsalo a zůstalo u svého kompromisu. Mnohé jeho semafory proto opravdu svítí nápadně do tyrkysova.",
   "irony_prompt": "One big traffic light with a glowing turquoise lamp at the bottom dominates the frame, and a Japanese painter on a ladder is holding two paint pots beside it, one green and one blue, scratching his head in doubt. Smaller and subordinate: a patient queue of small cars, a frog and a bluebird sitting side by side on top of the light, a dripping brush. MOOD: puzzled, colourful, light-hearted."
+ },
+ {
+  "id": "jp-o-koupel-ve-snehu",
+  "cc": "jp",
+  "country": "Japonsko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi se opice v zimě takhle hřejí v horkých pramenech?",
+  "answer": "V Japonsku",
+  "distractors": [
+   "V Číně",
+   "V Jižní Koreji",
+   "V Mongolsku"
+  ],
+  "quip_correct": "Správně. Lázně se sněhem na hlavě, japonská klasika.",
+  "quip_wrong": "Vedle. Tyhle červené obličeje patří makakům z japonských hor.",
+  "explanation": "Makakové červenolící žijí v Japonsku a v horách u Nagana se v zimě chodí ohřívat do horkých pramenů. Severněji než oni nežije žádná jiná opice.",
+  "about": "japonských sněžných opicích",
+  "more_fact": "Údolí, kde se koupou, se jmenuje Džigokudani, tedy Pekelné údolí. Do lázně u horského hostince prý začátkem šedesátých let vlezlo první opičí mládě a ostatní to od něj okoukali."
  }
 ]

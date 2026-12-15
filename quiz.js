@@ -86,6 +86,12 @@
     return `<div class="qz-vlajka${tajna?" bez":""}">${tajna ? "" : `<img src="assets/country-${esc(q.cc)}.jpg" alt="" onerror="this.style.display='none'">`}<span class="qz-vlajkatext"><b>${country}</b><span>${section}</span></span></div>`;
   }
 
+  // OBRÁZKOVÁ OTÁZKA (pilot 2026-12-15): ptá se na to, co je na obrázku, takže `img/{id}.jpg`
+  // je vidět UŽ U OTÁZKY místo vlajky a vlajka se zemí přijde až po odpovědi (obráceně než
+  // jinde). Pozná se podle id `<cc>-o-<slug>`: databáze otázek na to sloupec nemá a kvůli
+  // pilotu se nemigruje. Stejné pravidlo má server (functions/_lib/denni.js) a validate.
+  const jeObrazkova = q => /^[a-z]{2}-o-/.test((q && q.id) || "");
+
   let data = null, csVoice = null;
   // Odkaz „zdroj" je schválně vypnutý všude (karta s odpovědí i překryv „Víc o tom").
   // Data zůstávají (`source_url` u otázek i karet), stačí přepnout na true.
@@ -1823,7 +1829,13 @@
   }
   function ramHtml(q, odlozit){
     const country = esc(zemeOtazky(q)), section = esc(sekceOtazky(q));
-    const zdroj = `${odlozit ? "data-src" : "src"}="img/${esc(q.id)}.jpg"`;
+    // Obrázková otázka: obrázek stojí v toku a zůstává i po odpovědi, vlajka v rámu není
+    // (hráč 2026-12-15). Stahuje se hned i online (`odlozit` tu neplatí), je to zadání,
+    // ne odpověď. Nenačtený se schová a zůstane jen text otázky.
+    if (jeObrazkova(q)) return `<div class="qz-picframe obr" id="qz-pic">
+      <img class="qz-obr" src="img/${esc(q.id)}.jpg" alt="" onerror="this.style.display='none'">
+    </div>`;
+    const zdroj =`${odlozit ? "data-src" : "src"}="img/${esc(q.id)}.jpg"`;
     return `<div class="qz-picframe" id="qz-pic">
       <img class="qz-picbg" id="qz-pic-bg" ${zdroj} alt="" aria-hidden="true">
       <img class="qz-pic" id="qz-pic-img" ${zdroj} alt="">

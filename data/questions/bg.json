@@ -2308,5 +2308,25 @@
   "about": "šestnácté republice",
   "more_fact": "Historici se přou, jestli to Živkov myslel doslova. Část z nich soudí, že mu šlo hlavně o důvěru Moskvy a výhodné dodávky surovin. U moci se udržel 35 let a patřil k nejdéle vládnoucím vůdcům východního bloku.",
   "irony_prompt": "One eager small suitor in a grey 1960s suit fills the frame, kneeling and offering a tiny glowing model of a mountainous seaside country on a velvet cushion to an enormous indifferent bear in a fur hat. Smaller and subordinate: a wilted bouquet of roses, a samovar steaming between them, a second bear politely looking at the ceiling. MOOD: obsequious, awkward, satirical."
+ },
+ {
+  "id": "bg-o-monument-na-hore",
+  "cc": "bg",
+  "country": "Bulharsko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi stojí na hoře tenhle opuštěný betonový památník?",
+  "answer": "V Bulharsku",
+  "distractors": [
+   "V Rumunsku",
+   "V Srbsku",
+   "V Albánii"
+  ],
+  "quip_correct": "Přesně. Létající talíř, který nikdy nevzlétl, a přesto ho zná půl internetu.",
+  "quip_wrong": "Betonu z té doby je na Balkáně dost, tenhle talíř ale přistál jinde.",
+  "explanation": "Je to památník Buzludža v pohoří Stará planina. Komunistická strana ho otevřela roku 1981 a po roce 1989 zůstal napospas větru.",
+  "about": "památníku Buzludža",
+  "more_fact": "Uvnitř je sál vyložený mozaikami o ploše přes devět set metrů čtverečních. Restaurátoři je od roku 2020 zajišťují, aby nepadaly ze zdí."
  }
 ]

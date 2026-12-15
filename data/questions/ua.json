@@ -2215,5 +2215,25 @@
   "about": "Johnu Hughesovi",
   "more_fact": "Hughes pro své lidi platil nemocnici, školy, lázně, čajovny i anglikánský kostel. V roce 1924 se z Juzovky stalo Stalino a dnešní jméno nese město od roku 1961.",
   "irony_prompt": "One stout Victorian Welsh industrialist with bushy side whiskers and a bowler hat dominates the frame, standing in endless golden steppe grass and planting a small smoking brick chimney into the soil like a tree seedling. Smaller and subordinate: a puzzled sheep, a teapot steaming on a lump of coal, a line of tiny ships on the far horizon. MOOD: ambitious, windy, quirky."
+ },
+ {
+  "id": "ua-o-zlaty-znak",
+  "cc": "ua",
+  "country": "Ukrajina",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která země má ve státním znaku tenhle zlatý trojzubec?",
+  "answer": "Ukrajina",
+  "distractors": [
+   "Litva",
+   "Gruzie",
+   "Moldavsko"
+  ],
+  "quip_correct": "Správně. Tisíc let starý podpis.",
+  "quip_wrong": "Tahle země má ve znaku něco jiného. Zlatý trojzubec patří Ukrajině.",
+  "explanation": "Znaku se říká tryzub. Jako svou značku ho používala už kyjevská knížata před více než tisíci lety.",
+  "about": "ukrajinském trojzubci",
+  "more_fact": "Státním znakem samostatné Ukrajiny je zlatý trojzubec na modrém štítě od roku 1992."
  }
 ]

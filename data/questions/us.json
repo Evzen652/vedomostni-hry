@@ -1995,5 +1995,72 @@
   "about": "rajčeti před soudem",
   "more_fact": "Soudce Gray připustil, že botanicky jde o plod, stejně jako u okurky, dýně nebo fazolí. Rozhodla ale běžná řeč. Na rozsudek se v roce 2005 odvolávali i zákonodárci v New Jersey, když chtěli rajče za státní zeleninu.",
   "irony_prompt": "One big shiny round red tomato with a worried expression fills the frame, sitting in a carved wooden witness chair in a grand courtroom and raising a tiny green leaf as if taking an oath. Smaller and subordinate: a stern judge in a black robe with a napkin tucked under his chin, a banana and a carrot sitting on opposite benches, a customs officer counting coins. MOOD: solemn, absurd, witty."
+ },
+ {
+  "id": "us-o-mokra-ulice",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Na deštivé ulici se schovalo pět slavných filmů. Které?",
+  "answer": "Zpívání v dešti · E.T. – Mimozemšťan · Slaměný vdovec · Titanic · Čaroděj ze země Oz",
+  "distractors": [
+   "Mary Poppins",
+   "Snídaně u Tiffanyho",
+   "Casablanca",
+   "Pretty Woman",
+   "Forrest Gump"
+  ],
+  "quip_correct": "Všech pět, a to v dešti. Hollywood by ti dal deštník i roli.",
+  "quip_wrong": "Deštníků je tu plno, jenže Mary Poppins mezi nimi nepřiletěla.",
+  "explanation": "Muž na lampě tančí Zpívání v dešti, bílé šaty nad mříží patří Slaměnému vdovci a na čele tramvaje se rozpažuje jako na přídi Titaniku. Kluk veze v košíku mimozemšťana a holčička v červených střevíčkách míří do země Oz.",
+  "about": "filmech na deštivé ulici",
+  "more_fact": "Střevíčky v knižním Čaroději ze země Oz jsou stříbrné. Červené dostaly až ve filmu, aby na barevném plátně vynikly."
+ },
+ {
+  "id": "us-o-venkovska-pout",
+  "cc": "us",
+  "country": "USA",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět vynálezců předvádí své vynálezy na pouti?",
+  "answer": "Thomas Alva Edison · Bratři Wrightové · Alexander Graham Bell · Samuel Morse · Henry Ford",
+  "distractors": [
+   "Nikola Tesla",
+   "James Watt",
+   "Guglielmo Marconi",
+   "Karl Benz",
+   "Bratři Lumièrové"
+  ],
+  "quip_correct": "Všech pět. Patentový úřad by tě zaměstnal ještě dnes.",
+  "quip_wrong": "Nějaký vynález ti utekl mezi stánky. Pouť se vyplatí projít ještě jednou.",
+  "explanation": "U stánku svítí Edisonova žárovka, na kopci startuje dvouplošník bratří Wrightů a mezi sloupy se telefonuje jako u Bella. Muž u stolku ťuká do telegrafu a z přístroje leze páska s tečkami a čárkami, a v kůlně tlačí dělníci stejná černá auta po pásu jako u Forda.",
+  "about": "vynálezcích na pouti",
+  "more_fact": "První let bratří Wrightů v roce 1903 trval dvanáct vteřin a letadlo uletělo kratší vzdálenost, než je rozpětí křídel dnešního Boeingu 747."
+ },
+ {
+  "id": "us-o-plaz",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Které čtyři slavné filmy se schovaly na pláži?",
+  "answer": "King Kong · Čelisti · Jurský park · Mary Poppins",
+  "distractors": [
+   "Titanic",
+   "Piráti z Karibiku",
+   "E.T. – Mimozemšťan",
+   "Hvězdné války",
+   "Pán prstenů",
+   "Matrix"
+  ],
+  "quip_correct": "Všechny čtyři. Hollywood by ti nabídl lehátko v první řadě.",
+  "quip_wrong": "Nějaký film se schoval v dunách. Pláž se vyplatí projít ještě jednou.",
+  "explanation": "Na majáku šplhá obří gorila s ženou v ruce a k plavcům se blíží žraločí ploutev. Za dunou vykukuje dinosaurus u terénního auta a z nebe se snáší chůva s deštníkem a kufříkem.",
+  "about": "filmech na pláži",
+  "more_fact": "Mechanický žralok z Čelistí se pořád porouchával. Spielberg ho proto skoro neukazoval a napětí dělal hudbou, což z filmu udělalo klasiku."
  }
 ]

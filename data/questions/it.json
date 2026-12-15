@@ -2747,5 +2747,90 @@
   "about": "Turandot",
   "more_fact": "Při premiéře v milánské La Scale roku 1926 dirigent Arturo Toscanini podle tradice po smrti otrokyně Liù přerušil hudbu a řekl, že zde maestro zemřel.",
   "irony_prompt": "A grand opera house stage curtain half open fills the frame, in the middle of the stage a small pedestal holding three closed lacquered boxes each with a keyhole, a tiny conductor in the orchestra pit frozen with his raised baton stopped in mid-air. Smaller and subordinate: a violinist scratching his head; a spotlight beam hitting the empty stage; a tiny cat watching from a box seat. MOOD: theatrical, mysterious, wry."
+ },
+ {
+  "id": "it-o-kuzelove-strechy",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi stojí vesnice s takovými kamennými domky?",
+  "answer": "V Itálii",
+  "distractors": [
+   "V Řecku",
+   "Ve Španělsku",
+   "V Turecku"
+  ],
+  "quip_correct": "Správně. Apulie, podpatek italské boty, a střechy jako čepice trpaslíků.",
+  "quip_wrong": "Bílé zdi svádějí ke Středomoří kdekoli, tyhle kužely ale mají jedinou adresu.",
+  "explanation": "Domkům se říká trulli a nejvíc jich stojí v městečku Alberobello v Apulii. Od roku 1996 jsou na seznamu UNESCO.",
+  "about": "domcích trulli",
+  "more_fact": "Střechy bývají pomalované bílými znaky, od křížů po srdce a symboly planet. Měly dům chránit před neštěstím."
+ },
+ {
+  "id": "it-o-hromadky-na-vale",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které těstoviny z obrázku se jmenují penne?",
+  "answer": "Trubičky šikmo seříznuté",
+  "distractors": [
+   "Mašličky s vroubkovaným okrajem",
+   "Krátké spirály",
+   "Malé vroubkované mušle"
+  ],
+  "quip_correct": "Správně. Brk vedle nich neležel jen na ozdobu.",
+  "quip_wrong": "Vedle. Napovídal brk na okraji valu, penne jsou seříznuté jako jeho hrot.",
+  "explanation": "Penne znamená italsky „pera“. Trubičky jsou na koncích seříznuté šikmo jako hrot husího brku. Mašličky jsou farfalle, spirály fusilli a mušle conchiglie.",
+  "about": "penne",
+  "more_fact": "Stroj, který čerstvé těsto řeže šikmo a přitom ho nezmáčkne, si nechal roku 1865 patentovat Giovanni Battista Capurro, výrobce těstovin od Janova."
+ },
+ {
+  "id": "it-o-velka-kavarna",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Které čtyři slavné obrazy si sedly do kavárny?",
+  "answer": "Mona Lisa · Výkřik · Zrození Venuše · Stvoření Adama",
+  "distractors": [
+   "Hvězdná noc",
+   "Polibek",
+   "Guernica",
+   "Noční hlídka",
+   "Americká gotika",
+   "Poslední večeře"
+  ],
+  "quip_correct": "Všechny čtyři. V Louvru by ti nabídli místo průvodce.",
+  "quip_wrong": "Některý obraz se schoval mezi hosty. Kavárna se vyplatí projít ještě jednou.",
+  "explanation": "U stolku se tajemně usmívá Mona Lisa, na schodech si drží tváře postava z Výkřiku a číšník přiváží na vozíku Venuši v mušli. Uprostřed sálu si číšník a host podávají ukazováčky jako na Michelangelově Stvoření Adama.",
+  "about": "obrazech v kavárně",
+  "more_fact": "Mona Lisa byla v roce 1911 ukradena z Louvru. Vrátila se až po dvou letech a teprve krádež z ní udělala nejslavnější obraz světa."
+ },
+ {
+  "id": "it-o-namesti-se-sochami",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět slavných soch předvádějí živé sochy na náměstí?",
+  "answer": "Michelangelův David · Myslitel · Venuše Mélská · Diskobolos · Malá mořská víla",
+  "distractors": [
+   "Socha svobody",
+   "Nike Samothrácká",
+   "Kristus Spasitel",
+   "Manneken Pis",
+   "Pietà"
+  ],
+  "quip_correct": "Všech pět. Do klobouku ti hodí minci i holubi.",
+  "quip_wrong": "Nějaká socha se ti pohnula z očí. Náměstí se vyplatí projít ještě jednou.",
+  "explanation": "Vlevo nahoře stojí mladík s prakem přes rameno jako Michelangelův David a uprostřed sedí muž s bradou na pěsti jako Rodinův Myslitel. Na schodech stojí žena bez paží jako Venuše Mélská, vpravo se napřahuje Diskobolos a vlevo dole sedí na kameni Malá mořská víla.",
+  "about": "sochách na náměstí",
+  "more_fact": "Michelangelův David je vysoký přes pět metrů a vznikl z kusu mramoru, který předtím dva sochaři odložili jako nepoužitelný."
  }
 ]

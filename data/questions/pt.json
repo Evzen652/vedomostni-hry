@@ -2035,5 +2035,25 @@
   "about": "sopečném guláši z Furnas",
   "more_fact": "Horké prameny ve Furnas umějí i kouzlo s čajem: zelený v nich zfialoví, protože reaguje s železem a kyselinami ve vodě. Čaj je přitom místní, na ostrově leží jedny z mála čajových plantáží v Evropě.",
   "irony_prompt": "One big round metal pot full of chunky meat, whole potatoes, orange carrots and cabbage leaves fills the frame, being hauled on ropes out of a steaming hole in volcanic ground, while a small friendly dragon down in the hole proudly fans the heat with a tea towel. Smaller and subordinate: a cook in an apron tasting with a long spoon, a spotted cow peering into the hole, a green lake in mist. MOOD: steamy, hearty, playful."
+ },
+ {
+  "id": "pt-o-zpev-v-seru",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje hudba, kterou zpívá žena v černém šálu?",
+  "answer": "Fado",
+  "distractors": [
+   "Flamenco",
+   "Tango",
+   "Šanson"
+  ],
+  "quip_correct": "Správně. Stesk, kytara a sklenka na stole.",
+  "quip_wrong": "Vedle. Černý šál a zavřené oči patří k lisabonskému fadu.",
+  "explanation": "Fado je portugalská píseň plná stesku, kterému se říká saudade. Od roku 2011 je na seznamu nehmotného dědictví UNESCO.",
+  "about": "fadu",
+  "more_fact": "Černý šál proslavila Amália Rodrigues, které Portugalci říkali královna fada."
  }
 ]

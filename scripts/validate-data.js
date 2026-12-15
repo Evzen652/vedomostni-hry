@@ -35,13 +35,26 @@ for (const f of qFiles) {
     if (q.difficulty != null && ![1, 2, 3].includes(q.difficulty)) bad(`${where}: difficulty=${q.difficulty}, čekáno 1–3`);
 
     // jediný podporovaný typ je "choice" (výběr ze 4) — appka žádný jiný nenabízí
-    if (q.type !== "choice") bad(`${where}: type "${q.type}", čekáno "choice"`);
+    // (2026-12-15) Přibyl "vyber": obrázková hádanka s deseti možnostmi, hráč jich označí několik.
+    // Správné jsou v `answer` oddělené „ · “, špatné v `distractors`. Server ji pozná podle toho,
+    // že má víc než tři špatné možnosti, takže jich musí být aspoň čtyři.
+    const vyber = q.type === "vyber";
+    if (q.type !== "choice" && !vyber) bad(`${where}: type "${q.type}", čekáno "choice" nebo "vyber"`);
+    if (vyber) {
+      const ano = String(q.answer || "").split(" · "), ne = Array.isArray(q.distractors) ? q.distractors.map(String) : [];
+      if (!/^[a-z]{2}-o-/.test(String(q.id))) bad(`${where}: výběr z více možností musí být obrázková otázka (id <cc>-o-…)`);
+      if (ano.length < 2 || ano.some(x => !x.trim())) bad(`${where}: výběr potřebuje aspoň dvě správné možnosti oddělené „ · “`);
+      if (ne.length < 4) bad(`${where}: výběr potřebuje aspoň čtyři špatné možnosti (podle toho ho server pozná)`);
+      if (ne.some(x => x.includes(" · "))) bad(`${where}: možnost nesmí obsahovat oddělovač „ · “`);
+      if (new Set([...ano, ...ne]).size !== ano.length + ne.length) bad(`${where}: možnost se opakuje`);
+      if (ano.length + ne.length > 12) bad(`${where}: nejvýš 12 možností (víc se na telefon nevejde)`);
+    }
     if (!q.answer) bad(`${where}: chybí "answer"`);
     if (!Array.isArray(q.distractors) || q.distractors.length < 1) bad(`${where}: chybí distraktory`);
     else {
       const all = [q.answer, ...q.distractors].map(String);
       if (new Set(all).size !== all.length) bad(`${where}: odpověď se opakuje mezi distraktory`);
-      if (q.distractors.length !== 3) warn(`${where}: ${q.distractors.length} distraktory (jinde 3 → mřížka A–D)`);
+      if (q.distractors.length !== 3 && !vyber) warn(`${where}: ${q.distractors.length} distraktory (jinde 3 → mřížka A–D)`);
     }
     if (q.golden_wrong != null) {
       if (!(q.distractors || []).map(String).includes(String(q.golden_wrong)))
@@ -197,10 +210,15 @@ for (const f of imgs) if (!known.has(path.basename(f, ".jpg"))) warn(`osiřelý 
   const kmeny = s => bezDiakr(s).split(/[^a-z0-9]+/).filter(w => w.length >= 4).map(w => w.slice(0, 5));
   for (const f of qFiles) {
     for (const q of JSON.parse(fs.readFileSync(path.join(QDIR, f), "utf8"))) {
-      if (q.online_only !== true) continue;
+      // Obrázková otázka (`<cc>-o-<slug>`, pilot 2026-12-15) je na tom stejně jako serverová:
+      // obrázek se stahuje už u otázky a jeho adresa je id. Bez obrázku navíc nemá zadání.
+      const obrazkova = /^[a-z]{2}-o-/.test(String(q.id));
+      if (obrazkova && !fs.existsSync(path.join(__dirname, "..", "img", q.id + ".jpg")))
+        bad(q.id + ": obrázková otázka nemá img/" + q.id + ".jpg — bez něj nemá zadání");
+      if (q.online_only !== true && !obrazkova) continue;
       const vId = new Set(kmeny(String(q.id).split("-").slice(2).join(" ")));
       const prozrazeno = kmeny(q.answer).filter(k => vId.has(k));
-      if (prozrazeno.length) bad(q.id + ": serverová otázka má v id slovo z odpovědi („" +
+      if (prozrazeno.length) bad(q.id + ": " + (obrazkova ? "obrázková" : "serverová") + " otázka má v id slovo z odpovědi („" +
         prozrazeno.join("“, „") + "…“) — id vidí hráč už během otázky");
     }
   }

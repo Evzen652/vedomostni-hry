@@ -1949,5 +1949,25 @@
   "about": "kuřeti kung-pao",
   "more_fact": "Staré jméno se na lístky vrátilo v 80. letech. Do sečuánské verze patří kostky kuřete, arašídy, sušené chilli a mravenčivý sečuánský pepř, zatímco papriku, cibuli nebo mrkev přidávají kuchaři na Západě.",
   "irony_prompt": "A wok full of small glossy cubes of chicken with whole peanuts and curled dried red chillies dominates the frame, the topmost cube wearing a tiny official's silk hat and trying to hide it under a plain worker's cap. Smaller and subordinate: a stern cook with folded arms inspecting it; a peanut whistling innocently; a pair of chopsticks pointing like an accusation. MOOD: ironic, spicy, conspiratorial."
+ },
+ {
+  "id": "cn-o-kotlik-na-stole",
+  "cc": "cn",
+  "country": "Čína",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje tenhle čínský způsob stolování?",
+  "answer": "Hot pot",
+  "distractors": [
+   "Fondue",
+   "Wok",
+   "Teppanjaki"
+  ],
+  "quip_correct": "Správně. Vaří si každý sám, nádobí zbyde na hostitele.",
+  "quip_wrong": "Vedle. Kotlík s vývarem uprostřed stolu je hot pot.",
+  "explanation": "Hosté si sami vaří plátky masa a zeleninu ve vývaru přímo na stole. Kotlík bývá rozdělený na pálivou a jemnou půlku.",
+  "about": "čínském kotlíku",
+  "more_fact": "Rozdělenému kotlíku se čínsky říká po kachničkách mandarínských. Ty jsou v Číně symbolem nerozlučné dvojice."
  }
 ]

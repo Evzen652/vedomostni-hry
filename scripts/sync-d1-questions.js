@@ -61,12 +61,12 @@ const rows = [];
 const videna = new Set();
 let preskoceno = 0;
 let bezObrazku = 0;
-const { maIlustraci } = require("./hratelne.js");
+const { maIlustraci, maMoznosti } = require("./hratelne.js");
 
 for (const file of fs.readdirSync(SRC).filter(f => f.endsWith(".json"))) {
   for (const q of JSON.parse(fs.readFileSync(path.join(SRC, file), "utf8"))) {
     if (videna.has(q.id)) { preskoceno++; continue; }
-    if (!Array.isArray(q.distractors) || q.distractors.length !== 3) { preskoceno++; continue; }
+    if (!maMoznosti(q)) { preskoceno++; continue; }
     // Bez ilustrace do databáze nejde — online by ji jinak losoval (2026-10-13).
     if (!maIlustraci(q)) { bezObrazku++; continue; }
     videna.add(q.id);

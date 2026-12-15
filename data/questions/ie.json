@@ -2035,5 +2035,25 @@
   "about": "nasoleném hovězím",
   "more_fact": "V Americe se bez něj svátek svatého Patrika neobejde, v Irsku by na něj ale host často čekal marně. Tam zůstala doma slanina se zelím, protože hovězí bylo pro chudší rodiny dlouho spíš luxus.",
   "irony_prompt": "A thick rectangular slab of rosy salted beef, sliced into flat even slices on a bed of cabbage wedges, dominates the frame, wearing a crooked green top hat and a false red beard like an impostor.\nSmaller and subordinate: an offended rasher of bacon standing with crossed arms, two neighbouring butchers shaking hands over a fence, brick tenement houses behind.\nMOOD: cheeky, hearty, warm."
+ },
+ {
+  "id": "ie-o-pleteny-vzor",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Podle kterých ostrovů se jmenuje tenhle pletený svetr s copánky?",
+  "answer": "Podle Aranských",
+  "distractors": [
+   "Podle Shetland",
+   "Podle Faerských",
+   "Podle Lofot"
+  ],
+  "quip_correct": "Správně. Vlna, copánky a kamenné zídky za zády.",
+  "quip_wrong": "I tam se plete, jen jinak. Copánky bez barev patří k irským Aranským ostrovům.",
+  "explanation": "Aranské ostrovy leží u západního pobřeží Irska. Svetry z nich poznáš podle plastických copánkových vzorů z nebarvené vlny.",
+  "about": "aranském svetru",
+  "more_fact": "Historka, že měl každý rybářský rod vlastní vzor a podle něj se poznávali utonulí, je nejspíš legenda. Svetry se tu ve velkém pletou až od 20. století."
  }
 ]

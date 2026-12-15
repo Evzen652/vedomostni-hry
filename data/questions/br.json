@@ -2027,5 +2027,25 @@
   "about": "langustové válce",
   "more_fact": "Brazilský námořní důstojník prý namítl, že podle téhle logiky je klokan pták, protože skáče. Výstřel nepadl a v prosinci 1964 přišla dohoda: 26 francouzských lodí smělo na omezenou dobu lovit dál.",
   "irony_prompt": "A giant reddish spiny langouste with long sweeping antennae dominates the frame, standing on the sandy sea floor with a smug shrug, one leg stepping and the rest paddling as if it cannot decide. Smaller and subordinate: two tiny grey warships bobbing far above on the surface, facing each other; a diplomat in a suit and snorkel crouching to examine its legs; a puzzled little fish. MOOD: absurd, mischievous, bright."
+ },
+ {
+  "id": "br-o-sklenice-s-ledem",
+  "cc": "br",
+  "country": "Brazílie",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje koktejl, který se na obrázku míchá?",
+  "answer": "Caipirinha",
+  "distractors": [
+   "Mojito",
+   "Margarita",
+   "Daiquiri"
+  ],
+  "quip_correct": "Správně. Limetka, cukr a třtina na stole.",
+  "quip_wrong": "Vedle. Chybí tu máta i sůl, zato leží na stole cukrová třtina.",
+  "explanation": "Caipirinha je limetka rozdrcená s cukrem, led a cachaça, brazilská pálenka z cukrové třtiny.",
+  "about": "caipirinhe",
+  "more_fact": "Jméno vzniklo ze slova caipira, které v Brazílii znamená venkovan."
  }
 ]

@@ -2060,5 +2060,45 @@
   "about": "dědictví inckých vládců",
   "more_fact": "Mumie se účastnily slavností, navštěvovaly se navzájem a pilo se s nimi i jejich jménem. Španělský správce Cuzca Polo de Ondegardo několik z nich roku 1559 zabavil, pak po nich stopy mizí.",
   "irony_prompt": "One magnificent golden Inca throne dominates the frame, occupied by a tall upright bundle of rich woven cloth wearing a feathered crown, clearly the guest of honour at a feast, while a young new ruler stands beside it holding his crown and looking for a free chair. Smaller and subordinate: a servant offering a painted cup to the bundle, a llama lying on the only cushion left, empty stone walls of an unfinished palace outside. MOOD: ceremonial, solemn, slightly absurd."
+ },
+ {
+  "id": "pe-o-ptak-nad-horami",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který pták na obrázku krouží nad horami?",
+  "answer": "Kondor andský",
+  "distractors": [
+   "Orel skalní",
+   "Sup bělohlavý",
+   "Harpyje pralesní"
+  ],
+  "quip_correct": "Sedí. Rozpětí přes tři metry, a mávat křídly se mu skoro nechce.",
+  "quip_wrong": "Dravec to je, ale jiného kalibru. Tenhle nosí límec jako z kožešnictví.",
+  "explanation": "Kondor andský má rozpětí křídel přes tři metry a bílý límec z peří kolem holého krku. Živí se hlavně mršinami.",
+  "about": "kondoru andském",
+  "more_fact": "Dokáže letět přes pět hodin bez jediného mávnutí křídel. Vědci to změřili čidly připevněnými na ptácích."
+ },
+ {
+  "id": "pe-o-trh-u-zalivu",
+  "cc": "pe",
+  "country": "Peru",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která plodina z obrázku do Evropy z Ameriky nepřiplula?",
+  "answer": "Mrkev",
+  "distractors": [
+   "Brambory",
+   "Rajčata",
+   "Kukuřice"
+  ],
+  "quip_correct": "Správně. Ten nedůvěřivý pohled prodavačky měl důvod.",
+  "quip_wrong": "Tahle plodina Evropě před Kolumbem chyběla. Odjakživa tu rostla jen ta oranžová vpravo.",
+  "explanation": "Brambory, rajčata i kukuřice pocházejí z Ameriky a do Evropy je přivezly lodě až po roce 1492. Mrkev přišla po souši z Asie a v Evropě se pěstovala už ve středověku.",
+  "about": "plodinách z Ameriky",
+  "more_fact": "Mrkev pochází ze střední Asie a původně bývala fialová nebo žlutá. Oranžová převládla až v novověku a proslavili ji hlavně nizozemští pěstitelé. Brambory naopak lidé v Andách pěstují tisíce let."
  }
 ]

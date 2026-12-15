@@ -1995,5 +1995,85 @@
   "about": "makadamových ořeších",
   "more_fact": "Genetický rozbor z roku 2019 ukázal, že většina stromů na plantážích světa má předky v malé skupince, možná i v jediném stromě z okolí queenslandského města Gympie.",
   "irony_prompt": "One big perfectly round smooth brown nut with a hard shiny shell fills the frame, wearing a Hawaiian flower garland and sunglasses on a beach towel while a kangaroo behind it holds up a baby photo of the nut in a rainforest. Smaller and subordinate: a broken nutcracker in two pieces, a cockatoo rubbing its sore beak, a ukulele. MOOD: cheeky, tropical, sunny."
+ },
+ {
+  "id": "au-o-bile-plachty",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Místa",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Ve kterém městě stojí tahle budova?",
+  "answer": "V Sydney",
+  "distractors": [
+   "V Melbourne",
+   "V Aucklandu",
+   "V Singapuru"
+  ],
+  "quip_correct": "Jasně. Střecha jako plachty, uvnitř árie, venku rackové.",
+  "quip_wrong": "Přístav sedí, město ne. Tyhle plachty kotví jinde.",
+  "explanation": "Budovu opery navrhl dánský architekt Jørn Utzon. Stavěla se čtrnáct let místo plánovaných čtyř.",
+  "about": "Opeře v Sydney",
+  "more_fact": "Střechu pokrývá přes milion keramických dlaždic ze Švédska. Jsou samočisticí, o mytí se stará déšť."
+ },
+ {
+  "id": "au-o-dilna-nastrojaru",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Na který nástroj z obrázku hrají původní obyvatelé Austrálie?",
+  "answer": "Na dutou trubici s tečkami",
+  "distractors": [
+   "Na dlouhý roh opřený o zem",
+   "Na měch s píšťalami",
+   "Na trojúhelník se strunami"
+  ],
+  "quip_correct": "Správně. A mravenec u jejího ústí ví, kdo ji vyrobil.",
+  "quip_wrong": "Tenhle nástroj je doma jinde. Australský je ten, ze kterého právě leze hmyz.",
+  "explanation": "Dutá trubice je didgeridoo ze severu Austrálie. Dlouhý roh je alpský, měch s píšťalami jsou dudy a trojúhelník se strunami ruská balalajka.",
+  "about": "didgeridoo",
+  "more_fact": "Didgeridoo nikdo nevrtá. Kmen eukalyptu zevnitř vyžerou termiti a člověk ho jen očistí a pomaluje. Hraje se na něj bez přestávky, hráč se nadechuje nosem a zároveň fouká."
+ },
+ {
+  "id": "au-o-pruhy-v-kleci",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje vyhynulé zvíře na obrázku?",
+  "answer": "Vakovlk",
+  "distractors": [
+   "Hyena žíhaná",
+   "Dingo",
+   "Tasmánský čert"
+  ],
+  "quip_correct": "Správně. Pruhy tygra, tlama vlka a vak klokana.",
+  "quip_wrong": "Tohle zvíře ještě žije. Pruhovaný vačnatec z obrázku už bohužel ne.",
+  "explanation": "Vakovlk byl masožravý vačnatec s pruhy přes záda. Poslední známý kus uhynul roku 1936 v zoo v tasmánském Hobartu.",
+  "about": "vakovlkovi",
+  "more_fact": "Říká se mu také tasmánský tygr. S vlkem ani s tygrem příbuzný nebyl, mláďata nosil ve vaku jako klokan."
+ },
+ {
+  "id": "au-o-skok-pro-mic",
+  "cc": "au",
+  "country": "Austrálie",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který sport se hraje na obrázku?",
+  "answer": "Australský fotbal",
+  "distractors": [
+   "Ragby",
+   "Gaelský fotbal",
+   "Americký fotbal"
+  ],
+  "quip_correct": "Správně. Oválné hřiště a čtyři tyče, to se jinde nevidí.",
+  "quip_wrong": "Šišatý míč mate. Oválné hřiště se čtyřmi tyčemi má jen australský fotbal.",
+  "explanation": "Australský fotbal se hraje na oválném hřišti a na každém jeho konci stojí čtyři tyče. Vznikl v Melbourne v polovině 19. století.",
+  "about": "australském fotbale",
+  "more_fact": "Chycení míče z dlouhého kopu se říká „mark“. Hráč se při něm smí odrazit i od zad soupeře, a tak vznikají skoky jako na obrázku."
  }
 ]

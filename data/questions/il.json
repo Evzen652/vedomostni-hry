@@ -2104,5 +2104,27 @@
   "about": "Chizkijášově tunelu",
   "more_fact": "Chodba měří přes pět set metrů, ačkoli vzdušnou čarou by stačilo zhruba tři sta. Nápis v ní roku 1880 objevili chlapci, kteří si tam hráli ve vodě. Dnes je vystavený v Istanbulu.",
   "irony_prompt": "Two bearded ancient stonecutters breaking through a rock wall from opposite sides at the same moment fill the frame, staring at each other nose to nose through the hole, oil lamps glowing, water already trickling round their feet.\nSmaller and subordinate: one of them cupping a hand to his ear, a frog waiting in the stream, a wobbly zigzag passage behind.\nMOOD: triumphant, surprised, warm."
+ },
+ {
+  "id": "il-o-zoo",
+  "cc": "il",
+  "country": "Izrael",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět biblických příběhů se schovalo v zoo?",
+  "answer": "Noemova archa · Jonáš a velryba · Daniel ve lví jámě · David a Goliáš · Přechod Rudým mořem",
+  "distractors": [
+   "Adam a Eva",
+   "Babylonská věž",
+   "Kain a Ábel",
+   "Samson a Dalila",
+   "Josef a jeho bratři"
+  ],
+  "quip_correct": "Všech pět. Ani potopa by ti neuplavala.",
+  "quip_wrong": "Nějaký příběh se schoval mezi výběhy. Zoo se vyplatí projít ještě jednou.",
+  "explanation": "Vlevo nahoře vede Noe zvířata po párech do archy a velryba v bazénu právě vyplivla Jonáše. Uprostřed sedí Daniel klidně mezi lvy, pastýřský chlapec s prakem stojí proti obrovi v brnění a vpravo dole rozdělil Mojžíš holí rybník, aby lidé prošli suchou nohou.",
+  "about": "biblických příbězích v zoo",
+  "more_fact": "V Bibli se o velrybě vůbec nemluví. Jonáše podle hebrejského textu spolkla „velká ryba“, velryba se z ní stala až v pozdějších překladech."
  }
 ]

@@ -2574,5 +2574,49 @@
   "about": "Parmentierových bramborách",
   "more_fact": "Na Parmentierově hrobě na hřbitově Père-Lachaise nechávají návštěvníci místo květin brambory. Jeho jméno nese i zapékané mleté maso s bramborovou kaší.",
   "irony_prompt": "One single oval lumpy brown potato, round and egg-shaped, resting on a velvet cushion fills the frame, guarded by two enormous stern French grenadiers in tall hats. Smaller and subordinate: a peasant sneaking through the hedge with an empty sack, a hen trying to look innocent, a crescent moon winking. MOOD: conspiratorial, royal, funny."
+ },
+ {
+  "id": "fr-o-cukrarska-soutez",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Kterých pět slavných staveb upekli cukráři na soutěž?",
+  "answer": "Eiffelova věž · Šikmá věž v Pise · Big Ben · Socha svobody · Opera v Sydney",
+  "distractors": [
+   "Koloseum",
+   "Tádž Mahal",
+   "Karlův most",
+   "Burdž Chalífa",
+   "Sagrada Família"
+  ],
+  "quip_correct": "Všech pět. Porota ti dává plný počet bodů i kousek z každého dortu.",
+  "quip_wrong": "Některý dort se schoval mezi obyčejnými. Stan se vyplatí projít ještě jednou.",
+  "explanation": "Vlevo stojí čokoládová Eiffelova věž a cukrář se zoufale snaží udržet nakloněnou věž z Pisy. Vzadu vpravo se tyčí Big Ben s parlamentem, uprostřed zelená Socha svobody s pochodní a vpravo opera ze Sydney se střechami jako plachty.",
+  "about": "stavbách na cukrářské soutěži",
+  "more_fact": "Eiffelova věž je v létě o patnáct centimetrů vyšší než v zimě, protože se železo v teple roztahuje."
+ },
+ {
+  "id": "fr-o-zabavni-park",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět románů Julese Verna se schovalo v zábavním parku?",
+  "answer": "Dvacet tisíc mil pod mořem · Pět neděl v balóně · Ze Země na Měsíc · Cesta kolem světa za osmdesát dní · Cesta do středu Země",
+  "distractors": [
+   "Ostrov pokladů",
+   "Tajuplný ostrov",
+   "Patnáctiletý kapitán",
+   "Robinson Crusoe",
+   "Děti kapitána Granta"
+  ],
+  "quip_correct": "Všech pět. Kapitán Nemo by tě vzal na palubu.",
+  "quip_wrong": "Nějaký román se schoval mezi atrakcemi. Park se vyplatí projít ještě jednou.",
+  "explanation": "V rybníku se vynořuje železná ponorka, nad parkem letí balon a z kopce vystřelilo dělo projektil k Měsíci. Vpravo jede gentleman v cylindru na slonovi a kouká na hodinky a do kouřícího kráteru sestupují badatelé s lucernami.",
+  "about": "románech v zábavním parku",
+  "more_fact": "Fileas Fogg vyhrál sázku jen díky datové hranici. Cestou na východ získal jeden den navíc a v cíli si myslel, že přijel pozdě."
  }
 ]

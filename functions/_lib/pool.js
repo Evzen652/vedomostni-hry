@@ -20,8 +20,14 @@ const marks = a => a.map(() => '?').join(',');
  * odpověď nikde venku není), `verejne` = zbytek, se kterým hraje i offline appka.
  * Prefix mezerou, ať se dá vlepit doprostřed WHERE.
  */
-const cast = (rezim, sloupec) => rezim === 'server' ? ` AND ${sloupec}online_only = 1`
-                               : rezim === 'verejne' ? ` AND ${sloupec}online_only = 0` : '';
+const cast = (rezim, sloupec) => jenCtyri(sloupec) + (rezim === 'server' ? ` AND ${sloupec}online_only = 1`
+                               : rezim === 'verejne' ? ` AND ${sloupec}online_only = 0` : '');
+
+/**
+ * Otázku s výběrem z více možností (2026-12-15, víc než tři špatné možnosti) umí jen denní
+ * desítka. Všude jinde se kreslí čtyři odpovědi A–D, takže ji ostatní losování vynechávají.
+ */
+export function jenCtyri(sloupec = '') { return ` AND json_array_length(${sloupec}distractors) = 3`; }
 
 /** Neviděné nikým ze seznamu. */
 async function unseenByAll(env, band, userIds, n, rezim) {

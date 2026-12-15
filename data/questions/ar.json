@@ -2247,5 +2247,45 @@
   "about": "putování Evity",
   "more_fact": "Tělo bylo exhumováno roku 1971 a předáno Juanu Perónovi do jeho madridského exilu. Do Argentiny se vrátilo až po jeho smrti v roce 1974 a dnes odpočívá v rodinné hrobce v Buenos Aires.",
   "irony_prompt": "A single simple grey tombstone with a smooth completely bare face dominates the frame in a quiet misty Italian cemetery, with one fresh bouquet of white orchids laid before it and a long elegant shadow falling across the grass. Smaller and subordinate: tall dark cypresses, an old ship far away on the horizon, a single lit candle. MOOD: quiet, secretive, dignified."
+ },
+ {
+  "id": "ar-o-napoj-z-tykve",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi je tenhle nápoj z tykve národním zvykem?",
+  "answer": "V Argentině",
+  "distractors": [
+   "V Mexiku",
+   "V Peru",
+   "Na Filipínách"
+  ],
+  "quip_correct": "Správně. Tykev, kovové brčko a pampa za zády.",
+  "quip_wrong": "Vedle. Rovina bez konce a klobouk na plotě patří k argentinské pampě.",
+  "explanation": "Nápoj se jmenuje maté. Sušené lístky cesmíny se v tykvi zalijí horkou vodou a pije se kovovým brčkem, které má na konci sítko.",
+  "about": "maté",
+  "more_fact": "Maté se pije dokola z jedné tykve a jedním brčkem. Kdo vodu dolévá, podává tykev dalšímu. Říct „děkuji“ znamená, že už další kolo nechceš."
+ },
+ {
+  "id": "ar-o-bezec-v-trave",
+  "cc": "ar",
+  "country": "Argentina",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který pták na obrázku běží po argentinské pampě?",
+  "answer": "Nandu",
+  "distractors": [
+   "Pštros",
+   "Emu",
+   "Kasuár"
+  ],
+  "quip_correct": "Správně. Jihoamerický sprinter bez letenky.",
+  "quip_wrong": "Podobný je, jen bydlí na jiném kontinentu. Po pampě běhá nandu.",
+  "explanation": "Nandu je největší pták Jižní Ameriky. Pštros žije v Africe, emu v Austrálii a kasuár na Nové Guineji a na severu Austrálie.",
+  "about": "ptáku nandu",
+  "more_fact": "O vejce se u nanduů stará samec. Sedí na snůšce od několika samic a sám pak vodí mláďata."
  }
 ]

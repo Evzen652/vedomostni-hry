@@ -2127,5 +2127,25 @@
   "about": "janičářích a jejich kotlích",
   "more_fact": "Kuchyně dala jméno i hodnostem: velitel oddílu se nazýval „çorbacı“, polévkář. Na plstěné čepici měli vojáci vpředu pouzdro na lžíci. Sbor zrušil roku 1826 sultán Mahmud II.",
   "irony_prompt": "One gigantic copper cauldron tipped on its side fills the frame, with a wave of thick orange soup rolling out across a palace courtyard while a moustached Ottoman soldier in a tall white felt hat stands beside it with folded arms. Smaller and subordinate: a worried vizier lifting the hem of his robe, a wooden spoon tucked in the front of the soldier's hat, a very happy stray cat. MOOD: defiant, theatrical, humorous."
+ },
+ {
+  "id": "tr-o-snidane-na-balkone",
+  "cc": "tr",
+  "country": "Turecko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi se takhle snídá?",
+  "answer": "V Turecku",
+  "distractors": [
+   "V Řecku",
+   "V Maroku",
+   "V Íránu"
+  ],
+  "quip_correct": "Správně. Čaj ve skleničce do pasu a sezamový kruh, to se nedá splést.",
+  "quip_wrong": "Olivy a sýr má na stole celé Středomoří. Prozradí to až sklenička s čajem a sezamový kruh.",
+  "explanation": "Turecké snídani se říká kahvaltı. Patří k ní sezamový simit, olivy, sýr, míchaná vejce menemen a hlavně černý čaj ve skleničce bez ucha.",
+  "about": "turecké snídani",
+  "more_fact": "Slovo kahvaltı se vykládá jako „před kávou“. Káva přijde na řadu až po jídle, k snídani se pije čaj. Turci ho na hlavu vypijí nejvíc na světě."
  }
 ]

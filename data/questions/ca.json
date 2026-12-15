@@ -4384,5 +4384,65 @@
   "about": "winnipegském dni If Day",
   "more_fact": "Do nácviku se zapojilo 3 500 vojáků. Mapa provincie Manitoba byla rozdělená na dílky, které se „osvobozovaly“ podle toho, kolik peněz přibývalo. Za jediný den se vybralo přes tři miliony dolarů.",
   "irony_prompt": "A massive iron padlock and heavy chain wrapped around a snowy prairie city skyline with a domed legislature dominates the frame, while ordinary citizens in 1940s winter coats line up and the chain loosens link by link as they drop coins into a plain wooden box. Smaller and subordinate: a child lifting one broken link; a lamp glowing in a window; footprints in fresh snow. MOOD: sober, resolute, hopeful."
+ },
+ {
+  "id": "ca-o-kbeliky-v-lese",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co se na obrázku sbírá do kbelíků?",
+  "answer": "Javorová míza na sirup",
+  "distractors": [
+   "Pryskyřice na terpentýn",
+   "Kaučuk na výrobu gumy",
+   "Dešťová voda pro koně"
+  ],
+  "quip_correct": "Správně. Červené listy na sněhu to prozradily.",
+  "quip_wrong": "Vedle. Napoví sníh, červené listy na zemi a pára nad chatou.",
+  "explanation": "Koncem zimy se do javorů narazí kohoutky a míza odkapává do kbelíků. V chatě se pak dlouho vaří, dokud z ní nezbude hustý sirup.",
+  "about": "javorové míze",
+  "more_fact": "Míza teče jen pár týdnů, když v noci mrzne a ve dne taje. Na litr sirupu je jí potřeba asi čtyřicet litrů. Většina světové produkce pochází z Kanady."
+ },
+ {
+  "id": "ca-o-hotel-nad-rekou",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě stojí tenhle hotel podobný zámku?",
+  "answer": "V Québecu",
+  "distractors": [
+   "V Montrealu",
+   "V Ottawě",
+   "V Torontu"
+  ],
+  "quip_correct": "Správně. Zámek, ve kterém se platí za noc.",
+  "quip_wrong": "Kanadských hotelů se střechou jako zámek je víc. Tenhle shlíží na řeku z québeckých hradeb.",
+  "explanation": "Hotel Château Frontenac stojí nad řekou svatého Vavřince ve starém Québecu. Roku 1893 ho otevřela železniční společnost Canadian Pacific.",
+  "about": "hotelu Château Frontenac",
+  "more_fact": "Za druhé světové války se v Québecu dvakrát sešli Churchill a Roosevelt, aby plánovali další postup Spojenců. Jednalo se i v tomhle hotelu."
+ },
+ {
+  "id": "ca-o-kostky-u-reky",
+  "cc": "ca",
+  "country": "Kanada",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě stojí tenhle dům z betonových kostek?",
+  "answer": "V Montrealu",
+  "distractors": [
+   "V Rotterdamu",
+   "V Tokiu",
+   "V Brasílii"
+  ],
+  "quip_correct": "Správně. Stavebnice, ve které se opravdu bydlí.",
+  "quip_wrong": "Odvážných staveb má i tohle město dost. Kostky u řeky ale zbyly po světové výstavě v Montrealu.",
+  "explanation": "Dům se jmenuje Habitat 67 a navrhl ho Moshe Safdie pro světovou výstavu Expo 67.",
+  "about": "domě Habitat 67",
+  "more_fact": "Safdie stavbu vymyslel už jako studentskou práci na univerzitě. Skládá se z 354 betonových dílů vyrobených předem."
  }
 ]

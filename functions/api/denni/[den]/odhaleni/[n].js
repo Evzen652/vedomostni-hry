@@ -10,11 +10,11 @@ export async function onRequestGet({ params, request, env }) {
   const s = await sada(env, params.den);
   if (!s) return fail('den nenalezen', 404);
   const o = await odpovediHrace(env, s.den, k.hrac);
-  if (!hotove(o, now).includes(n)) {
+  if (!hotove(s, o, now).includes(n)) {
     const r = o.find(x => x.q_index === n);
     if (!r) return fail('otázka ještě nebyla otevřená', 409);
-    return json({ error: 'odpověď se ještě neodhalila', za_ms: Math.max(200, lhuta(r.otevreno_at) - now), server_now: now }, 425);
+    return json({ error: 'odpověď se ještě neodhalila', za_ms: Math.max(200, lhuta(s, n, r.otevreno_at) - now), server_now: now }, 425);
   }
-  await dokonci(env, s.den, k.hrac, now);
+  await dokonci(env, s, k.hrac, now);
   return json(await odhaleni(env, s, n, k.hrac, jazykPozadavku(request, env), now));
 }

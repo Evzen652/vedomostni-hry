@@ -1995,5 +1995,25 @@
   "about": "egyptském falafelu",
   "more_fact": "Pokrm nejspíš pochází právě z Egypta a písemné zmínky o něm jsou tu z 19. století. Oblíbený je natolik, že ho tamní McDonald’s nějakou dobu nabízel k snídani jako McFalafel.",
   "irony_prompt": "A stack of small flat round fritters, golden-brown and crispy outside, the top one broken open to show a bright green soft crumbly inside, fills the frame on a brass plate. Beside it a proud cook in a white apron hugs a big green broad bean pod like a baby. Smaller and subordinate: a jealous yellow chickpea rolling away, sesame seeds in the air, a cat reaching up with one paw. MOOD: tasty, playful, warm."
+ },
+ {
+  "id": "eg-o-sochy-v-chramu",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Která socha z obrázku je Anubis, bůh mrtvých?",
+  "answer": "Ta se šakalí hlavou",
+  "distractors": [
+   "Ta se sokolí hlavou",
+   "Ta s hlavou ibise",
+   "Ta s kočičí hlavou"
+  ],
+  "quip_correct": "Přesně. Černé uši nahoře, mumie pod dohledem.",
+  "quip_wrong": "To je jiný obyvatel egyptského nebe. Mrtvé má na starosti ten s černou psí hlavou.",
+  "explanation": "Anubis měl hlavu šakala a dohlížel na balzamování. Sokolí hlavu má Hor, hlavu ibise Thovt a kočičí bohyně Bastet.",
+  "about": "bohu Anubisovi",
+  "more_fact": "Šakali se toulali kolem pohřebišť, a tak z nich Egypťané udělali jejich strážce. Anubis podle nich na konci života vážil srdce zemřelého proti pírku pravdy."
  }
 ]

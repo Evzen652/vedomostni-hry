@@ -19,7 +19,17 @@ function maIlustraci(q) {
 
 /** Smí do OFFLINE hry (a tedy do veřejných dat): ne serverová a s ilustrací. */
 function hratelnaOffline(q) {
-  return q.online_only !== true && maIlustraci(q);
+  return q.online_only !== true && !jeVyber(q) && maIlustraci(q);
 }
 
-module.exports = { maIlustraci, hratelnaOffline };
+/**
+ * Výběr z více možností (2026-12-15): `type: "vyber"`, správné možnosti v `answer` oddělené
+ * „ · “, špatné v `distractors`. Umí ho jen denní desítka (server), offline hra ne.
+ */
+function jeVyber(q) { return !!q && q.type === "vyber"; }
+/** Smí do databáze: běžná otázka se třemi distraktory, nebo výběr z více možností. */
+function maMoznosti(q) {
+  return Array.isArray(q.distractors) && (jeVyber(q) ? q.distractors.length > 3 : q.distractors.length === 3);
+}
+
+module.exports = { maIlustraci, hratelnaOffline, jeVyber, maMoznosti };

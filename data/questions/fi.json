@@ -2035,5 +2035,25 @@
   "about": "sobí pizze",
   "more_fact": "Pod slavným jménem se pizza prodávala patnáct let. V roce 2023 dostala nový recept a nové jméno Poro, což finsky prostě znamená sob.",
   "irony_prompt": "A giant flat round pizza with a dark rye crust, shaped like a wide disc and topped with strips of smoked meat, red onion rings and golden chanterelle mushrooms, fills the frame, carried triumphantly by a laughing Finnish chef. Smaller and subordinate: a smug reindeer wearing a chef's hat, a plain golden trophy cup with a smooth bare surface, a fork bent in surrender. MOOD: cheeky, victorious, cosy."
+ },
+ {
+  "id": "fi-o-dela-u-more",
+  "cc": "fi",
+  "country": "Finsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "U kterého hlavního města leží tahle ostrovní pevnost?",
+  "answer": "U Helsinek",
+  "distractors": [
+   "U Stockholmu",
+   "U Tallinnu",
+   "U Kodaně"
+  ],
+  "quip_correct": "Správně. Pevnost, kde se dnes suší prádlo.",
+  "quip_wrong": "Baltských pevností je řada. Tahle hlídá přístav v Helsinkách.",
+  "explanation": "Pevnost se jmenuje Suomenlinna. Od roku 1748 ji stavěli Švédové, kterým tehdy Finsko patřilo.",
+  "about": "pevnosti Suomenlinna",
+  "more_fact": "Na ostrovech pevnosti dodnes bydlí asi osm set lidí. Od roku 1991 je na seznamu UNESCO."
  }
 ]

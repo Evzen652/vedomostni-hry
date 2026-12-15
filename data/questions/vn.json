@@ -2061,5 +2061,25 @@
   "about": "hanojském lovu krys",
   "more_fact": "Krysám se výborně dařilo v nové kanalizaci pod francouzskou čtvrtí, chloubě koloniální správy. Lovci jich v některých dnech odevzdali tisíce, ale už rok nato se ve městě objevil mor.",
   "irony_prompt": "One smug chubby rat without a tail fills the frame, strolling along a colonial Hanoi street with a walking cane and a tiny top hat as if nothing had happened. Smaller and subordinate: a French official in a white pith helmet staring in horror through a monocle, a basket of coins, more tailless rats peeking out of a round drain. MOOD: cunning, mischievous, ironic."
+ },
+ {
+  "id": "vn-o-vykop-nad-siti",
+  "cc": "vn",
+  "country": "Vietnam",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje sport na obrázku?",
+  "answer": "Sepak takraw",
+  "distractors": [
+   "Nohejbal",
+   "Kabaddi",
+   "Futsal"
+  ],
+  "quip_correct": "Správně. Pletený míč prozradil všechno.",
+  "quip_wrong": "Vedle. Napovídal míč upletený z ratanu.",
+  "explanation": "Sepak takraw se hraje přes síť pleteným míčem a smí se ho dotknout jen nohy, kolena, hruď a hlava. Ve Vietnamu se mu říká cầu mây.",
+  "about": "sepak takraw",
+  "more_fact": "Název spojuje dva jazyky: sepak je malajsky kopnout a takraw thajsky pletený míč."
  }
 ]

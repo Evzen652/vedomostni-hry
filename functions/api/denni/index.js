@@ -21,8 +21,8 @@ export async function onRequestGet({ request, env }) {
   if (h) {
     const o = await odpovediHrace(env, den, k.hrac);
     // Poslední otázce mohl čas vypršet až po zavření stránky: dohráno je i tak.
-    if (!h.dokonceno_at && await dokonci(env, den, k.hrac, now)) h = await hracDne(env, den, k.hrac);
-    ja = { score: h.score, spravne: h.spravne, dohrano: !!h.dokonceno_at, hotove: hotove(o, now),
+    if (!h.dokonceno_at && await dokonci(env, s, k.hrac, now)) h = await hracDne(env, den, k.hrac);
+    ja = { score: h.score, spravne: h.spravne, dohrano: !!h.dokonceno_at, hotove: hotove(s, o, now),
            trefene: o.filter(x => x.correct).map(x => x.q_index) };
   }
   const minuly = await tyden(env, posunDen(pondeli(den), -7));

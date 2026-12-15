@@ -2191,5 +2191,25 @@
   "about": "siamské vlajce se slonem",
   "more_fact": "První pruhovaná verze byla jen červenobílá, modrý střed přibyl až potom. Vysvětlení jsou dvě: modrá je barvou soboty, kdy se král narodil, a ladila s vlajkami spojenců z první světové války.",
   "irony_prompt": "One dignified white elephant hanging upside down from a tall flagpole by a red cloth fills the frame, legs pointing at the sky and an expression of deeply offended patience. Smaller and subordinate: a Siamese king in a white uniform tilting his head sideways to look at it, an embarrassed villager still holding the rope, a small bird sitting on the elephant's foot. MOOD: dignified, embarrassed, comical."
+ },
+ {
+  "id": "th-o-svetla-na-rece",
+  "cc": "th",
+  "country": "Thajsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve které zemi se při listopadovém úplňku pouštějí po vodě košíčky se svíčkou?",
+  "answer": "V Thajsku",
+  "distractors": [
+   "V Indii",
+   "V Japonsku",
+   "Ve Vietnamu"
+  ],
+  "quip_correct": "Správně. Řeka plná světel a přání.",
+  "quip_wrong": "Světla na vodě znají i tam. Košíčky z banánových listů ale patří k thajskému svátku.",
+  "explanation": "Svátek se jmenuje Loi Krathong. Lidé při něm děkují vodě a s košíčkem symbolicky posílají pryč smůlu uplynulého roku.",
+  "about": "svátku Loi Krathong",
+  "more_fact": "Krathong se tradičně dělá z kmene a listů banánovníku, takže se ve vodě sám rozloží."
  }
 ]

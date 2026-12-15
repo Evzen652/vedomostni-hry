@@ -2773,5 +2773,111 @@
   "about": "Jaffa Cakes",
   "more_fact": "Výrobce dal kvůli sporu upéct obří Jaffa Cake, aby bylo vidět, že jde o pořádný dort, jen obvykle hodně malý. Dorty mají v Británii nulovou DPH.",
   "irony_prompt": "One small round flat disc of golden sponge topped with a shiny dome of dark chocolate and orange jelly, shaped like a tiny flying saucer, fills the frame, sitting in the witness box of a grand courtroom. Smaller and subordinate: a judge in a white curly wig licking his fingers, a nervous square biscuit on the bench, a spoon taking an oath. MOOD: solemn, ridiculous, tasty."
+ },
+ {
+  "id": "gb-o-kamenny-kruh",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Místa",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Jak se jmenuje pravěká stavba na obrázku?",
+  "answer": "Stonehenge",
+  "distractors": [
+   "Avebury",
+   "Newgrange",
+   "Carnac"
+  ],
+  "quip_correct": "Bod pro tebe. Kameny tam stojí tisíce let a pořád se dají poznat na první pohled.",
+  "quip_wrong": "Kamenných kruhů mají britské ostrovy stovky, ale s překlady nahoře jen jeden.",
+  "explanation": "Stonehenge stojí na Salisburské pláni v jižní Anglii. Vodorovné kameny nahoře drží na čepech jako u tesařské práce.",
+  "about": "Stonehenge",
+  "more_fact": "Menší modré kameny dopravili stavitelé až z Walesu, z hor vzdálených přes 200 kilometrů."
+ },
+ {
+  "id": "gb-o-muz-v-kiltu",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Jak se jmenuje disciplína, kterou muž v kiltu předvádí?",
+  "answer": "Hod kládou",
+  "distractors": [
+   "Hod kladivem",
+   "Vrh břemenem",
+   "Přetah lanem"
+  ],
+  "quip_correct": "Správně. Strom letí, dudy hrají.",
+  "quip_wrong": "I to se na skotských hrách soutěží. Tenhle silák ale drží celý kmen.",
+  "explanation": "Na skotských Highland Games se hází kmen dlouhý kolem šesti metrů.",
+  "about": "hodu kládou",
+  "more_fact": "Nejde o vzdálenost. Kláda se má ve vzduchu převrátit a dopadnout rovně od závodníka, jako ručička ukazující na dvanáctku."
+ },
+ {
+  "id": "gb-o-zahradni-slavnost",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět slavných vědců přišlo na zahradní slavnost?",
+  "answer": "Isaac Newton · Archimédés · Ivan Pavlov · Benjamin Franklin · Marie Curie-Skłodowská",
+  "distractors": [
+   "Albert Einstein",
+   "Charles Darwin",
+   "Nikola Tesla",
+   "Galileo Galilei",
+   "Gregor Mendel"
+  ],
+  "quip_correct": "Všech pět. Nobelova cena se zatím nekoná, ale chlebíček si vezmi.",
+  "quip_wrong": "Někdo z géniů se schoval za dortem. Zahrada se vyplatí projít ještě jednou.",
+  "explanation": "Pod jabloní sedí Newton, kterému právě spadlo jablko na hlavu, a z vany vyskakuje Archimédés. Pavlov zvoní na psa, který už slintá, Franklin pouští v bouřce draka s klíčem a Marie Curie drží misku, která zeleně září.",
+  "about": "vědcích na zahradní slavnosti",
+  "more_fact": "Marie Curie-Skłodowská je dodnes jediný člověk, který dostal Nobelovu cenu ve dvou různých vědách: za fyziku a za chemii."
+ },
+ {
+  "id": "gb-o-citarna",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět slavných knih se schovalo v čítárně?",
+  "answer": "Don Quijote · Proměna · Robinson Crusoe · Bílá velryba · Alenka v říši divů",
+  "distractors": [
+   "Ostrov pokladů",
+   "Gulliverovy cesty",
+   "Tři mušketýři",
+   "Stařec a moře",
+   "Dvacet tisíc mil pod mořem"
+  ],
+  "quip_correct": "Všech pět. Knihovnice ti prodlouží výpůjčku bez upomínky.",
+  "quip_wrong": "Nějaká kniha zůstala zavřená. Čítárna se vyplatí projít ještě jednou.",
+  "explanation": "Rytíř s kopím útočí na větrák a za ním jede zbrojnoš na oslíkovi jako v Donu Quijotovi. Na pohovce leží obří brouk z Kafkovy Proměny, trosečník s papouškem zírá na stopu v podlaze, jednonohý kapitán Achab se mračí na bílou velrybu v akváriu a mezi stoly pospíchá bílý králík s kapesními hodinkami.",
+  "about": "knihách v čítárně",
+  "more_fact": "Kafka nechtěl, aby se brouk z Proměny kreslil. Nakladateli napsal, že obálka nesmí ukázat ani samotný hmyz."
+ },
+ {
+  "id": "gb-o-trh-na-namesti",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Kterých pět Shakespearových her se schovalo na trhu?",
+  "answer": "Romeo a Julie · Hamlet · Macbeth · Sen noci svatojánské · Bouře",
+  "distractors": [
+   "Othello",
+   "Král Lear",
+   "Kupec benátský",
+   "Zkrocení zlé ženy",
+   "Mnoho povyku pro nic"
+  ],
+  "quip_correct": "Všech pět. Divadlo Globe by ti dalo místo v první řadě.",
+  "quip_wrong": "Nějaká hra zůstala za oponou. Trh se vyplatí projít ještě jednou.",
+  "explanation": "Pod balkonem natahuje Romeo ruce k Julii a na hřbitovní zídce rozjímá Hamlet nad lebkou. V koutě míchají kotel tři čarodějnice z Macbetha, mezi květinami sedí tkadlec s oslí hlavou z Snu noci svatojánské a v sudu s vodou se zmítá loď jako v Bouři.",
+  "about": "hrách na trhu",
+  "more_fact": "Shakespeare obohatil angličtinu o stovky slov a rčení. Bez něj by Angličané neměli třeba slovo „lonely“."
  }
 ]

@@ -81,6 +81,121 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-15 — SKLADBA DENNÍ DESÍTKY: 6 klasických (vlajka) + 3 hádání z obrázku + 1 výběr z více možností NA KONCI. NENASAZENO.**
+  Hráč: „6 otázek s klasickou podobou, tři hádám z obrázku, 1 (poslední) s hádáním témat… těch šest a tři se
+  budou náhodně střídat, ideálně aby nešly za sebou“. Ruší „každý den právě jedna obrázková“ z pilotu.
+  - `vyber()` v `functions/_lib/denni.js` tahá tři skupiny kandidátů (`typ`: `vyber` / `obr` / `klas`; výběr se
+    v SQL pozná podle `json_array_length(distractors) > 3`), `sestav` hlídá strop `NEJVYS = { vyber: 1, obr: 3 }`.
+    Když obrázkové dojdou, místa zaplní klasické a den se sestaví dál.
+  - **Pořadí (`seradDen`):** klasické od lehčích k těžším, obrázkové na vylosovaných místech tak, že mezi dvěma
+    je vždy aspoň jedna klasická, výběr desátý. Obrázková může být i první (asi 43 % dní).
+  - Pravidla „každá z jiné země“ a „4 lehčí + 6 těžších“ platí dál přes všech deset; obrázkové jsou dospělácké,
+    takže z klasických bývají 4 lehčí a 2 těžší.
+  - **Zásoba:** obrázkových se čtyřmi odpověďmi je 53 (asi 17 dní), hádanek s výběrem 29 (29 dní). Pak den
+    potichu přejde na víc klasických, hlídat předem.
+  - **Dalších 40 obrázkových otázek téhož dne:** 10 s novým obrázkem z Gemini (hůlky, bohové, šafrán, javor…)
+    a 30 těžších nad hotovými ilustracemi (obrázek je kopie `img/{zdroj}.jpg`, dvojice se zdrojem v `RUCNI`).
+    Fakta ověřena hledáním, 6 tvrzení zpřesněno.
+  - `test:pool` 16 (+3: skladba na 300 losech, losování míst, den bez obrázkových; dvě mutace chyceny),
+    `test:offline` 1 295. Ověřeno na vlastní kopii D1: K O K O K K K O K V.
+
+- **2026-12-15 — VÝBĚR Z VÍCE MOŽNOSTÍ: obrázková hádanka s deseti dlaždicemi, hráč jich označí několik. NENASAZENO.**
+  Hráč nad obrázky „co se schovalo v hospodě“: „líbilo by se mi, kdyby tam bylo třeba 10 možností a já vybíral“.
+  Zadání říká počet („V hospodě se schovalo pět českých filmů. Které?“), hráč označí nejvýš tolik dlaždic
+  a potvrdí „Hotovo“. Jen denní desítka; ostatní obrázkové otázky se čtyřmi odpověďmi běží dál.
+  - **Databáze se NEMĚNILA, všechno stojí na třech dohodách** (`functions/_lib/denni.js`, blok „výběr z více
+    možností“): otázka se pozná podle dat (víc než tři `distractors`, správné v `answer` oddělené „ · “),
+    pořadí v `denni.orders` je objekt `{ k, p }` místo pole čtyř čísel a odpověď v `denni_odpovedi.pick`
+    je bitová maska označených. V datech má otázka `type: "vyber"` a musí být obrázková (`<cc>-o-…`).
+  - **Pravidla (odsouhlasil hráč):** body jsou podíl z plného zisku (3 z 5 = tři pětiny), špatně označená
+    nic neodečítá (strop počtu označených trestá hádání sám), limit 60 s místo 30, kostička a „X z 10“
+    jen za úplnou odpověď. Když čas vyprší, odešle se, co hráč stihl označit.
+  - **`lhuta`, `hotove` a `dokonci` berou sadu** (`s`), protože limit už není stejný pro všechny otázky.
+  - **Ostatní losování ji vynechávají** (`jenCtyri()` v `pool.js`, použité i v živém kvízu, partě a denní
+    pětce): kreslí jen A–D. Offline hra taky (`hratelnaOffline`), do D1 ji pouští `maMoznosti`.
+  - **Telefon:** dlaždice ve dvou sloupcích, obrázek je při posouvání přichycený nahoře a nižší (34 % výšky
+    okna). **Otázka se otevře posunutá o záhlaví** (`zapojVyber`, až po načtení obrázku; o přesnou
+    vzdálenost rámu, protože `scrollIntoView` na přichyceném prvku přejede a schová čas) a **počítadlo
+    s Hotovo drží u spodní hrany** (`.kz-vyberakce` sticky). **Po odpovědi se stránka posune tak, aby
+    vyhodnocené dlaždice stály hned pod obrázkem**, ne k „Další otázka“ jako u běžné otázky (to by je
+    schovalo za obrázek). Naměřeno 375×812: obrázek 6–288, čas 328, dlaždice 454–732, Hotovo 750–798;
+    po odpovědi dlaždice 298–613, hláška do 726. Hráč to chtěl po dvou vzorcích (hospoda, ulice v dešti).
+  - **SPRÁVNÝCH JE VŽDY ČTYŘI AŽ PĚT, možností deset** (hráč: „sedm je moc… stačí vždy čtyři až pět“).
+    Když je na obrázku scén víc (hospoda a vlak jich mají sedm, koupaliště šest), nabídne se jen pět
+    z nich a **zbylé se mezi možnostmi NESMÍ objevit**, jinak by byly správně a nešly označit. Zadání
+    proto zní „Kterých pět… se schovalo…?“ a přebývající scény zmíní až vysvětlení („Navíc tu…“).
+    Nové obrázky zadávat rovnou s pěti scénami.
+  - **Dalších 23 hádanek vygeneroval asistent sám v Gemini** (Chrome hráče, přihlášený účet; hráč:
+    „udělej maximum obrázků sám“). Celkem jich je 29, id `<cc>-o-…` napříč 12 zeměmi. Postup: nový chat,
+    zadání se 5 scénami, a obrázek stáhnout přes JS (`<a download>` na `blob:` obrázek v okně Gemini má
+    rovnou 1344×756 webp; `fetch` blobu blokuje rozšíření Acrobatu). Gemini zvládne 3 chaty souběžně;
+    občas odmítne nebo spadne, stačí poslat znovu. **Každý obrázek projít očima proti seznamu scén:**
+    dívka s perlou, Forrest Gump a Midas nevyšli, Malý princ prosákl jako skleněný zvon a skřítek v ořechu
+    nesedí na žádný večerníček. Co na obrázku není, nepatří mezi správné; co tam je navíc, nepatří
+    ani mezi špatné. Proto mají kavárna, pláž a zimní trh jen čtyři správné. Na bazaru je modrý džin
+    podobný disneyovskému, zvážit přegenerování.
+  - **V datech je šest hádanek:** `cz-o-plna-hospoda`, `cz-o-plny-vlak`, `cz-o-plna-cekarna` (4 pohádky
+    + Limonádový Joe), `cz-o-sberny-dvur`, `us-o-mokra-ulice` (řešení od hráče, `RESENI.md` u jeho
+    obrázků) a `gr-o-plne-koupaliste` (řecké báje; Midas na obrázku chybí, je mezi špatnými).
+    **Id nesmí nést slovo z odpovědi:** „ulice-v-desti“ kontrola odmítla kvůli Zpívání v dešti.
+  - **Všech pět obrázků je na šířku 16:9** (hráč je v Gemini rozšířil z původních čtverců promptem „keep
+    this image exactly, only extend left and right“; uloženo 1344×756). Na telefonu má obrázek 337×190
+    a vejde se pod něj i 12 dlaždic s Hotovo; se čtvercem zůstávala šestá řada za lištou. Postavy vzadu
+    jsou ale vysoké ~40 px, proto jde obrázek zvětšit, viz níž. **Krteček na sběrném dvoře je nahrazený
+    krtinou s kalhotkami**; Pat a Mat, Bob a Bobek a Fík jsou nakreslení obecně. Prošlo kontrolou očima
+    (nástěnka v čekárně má jen linky, SPZ jsou prázdné).
+  - **Obrázek hádanky jde zvětšit klepnutím, JEN u výběru** (hráč: „jen tady u tohoto typu“). Štítek
+    „Zvětšit“ v rohu rámu, celý rám je tlačítko (`zapojVyber` → `otevriLupu` v `kviz.js`, `.kz-lupa`).
+    Na telefonu má obrázek plnou VÝŠKU a posouvá se do stran (16:9 vyjde 1316×740; na šířku displeje
+    by byl stejně velký jako v rámu), na počítači se vejde celý. Zavře klepnutí kamkoli, „Zavřít“,
+    Escape a konec otázky (`zastav`). Čas otázky běží dál a pod lupou není vidět. Jde i po odpovědi.
+  - Ověřeno v prohlížeči na vlastní kopii D1 (port 8792, `kviz-ukazka` v `launch.json`): částečná odpověď
+    107 bodů a „Nalezeno 3 z 5.“, vypršení času, přehled „Dnešní otázky a odpovědi“. `test:offline` 1 154
+    (+26, sedm mutací chyceno), `test:denni` 47, `test:pool` 13, `validate` 0 chyb.
+  - **Šest nových textů nemá překlad** (`npm run i18n:klice`); jazyky jsou vypnuté. **Při nasazení:**
+    `db:sync --remote`, pak kód. Migrace žádná.
+
+- **2026-12-15 — Výsledek denní desítky přestavěn podle hráče. NENASAZENO.**
+  Čtyři výtky ze zkoušky pilotu: bublina hostitele ležela přes datum, „Rozbor“ je blbé slovo a obrázky
+  v něm moc malé, „co mi ty kostičky ukazují?“ a „musí to být atraktivní, abych měl chuť se registrovat“.
+  - **Kostičky jsou očíslovaná tlačítka** (`.dn-tecky button`), pod nimi věta, co znamenají; klepnutí sjede
+    na otázku v přehledu (`#dn-q-N`) a krátce ji orámuje.
+  - **Přehled se jmenuje „Dnešní otázky a odpovědi“** a obrázek má 300 px (bylo 132), na telefonu je přes
+    celou šířku nad textem. Jen denní desítka (`.dn-rozbor`); živý kvíz a offline hra mají „Rozbor“ dál.
+  - **Výzva k přihlášení je karta s vítězem v autě** (`kviz-vitez-siroky.jpg`), velkým „1. místo“, jednou
+    větou a třemi důvody. `.kz-karta` je od 720 px řádek, proto `.kz-karta.dn-ulozit` vynucuje sloupec
+    (bez toho se karta natáhla na 1 164 px). Po půlnoci místo pořadí nadpis „Zítra o vítěze dne“.
+  - `.qz-end.dn-vysledek` má nahoře 96 px (telefon 118), obsah začíná shora. Odkaz na podmínky je teal.
+  - **12 nových textů nemá překlad** do pěti jazyků (`npm run i18n:klice`). Jazyky jsou vypnuté, takže to
+    hráč nevidí; před zapnutím `KVIZ_JAZYKY` doplnit. `test:offline` 1 116.
+
+- **2026-12-15 — PILOT: OBRÁZKOVÉ OTÁZKY. Obrázek je zadání, stojí místo vlajky a ZŮSTÁVÁ i po odpovědi. NENASAZENO.**
+  Hráč: „šlo by udělat i to, že by se otázka vztahovala k obrázku, který by byl místo vlajky?“
+  Původně obrázek po odpovědi střídala vlajka; hráč při zkoušce: „ty obrázky neměň za vlajku, nech to tam“.
+  Vlajka v rámu obrázkové otázky není vůbec, zemi po odpovědi řekne řádek v kartě.
+  - **Pozná se podle id `<cc>-o-<slug>`** (`jeObrazkova` v `quiz.js`, `OBRAZKOVA` ve `functions/_lib/denni.js`,
+    kontrola ve `validate`). Sloupec v D1 na to není, kvůli pilotu se nemigrovalo. Id nesmí obsahovat
+    slovo z odpovědi, protože adresa obrázku je vidět už u otázky.
+  - **Obrázek `img/{id}.jpg` je KOPIE hotové ilustrace jiné otázky** (10 kusů: Stonehenge, trulli, Buzludža,
+    moai, Vasil Blažený, opera v Sydney, Matterhorn, Parthenón, kondor, Neuschwanstein). Nic se negenerovalo.
+    Vtipné ilustrace, kde gag přebíjí věc samotnou (mlýn, ze kterého teče řeka), se jako zadání nehodí.
+  - **U otázky se neukazuje země nikde** (rám ani karta, ani na 768–899 px): u „Ve které zemi…?“ je to odpověď.
+    Rám drží výšku obrázku v obou stavech (412×238 na počítači, 343×199 na telefonu), po odpovědi se nic nepohne.
+  - **Tři těžší mají VLASTNÍ obrázek z Gemini** (hráč je vygeneroval podle promptů, obtížnost 3): snídaně
+    („Ve které zemi se takhle snídá?“), čtyři klobouky (panamák z Ekvádoru) a čtyři zvířata u vody (kivi
+    nepatří do Austrálie). Obrázek je tu hádanka: odpověď se z něj vyčte, ne jen pozná. Prompt musí chtít
+    PŘESNÝ počet věcí a popsat je tvarem; odpovědi popisují věc vzhledem, ne pořadím zleva.
+  - **Na 768–899 px je rám jinak pod kartou**, takže zadání leželo až pod odpověďmi. Obrázková otázka ho tam
+    má nahoře a zmenšený celý (max 40 % výšky okna), ne oříznutý: odpověď může být v rohu.
+  - **Denní desítka bere každý den právě jednu**, dokud nějaká nepoužitá je (`vyber`), takže pilot vydrží 13 dní.
+    Bez přednosti by se deset otázek v losu ze tří tisíc skoro neukázalo.
+  - Dvojice s otázkou, ze které je obrázek, jsou v `RUCNI` (`build-konflikty.js`): odpověď bývá země nebo
+    jiný pád a pravidlo ji nechytí.
+  - **Ověřeno na vlastní kopii D1** (`wrangler … --persist-to <scratchpad>`, schema + seed), protože v hlavní
+    složce běžel server jiného chatu a `d1 execute --local` mu umí shodit zámek. `test:offline` 1 110.
+  - **Při nasazení:** `db:sync --remote` (otázky jsou v D1), pak kód. Zvednout `VERZE` v `sw.js` není potřeba,
+    obrázky jsou nové soubory.
+
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
   - **V `kviz.js` je mezi textem a `handArrowSvg` nezlomitelná mezera** (`" "`) u všech

@@ -2220,5 +2220,25 @@
   "about": "medvědu Wojtkovi",
   "more_fact": "Vojáci si ho koupili jako mládě v Íránu a odkojili ho kondenzovaným mlékem z láhve od vodky. Po válce žil v zoo v Edinburghu, kde prý až do smrti v roce 1963 reagoval na polštinu.",
   "irony_prompt": "One enormous fluffy brown bear wearing a small soldier's beret dominates the frame, standing upright on a ship's gangplank and saluting solemnly with one paw, while a bewildered officer looks up at him. Smaller and subordinate: a row of grinning soldiers whistling innocently, a seagull wearing the same beret, a duffel bag with a fish tail sticking out. MOOD: heart-warming, proud, comic."
+ },
+ {
+  "id": "pl-o-ctyri-talire",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Které taštičky z obrázku jsou polské pirohy?",
+  "answer": "Vařené půlměsíce s cibulkou",
+  "distractors": [
+   "Opečené srpky s tmavou omáčkou",
+   "Čtverečky v rajčatové omáčce",
+   "Velká pečená kapsa s copem"
+  ],
+  "quip_correct": "Správně. Babiččina ruka ten talíř přistrkuje právem.",
+  "quip_wrong": "Tenhle talíř přicestoval z jiné kuchyně. Polský je ten, který přistrkuje ruka od mouky.",
+  "explanation": "Pirohy se vaří ve vodě a podávají se se smaženou cibulkou a zakysanou smetanou. Opečené srpky jsou japonské gjózy, čtverečky italské ravioli a pečená kapsa jihoamerická empanada.",
+  "about": "polských pirozích",
+  "more_fact": "Nejoblíbenější náplň z brambor a tvarohu se jmenuje ruskie. S Ruskem nemá nic společného, název odkazuje na Červenou Rus, dnešní západní Ukrajinu."
  }
 ]

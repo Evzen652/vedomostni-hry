@@ -12,7 +12,7 @@
  * a `currentUser()` v auth.js, který ho bez `{ host: true }` nikam nepustí.
  */
 import { shuffledOrder } from './game.js';
-import { bezKonfliktu, REZERVA } from './pool.js';
+import { bezKonfliktu, REZERVA, jenCtyri } from './pool.js';
 
 export const PARTA_POCET = 10;          // otázek v turnaji
 export const PARTA_LIMIT_S = 20;        // vteřin na otázku — parta si může dovolit klidnější tempo
@@ -59,7 +59,7 @@ export function validatePartaName(name) {
 /** Pevná sada otázek pro celý turnaj — s rezervou kvůli otázkám, které si prozrazují odpověď. */
 export async function vyberOtazky(env, band) {
   const kandidati = (await env.DB
-    .prepare('SELECT id FROM questions WHERE band = ? ORDER BY RANDOM() LIMIT ?')
+    .prepare(`SELECT id FROM questions WHERE band = ?${jenCtyri()} ORDER BY RANDOM() LIMIT ?`)
     .bind(band, PARTA_POCET + REZERVA).all()).results.map(r => r.id);
   const ids = bezKonfliktu(kandidati, PARTA_POCET);
   if (ids.length < PARTA_POCET) return null;

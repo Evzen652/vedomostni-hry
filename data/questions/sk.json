@@ -2605,5 +2605,25 @@
   "about": "tresce v majonéze",
   "more_fact": "Recept připravil Július Boško, kuchař a cukrář v jedné osobě. Podle normy z roku 1958 do ní směly přijít jen treskovité ryby a konzervovala ji pouze sůl a ocet.",
   "irony_prompt": "A small round open tub heaped with thick creamy white mayonnaise mixed with shredded fish fibres and little orange carrot cubes fills the frame, with a proud cod in a chef's hat leaning out of it and saluting. Smaller and subordinate: a long straight bread roll standing at attention beside it, a 1950s official with a briefcase tasting from a wooden spoon, a landlocked mountain meadow with sheep behind. MOOD: retro, proud, humorous."
+ },
+ {
+  "id": "sk-o-dom-na-namesti",
+  "cc": "sk",
+  "country": "Slovensko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Ve kterém městě stojí tenhle gotický dóm?",
+  "answer": "V Košicích",
+  "distractors": [
+   "V Bratislavě",
+   "V Levoči",
+   "V Trnavě"
+  ],
+  "quip_correct": "Správně. Největší kostel na Slovensku.",
+  "quip_wrong": "Gotiku má i tohle město. Největší slovenský kostel ale stojí na východě.",
+  "explanation": "Je to Dóm svaté Alžběty, největší kostel na Slovensku a jedna z nejvýchodnějších gotických katedrál v Evropě.",
+  "about": "Dómu svaté Alžběty",
+  "more_fact": "V kryptě je pohřben František II. Rákóczi, vůdce uherského povstání proti Habsburkům. Jeho ostatky sem převezli roku 1906 z Turecka."
  }
 ]
