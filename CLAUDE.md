@@ -161,7 +161,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   a Přihlásit se (i „Asi 5 minut, bez přihlášení“ hráč zrušil jako zbytečné); limit, půlnoc a vítěz patří do pravidel a k výsledku. Nic dalšího tam nepřidávat
   (hlídá `test:offline`). Pod nadpisem je jedna věta na přání hráče (cestování + „každý den deset nových otázek“),
   vidí ji i přihlášený. Hostitel s bublinou na úvodu není, jen při hře. 
-  **Pravidla mají od 15. 12. velblouda u odbavení** (`kviz-pravidla-siroky.jpg`, Gemini od hráče, ořez na 1100×535; bobr zmizel). Po výměně obrázku zvednout `VERZE` v `sw.js` (teď v5), obrázky jsou v cache napořád.
+  **Pravidla mají od 15. 12. velblouda u odbavení** (`kviz-pravidla-siroky.jpg`, Gemini od hráče, ořez na 1100×535; bobr zmizel). NASAZENO 15. 12. (`master` `241c18e`, nasazení `36d69d68`, spolu se sloučením 13 commitů z druhého počítače). Po výměně obrázku zvednout `VERZE` v `sw.js` (teď v5), obrázky jsou v cache napořád.
   Obrázky jsou NAD textem přes celou šířku rámečku (`assets/kviz-*-siroky.jpg`): výřezy ze širokých ilustrací
   k otázkám (turista, Fangio u vítěze, bobr u pravidel), protože čtvercové malby na pruh nestačí.
   `KVIZ_JAZYKY` je vypnuté na produkci i v lokálním `.dev.vars`.
