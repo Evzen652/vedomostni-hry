@@ -1867,5 +1867,257 @@
   "about": "sean-nósu",
   "more_fact": "Styl přežil hlavně v odlehlých irsky mluvících oblastech zvaných Gaeltacht a dodnes se pro něj pořádají vlastní soutěže na hudebních festivalech.",
   "irony_prompt": "A single figure fills the frame in close-up profile, eyes closed, mouth open mid-note, one hand resting gently against their own ear in the traditional listening gesture. Smaller and subordinate: a plain wooden chair beneath them, empty of any instrument; a soft window light from one side; a quiet audience blurred in the background. MOOD: intimate, soulful, hushed."
+ },
+ {
+  "id": "ie-t-ostrov-jediho",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který hrdina Hvězdných válek se ve filmech skrývá na ostrově, jehož roli hrál irský Skellig Michael?",
+  "answer": "Luke Skywalker",
+  "distractors": [
+   "Han Solo",
+   "Obi-Wan Kenobi",
+   "Mistr Yoda"
+  ],
+  "quip_correct": "Přes šest set schodů nahoru, bez kavárny, bez wifi. Pro poustevníka ideální, pro filmový štáb horor.",
+  "quip_wrong": "Ti mají útočiště jinde. Na Skelligu bydlí ten, kdo se chtěl schovat před celou galaxií.",
+  "explanation": "Na skalní ostrov se kdysi uchýlili mniši, kteří tu postavili kamenná obydlí ve tvaru úlu. Filmaři tu natáčeli konec Probuzení Síly i část Posledního z Jediů.",
+  "about": "ostrově Skellig Michael",
+  "more_fact": "Papuchalci se tu pletli do záběrů a odstranit je nešlo, protože jsou chránění. Tvůrci je proto přemalovali na nová stvoření, porgy.",
+  "irony_prompt": "A grumpy hooded hermit with a grey beard sitting on a stone beehive hut atop a steep rocky island fills the frame, being pestered by a flock of curious round-eyed puffins. Smaller and subordinate: a long staircase of stone steps spiralling down; a plain wooden walking staff leaning on the hut; waves crashing below. MOOD: epic, grumpy, misty."
+ },
+ {
+  "id": "ie-t-satira-pro-deti",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Kterou slavnou knihu napsal děkan dublinské katedrály Jonathan Swift?",
+  "answer": "Gulliverovy cesty",
+  "distractors": [
+   "Robinson Crusoe",
+   "Ostrov pokladů",
+   "Petr Pan"
+  ],
+  "quip_correct": "Napsal ostrou satiru na politiky a děti si z ní odnesly jen malé lidičky. Taky dobrý výsledek.",
+  "quip_wrong": "Dobrá dobrodružství, ale autor z katedrály psal jedovatěji. Hledáme lodního lékaře v zemi trpaslíků.",
+  "explanation": "Kniha z roku 1726 se vysmívala vládě, vědcům i válkám, a to tak, že vydavatel raději nejostřejší místa zmírnil. Swift ji prý napsal, aby svět rozzlobil, ne pobavil.",
+  "about": "Gulliverových cestách",
+  "more_fact": "Swift odkázal peníze na první psychiatrickou nemocnici v Irsku. Ve verších o sobě pak dodal, že žádný národ takový ústav nepotřeboval tolik jako ten jeho.",
+  "irony_prompt": "A giant sleepy gentleman in an 18th-century coat lying tied down to the ground by hundreds of threads fills the frame, a crowd of tiny people climbing on him with ladders. Smaller and subordinate: a tiny official reading from a scroll with bare surface; a little horse tickling his ear with its tail; a church spire in the distance. MOOD: satirical, whimsical, absurd."
+ },
+ {
+  "id": "ie-t-kapitan-boycott",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jazyk & slova",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Slovo bojkot pochází z Irska. Po kom dostalo jméno?",
+  "answer": "Po správci statku, se kterým nikdo nemluvil",
+  "distractors": [
+   "Po farmáři, který odmítl platit daně",
+   "Po knězi, který zakázal tancovat",
+   "Po kapitánovi, který nechal potopit loď"
+  ],
+  "quip_correct": "Nikdo s ním nemluvil, nikdo mu nic neprodal, a on je přesto dodnes nejslavnější kapitán v Irsku.",
+  "quip_wrong": "Taky dobrý způsob, jak se zapsat do slovníku, ale tenhle muž si to vysloužil tím, co dělal jiným.",
+  "explanation": "Kapitán Charles Boycott v roce 1880 vybíral nájmy a vyháněl nájemníky na statku v hrabství Mayo. Sousedé mu přestali pracovat na polích, obsluhovat ho v obchodech i doručovat poštu.",
+  "about": "slově bojkot",
+  "more_fact": "Na sklizeň jeho brambor nakonec přijelo padesát dobrovolníků z Ulsteru a chránily je stovky vojáků. Ochrana stála víc než celá úroda.",
+  "irony_prompt": "A stiff gentleman in a tweed suit standing alone in a field of potatoes fills the frame, holding out a coin while every villager, cow and even the sheep turn their backs to him. Smaller and subordinate: a shop door slammed with a closed shutter; a dog pointedly looking away; a bucket of potatoes he must carry himself. MOOD: awkward, comic, rural."
+ },
+ {
+  "id": "ie-t-most-za-pul-pence",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč se dublinské lávce přes řeku Liffey dodnes říká Ha'penny Bridge?",
+  "answer": "Platilo se tu mýtné půl pence",
+  "distractors": [
+   "Postavili ji za pouhých půl pence",
+   "Prodávalo se na ní pečivo za půl pence",
+   "Jednou na ní našli poklad mincí"
+  ],
+  "quip_correct": "Most, za který se platilo za každý krok, a lidi se dodnes fotí, jak po něm chodí zadarmo.",
+  "quip_wrong": "Postavit most za drobné by chtělo zázrak. Platili ti, co přes něj chtěli chodit, a dost dlouho.",
+  "explanation": "Litinová lávka vznikla roku 1816 místo starých převozů a mýtné se z ní vybíralo přes sto let. Nájem mýta byl v té době docela výnosný obchod.",
+  "about": "mostu Ha'penny",
+  "more_fact": "Dřív tu lidi převážel na loďkách William Walsh. Když mu město nařídilo opravit trajekty, nebo postavit most, vybral si most a s ním sto let mýtného.",
+  "irony_prompt": "A graceful white cast-iron footbridge over a river fills the frame, a grumpy toll-keeper in a top hat holding out his palm to each walker while one man tries to sneak across disguised as a lamp post. Smaller and subordinate: a seagull carrying a coin; a couple dropping half a penny into the water for luck; a cart full of spuds. MOOD: cheeky, Victorian, playful."
+ },
+ {
+  "id": "ie-t-jeleni-v-parku",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Která zvířata se volně pasou v dublinském Phoenix Parku, jednom z největších městských parků v Evropě?",
+  "answer": "Daňci",
+  "distractors": [
+   "Divocí koně",
+   "Klokani",
+   "Divočáci"
+  ],
+  "quip_correct": "Jeleni uprostřed hlavního města. A turisté jim pořád nosí brambůrky, i když je to zakázané.",
+  "quip_wrong": "Tyhle by byli v Dublinu velkým překvapením. Tamní obyvatelé mají parohy a skvrny.",
+  "explanation": "Stádo tu žije od 17. století, kdy park vznikl jako královská obora. V parku sídlí i irský prezident a americký velvyslanec.",
+  "about": "Phoenix Parku",
+  "more_fact": "Název nemá s bájným ptákem nic společného. Je to anglické zkomolení irského fionn uisce, čistá voda, podle pramene v parku.",
+  "irony_prompt": "A herd of spotted fallow deer grazing peacefully fills the frame, one buck lying in front of a stately white mansion as if he owned it. Smaller and subordinate: a jogger tripping over a fawn; a tourist sneakily feeding a crisp; a fiery phoenix bird looking confused at the name. MOOD: peaceful, regal, funny."
+ },
+ {
+  "id": "ie-a-najem-na-devet-tisic-let",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Arthur Guinness si roku 1759 pronajal opuštěný pivovar v Dublinu. Na jak dlouho?",
+  "answer": "Na devět tisíc let",
+  "distractors": [
+   "Na devadesát devět let",
+   "Na tři roky a jeden den",
+   "Na dobu do konce svého života"
+  ],
+  "quip_correct": "Optimismus, jaký měl jen Ir s pivovarem. Nájemní smlouva, kterou přečká i Slunce.",
+  "quip_wrong": "To je na sládka málo. Plánoval tak dlouho, že by se smlouva hodila i lidem z budoucnosti.",
+  "explanation": "Platil čtyřicet pět liber ročně. Firma ale nakonec pozemky odkoupila, takže smlouva skončila mnohem dřív, než za devět tisíc let.",
+  "about": "Guinnessově nájmu",
+  "more_fact": "Pivovar Guinness je dnes atrakcí, kde se na střeše návštěvník dostane ke sklenici s výhledem na celý Dublin. Kopie smlouvy je zalitá ve skle v podlaze návštěvnického centra.",
+  "irony_prompt": "An ancient elderly gentleman with an endlessly long white beard reaching across the floor fills the frame, dipping a quill over an endless scroll of parchment that unrolls out of the door and far down the street. Smaller and subordinate: a dark pint glass with a creamy head waiting; a time-travelling robot landlord; a calendar flying off in the wind. MOOD: optimistic, absurd, cheeky."
+ },
+ {
+  "id": "ie-a-den-odyssea",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se Dubliňané každý rok 16. června převlékají do edwardiánských obleků a jedí ledvinky?",
+  "answer": "Odehrává se v ten den Joyceův Odysseus",
+  "distractors": [
+   "Slaví narozeniny prvního starosty",
+   "Připomínají první pinty Guinnessu",
+   "Oslavují konec hladomoru"
+  ],
+  "quip_correct": "Slaví den z knihy, kterou dočetla jen hrstka z nich. A přesto si ji dávají celou, s přílohou.",
+  "quip_wrong": "Taky dobrý důvod k převlékání, ale tenhle svátek patří knize, kterou se nikdo neodváží přiznat, že nedočetl.",
+  "explanation": "Román se odehrává 16. června 1904 a sleduje jediný den Leopolda Blooma. Fanoušci chodí jeho trasu po městě a jí, co jedl on.",
+  "about": "Bloomsday",
+  "more_fact": "Joyce si datum vybral jako den, kdy šel poprvé na schůzku se svou budoucí ženou Norou Barnacleovou. Sám prý řekl, že kniha zaměstná profesory na staletí.",
+  "irony_prompt": "A dapper gentleman in a straw boater and Edwardian suit proudly eating a grilled kidney at a crowded street breakfast fills the frame, a huge closed book with bare covers propping up his plate. Smaller and subordinate: a pigeon in a monocle; a cat wearing a bow tie; a sleepy student using the book as a pillow. MOOD: literary, festive, comic."
+ },
+ {
+  "id": "ie-a-zavod-od-veze-k-vezi",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč se dostihu přes překážky říká steeplechase?",
+  "answer": "Závodilo se od kostelní věže k věži",
+  "distractors": [
+   "Jezdci museli přeskočit plot farmy",
+   "Vítěz dostal zvon z kostela",
+   "Startovalo se zvoněním zvonů"
+  ],
+  "quip_correct": "Navigace na koni: najdi věž a jeď. Kostely posloužily jako GPS dřív než satelity.",
+  "quip_wrong": "Kdepak, cíl byl vidět zdálky. Celé to začalo sázkou dvou pánů v hrabství Cork.",
+  "explanation": "Roku 1752 se dva irští šlechtici vsadili o závod napříč krajinou od kostela v Buttevantu ke kostelu v Doneraile. Věže byly jediné body, které šlo zdálky vidět.",
+  "about": "steeplechase",
+  "more_fact": "Stejné jméno má i atletická disciplína přes překážky a vodní příkop. Běžci se tak na stadionu honí za kostelem, který nikde nevidí.",
+  "irony_prompt": "Two gentlemen on horseback leaping over hedges and ditches across green fields fills the frame, racing toward a tall church spire on the horizon. Smaller and subordinate: a farmer shaking his fist; a cow ducking behind a stone wall; a bell ringing in the spire like a finish line. MOOD: wild, sporty, jolly."
+ },
+ {
+  "id": "ie-a-nacelnik-vlady",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Irský předseda vlády nese titul Taoiseach. Co to slovo původně znamená?",
+  "answer": "Náčelník",
+  "distractors": [
+   "Pastýř",
+   "Soudce",
+   "Strážce"
+  ],
+  "quip_correct": "Moderní stát s premiérem, který má v titulu meč a koně. A schůze vlády jsou pak trochu jako sněm klanu.",
+  "quip_wrong": "Hezké tituly, ale Irové sáhli k bojovnější tradici. Jejich premiér je ten, kdo vede klan.",
+  "explanation": "Slovo pochází ze staré irštiny a označovalo vůdce kmene nebo válečníka. Zástupce premiéra má titul Tánaiste, tedy původně zvolený nástupce náčelníka.",
+  "about": "titulu Taoiseach",
+  "more_fact": "Dolní komora irského parlamentu se jmenuje Dáil, irsky shromáždění. Mnoho Irů těm slovům rozumí, i když irsky skoro nemluví.",
+  "irony_prompt": "A modern politician in a sharp suit sitting at a cabinet table fills the frame, wearing a fierce ancient Celtic warrior helmet and wielding a gold pen like a sword. Smaller and subordinate: ministers in tartan cloaks taking notes; a wolfhound under the table; a stack of papers with bare pages tied with a ribbon. MOOD: grand, comic, Celtic."
+ },
+ {
+  "id": "ie-a-vzorec-na-moste",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co vyryl matematik William Rowan Hamilton roku 1843 při procházce s manželkou do kamene dublinského mostu?",
+  "answer": "Vzorec, který ho právě napadl",
+  "distractors": [
+   "Iniciály své manželky",
+   "Datum svého narození",
+   "Výsledek vlastních dostihů"
+  ],
+  "quip_correct": "Romantická procházka podél kanálu, a on vyryje do mostu matematiku. Manželka si to prý pamatovala dlouho.",
+  "quip_wrong": "Kdepak, žádná romantika, žádné sázky. Hamiltona napadlo něco tak důležitého, že se bál, že to zapomene.",
+  "explanation": "Vzorec pro kvaterniony mu prý blesknul hlavou u Broom Bridge, a tak ho vyryl kapesním nožem. Rytina se nedochovala, na mostě je dnes pamětní kámen.",
+  "about": "Hamiltonově vzorci",
+  "more_fact": "Kvaterniony dnes otáčejí kamerou v počítačových hrách a pomáhají řídit kosmické lodě. Matematici každý rok 16. října chodí po jeho trase.",
+  "irony_prompt": "A wild-haired Victorian mathematician frantically scratching on a stone bridge with a pocketknife fills the frame, eyes lit with inspiration. Smaller and subordinate: his patient wife holding a parasol and checking her pocket watch; a duck on the canal rolling its eyes; a swirl of glowing numbers in the air. MOOD: eureka, comic, romantic."
+ },
+ {
+  "id": "ie-a-syr-a-cibule",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Který způsob ochucení brambůrek připisují Irové svému podnikateli Joeu Murphymu z roku 1954?",
+  "answer": "Sýr a cibule",
+  "distractors": [
+   "Sůl a ocet",
+   "Slanina a javor",
+   "Paprika a česnek"
+  ],
+  "quip_correct": "Před ním lupínky chutnaly jen po soli. On jim přidal osobnost a sýrový dech.",
+  "quip_wrong": "Takové bylo později, ale v padesátých letech bylo všechno nudné a slané. Murphy přišel s prvním skutečným nápadem.",
+  "explanation": "Firmu Tayto založil v Dublinu a s kolegou Seamusem Burkem experimentoval s příchutěmi u kuchyňského stolu. Bývají označovány za vůbec první ochucené lupínky na světě.",
+  "about": "Joe Murphym",
+  "more_fact": "Maskot pan Tayto vydal autobiografii a jednou i kandidoval do parlamentu. Firma měla i zábavní park, kde se jezdilo na horské dráze uprostřed polí.",
+  "irony_prompt": "A giant potato crisp wearing a top hat and monocle, standing on a kitchen table as two inventors sprinkle grated cheese and onion rings on it, fills the frame. Smaller and subordinate: a startled mouse holding its nose; a cat licking the cheese grater; a pile of plain potatoes looking jealous. MOOD: inventive, crunchy, playful."
+ },
+ {
+  "id": "ie-a-pismo-na-hrane",
+  "cc": "ie",
+  "country": "Irsko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Starobylé irské písmo ogam se tesalo do kamenů. Kam se na kámen díváš, abys ho přečetl?",
+  "answer": "Na jeho svislou hranu",
+  "distractors": [
+   "Na jeho vrcholek",
+   "Na jeho spodní stranu",
+   "Na jeho zadní plochu"
+  ],
+  "quip_correct": "Písmo, které se čte zdola nahoru po hraně. Číst ho v posteli je téměř nemožné.",
+  "quip_wrong": "To by bylo pohodlnější. Ogam je ale písmo pro lidi, kteří rádi koukají šikmo.",
+  "explanation": "Znaky tvoří krátké zářezy a rýhy na obou stranách svislé hrany kamene. Většinou nesou jen jména lidí a jejich předků, jako by šlo o hraniční nebo náhrobní kámen.",
+  "about": "písmu ogam",
+  "more_fact": "Dochovalo se kolem čtyř set kamenů, nejvíc na jihozápadě Irska, ale i ve Walesu a Skotsku. Ogam má i svá stromová jména pro každý znak.",
+  "irony_prompt": "A tall standing stone in a green field fills the frame, an Irish monk lying on his side on the grass with his head tilted, squinting at notches running up its edge. Smaller and subordinate: a sheep tilting its head the same way; a raven perched on top; a second monk standing upside down for a better view. MOOD: puzzled, ancient, droll."
  }
 ]

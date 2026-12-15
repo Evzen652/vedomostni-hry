@@ -1824,5 +1824,257 @@
   "about": "turné z roku 1981",
   "more_fact": "Nový Zéland pak dlouhá léta sportovní styky s Jihoafrickou republikou omezoval a k pravidelným zápasům se obě reprezentace vrátily až po pádu apartheidu na začátku devadesátých let.",
   "irony_prompt": "An empty rugby pitch fills the frame seen from above, its goalposts standing bare, with a dense ring of people packed along the touchline on one side and a line of helmeted officers facing them on the other. Smaller and subordinate: a small aircraft circling low overhead trailing a puff of white powder; a single abandoned ball lying in the middle of the grass; a gate torn off its hinges at a corner. MOOD: tense, divided, sombre."
+ },
+ {
+  "id": "nz-t-vcelar-na-everestu",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím se živil Edmund Hillary, než roku 1953 vystoupil na Mount Everest?",
+  "answer": "Choval včely",
+  "distractors": [
+   "Řídil autobus",
+   "Pracoval jako horský vůdce",
+   "Učil tělocvik"
+  ],
+  "quip_correct": "Na Everest s trochou medu v kapse. Kdo zvládl rozzuřený roj, toho žádný vítr nerozhodí.",
+  "quip_wrong": "Hory si ho našly dřív, než on hory. Na živobytí přitom tahal úly, ne turisty.",
+  "explanation": "S bratrem vedl včelí farmu u Aucklandu a do hor vyrážel, když včely nepotřebovaly tolik péče. Na vrchol stanul spolu s šerpou Tenzingem Norgayem.",
+  "about": "Edmundu Hillarym",
+  "more_fact": "Po sestupu prý kamarádovi oznámil jen to, že „tu potvoru jsme dostali“. Pak desítky let stavěl v Nepálu školy a nemocnice.",
+  "irony_prompt": "A lanky beekeeper in a white veil hat proudly planting a beehive on top of a snowy mountain peak fills the frame, bees swirling around him like a flag. Smaller and subordinate: a smiling Sherpa companion with a thermos; a jar of honey frozen solid; a yak looking unimpressed. MOOD: heroic, sweet, frosty."
+ },
+ {
+  "id": "nz-t-fotbal-bez-cerne",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Sport",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Novozélandští ragbisté jsou slavní All Blacks. Jak se pro změnu přezdívá fotbalové reprezentaci?",
+  "answer": "All Whites",
+  "distractors": [
+   "Black Caps",
+   "Tall Blacks",
+   "White Ferns"
+  ],
+  "quip_correct": "Všichni černí na ragby, všichni bílí na fotbal. Barvy volí Kiwiové tak, aby se aspoň v šatně nepletli.",
+  "quip_wrong": "Těch má Nový Zéland plno a žádná přezdívka tu není náhodou. Jenže tahle patří kriketu nebo basketbalu.",
+  "explanation": "Black Caps a White Ferns hrají kriket, Tall Blacks basketbal. Fotbalisté jsou na ostrovech až za ragbisty, zato mají na mistrovstvích světa jeden kuriózní rekord.",
+  "about": "All Whites",
+  "more_fact": "Na mistrovství světa 2010 v Jihoafrické republice třikrát remizovali, i s obhájcem titulu Itálií, a jako jediní na turnaji neprohráli. Přesto vypadli už ve skupině.",
+  "irony_prompt": "A cheerful football player in an all-white kit and a mud-spattered rugby player in all black kit fills the frame, both looking at each other in confused admiration, swapping a round ball and an oval ball. Smaller and subordinate: a kiwi bird in tiny white football boots; a sheep refereeing; a muddy pitch. MOOD: playful, sporty, sunny."
+ },
+ {
+  "id": "nz-t-bojovnice-z-ostrovu",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Který kultovní televizní seriál z 90. let o bojovné princezně se natáčel na Novém Zélandu?",
+  "answer": "Xena",
+  "distractors": [
+   "Buffy",
+   "Nikita",
+   "Sabrina"
+  ],
+  "quip_correct": "Starověké Řecko s ovcemi a deštěm. Kiwiové prostě hráli sami sebe, jen s mečem.",
+  "quip_wrong": "Tyhle bojovnice válčily spíš v amerických městech. Ta pravá měla kožené brnění a novozélandské kopce místo Olympu.",
+  "explanation": "Seriál točili kolem Aucklandu a v roli Xeny proslavil herečku Lucy Lawlessovou, rodilou Novozélanďanku. Krajinu, kterou tu sledovali diváci, pak skoro v tom samém duchu objevil Pán prstenů.",
+  "about": "seriálu Xena",
+  "more_fact": "Astronomové pojmenovali objevenou trpasličí planetu Eris neoficiálně Xena. A její měsíc Dysnomia je dodnes nenápadný pozdrav herečce Lawlessové.",
+  "irony_prompt": "A fierce warrior princess in leather armour with a round blade throwing disc fills the frame, striking a heroic pose on a green hilltop, unaware a sheep is nibbling her cloak. Smaller and subordinate: a drizzle cloud above; a tiny planet with a ribbon floating in the sky; a film camera hiding in a bush. MOOD: heroic, campy, breezy."
+ },
+ {
+  "id": "nz-t-tucnak-trpaslik",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím je mezi tučňáky výjimečný modrý tučňák, který hnízdí i u novozélandských měst?",
+  "answer": "Je ze všech nejmenší",
+  "distractors": [
+   "Umí krátce plachtit",
+   "Žije výhradně v jezerech",
+   "Nikdy nechodí po souši"
+  ],
+  "quip_correct": "Tučňák do kapsy. Kdyby měl motýlka, mohl by dělat číšníka na svatbě pro panenky.",
+  "quip_wrong": "Kdepak, létat nebo zahodit nohy se nenaučil. Jeho trumf je, že se vejde do krabice od bot.",
+  "explanation": "Měří jen kolem třiceti centimetrů a váží zhruba kilo. Za tmy připlouvá z moře a cupitá ke svým norám, někdy i pod domy nebo kůlnami.",
+  "about": "modrém tučňákovi",
+  "more_fact": "V Oamaru mají pro jejich večerní pochod tribunu jako na stadionu. Turisté tam smějí jen šeptat a fotit bez blesku, aby se ptáčci nevyděsili.",
+  "irony_prompt": "A tiny blue penguin in a waistcoat and bowler hat fills the frame, waddling importantly home along a pier at dusk with a tiny briefcase. Smaller and subordinate: a seagull bigger than the penguin looking ashamed; a row of quiet tourists with fingers to lips; a little wooden door beneath a boathouse. MOOD: adorable, dignified, cosy."
+ },
+ {
+  "id": "nz-t-spor-o-kavu",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "O který kávový nápoj se Novozélanďané léta hádají s Australany, kdo ho vymyslel?",
+  "answer": "Flat white",
+  "distractors": [
+   "Cappuccino",
+   "Frappé",
+   "Latte macchiato"
+  ],
+  "quip_correct": "Sousedi, kteří se přou o pěnu na kafi. Kdyby šlo o dort, už by tam byla válka.",
+  "quip_wrong": "Tyhle mají jasné kořeny jinde. Ten sporný je plochý, hladký a o původ se přou dva sousedé přes moře.",
+  "explanation": "Kavárníci ve Wellingtonu ho datují do konce osmdesátých let, v Sydney tvrdí, že ho podávali už o pár let dřív. Mléko je jemné, bez vysoké čepice pěny, a kávy je v něm znát víc než v latte.",
+  "about": "flat white",
+  "more_fact": "Stejně se obě země hádají i o dezert pavlova. Novozélanďané ten spor podle starých kuchařek nejspíš vyhrávají, u kávy je to pořád nejisté.",
+  "irony_prompt": "Two ceramic coffee cups with glossy flat milk tops fill the frame, one dressed with a kiwi bird and one with a kangaroo, both arm-wrestling across a café table. Smaller and subordinate: a barista refereeing with a milk jug; a pavlova cake watching nervously; a sheep reading a cup's foam. MOOD: rivalrous, cosy, silly."
+ },
+ {
+  "id": "nz-a-reka-s-pravy",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co získala novozélandská řeka Whanganui roku 2017?",
+  "answer": "Práva a povinnosti právnické osoby",
+  "distractors": [
+   "Vlastní poštovní směrovací číslo",
+   "Křeslo s hlasem v parlamentu",
+   "Titul národní pokladnice"
+  ],
+  "quip_correct": "Řeka může zažalovat, kdo ji zašpiní. Většina našich potoků by měla co vyprávět u soudu.",
+  "quip_wrong": "Hlas v parlamentu nemá, zatím. Zákon ale z ní udělal něco, co mají jinak firmy a spolky.",
+  "explanation": "Maorský kmen se o řeku soudil přes sto let a nakonec prosadil, že je živou bytostí od hor až k moři. Hájí ji dva zástupci, jeden za kmen a jeden za stát.",
+  "about": "řece Whanganui",
+  "more_fact": "Před ní totéž dostal o tři roky dřív les Te Urewera. Maorské rčení o řece říká: já jsem řeka a řeka jsem já, takže kdo jí ublíží, ublíží celému kmeni.",
+  "irony_prompt": "A winding river with a friendly face sitting in the witness box of a wooden courtroom fills the frame, splashing a little while swearing an oath with a raised wave. Smaller and subordinate: a startled judge in a wig holding an umbrella; two guardians standing beside it, one Maori elder and one official; a trout taking notes. MOOD: solemn, whimsical, fresh."
+ },
+ {
+  "id": "nz-a-delfin-pod-ochranou",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Za co dostal delfín Pelorus Jack roku 1904 zvláštní ochranu přímo vládním nařízením?",
+  "answer": "Léta doprovázel lodě k průlivu",
+  "distractors": [
+   "Zachránil topícího se kapitána",
+   "Vyhnal z přístavu žraloka",
+   "Odstrkával lodě od skal při bouři"
+  ],
+  "quip_correct": "Jediný lodivod, který nebral plat, a stejně měl ochranku od vlády. Odbory by zuřily.",
+  "quip_wrong": "To by byla hezká legenda, ale skutečnost je ještě kurióznější. Stačilo mu chodit do práce.",
+  "explanation": "Delfín druhu plískavice šedá přes dvacet let plaval v čele parníků poblíž průlivu French Pass. Když po něm někdo z lodi vystřelil, vláda ho prohlásila za chráněného.",
+  "about": "delfínovi Pelorus Jack",
+  "more_fact": "Námořníci tvrdili, že lodi, ze které se střílelo, se pak vyhýbal. Zmizel roku 1912 a noviny po něm psaly nekrology jako po lidech.",
+  "irony_prompt": "A grey dolphin wearing a captain's cap leading a puffing steamship through a narrow channel fills the frame, proudly pointing the way with a fin. Smaller and subordinate: passengers leaning out cheering; a government official on the bow presenting a ribbon medal; a seagull taking notes. MOOD: proud, nautical, cheerful."
+ },
+ {
+  "id": "nz-a-marmageddon",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Co nazvali Novozélanďané v roce 2012 Marmageddon?",
+  "answer": "Měsíce bez kvasnicové pomazánky",
+  "distractors": [
+   "Výpadek všech mobilních sítí",
+   "Zrušení celé ragbyové sezony",
+   "Mor, který zabil polovinu ovcí"
+  ],
+  "quip_correct": "Země přežila zemětřesení, ale málem ji položil prázdný regál. Některé jizvy nejsou na mapě.",
+  "quip_wrong": "Tohle by Kiwiové zvládli s úsměvem. Pro skutečnou krizi bylo třeba sebrat jim něco na topinku.",
+  "explanation": "Továrna na Marmite v Christchurchi se po zemětřesení musela zavřít a zásoby postupně došly. Lidé dražili sklenice na internetu a premiér přiznal, že doma přidělují dávky.",
+  "about": "Marmageddonu",
+  "more_fact": "Novozélandský Marmite není totéž co britský a obě země si ho navzájem nesnášejí. Návrat do obchodů v roce 2013 slavily noviny jako konec války.",
+  "irony_prompt": "An empty supermarket shelf glowing under a heavenly spotlight fills the frame, with a crowd of devastated people in pyjamas holding plain empty toast. Smaller and subordinate: a hero carrying the last round glass jar of thick sticky black paste, its surface completely bare like a trophy; a sheep crying into a napkin; a cracked wall from an earthquake. MOOD: tragic, absurd, hungry."
+ },
+ {
+  "id": "nz-a-mestsky-carodej",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Christchurch platila od roku 1998 až do roku 2021 jednoho neobvyklého úředníka. Kdo to byl?",
+  "answer": "Čaroděj",
+  "distractors": [
+   "Hlídač ovcí",
+   "Kouzelník s králíkem",
+   "Dvorní básník"
+  ],
+  "quip_correct": "Město, které si dvacet let platilo čaroděje. Volby by se tak snad mohly také konat vyvoláváním duchů.",
+  "quip_wrong": "Básníka ani kouzelníka by si radnice taky mohla platit, jenže ten pravý měl dlouhý plášť a vlastní kouzla.",
+  "explanation": "Ian Channell vystupoval jako Čaroděj Nového Zélandu, kázal na náměstí a dostával od radnice šestnáct tisíc dolarů ročně za oživování centra. Smlouvu mu radnice zrušila s tím, že se doba změnila.",
+  "about": "čaroději z Christchurche",
+  "more_fact": "Čaroděj vedl i kampaň za otočení map světa tak, aby byl jih nahoře. Novozélanďanům by to konečně dopřálo výhled shora.",
+  "irony_prompt": "A cheerful old wizard with a long beard and a pointed hat standing on a stepladder in a busy town square fills the frame, waving a wand at an upside-down globe. Smaller and subordinate: a council clerk handing him a paper bag of coins; a pigeon wearing a tiny wizard hat; a tram with plain unmarked sides passing. MOOD: whimsical, quirky, sunny."
+ },
+ {
+  "id": "nz-a-palma-pro-pianistku",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Režisérka Jane Campionová natočila roku 1993 film Piano. Co jí vyneslo jako první ženě v historii?",
+  "answer": "Zlatou palmu z Cannes",
+  "distractors": [
+   "Zlatého lva z Benátek",
+   "Oscara za režii",
+   "Zlatého medvěda z Berlína"
+  ],
+  "quip_correct": "První žena se Zlatou palmou. Porotě to trvalo jen čtyřicet šest let, kdo by spěchal.",
+  "quip_wrong": "Ty přišly jiným ženám, nebo až mnohem později. Zlomový okamžik se odehrál na francouzské riviéře.",
+  "explanation": "Cenu si tehdy dělila s čínským režisérem Čchen Kchaj-kem. Další ženou se Zlatou palmou byla až Julia Ducournauová o osmadvacet let později.",
+  "about": "Jane Campionové",
+  "more_fact": "Film začíná tím, že piano vylodí na divokou novozélandskou pláž a nechají ho tam. Jedenáctiletá Anna Paquinová za něj získala Oscara.",
+  "irony_prompt": "A grand piano standing alone on a wild windswept beach fills the frame, waves lapping at its legs, a golden palm frond resting on its closed lid like a bouquet. Smaller and subordinate: a seagull pressing a key; a woman in a bonnet waving from a distant rowboat; a crab conducting. MOOD: windswept, elegant, eerie."
+ },
+ {
+  "id": "nz-a-indian-z-invercargillu",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Sport",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Burt Munro z Invercargillu vytvořil roku 1967 v Bonneville rychlostní rekord, který stále platí. Na čem?",
+  "answer": "Na motorce z roku 1920",
+  "distractors": [
+   "Na traktoru z farmy",
+   "Na motorce z hliníku",
+   "Na kole s motorem"
+  ],
+  "quip_correct": "Šedesát osm let jezdce, sedmačtyřicet let stroje, a dohromady pořád rychlejší než leckterý mladík.",
+  "quip_wrong": "To by byl výkon na místní pouť. Jeho rekord stojí na stroji, se kterým by dnes muzeum nikoho nepustilo ven.",
+  "explanation": "Motocykl Indian Scout si koupil jako mladík a desítky let ho doma v kůlně předělával, písty si odléval sám. Rekord v jeho třídě má přes 295 kilometrů v hodině.",
+  "about": "Burtu Munrovi",
+  "more_fact": "Jeho příběh vypráví film Nejrychlejší Indián s Anthonym Hopkinsem. Roku 2014 jeho rodina našla chybu ve výpočtu a rekord se ještě o kousek zvýšil.",
+  "irony_prompt": "An old man in goggles and a wool sweater lying flat on a long streamlined red motorcycle fills the frame, racing across a dazzling white salt flat in a trail of sparks. Smaller and subordinate: a garden shed far behind with spare parts heaped outside; a confused jackrabbit outrun; a teapot rattling on a crate. MOOD: plucky, fast, heartwarming."
+ },
+ {
+  "id": "nz-a-chata-bach",
+  "cc": "nz",
+  "country": "Nový Zéland",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Kam míří Novozélanďan, když řekne, že jede na víkend do bachu?",
+  "answer": "Na prostou chatu u vody",
+  "distractors": [
+   "Na koncert vážné hudby",
+   "Do sauny v horách",
+   "Na rybářskou loď"
+  ],
+  "quip_correct": "Johann Sebastian by se divil. Tady je hlavní fuga, jestli vydrží střecha.",
+  "quip_wrong": "Kultura je fajn, ale Kiwi chce víkend s kytarou, rybami a chatou, co drží pohromadě lepicí páskou.",
+  "explanation": "Bach se vyslovuje jako „bač“ a označuje skromnou letní chatičku, často stloukanou svépomocí ze zbytků. Na jihu země se jí naopak říká crib.",
+  "about": "novozélandském bachu",
+  "more_fact": "Původní bachy se stavěly bez povolení na pobřežních pozemcích, takže je úřady později leckde bouraly. Ty zbylé dnes stojí miliony a majitelé je hlídají jako rodinné poklady.",
+  "irony_prompt": "A tiny ramshackle beach hut held together with rope, tape and optimism fills the frame, a family having the time of their lives on its sagging porch. Smaller and subordinate: a surfboard serving as a dining table; a grand piano peeking out from the outhouse; a gull stealing a sausage. MOOD: carefree, sunny, cheeky."
  }
 ]

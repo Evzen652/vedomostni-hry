@@ -81,6 +81,24 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-15 — +96 OTÁZEK PRO DENNÍ DESÍTKU A ILUSTRACE Z WEBOVÉHO GEMINI (bez API).** Úkol z jiné session:
+  dopsat otázky tam, kde je denní desítka nejtenčí (us, mx, za, fi, in, nz, ie, jp), 12 na zemi, jen puberťáci
+  a dospělí, „hlavně ať to má vtip“. Fond 6 212 → 6 308. Bez ilustrace zůstává 1 618 (všech 96 nových obrázek má).
+  - **Obrázky generoval asistent sám ve webovém Gemini (tarif Plus, Nano Banana) v Chromu hráče**, ne přes API:
+    rozhovor s přiloženou referencí `assets/country-ch.jpg`, prompt „Generate exactly ONE new image… SCENE: …
+    STYLE: …“, stažení tlačítkem „Download full size“ (2688×1512) → 1344×768 JPG q84. V Chromu musí mít
+    `gemini.google.com` povolené opakované stahování, jinak projde jen první soubor.
+  - **Každý soubor se před uložením porovná otiskem 16×9 s obrázkem na stránce a s ostatními v `img/`.** I tak
+    jedna záměna prošla (Gemini hlásil chybu, ale obrázek vyrobil a spároval se s další otázkou) — chytila ji až
+    kontrola očima. **Arch očima a strojové porovnání celé sady po dávce jsou povinné.**
+  - **Limit Plus ~50–60 obrázků za okno**, pak „limit resets“ (stav: gemini.google.com/usage). Dvě záložky
+    souběžně limit nezvýší, jen zrychlí.
+  - **Gemini odmítá scény blízké cizím postavám** („interests of third-party content providers“): Coco,
+    Kniha džunglí (Mauglí na Balúovi), Ghibli, Godzilla, Jedi. Přepsat na obecnou scénu, která nese fakt.
+    Jednou odmítl i čelenku s vycházejícím sluncem.
+  - **Při kliknutí podle souřadnic hrozí jiné tlačítko**: omylem vznikl veřejný odkaz na obrázek (hned smazán
+    v gemini.google.com/sharing). Klikat jen po ověření prvku pod bodem (`elementFromPoint`).
+
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
   - **V `kviz.js` je mezi textem a `handArrowSvg` nezlomitelná mezera** (`" "`) u všech

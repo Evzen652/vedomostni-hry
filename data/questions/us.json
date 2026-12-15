@@ -1827,5 +1827,257 @@
   "about": "americkém spropitném",
   "more_fact": "Obvyklá sazba se během let vyšplhala z deseti procent na dnešních osmnáct až pětadvacet a platební terminály nabízejí předvyplněné částky i tam, kde nikdo neobsluhuje. Amerika si na to sama stěžuje jako na únavu ze spropitného.",
   "irony_prompt": "A small round metal tray fills the frame, heaped with a teetering mountain of coins, steadied from below by one slim hand. Smaller and subordinate: a folded white cloth over a forearm at the frame's edge; a thin apron pocket hanging open and completely empty; a plate of half-eaten food pushed aside on the table behind. MOOD: absurd, weary, wry."
+ },
+ {
+  "id": "us-t-nejvic-olympijskych-zlatych",
+  "cc": "us",
+  "country": "USA",
+  "section": "Sport",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Který americký sportovec nasbíral nejvíc olympijských zlatých medailí v celých dějinách?",
+  "answer": "Michael Phelps",
+  "distractors": [
+   "Carl Lewis",
+   "Simone Bilesová",
+   "Mark Spitz"
+  ],
+  "quip_correct": "Na krk se mu všechny nevejdou. Potápěč by s nimi šel ke dnu rychleji než s olovem.",
+  "quip_wrong": "Na tuhle sbírku by potřebovali každý ještě pořádnou hrst přidat. A pak si pořídit větší vitrínu.",
+  "explanation": "Plavec z Baltimoru má 23 zlatých a celkem 28 medailí, víc než řada celých států za celou historii her. Jen v Pekingu 2008 vyhrál osm závodů z osmi.",
+  "about": "Michaelu Phelpsovi",
+  "more_fact": "Jednu z pekingských výher urval o setinu vteřiny, když na rozdíl od soupeře ještě jednou máchl pažemi. Rozhodčí prohlíželi snímky po desetitisícinách vteřiny.",
+  "irony_prompt": "A smiling swimmer in a plain cap and goggles fills the frame, sinking slowly in a turquoise pool under a ridiculous armful of smooth, completely bare golden discs on ribbons. Smaller and subordinate: a surprised goldfish staring at its own reflection in one disc; a rubber duck floating above; a trail of bubbles rising. MOOD: triumphant, silly, sunny."
+ },
+ {
+  "id": "us-t-dvaatricet-priciti",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co namaloval Andy Warhol roku 1962 hned dvaatřicetkrát, pokaždé s jinou příchutí?",
+  "answer": "Plechovku polévky",
+  "distractors": [
+   "Kornout zmrzliny",
+   "Balíček žvýkaček",
+   "Láhev limonády"
+  ],
+  "quip_correct": "Umění, které jde po otevření ohřát. Galerie tehdy vypadala jako samoobsluha, jen pokladní říkala vyšší čísla.",
+  "quip_wrong": "Dobrá chuť, špatný regál. Tohle se jí lžící a u toho se člověk nemusí tvářit jako znalec.",
+  "explanation": "Každé plátno představovalo jednu příchuť, kterou firma Campbell zrovna prodávala. Obchodník o kus dál si z výstavy udělal legraci a vystavil skutečné plechovky s tím, že u něj jsou levnější.",
+  "about": "Warholových plechovkách",
+  "more_fact": "Warhol tvrdil, že tuhle polévku obědval dvacet let pořád dokola. Majitel galerie nakonec odkoupil zpátky pár prodaných kusů, aby sada zůstala pohromadě.",
+  "irony_prompt": "One gigantic shiny tin can with a completely plain, bare silver surface fills the frame, standing in an ornate golden picture frame on a gallery floor, a soup spoon leaning against it like a ladder. Smaller and subordinate: an elegant critic with a napkin tucked into his collar; a small dog licking the frame; a pot steaming on a marble pedestal. MOOD: cheeky, elegant, absurd."
+ },
+ {
+  "id": "us-t-pilotka-na-pastvine",
+  "cc": "us",
+  "country": "USA",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím se roku 1932 zapsala do dějin americká pilotka Amelia Earhartová?",
+  "answer": "Jako první žena sama přeletěla Atlantik",
+  "distractors": [
+   "Jako první žena překonala rychlost zvuku",
+   "Jako první žena obletěla celou zeměkouli",
+   "Jako první žena přistála na severním pólu"
+  ],
+  "quip_correct": "Mířila do Paříže a skončila mezi krávami v Severním Irsku. I tak to byl lepší let než s většinou nízkonákladovek.",
+  "quip_wrong": "Tak daleko, tak rychle nebo tak mrazivě to ten rok nebylo. Stačil jeden oceán a pořádná zásoba odvahy.",
+  "explanation": "Po skoro patnácti hodinách boje s ledem, větrem a plamenem z prasklého výfuku přistála na pastvině poblíž Londonderry. Na otázku místního, jestli letí z daleka, odpověděla: „Z Ameriky.“",
+  "about": "Amelii Earhartové",
+  "more_fact": "O pět let později zmizela nad Pacifikem při pokusu obletět svět podél rovníku. Vrak se nikdy nenašel a pátrá se po něm dodnes, pokaždé s velkou slávou a malým výsledkem.",
+  "irony_prompt": "A small red propeller plane with smooth unmarked sides fills the frame, parked crookedly in a lush green pasture, its cheerful woman pilot in a leather cap climbing out. Smaller and subordinate: a puzzled cow sniffing the propeller; a farmer politely lifting his flat cap; a flattened wooden fence behind the tail. MOOD: breezy, cheerful, adventurous."
+ },
+ {
+  "id": "us-t-svist-a-mince",
+  "cc": "us",
+  "country": "USA",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Svišť Phil z Pensylvánie každý rok 2. února slavnostně předpovídá konec zimy. Jak je přesný?",
+  "answer": "Trefí se míň často než hozená mince",
+  "distractors": [
+   "Trefí se častěji než státní meteorologové",
+   "Trefí se pokaždé, když prší už ráno",
+   "Trefí se přesně ve třech letech ze čtyř"
+  ],
+  "quip_correct": "Kdyby předpovídal pravý opak, byl by špička v oboru. Takhle mu zbývá kožich a doživotní smlouva.",
+  "quip_wrong": "Tolik důvěry si ten chlupáč nezaslouží. Vytáhnou ho z nory, posvítí na něj a on řekne cokoli, jen aby mohl zpátky spát.",
+  "explanation": "Úspěšnost mu vychází zhruba mezi třetinou a dvěma pětinami. Podle pověry stačí, aby uviděl vlastní stín, a zima má trvat ještě šest týdnů.",
+  "about": "svišti Philovi",
+  "more_fact": "Pořadatelé v cylindrech tvrdí, že jde pořád o stejného sviště, kterého drží při životě tajný elixír. Phil by tak byl starší než žárovka v každé domácnosti.",
+  "irony_prompt": "A plump, deeply bored groundhog held aloft by two white-gloved hands fills the frame, wearing a tiny crooked top hat and squinting at the winter sun. Smaller and subordinate: three solemn gentlemen in tall hats bowing to it; a single coin spinning in the air beside its ear; a snowdrift with an empty burrow. MOOD: pompous, silly, frosty."
+ },
+ {
+  "id": "us-t-dochvilny-gejzir",
+  "cc": "us",
+  "country": "USA",
+  "section": "Příroda",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Proč dostal slavný gejzír v Yellowstonu jméno Old Faithful, tedy Starý věrný?",
+  "answer": "Tryská v docela pravidelných intervalech",
+  "distractors": [
+   "Tryská jen tehdy, když u něj někdo stojí",
+   "Tryská bez přestávky už několik století",
+   "Tryská vždycky přesně na stejné místo"
+  ],
+  "quip_correct": "Chodí načas, jen je pokaždé celý uhnaný a zpocený. Železnice by si ho mohla vzít za vzor.",
+  "quip_wrong": "Tak oddaný zase není. Nečeká na nikoho, jen drží rozvrh líp než většina autobusů.",
+  "explanation": "Vybuchuje zhruba dvacetkrát denně a strážci umějí další výtrysk odhadnout s přesností asi na deset minut. Voda vyletí třicet až pětapadesát metrů vysoko.",
+  "about": "gejzíru Old Faithful",
+  "more_fact": "Podle vyprávění z něj první návštěvníci měli pračku: hodili prádlo do ústí, počkali na výbuch a vyprané kusy pak sbírali po okolí. Sušička byla v ceně.",
+  "irony_prompt": "A towering white geyser fills the frame, bursting from the ground and juggling clean shirts, long underwear and socks high in its steam. Smaller and subordinate: a park ranger calmly checking a pocket sundial; a bison holding a wicker laundry basket in its mouth; one sock dangling from a pine. MOOD: joyful, splashy, ridiculous."
+ },
+ {
+  "id": "us-a-bistro-bez-vychodu",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Slavný obraz Noční ptáci od Edwarda Hoppera ukazuje ospalé hosty v rohovém bistru. Co na něm chybí?",
+  "answer": "Dveře, kterými by se dalo z ulice vejít",
+  "distractors": [
+   "Obličeje všech čtyř postav za sklem",
+   "Pult, u kterého by hosté mohli sedět",
+   "Světlo, které by osvětlovalo interiér"
+  ],
+  "quip_correct": "Otevřeno nonstop, protože odejít stejně nejde. Američani tomu říkají samota, hospodský stálá klientela.",
+  "quip_wrong": "Kdepak, tohle všechno tam je. Zkus si ale představit, kudy ti lidé přišli, a přestane se ti chtít na kafe.",
+  "explanation": "Sklo se táhne kolem celého nároží a jediné viditelné dveře vedou dozadu do kuchyně. Hopper říkal, že samotu velkoměsta maloval nejspíš nevědomky. Obraz dokončil krátce po útoku na Pearl Harbor.",
+  "about": "obrazu Noční ptáci",
+  "more_fact": "Postavy Hopperovi seděla jeho žena Jo, která stála modelem zrzavé dámě. Chicagský institut umění obraz koupil za tři tisíce dolarů pár měsíců po dokončení a nepustil ho z ruky.",
+  "irony_prompt": "A glowing glass-walled corner diner, seamless like an aquarium, fills the frame at night, a puzzled man in a hat pressing his nose and both palms against the curved glass from outside, searching for a way in. Smaller and subordinate: three sleepy customers inside over steaming cups; a cat walking along the sill; an empty dark street with one lamp. MOOD: lonely, wry, dreamlike."
+ },
+ {
+  "id": "us-a-les-o-jednom-stromu",
+  "cc": "us",
+  "country": "USA",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Osikový háj Pando v Utahu má přes čtyřicet tisíc kmenů. Čím je přesto k nevíře?",
+  "answer": "Je to jeden jediný strom se společnými kořeny",
+  "distractors": [
+   "Je to nejstarší uměle vysazený les v Americe",
+   "Je to les, ve kterém nikdy nevyrostl list",
+   "Je to les, kde každý kmen patří jinému druhu"
+  ],
+  "quip_correct": "Celý les sám se sebou. Když tam zašumí vítr, strom si vlastně povídá pro sebe.",
+  "quip_wrong": "Nikdo ho nesázel a listí má jako každá osika. Trik je pod zemí, kde se celá ta parta drží za ruce.",
+  "explanation": "Všechny kmeny jsou geneticky totožné výhonky jednoho kořenového systému na ploše přes čtyřicet hektarů. S odhadovanou váhou kolem šesti tisíc tun patří k nejtěžším živým organismům planety.",
+  "about": "osice Pando",
+  "more_fact": "Pando latinsky znamená „rozprostírám se“. Dnes ho ohrožují přemnožení jeleni, kteří mladé výhonky spásají dřív, než stačí vyrůst, takže část obra chrání obyčejný plot.",
+  "irony_prompt": "A single enormous aspen root shaped like a sleepy smiling giant fills the frame underground, its many raised fingers becoming a whole golden forest of identical white trunks above. Smaller and subordinate: a deer nibbling one fingertip; a confused forester counting on his fingers; a squirrel shrugging on a branch. MOOD: wondrous, playful, golden."
+ },
+ {
+  "id": "us-a-pirati-v-senatu",
+  "cc": "us",
+  "country": "USA",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Nekonečnému řečnění, kterým senátoři v USA blokují zákony, se říká filibuster. Od koho to slovo pochází?",
+  "answer": "Od pirátů a lupičů z Karibiku",
+  "distractors": [
+   "Od kazatelů z texaských farem",
+   "Od dražitelů dobytka z Kansasu",
+   "Od vyvolavačů z londýnských ulic"
+  ],
+  "quip_correct": "Dřív brali lodě jako rukojmí, dnes stačí mikrofon a plný močový měchýř silné vůle.",
+  "quip_wrong": "Ukecaní jsou všichni, ale žádný z nich nepřepadal lodě. Politika si půjčila jméno z horší společnosti.",
+  "explanation": "Nizozemský vrijbuiter, volný kořistník, se přes španělské filibustero dostal do angličtiny. V 19. století tak říkali dobrodruhům, kteří na vlastní pěst přepadali cizí země, a pak i politikům, kteří přepadli schůzi.",
+  "about": "slově filibuster",
+  "more_fact": "Senátor Strom Thurmond takhle roku 1957 mluvil přes čtyřiadvacet hodin v kuse proti zákonu o občanských právech. Předem si zašel do páry, aby se vypotil a nemusel odbíhat.",
+  "irony_prompt": "A cheerful old sea captain with an eyepatch and a parrot on his shoulder fills the frame, standing at a tall wooden lectern in a grand hall and talking on and on with sweeping gestures, a scroll with bare surface unrolling from his hands all the way down the steps. Smaller and subordinate: a row of bored listeners in tailcoats dozing on benches; the parrot yawning; an hourglass that has run out. MOOD: bombastic, sleepy, mischievous."
+ },
+ {
+  "id": "us-a-susenka-stesti",
+  "cc": "us",
+  "country": "USA",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V čínských restauracích v USA dostaneš po jídle sušenku s věštbou. Odkud podle historiků pochází?",
+  "answer": "Z Japonska, kde se pekla u chrámů",
+  "distractors": [
+   "Z Číny, kde ji jedl jen císařský dvůr",
+   "Z Itálie, kde se lámala na svatbách",
+   "Z Polska, kde se dávala na Štědrý den"
+  ],
+  "quip_correct": "Čínská sušenka z Japonska, vynalezená pro Američany. Globalizace se vejde do jednoho křupnutí.",
+  "quip_wrong": "V Číně se na ni dívají stejně nechápavě jako Rusové na naše ruské vejce. Stopa vede o kus dál na východ.",
+  "explanation": "Pekaři v okolí Kjóta připravovali podobné přehnuté sušenky s lístkem už v 19. století. Do Kalifornie je přivezli japonští přistěhovalci a za druhé světové války jejich výrobu převzali čínští podnikatelé.",
+  "about": "sušence štěstí",
+  "more_fact": "Když je americký výrobce v devadesátých letech zkusil prodávat přímo v Číně, neuspěl: místní je brali jako příliš americké. Věštba tentokrát nevyšla ani výrobci.",
+  "irony_prompt": "One giant folded golden crescent-shaped crisp wafer fills the frame, cracked open with a curious traveller in a straw hat peeking out of it, completely lost, holding a blank folded map. Smaller and subordinate: a tiny red temple gate on one side; a long bridge on the other; a pair of chopsticks scratching the wafer like a back. MOOD: puzzled, sweet, witty."
+ },
+ {
+  "id": "us-a-postaci-v-sedle",
+  "cc": "us",
+  "country": "USA",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Legendární jezdecká pošta Pony Express uháněla napříč Amerikou jen rok a půl. Co ji připravilo o práci?",
+  "answer": "Dokončený telegraf",
+  "distractors": [
+   "Nedostatek koní",
+   "Nájezdy banditů",
+   "První poštovní balony"
+  ],
+  "quip_correct": "Deset dní v sedle, sedřené koleno, a pak někdo ťukne do drátu a je to tam hned. Pošťáci ten pocit znají z e-mailu.",
+  "quip_wrong": "S tím by si statečný jezdec ještě poradil. Proti kousku drátu ale žádný kůň nemá šanci.",
+  "explanation": "Jezdci si předávali poštu mezi Missouri a Kalifornií a tři tisíce kilometrů zvládli asi za deset dní. Dva dny po propojení telegrafních linek v říjnu 1861 firma skončila, po uši v dluzích.",
+  "about": "Pony Express",
+  "more_fact": "Jezdci měnili koně zhruba každých patnáct až dvacet kilometrů a na přesednutí měli dvě minuty. Brašna s poštou se jen přehodila přes další sedlo.",
+  "irony_prompt": "A dusty rider on a galloping horse stopped dead in its tracks fills the frame, both staring upward in horror at one thin wire humming with tiny sparks overhead. Smaller and subordinate: a smug little bird sitting on the wire; a leather satchel slipping off the saddle; a tumbleweed overtaking them. MOOD: dusty, comic, bittersweet."
+ },
+ {
+  "id": "us-a-dum-na-vodopadu",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Zákazník chtěl od architekta Franka Lloyda Wrighta dům s výhledem na svůj oblíbený vodopád. Co dostal?",
+  "answer": "Dům postavený přímo na vodopádu",
+  "distractors": [
+   "Dům s vodopádem namalovaným na zdi",
+   "Dům, ze kterého voda teče ze střechy",
+   "Dům natočený k vodopádu zády"
+  ],
+  "quip_correct": "Výhled žádný, zato ho majitel slyšel ve dne v noci. A pak že se s architekty nedá domluvit.",
+  "quip_wrong": "Skoro škoda, že ne. Wright byl ale sebevědomější: proč se na vodopád dívat, když se na něm dá bydlet.",
+  "explanation": "Dům Fallingwater v Pensylvánii vznikl ve třicátých letech pro majitele obchodního domu Edgara Kaufmanna. Betonové terasy trčí přímo nad peřejemi, takže samotný vodopád z pokojů vidět není.",
+  "about": "domě Fallingwater",
+  "more_fact": "Wright prý plány celé měsíce odkládal a nakreslil je až během dvou hodin, kdy už zákazník seděl v autě na cestě k němu. Terasy se později začaly prohýbat a musely se zpevnit ocelovými lany.",
+  "irony_prompt": "A modern stone and concrete house perched daringly on top of a roaring waterfall fills the frame, its owner in a bathrobe leaning dangerously over the terrace and craning his neck to see the water below. Smaller and subordinate: a trout leaping into an open teapot; an umbrella open indoors; a proud architect in a cape bowing on a rock. MOOD: grand, damp, amused."
+ },
+ {
+  "id": "us-a-sifra-z-pouste",
+  "cc": "us",
+  "country": "USA",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Proč americká armáda za druhé světové války posadila k vysílačkám v Pacifiku vojáky z národa Navahů?",
+  "answer": "Jejich jazyk nikdo z nepřátel nerozluštil",
+  "distractors": [
+   "Slyšeli vysílání i na stovky kilometrů",
+   "Jako jediní uměli opravit rozbitou vysílačku",
+   "Uměli plynně číst i psát japonsky"
+  ],
+  "quip_correct": "Stačilo mluvit jako doma s babičkou. Japonští luštitelé zatím žvýkali tužky.",
+  "quip_wrong": "Superschopnosti ani večerní kurzy nebyly potřeba. Tajná zbraň se u nich doma používala běžně u oběda.",
+  "explanation": "Navažština tehdy skoro neměla psanou podobu a mimo národ ji ovládala jen hrstka lidí. Vojáci k ní přidali ještě krycí výrazy: tank byl želva a ponorka železná ryba.",
+  "about": "navažských spojařích",
+  "more_fact": "Kód zůstal tajný až do roku 1968, takže se veteráni doma dvě desetiletí nesměli pochlubit. Paradoxně to byli často lidé, kterým škola v dětství navažsky mluvit zakazovala.",
+  "irony_prompt": "A large friendly desert tortoise wearing a soldier's helmet fills the frame, speaking into an old field radio handset with a knowing smile. Smaller and subordinate: a codebreaker far away pulling his hair over a heap of tangled yarn; a silver fish in a tiny captain's cap; red sandstone buttes glowing behind. MOOD: clever, warm, proud."
  }
 ]

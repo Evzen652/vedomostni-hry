@@ -1780,5 +1780,257 @@
   "about": "Luisi Barragánovi",
   "more_fact": "Jeho vlastní dům v Mexico City je zapsán na seznamu světového dědictví UNESCO jako jediné moderní soukromé obydlí v Latinské Americe. Zvenčí vypadá jako obyčejná šedá fasáda v řadě domů.",
   "irony_prompt": "A tall flat wall painted intense hot pink fills the frame under a deep blue sky, meeting a second wall of burnt orange at a sharp corner, with a still rectangular pool at their base mirroring both perfectly. Smaller and subordinate: a single slab of wood serving as a bridge across the water; a shaft of sunlight cutting a hard diagonal on the pink; a lone horse standing calmly in the reflection. MOOD: serene, saturated, minimal."
+ },
+ {
+  "id": "mx-t-checo-za-volantem",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Sport",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Ve kterém sportu se proslavil Mexičan Sergio Pérez, kterému celé tribuny říkají Checo?",
+  "answer": "Ve formuli 1",
+  "distractors": [
+   "V rallye Dakar",
+   "V silniční cyklistice",
+   "V závodech motorek"
+  ],
+  "quip_correct": "Jméno Checo zní skoro jako Čech. Bohužel, jezdí moc rychle a málo nadává na ostatní řidiče.",
+  "quip_wrong": "Rychlost sedí, ale chce to čtyři kola vedle sebe, volant za miliony a tým mechaniků, kteří je přezují dřív, než stihneš kýchnout.",
+  "explanation": "První velkou cenu vyhrál roku 2020 v Bahrajnu, ačkoli po srážce v prvním kole jel úplně poslední. O tři sezony později skončil v celkovém pořadí druhý.",
+  "about": "Sergiu Pérezovi",
+  "more_fact": "Domácí okruh v Mexico City vede závodníky skrz bývalý baseballový stadion. Desítky tisíc lidí tak sedí na tribunách kolem zatáčky a řvou hlasitěji než motory.",
+  "irony_prompt": "A sleek single-seat racing car with completely plain pink and green bodywork fills the frame, roaring through a packed stadium curve while its driver wears a giant sombrero over the helmet. Smaller and subordinate: a mariachi trumpeter blown sideways by the wind; a taco flying off a spectator's plate; a little dog with its ears streaming back. MOOD: loud, fast, festive."
+ },
+ {
+  "id": "mx-t-film-o-zemrelych",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Umění",
+  "difficulty": 1,
+  "type": "choice",
+  "question": "Který animovaný film studia Pixar se odehrává v Mexiku o Dni mrtvých?",
+  "answer": "Coco",
+  "distractors": [
+   "Encanto",
+   "V hlavě",
+   "Vzhůru do oblak"
+  ],
+  "quip_correct": "Film, kde je půlka postav po smrti, a stejně má víc života než většina porad.",
+  "quip_wrong": "Pěkné, ale bez kostry s kytarou. Tady jde celé příbuzenstvo na rande s kostlivci a nikomu to nepřijde divné.",
+  "explanation": "Malý Miguel se omylem dostane do říše zemřelých a hledá tam slavného předka. Do mexických kin šel film o měsíc dřív než do amerických, aby stihl svátek.",
+  "about": "filmu Coco",
+  "more_fact": "Studio si chtělo španělský název svátku zaregistrovat jako ochrannou známku. Mexičané se zhrozili, firma couvla a kreslíře, který ji nejhlasitěji zesměšnil, si pak najala jako poradce.",
+  "irony_prompt": "An open-air cinema in a small Mexican town square at dusk fills the frame, whole families on mismatched chairs watching a glowing screen that shows only soft orange light, a tiny grandmother in the front row sobbing happily into a huge handkerchief. Smaller and subordinate: a street dog stealing popcorn from a bucket; strings of warm bulbs overhead; a few orange marigold petals drifting on the breeze. MOOD: warm, nostalgic, tender."
+ },
+ {
+  "id": "mx-t-tlesknuti-u-pyramidy",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co se stane, když tleskneš před schodištěm mayské pyramidy v Chichén Itzá?",
+  "answer": "Ozvěna zacvrliká jako pták",
+  "distractors": [
+   "Ozvěna se vrátí až za minutu",
+   "Ozvěna zní jako lidský smích",
+   "Neozve se vůbec nic, ani šum"
+  ],
+  "quip_correct": "Tisíc let stará stavba a pořád odpovídá rychleji než zákaznická linka.",
+  "quip_wrong": "To by bylo strašidelné i na Maye. Pyramida si vystačí s mnohem roztomilejším repertoárem.",
+  "explanation": "Zvuk se láme o dlouhou řadu úzkých schodů a vrátí se jako klesající pípnutí, které připomíná hlas kvesala, posvátného ptáka Mayů. Jestli to stavitelé chtěli, nebo měli štěstí, se vědci dodnes přou.",
+  "about": "ozvěně v Chichén Itzá",
+  "more_fact": "Na zdejším velkém míčovém hřišti je prý slyšet tleskání i řeč z jednoho konce na druhý, tedy přes sto padesát metrů. Průvodci proto celé dny tleskají a hlasivky si šetří.",
+  "irony_prompt": "A huge stepped stone pyramid with a long emerald-green bird's tail and a tiny beak at its top fills the frame, chirping like a songbird. Smaller and subordinate: a tourist frozen mid-clap with wide eyes; a real green quetzal looking jealous on a branch; an iguana covering its ears. MOOD: surprised, sunny, magical."
+ },
+ {
+  "id": "mx-t-pasacek-prezidentem",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Lidé",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Čím byl prezident Benito Juárez, který vládl v 19. století, v dějinách Mexika první?",
+  "answer": "Pocházel z domorodého národa",
+  "distractors": [
+   "Vládl zemi rovnou z vězení",
+   "Neuměl vůbec číst ani psát",
+   "Nechal se volit každý měsíc"
+  ],
+  "quip_correct": "Z pasáčka ovcí prezidentem. Zkušenosti se stádem, které neposlouchá, se mu prý náramně hodily.",
+  "quip_wrong": "To by byl životopis do seriálu. Skutečnost je ale i tak slušný skok: od ovcí rovnou do paláce.",
+  "explanation": "Narodil se v zapotécké vesnici, osiřel ve třech letech a do města odešel jako dvanáctiletý kluk, který skoro neuměl španělsky. Vystudoval práva a později se ubránil i francouzské invazi.",
+  "about": "Benitu Juárezovi",
+  "more_fact": "Italský kovář a socialista Alessandro Mussolini Juáreze tak obdivoval, že po něm pojmenoval syna Benita. Mexický obránce republiky tak nechtěně propůjčil jméno budoucímu fašistickému diktátorovi.",
+  "irony_prompt": "A small proud shepherd boy with brown skin and black hair, wearing an oversized black presidential tailcoat and a sash, fills the frame, standing on a balcony with a crook in his hand. Smaller and subordinate: a flock of sheep filling the palace square below and gazing up attentively; one lamb chewing the coat's tail; a top hat full of grass. MOOD: proud, tender, humorous."
+ },
+ {
+  "id": "mx-t-prekvapeni-v-lahvi",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "choice",
+  "question": "Co najdeš na dně některých lahví mexického mezcalu?",
+  "answer": "Housenku z agáve",
+  "distractors": [
+   "Lasturu z moře",
+   "Minci pro štěstí",
+   "Semínko kakaovníku"
+  ],
+  "quip_correct": "Jediný nápoj, kde host najde v láhvi červa a místo reklamace zatleská.",
+  "quip_wrong": "To by aspoň nešlo spolknout. Mexičané ale vsadili na něco, co mělo původně i pár vlastních plánů do života.",
+  "explanation": "Housenka žije v agáve, ze které se mezcal pálí, a do lahví se začala dávat až ve 20. století hlavně jako reklama. Do pravé tequily nepatří, tam by to byl průšvih.",
+  "about": "housence v mezcalu",
+  "more_fact": "Sušené a rozdrcené housenky se míchají se solí a chilli. Takové soli se říká sal de gusano a v Oaxace se do ní namáčejí plátky pomeranče, kterými se mezcal zajídá.",
+  "irony_prompt": "A plump, smug little pinkish caterpillar in sunglasses lounging on an inflatable ring inside a giant clear glass bottle with a completely bare surface fills the frame. Smaller and subordinate: a spiky blue agave plant waving goodbye outside; an orange slice used as a beach parasol; a startled eye peering in from the bottle's neck. MOOD: tipsy, lazy, sunny."
+ },
+ {
+  "id": "mx-a-salat-s-diktatorem",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Salát Caesar vznikl ve dvacátých letech v mexické Tijuaně. Po kom se jmenuje?",
+  "answer": "Po majiteli tamní restaurace",
+  "distractors": [
+   "Po římském diktátorovi Caesarovi",
+   "Po mexickém císaři Maxmiliánovi",
+   "Po číšníkovi, který ho rozsypal"
+  ],
+  "quip_correct": "Julius Caesar ho v životě neochutnal. Což je škoda, dýky do něj by aspoň nakrájely kuře.",
+  "quip_wrong": "Majestátně to zní, jenže za vším stojí pán v zástěře, kterému došly zásoby.",
+  "explanation": "Italský přistěhovalec Caesar Cardini ho prý roku 1924 sestavil ze zbytků v kuchyni, když mu hosté snědli všechno ostatní. Za hranici tehdy jezdily davy Američanů, protože doma měli prohibici.",
+  "about": "salátu Caesar",
+  "more_fact": "Původní verze se jedla rukama: celé listy salátu se braly za řapík. Ančovičky v ní Cardini nechtěl, jejich chuť prý obstarala jen kapka worcesterové omáčky.",
+  "irony_prompt": "A pompous Roman emperor in a toga and a laurel wreath made of crisp lettuce leaves fills the frame, scowling at a huge wooden bowl of long green romaine leaves shaped like boats with golden cube croutons. Smaller and subordinate: a mustached cook in an apron winking and pointing at himself; a wedge of cheese carved like a column; an empty pantry with one lonely lemon. MOOD: pompous, zesty, comic."
+ },
+ {
+  "id": "mx-a-bojovny-kolibrik",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Historie",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Aztécký bůh války Huitzilopochtli měl ve jméně zvíře. Které drsné stvoření to bylo?",
+  "answer": "Kolibřík",
+  "distractors": [
+   "Krokodýl",
+   "Jaguár",
+   "Škorpion"
+  ],
+  "quip_correct": "Bůh války, který váží jako tři mince a pije nektar. Na bojišti ho nikdo nebral vážně, a to byla ta chyba.",
+  "quip_wrong": "Čekali bychom tesáky nebo klepeta, jenže Aztékové měli smysl pro překvapení. Hledej něco, co se vejde do dlaně.",
+  "explanation": "Kolibříka si ten národ cenil pro rychlost, odvahu a zobák jako dýku. Padlí bojovníci se podle víry po čtyřech letech vraceli na svět právě jako kolibříci nebo motýli.",
+  "about": "Huitzilopochtlim",
+  "more_fact": "Podle pověsti dovedl právě tento bůh Aztéky k jezeru, kde uviděli orla na kaktusu. Na tom místě založili město Tenochtitlán, na jehož troskách stojí dnešní Mexico City.",
+  "irony_prompt": "A tiny furious jeweled hummingbird wearing an enormous Aztec feathered war headdress and holding a toothpick-sized spear fills the frame, hovering heroically. Smaller and subordinate: a jaguar hiding behind a cactus in fear; a row of kneeling warriors presenting one flower; a drop of nectar shining like a trophy. MOOD: fierce, tiny, hilarious."
+ },
+ {
+  "id": "mx-a-silnice-pod-mestem",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Místa",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "V koloniálním městě Guanajuato skoro neuvidíš auta. Kudy jezdí?",
+  "answer": "Podzemím, starým korytem řeky",
+  "distractors": [
+   "Po střechách domů a terasách",
+   "Vnitřkem zrušeného kláštera",
+   "Po vodě na plochých člunech"
+  ],
+  "quip_correct": "Nahoře romantika, dole dopravní zácpa. Konečně město, které umí uklidit pod koberec i kamiony.",
+  "quip_wrong": "Nápad za cenu, ale řidiče by to bolelo víc než chodce. Hledej spíš pod nohama.",
+  "explanation": "Řeka město pravidelně vyplavovala, tak ji odklonili hlouběji a z kamenného koryta v šedesátých letech udělali ulici. Dnes se pod náměstími větví celá síť tunelů s křižovatkami i zastávkami.",
+  "about": "tunelech v Guanajuatu",
+  "more_fact": "Nad tunely je slavná Ulička polibku, tak úzká, že se zamilovaní políbí z protějších balkonů. Kdo si dá pusu na třetím schodě, má mít podle pověry sedm let štěstí.",
+  "irony_prompt": "A cross-section of a pastel hillside town fills the frame, romantic couples strolling above while directly beneath their feet a stone tunnel is jammed with honking old beetle cars. Smaller and subordinate: a bewildered fish in a raincoat hitchhiking underground; a donkey peeking down a stairwell; two lovers kissing between facing balconies. MOOD: charming, chaotic, sly."
+ },
+ {
+  "id": "mx-a-mesto-duchu",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Hrdina mexického románu Pedro Páramo dorazí do vesnice Comala za otcem. Co o místních postupně zjistí?",
+  "answer": "Že jsou všichni mrtví",
+  "distractors": [
+   "Že jsou všichni zloději",
+   "Že ho všichni podvádějí",
+   "Že jsou všichni slepí"
+  ],
+  "quip_correct": "Klidná lokalita, tiší sousedé, žádné fronty na úřadě. Realitka by z toho udělala klenot venkova.",
+  "quip_wrong": "To by ještě šlo řešit u policie. Na tuhle komplikaci ale úřady razítko nemají.",
+  "explanation": "Juan Rulfo vydal román roku 1955 a smíchal v něm hlasy živých a mrtvých tak, že čtenář dlouho tápe. Kniha otevřela cestu magickému realismu, ačkoli má sotva sto padesát stran.",
+  "about": "románu Pedro Páramo",
+  "more_fact": "Gabriel García Márquez tvrdil, že knihu uměl skoro celou zpaměti a že ho vytrhla z tvůrčí krize. Rulfo sám pak už žádný další velký román nevydal a prodával pneumatiky i fotografoval.",
+  "irony_prompt": "A dusty traveller politely tipping his hat to a line of friendly transparent ghosts sitting on a village bench fills the frame, slowly realising he can see the wall through them. Smaller and subordinate: a ghostly rooster crowing without a sound; a rocking chair moving by itself; a suitcase trying to sneak away. MOOD: eerie, dry, gently funny."
+ },
+ {
+  "id": "mx-a-cesky-znejici-osloveni",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jazyk & slova",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Mladí Mexičané si na každém kroku říkají güey, asi jako my „kámo“. Co to slovo původně znamenalo?",
+  "answer": "Vůl",
+  "distractors": [
+   "Bratr",
+   "Osel",
+   "Šéf"
+  ],
+  "quip_correct": "Češi a Mexičané na to přišli nezávisle na sobě. Přátelství prostě potřebuje dobytče, vole.",
+  "quip_wrong": "Blízko, ale zkus vzpomenout, jak se zdraví kamarádi v české hospodě. Tak přesně to zvíře.",
+  "explanation": "Vzniklo ze španělského buey a dlouho to byla nadávka pro hlupáka. Dnes se tak oslovují kluci i holky a v jedné větě ho zvládnou použít třikrát, aniž by se kdokoli urazil.",
+  "about": "slově güey",
+  "more_fact": "V textovkách se zkracuje na wey nebo jen we. Starší generace ho u stolu pořád nerada slyší, takže mexický dospívající umí přepínat mezi dvěma slovníky podle toho, jestli je doma babička.",
+  "irony_prompt": "A grinning ox in a denim jacket and sneakers fills the frame, giving a fist bump to a laughing young Mexican man with brown skin on a sunny street corner. Smaller and subordinate: a second ox leaning on a fence with a straw in its mouth; a shocked grandmother clutching her shawl in a window; a plate of three folded round tacos. MOOD: friendly, cool, goofy."
+ },
+ {
+  "id": "mx-a-plisen-jako-lanyz",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Jídlo",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Mexická lahůdka huitlacoche stojí na trhu víc než obyčejná kukuřice. Co to je?",
+  "answer": "Kukuřice napadená houbou",
+  "distractors": [
+   "Kukuřice nakládaná v medu",
+   "Kukuřice s dvojitým klasem",
+   "Kukuřice smažená v čokoládě"
+  ],
+  "quip_correct": "Jinde se to hází do ohně, tady na talíř a s příplatkem. Marketing dokáže zachránit i nemocné pole.",
+  "quip_wrong": "To by chutnalo každému a byla by to nuda. Mexičané si váží klasu, který vypadá, že by měl zavolat doktora.",
+  "explanation": "Sněť kukuřičná promění zrna v šedé naběhlé boule, které chutnají trochu po houbách a zemi. Američtí farmáři ji dlouhá léta hubí, mexičtí kuchaři z ní dělají náplň do placek a omáčky.",
+  "about": "huitlacoche",
+  "more_fact": "Nakažený klas obsahuje víc aminokyseliny lysinu než zdravý, takže je dokonce výživnější. Newyorská nadace Jamese Bearda ho roku 1989 podávala na slavnostní večeři pod vábnějším názvem mexický lanýž.",
+  "irony_prompt": "A corn cob shaped like a plump ear with swollen blue-grey bulbous kernels, wearing a thermometer and a tiny crown, fills the frame on a silver platter, looking both ill and extremely proud. Smaller and subordinate: a chef kissing his fingertips; a healthy yellow cob sulking in the background; a horrified farmer fainting. MOOD: snobbish, earthy, funny."
+ },
+ {
+  "id": "mx-a-vanilka-bez-pomocnika",
+  "cc": "mx",
+  "country": "Mexiko",
+  "section": "Příroda",
+  "difficulty": 3,
+  "type": "choice",
+  "question": "Evropané si vanilku z Mexika odvezli už v 16. století. Proč jim pak tři sta let nedala jediný lusk?",
+  "answer": "Chyběl hmyz, který ji opyluje",
+  "distractors": [
+   "Zalévali ji výhradně mořskou vodou",
+   "Sázeli ji celou dobu vzhůru nohama",
+   "Trhali květy pro vůni do váz"
+  ],
+  "quip_correct": "Květina s vybraným vkusem: buď její osobní včela, nebo nic. Tři století mlčela jako uražená.",
+  "quip_wrong": "Botanici si nevedli tak špatně, jen jim doma zůstala ta nejdůležitější součástka, a ta měla křídla.",
+  "explanation": "Řešení našel roku 1841 na Réunionu teprve dvanáctiletý zotročený chlapec Edmond Albius: květ opylil ručně tenkou tyčinkou. Stejným pohybem se vanilka po celém světě opyluje dodnes.",
+  "about": "vanilce",
+  "more_fact": "Květ vanilky se otevře na jediný den, takže pěstitelé musí přijít včas a obejít každý zvlášť. I proto je to po šafránu nejdražší koření světa.",
+  "irony_prompt": "A haughty pale yellow orchid flower sitting on a velvet throne fills the frame, turning its petals away from a queue of hopeful European insects holding tiny bouquets. Smaller and subordinate: one glamorous little Mexican bee with a suitcase waving from a distant ship; a bearded botanist on his knees begging; an empty clay pot. MOOD: snooty, romantic, comic."
  }
 ]
