@@ -38,7 +38,7 @@
 // Skořápka VERZI nepotřebuje — jde ze sítě (v4).
 // v3 (2026-12-07): revalidace skořápky bez HTTP cache.
 // v4 (2026-12-08): skořápka ze sítě nejdřív, skipWaiting, zápis do cache přes waitUntil.
-const VERZE = "v4";
+const VERZE = "v5";
 
 const C_SKORAPKA = "cestokviz-skorapka-" + VERZE;
 const C_TRVALE = "cestokviz-trvale-" + VERZE;
