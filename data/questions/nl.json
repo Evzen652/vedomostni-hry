@@ -2333,5 +2333,28 @@
   "about": "trámech s háky na amsterodamských domech",
   "more_fact": "Stejné trámy s kladkou najdeš i na starých skladištích v přístavech, kde se po lanech zvedalo zboží, například obilí nebo sůl, do horních pater.",
   "irony_prompt": "A tall narrow gabled canal house fills the frame, leaning slightly forward, with a sturdy beam and hook sticking out near its top; hanging from the hook by a rope is a big plump sofa being hoisted past the windows, with a cat sitting on the sofa watching the street below.\nSmaller and subordinate: a wooden moving cart parked beside the canal; a bicycle leaning on the railing; a small crowd of ducks watching from the water.\nMOOD: amusing, cozy, absurd."
+ },
+ {
+  "id": "nl-o-letistni-utrpeni",
+  "cc": "nl",
+  "country": "Nizozemsko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "vyber",
+  "question": "Dovolená začíná až po letišti. Do té doby se trpí. Která čtyři klasická letištní utrpení se tu odehrávají?",
+  "answer": "Kalhoty bez pásku · Spaní na sedačkách · Úprk k odletu · Vylitá voda u kontroly",
+  "distractors": [
+   "Ztracený kufr",
+   "Předražená bageta",
+   "Přetížený kufr na váze",
+   "Zpožděný let",
+   "Plačící miminko",
+   "Zapomenutý pas"
+  ],
+  "quip_correct": "Všechna čtyři. Odpočívat se jezdí na dovolenou, ne sem.",
+  "quip_wrong": "Něco ti proletělo. Jako tomu pánovi v obleku jeho let.",
+  "explanation": "U bezpečnostního rámu drží pán oběma rukama kalhoty, protože pásek si zrovna užívá jízdu ve vaničce. Dole spí celá rodina přes řadu sedaček, let mají za devět hodin a jinde se jim spát nechtělo. Nahoře na galerii sprintuje muž v obleku s kufrem, protože jeho let už nastupuje bez něj, a vpravo vylévá ochranka cestujícímu do koše vodu za čtyři eura.",
+  "about": "utrpení na letišti",
+  "more_fact": "Pravidlo o tekutinách do sta mililitrů platí v Evropě od roku 2006, kdy britská policie zmařila plán pašovat výbušninu v lahvích s pitím."
  }
 ]

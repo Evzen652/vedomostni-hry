@@ -2595,5 +2595,28 @@
   "about": "wörglských penězích",
   "more_fact": "Nezaměstnanost ve městě během pokusu klesla, zatímco jinde v Rakousku rostla, a zájem o stejný systém projevily desítky dalších obcí. Centrální banka si ale hájila výhradní právo na vydávání peněz a roku 1933 bylo po všem.",
   "irony_prompt": "One plain banknote with a blank face and tiny running legs fills the frame, sprinting through a 1930s Tyrolean town and melting at the edges like ice cream while a baker, a cobbler and a mayor race to hand it on. Smaller and subordinate: a brand-new stone bridge behind, a stern banker in a top hat blowing a whistle, a dachshund chasing the note. MOOD: brisk, inventive, comical."
+ },
+ {
+  "id": "at-o-horska-tura",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "vyber",
+  "question": "Alpy, čerstvý vzduch, nádherné výhledy a turisté, kteří se na túru připravovali asi deset minut. Které čtyři horské omyly tu vidíš?",
+  "answer": "Žabky na sněhu · Batoh větší než turista · Babička předbíhá mladíka · Bloudění u rozcestníku",
+  "distractors": [
+   "Spálený nos",
+   "Ztracená hůlka",
+   "Kráva na stezce",
+   "Puchýř na patě",
+   "Zapomenutá svačina",
+   "Pád do potoka"
+  ],
+  "quip_correct": "Všechny čtyři. Nahoře se pak všichni tváří, že to bylo v pohodě.",
+  "quip_wrong": "Některý omyl ti zmizel za kopcem. Jako ta parta od rozcestníku.",
+  "explanation": "Nahoře na sněhovém poli klouže turista v žabkách, protože v létě přece sníh není. Dole se plahočí chlapík pod batohem, ve kterém si nese celou domácnost včetně hrnců. Vpravo babička s hůlkami vesele předbíhá funícího mladíka a ani se nezadýchá. A u rozcestníku uprostřed ukazuje každý z party jiným směrem, takže na chatu dorazí nejdřív zítra.",
+  "about": "horských omylech",
+  "more_fact": "Horská služba v Alpách každé léto zachraňuje turisty, kteří vyrazili na túru v nevhodných botách. Sníh tam leží i v srpnu."
  }
 ]

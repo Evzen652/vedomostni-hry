@@ -1688,11 +1688,23 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     && /#dn-q-" \+ b\.dataset\.n/.test(SRC_KVIZ) && /id="dn-q-' \+ \(i \+ 1\)/.test(SRC_KVIZ),
     "výsledek dne: kostičky nemají číslo nebo nevedou na otázku");
   kontrola(/denni \? T\("Dnešní otázky a odpovědi"\)/.test(SRC_KVIZ), "výsledek dne: přehled otázek se zase jmenuje Rozbor");
-  kontrola(/\.qz-end\.dn-vysledek \{[^}]*padding-top: 96px/.test(css), "výsledek dne: bublina hostitele leží přes datum");
+  kontrola(/\.qz-shell:has\(\.dn-vysledek\) > \.qz-host \{ display: none; \}/.test(css),
+    "výsledek dne: hostitel s bublinou je zase vidět (hráč 16. 12. ho sundal)");
   kontrola(/dn-ulozobr/.test(SRC_KVIZ) && /dn-ulozmisto/.test(SRC_KVIZ) && /dn-vyhody/.test(SRC_KVIZ)
     && /\.kz-karta\.dn-ulozit \{[^}]*flex-direction: column/.test(css),
     "výsledek dne: výzva k přihlášení přišla o obrázek, místo nebo důvody, nebo se karta rozjela do řádku");
-  kontrola(/\.dn-rozbor \.zk-rev \{[^}]*grid-template-columns: 300px/.test(css), "výsledek dne: obrázky v přehledu otázek jsou zase malé");
+  kontrola(/\.dn-rozbor \.zk-rev \{[^}]*grid-template-columns: minmax\(0, 1fr\);/.test(css),
+    "výsledek dne: obrázek v přehledu otázek už není přes celou šířku nad textem");
+
+  // Výsledek dne nesmí prozradit, že hrálo málo lidí (hráč 2026-12-16: „aby člověk neměl pocit,
+  // že hraje sám“). Pod deseti hráči se mluví jen o správných odpovědích, nikdy o počtu.
+  {
+    const ts = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function srovnani("), SRC_KVIZ.indexOf("function vysledekDne("));
+    kontrola(!/První dnešní výsledek|není koho porazit|dalšího hráče|dalších hráčů/.test(bezKomentaru(SRC_KVIZ)),
+      "výsledek dne zase prozrazuje, že hrálo málo lidí (první výsledek / z N dalších hráčů)");
+    kontrola(/var MALO_HRACU = 10;/.test(SRC_KVIZ) && /ja\.pocet < MALO_HRACU/.test(ts) && !/ja\.horsich/.test(ts),
+      "výsledek dne: srovnání s ostatními se ukazuje i při malém počtu hráčů");
+  }
 
   // OBRÁZKOVÁ OTÁZKA (pilot 2026-12-15): obrázek je zadání, vlajka přijde až po odpovědi.
   const obrId = new RegExp((SRC.match(/const jeObrazkova = q => \/(.*?)\/\.test/) || [0, "^$"])[1]);

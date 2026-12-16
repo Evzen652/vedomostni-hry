@@ -2795,7 +2795,7 @@
   "section": "Umění",
   "difficulty": 3,
   "type": "vyber",
-  "question": "Které čtyři slavné obrazy si sedly do kavárny?",
+  "question": "Do kavárny si zašly čtyři slavné obrazy, protože v muzeu se nudily. Které?",
   "answer": "Mona Lisa · Výkřik · Zrození Venuše · Stvoření Adama",
   "distractors": [
    "Hvězdná noc",
@@ -2806,8 +2806,8 @@
    "Poslední večeře"
   ],
   "quip_correct": "Všechny čtyři. V Louvru by ti nabídli místo průvodce.",
-  "quip_wrong": "Některý obraz se schoval mezi hosty. Kavárna se vyplatí projít ještě jednou.",
-  "explanation": "U stolku se tajemně usmívá Mona Lisa, na schodech si drží tváře postava z Výkřiku a číšník přiváží na vozíku Venuši v mušli. Uprostřed sálu si číšník a host podávají ukazováčky jako na Michelangelově Stvoření Adama.",
+  "quip_wrong": "Některý obraz se schoval mezi hosty. Mona Lisa se tomu tajemně usmívá.",
+  "explanation": "U stolku se tajemně usmívá Mona Lisa, nejspíš kvůli účtu. Na schodech si drží tváře postava z Výkřiku, protože espresso stojí sedm eur. Číšník přiváží na vozíku Venuši v mušli a uprostřed sálu si číšník a host podávají ukazováčky jako na Michelangelově Stvoření Adama, jen jde o spropitné.",
   "about": "obrazech v kavárně",
   "more_fact": "Mona Lisa byla v roce 1911 ukradena z Louvru. Vrátila se až po dvou letech a teprve krádež z ní udělala nejslavnější obraz světa."
  },
@@ -2818,7 +2818,7 @@
   "section": "Umění",
   "difficulty": 3,
   "type": "vyber",
-  "question": "Kterých pět slavných soch předvádějí živé sochy na náměstí?",
+  "question": "Na náměstí vydělávají živé sochy na drobné. Kterých pět slavných soch předvádějí?",
   "answer": "Michelangelův David · Myslitel · Venuše Mélská · Diskobolos · Malá mořská víla",
   "distractors": [
    "Socha svobody",
@@ -2828,9 +2828,78 @@
    "Pietà"
   ],
   "quip_correct": "Všech pět. Do klobouku ti hodí minci i holubi.",
-  "quip_wrong": "Nějaká socha se ti pohnula z očí. Náměstí se vyplatí projít ještě jednou.",
-  "explanation": "Vlevo nahoře stojí mladík s prakem přes rameno jako Michelangelův David a uprostřed sedí muž s bradou na pěsti jako Rodinův Myslitel. Na schodech stojí žena bez paží jako Venuše Mélská, vpravo se napřahuje Diskobolos a vlevo dole sedí na kameni Malá mořská víla.",
+  "quip_wrong": "Nějaká socha se ti pohnula z očí. Což by živá socha dělat neměla.",
+  "explanation": "Vlevo nahoře stojí mladík s prakem přes rameno jako Michelangelův David a je mu trochu zima. Uprostřed sedí muž s bradou na pěsti jako Rodinův Myslitel a přemýšlí, proč tohle dělá. Na schodech stojí žena bez paží jako Venuše Mélská, takže drobné jí musí do klobouku hodit někdo jiný, vpravo se napřahuje Diskobolos a vlevo dole sedí na kameni Malá mořská víla.",
   "about": "sochách na náměstí",
   "more_fact": "Michelangelův David je vysoký přes pět metrů a vznikl z kusu mramoru, který předtím dva sochaři odložili jako nepoužitelný."
+ },
+ {
+  "id": "it-o-zatoulane-stavby",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Místa",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Italské městečko jako z pohlednice. Až na čtyři stavby, které sem zjevně přijely na dovolenou a zapomněly odjet. Které to jsou?",
+  "answer": "Eiffelova věž · Big Ben · Socha Svobody · Tádž Mahal",
+  "distractors": [
+   "Opera v Sydney",
+   "Kreml",
+   "Akropole",
+   "Pyramidy v Gíze",
+   "Machu Picchu",
+   "Velká čínská zeď"
+  ],
+  "quip_correct": "Všechny čtyři. Italské památkáře teď čeká dlouhá porada.",
+  "quip_wrong": "Nějaká stavba se ti schovala za prádlem. V Itálii se za prádlem schová všechno.",
+  "explanation": "Eiffelova věž se vmáčkla mezi domy a místní na ni věší prádlo, protože co by s ní jinak dělali. Big Ben dělá zvonici kostelu a ani se nemusel učit italsky. Socha Svobody stojí v kašně a pochodeň vyměnila za kornout zmrzliny, což je v Itálii vlastně pochopitelné. A Tádž Mahal prodává gelato. Taky pochopitelné.",
+  "about": "zatoulaných stavbách",
+  "more_fact": "Socha Svobody je dar Francie a její kostru navrhl Gustave Eiffel. Dvě ze čtyř zatoulaných staveb tak mají společného otce."
+ },
+ {
+  "id": "it-o-v-pise",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Šikmá věž v Pise stojí 800 let, a za tu dobu viděla všechno. Které čtyři turistické trapasy právě sleduje?",
+  "answer": "Podpírání věže na fotce · Bloudění s papírovou mapou · Ponožky v sandálech · Selfie tyč v cizím obličeji",
+  "distractors": [
+   "Krmení holubů",
+   "Spálená záda",
+   "Ztracený pas",
+   "Utržené kolečko kufru",
+   "Koupání v kašně",
+   "Hádka o účet"
+  ],
+  "quip_correct": "Všechny čtyři. A teď ruku na srdce, kolik z nich máš ve vlastním albu?",
+  "quip_wrong": "Nějaký trapas ti unikl. Turisté jich vyrábějí víc, než se vejde na jeden obrázek.",
+  "explanation": "Řada turistů vlevo podpírá věž, a jeden z nich ve skutečnosti tlačí do chodce, který si jen šel pro chleba. Pán uprostřed studuje papírovou mapu s výrazem člověka, který právě objevil, že sever existuje. Dole pózuje hrdý majitel bílých ponožek v sandálech a vpravo selfie tyč zasahuje kolemjdoucí do oka. Věž se naklání dál. Nejspíš studem.",
+  "about": "turistických trapasech",
+  "more_fact": "Šikmou věž v Pise se během 90. let podařilo narovnat asi o 40 centimetrů. Úplně rovně ji ale nikdo mít nechce, rovná věž by nikoho nezajímala."
+ },
+ {
+  "id": "it-o-italske-hrichy",
+  "cc": "it",
+  "country": "Itálie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Italská trattoria, kde se těstoviny vaří s láskou a turisté je ničí s nadšením. Které čtyři kulinářské hříchy se tu právě dějí?",
+  "answer": "Cappuccino po večeři · Ananas na pizze · Krájení špaget nožem · Kečup na těstoviny",
+  "distractors": [
+   "Parmazán na rybí těstoviny",
+   "Lámání špaget do hrnce",
+   "Smetana do carbonary",
+   "Espresso s sebou do kelímku",
+   "Olivový olej na zmrzlinu",
+   "Pizza nožem a vidličkou"
+  ],
+  "quip_correct": "Všechny čtyři. V Itálii by tě za to nezavřeli, jen by ti už nikdy nenalili.",
+  "quip_wrong": "Nějaký hřích ti unikl. Italská babička by ho našla hned a pak se dlouho modlila.",
+  "explanation": "Vlevo dole si turista objednal cappuccino po večeři a číšník pláče do ubrousku, protože mléko po poledni je v Itálii téměř zločin. U pece pokládá jiný na pizzu ananas a pizzaiolo se chytá za hlavu. Uprostřed krájí host špagety nožem a italská babička se chytá za srdce. A vpravo stříká turista na těstoviny kečup, zatímco si číšník rve vlasy. Nic mu po tom večeru nezbude.",
+  "about": "kulinářských hříších",
+  "more_fact": "Pizza s ananasem a šunkou se jmenuje havajská, ale vymyslel ji v roce 1962 Řek Sam Panopoulos v Kanadě. S Itálií ani s Havají nemá nic společného."
  }
 ]

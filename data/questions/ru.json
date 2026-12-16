@@ -4555,7 +4555,7 @@
   "section": "Kultura & tradice",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Které čtyři ruské pohádky se schovaly na zimním trhu?",
+  "question": "Ruský zimní trh: mráz, čaj a čtyři pohádky, kterým zima vůbec nevadí. Které?",
   "answer": "Baba Jaga · Mrazík · O veliké řepě · Koloboček",
   "distractors": [
    "Popelka",
@@ -4566,9 +4566,32 @@
    "Kocour v botách"
   ],
   "quip_correct": "Všechny čtyři. Děda Mráz ti nadělí i bez básničky.",
-  "quip_wrong": "Nějaká pohádka zapadla sněhem. Trh se vyplatí projít ještě jednou.",
-  "explanation": "Nad stánky letí Baba Jaga v hmoždíři a u lesa stojí její chaloupka na kuří nožce. Na zamrzlém rybníku zmrazuje Děda Mráz louži holí, vpravo tahá celá rodina se psem a kočkou obří řepu a po cestě se kutálí kulatý bochánek přímo k lišce.",
+  "quip_wrong": "Nějaká pohádka zapadla sněhem. Toho je v Rusku dost.",
+  "explanation": "Nad stánky letí Baba Jaga v hmoždíři a vpravo nahoře u lesa na ni čeká chaloupka na kuří nožce. Na zamrzlém rybníku zmrazuje Děda Mráz louži holí, jako by tu ledu nebylo dost, vpravo tahá celá rodina se psem a kočkou obří řepu a po cestě se kutálí kulatý bochánek přímo k lišce. Neskončí to dobře.",
   "about": "pohádkách na zimním trhu",
   "more_fact": "Mrazík z roku 1964 se v Česku vysílá každé Vánoce. V Rusku přitom tak slavný není jako u nás."
+ },
+ {
+  "id": "ru-o-transsib",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Moskva – Vladivostok: sedm dní ve vlaku s cizími lidmi. Které čtyři rituály pomáhají přežít?",
+  "answer": "Čaj ze samovaru · Nudle z kelímku · Partie šachů · Sušení ponožek",
+  "distractors": [
+   "Hraní na kytaru",
+   "Mariáš",
+   "Koupání v jezeře",
+   "Kontrola pasů",
+   "Vaření boršče",
+   "Zpěv v jídelním voze"
+  ],
+  "quip_correct": "Všechny čtyři. Do Vladivostoku zbývá už jen šest dní.",
+  "quip_wrong": "Nějaký rituál ti ujel. Nevadí, vlak jede týden, stihneš to.",
+  "explanation": "Vlevo nalévají cestující čaj ze samovaru, protože čaj je v Rusku odpověď na všechno, včetně sedmi dní ve vlaku. Pán ve šusťákovce srká nudle z kelímku, třetí den po sobě. Dva cizí lidé hrají šachy a do Vladivostoku se z nich stanou nejlepší přátelé nebo nepřátelé. A vpravo se na provázku přes kupé suší ponožky. Spolucestující to nesou statečně.",
+  "about": "rituálech ve vlaku",
+  "more_fact": "Transsibiřská magistrála z Moskvy do Vladivostoku měří přes 9 200 kilometrů a protíná sedm časových pásem. Vlak jede zhruba týden."
  }
 ]

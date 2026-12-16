@@ -2582,7 +2582,7 @@
   "section": "Místa",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Kterých pět slavných staveb upekli cukráři na soutěž?",
+  "question": "Cukrářská soutěž: pět slavných staveb z dortu a porota, která má hlad. Které stavby se pečou?",
   "answer": "Eiffelova věž · Šikmá věž v Pise · Big Ben · Socha svobody · Opera v Sydney",
   "distractors": [
    "Koloseum",
@@ -2591,9 +2591,9 @@
    "Burdž Chalífa",
    "Sagrada Família"
   ],
-  "quip_correct": "Všech pět. Porota ti dává plný počet bodů i kousek z každého dortu.",
-  "quip_wrong": "Některý dort se schoval mezi obyčejnými. Stan se vyplatí projít ještě jednou.",
-  "explanation": "Vlevo stojí čokoládová Eiffelova věž a cukrář se zoufale snaží udržet nakloněnou věž z Pisy. Vzadu vpravo se tyčí Big Ben s parlamentem, uprostřed zelená Socha svobody s pochodní a vpravo opera ze Sydney se střechami jako plachty.",
+  "quip_correct": "Všech pět. Porota ti dává plný počet bodů a kousek z každého dortu.",
+  "quip_wrong": "Některý dort se schoval mezi obyčejnými. Nebo ho už někdo snědl.",
+  "explanation": "Vlevo stojí čokoládová Eiffelova věž a cukrář se zoufale snaží udržet věž z Pisy, která se naklání i v marcipánu. Vzadu vpravo se tyčí Big Ben s parlamentem, uprostřed zelená Socha svobody s pochodní a vpravo opera ze Sydney se střechami jako plachty. Porota zatím ochutnala jen základy.",
   "about": "stavbách na cukrářské soutěži",
   "more_fact": "Eiffelova věž je v létě o patnáct centimetrů vyšší než v zimě, protože se železo v teple roztahuje."
  },
@@ -2604,7 +2604,7 @@
   "section": "Umění",
   "difficulty": 3,
   "type": "vyber",
-  "question": "Kterých pět románů Julese Verna se schovalo v zábavním parku?",
+  "question": "Zábavní park, kde atrakce navrhoval Jules Verne. Kterých pět jeho románů tu najdeš?",
   "answer": "Dvacet tisíc mil pod mořem · Pět neděl v balóně · Ze Země na Měsíc · Cesta kolem světa za osmdesát dní · Cesta do středu Země",
   "distractors": [
    "Ostrov pokladů",
@@ -2614,9 +2614,55 @@
    "Děti kapitána Granta"
   ],
   "quip_correct": "Všech pět. Kapitán Nemo by tě vzal na palubu.",
-  "quip_wrong": "Nějaký román se schoval mezi atrakcemi. Park se vyplatí projít ještě jednou.",
-  "explanation": "V rybníku se vynořuje železná ponorka, nad parkem letí balon a z kopce vystřelilo dělo projektil k Měsíci. Vpravo jede gentleman v cylindru na slonovi a kouká na hodinky a do kouřícího kráteru sestupují badatelé s lucernami.",
+  "quip_wrong": "Nějaký román se schoval mezi atrakcemi. Nejspíš stojí ve frontě.",
+  "explanation": "V rybníku se vynořuje železná ponorka, nad parkem letí balon a z kopce vystřelilo dělo projektil k Měsíci, bez bezpečnostních pásů. Vpravo jede gentleman v cylindru na slonovi a kouká na hodinky, protože mu zbývá jen osmdesát dní, a do kouřícího kráteru sestupují badatelé s lucernami.",
   "about": "románech v zábavním parku",
   "more_fact": "Fileas Fogg vyhrál sázku jen díky datové hranici. Cestou na východ získal jeden den navíc a v cíli si myslel, že přijel pozdě."
+ },
+ {
+  "id": "fr-o-hotelova-snidane",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Jídlo",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Francouzský hotel, snídaně formou bufetu, kontinentální kuchyně. Tedy prý. Která čtyři cizí jídla tu rozhodně nemají co dělat?",
+  "answer": "Sushi · Tacos · Preclík · Paella",
+  "distractors": [
+   "Pizza",
+   "Gyros",
+   "Pelmeně",
+   "Hamburger",
+   "Kebab",
+   "Špagety"
+  ],
+  "quip_correct": "Všechna čtyři. Kontinentální snídaně se rozšířila na všechny kontinenty.",
+  "quip_wrong": "Něco ti zmizelo z bufetu. Pán v županu byl rychlejší.",
+  "explanation": "Pán v županu staví ze sushi věž, protože je to all inclusive a on to hodlá vytěžit. Dítě u stolu vysypává tacos na ubrus, chlapík vpravo nosí preclík kolem krku jako olympijskou medaili za přejedení a u paelly vypukla válka o poslední krevetu. Croissant si nevzal nikdo.",
+  "about": "jídlech na hotelové snídani",
+  "more_fact": "Paella je původně jídlo z Valencie a vaří se v mělké pánvi, které se taky říká paella. Rýže se v ní nemíchá, aby se u dna udělala křupavá kůrčička."
+ },
+ {
+  "id": "fr-o-muzeum",
+  "cc": "fr",
+  "country": "Francie",
+  "section": "Umění",
+  "difficulty": 1,
+  "type": "vyber",
+  "question": "Pařížské muzeum: tisíce uměleckých děl a návštěvníci, kteří se na ně dívají přes telefon. Které čtyři klasické muzejní chvíle tu najdeš?",
+  "answer": "Mobily před malým obrazem · Manžel spící na lavičce · Objímání sochy · Průvodce s deštníkem",
+  "distractors": [
+   "Fronta na toalety",
+   "Dítě kreslící na zeď",
+   "Spuštěný alarm",
+   "Svačina v sále",
+   "Selfie s průvodcem",
+   "Ztracené dítě"
+  ],
+  "quip_correct": "Všechny čtyři. A obrazy? Nevadí, ty tu stejně nikdo nevidí.",
+  "quip_wrong": "Něco ti uteklo. Zkus to přes mobil, tady to tak dělají všichni.",
+  "explanation": "Vlevo zvedá dav mobily nad hlavu před jedním malým obrazem, který pak doma nikdo neuvidí, protože fotek je čtyři sta. Manžel za stěnou spí na lavičce mezi taškami, umění má rád hlavně vsedě. Vpravo objímá dítě mramorovou sochu a hlídač k ní běží rychlostí, kterou od něj nikdo nečekal. A průvodkyně se žlutým deštníkem vede hada turistů kolem všeho, co by stálo za zastavení.",
+  "about": "chvílích v muzeu",
+  "more_fact": "Mona Lisa v Louvru měří jen asi 77 krát 53 centimetrů a visí za neprůstřelným sklem. Většina návštěvníků ji vidí z několika metrů přes stovky telefonů."
  }
 ]

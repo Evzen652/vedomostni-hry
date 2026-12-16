@@ -825,7 +825,10 @@ window.ZKKviz = (function () {
         ((googlem || P.facebook) && P.email ? '<p class="kz-nebo">' + T("Nebo e-mailem") + "</p>" : "") +
         (P.email ? '<div class="kz-emailrad" id="kz-emailrad">' +
           '<input class="qz-pname-in" id="kz-email" type="email" autocomplete="email" maxlength="254" aria-label="' + T("E-mail") + '" placeholder="' + T("Tvůj e-mail") + '">' +
-          '<button class="qz-more" id="kz-poslat">' + T("Poslat odkaz") + "</button></div>" : "") +
+          // „Poslat odkaz“ se četlo, jako by hráč odkaz někomu posílal (hráč 16. 12.: „nějak
+          // jednoznačně!“). Tlačítko říká, co se stane, a řádek pod ním jak.
+          '<button class="qz-more" id="kz-poslat">' + T("Přihlásit se") + "</button></div>" +
+          '<p class="kz-tichy kz-emailjak" id="kz-emailjak">' + T("Pošleme ti e-mail s odkazem. Klepneš na něj a je hotovo, žádné heslo.") + "</p>" : "") +
         '<p class="qz-vyzvachyba" role="alert">' + esc(typeof hlaskaPrihlaseni === "function" ? hlaskaPrihlaseni() : hlaskaPrihlaseni) + "</p>" +
         '<p class="kz-souhlas">' + T('Přihlášením souhlasíš s <a href="/podminky" target="_blank" rel="noopener">Podmínkami použití</a> a profil je od 13 let.') + "</p>" +
         (PIN_ODKAZ ? '<button class="kz-pinodkaz" id="kz-pinukaz">' + T("Nebo přezdívka a PIN") + "</button>" +
@@ -891,7 +894,8 @@ window.ZKKviz = (function () {
         chybaEl.textContent = velke((r.body && r.body.error) || T("Odkaz se nepodařilo poslat."));
         return;
       }
-      var rad = el.querySelector("#kz-emailrad");
+      var rad = el.querySelector("#kz-emailrad"), jak = el.querySelector("#kz-emailjak");
+      if (jak) jak.remove();
       rad.outerHTML = '<p class="kz-ok kz-odeslano">' + T("Odkaz je na cestě do <b>{email}</b>.", { email: esc(email) }) + "</p>" +
         '<p class="kz-tichy">' + T("Po otevření odkazu tě appka přihlásí. Nic nedorazilo? Mrkni do hromadné pošty a spamu.") + "</p>" +
         (r.body.dev_odkaz ? '<p class="kz-tichy"><a href="' + esc(r.body.dev_odkaz) + '" id="kz-devodkaz">' + T("Otevřít odkaz (jen lokální vývoj)") + "</a></p>" : "");
@@ -2144,13 +2148,52 @@ window.ZKKviz = (function () {
     kazdych(1000, tik);
   }
 
-  // Jak výsledek pojmenovat. Procento má smysl až od pár lidí. Počítají se i hosté; místo
-  // v pořadí (jen hráči s přezdívkou) stojí zvlášť, ať se ta dvě čísla nepletou.
+  // Jak výsledek pojmenovat. Počítají se i hosté; místo v pořadí (jen hráči s přezdívkou)
+  // stojí zvlášť, ať se ta dvě čísla nepletou.
+  // Dokud dohrálo málo lidí, NESMÍ věta prozradit, kolik jich je (hráč 2026-12-16: „aby člověk
+  // neměl pocit, že hraje sám“). „První dnešní výsledek“ i „z 3 dalších hráčů“ jsou proto pryč
+  // a pod deseti hráči se mluví jen o tom, jak se hráči dařilo.
+  var MALO_HRACU = 10;
   function srovnani(ja) {
-    if (ja.pocet <= 1) return T("První dnešní výsledek je tvůj. Zatím není koho porazit.");
-    if (ja.pocet < 10 && ja.horsich) return N(ja.pocet - 1, "Lepší výsledek než {k} z {n} dalšího hráče", "Lepší výsledek než {k} z {n} dalších hráčů", "Lepší výsledek než {k} z {n} dalších hráčů", { k: ja.horsich });
-    if (!ja.lepsi_nez) return T("Dnes je svět o kus napřed. Zítra je nová šance.");
+    if (ja.pocet < MALO_HRACU || !ja.lepsi_nez) {
+      // Pořadí má přednost před počtem správných: kdo vede, nesmí slyšet, že se mu nedařilo
+      // (hráč: „když jsem první, tak proč“). Věty neprozradí, kolik lidí hrálo.
+      var konec = K && K.konec_at && ted() >= K.konec_at;
+      if (ja.misto === 1) return konec ? T("Nejlepší výsledek dne. Tohle se počítá.") : T("Zatím vedeš. Do půlnoci to ale může kdokoli přepsat.");
+      if (ja.misto === 2 || ja.misto === 3) return konec ? T("Na stupních vítězů. Pěkná práce.") : T("Zatím na stupních vítězů. Do půlnoci se to může hnout.");
+      var s = ja.spravne || 0;
+      if (s >= 9) return T("Skoro celý svět v malíčku.");
+      if (s >= 7) return T("Pěkná výprava. S tímhle se dá cestovat.");
+      if (s >= 4) return T("Půlka světa zmapovaná, zbytek počká na zítřek.");
+      return T("Dnes to byla spíš procházka v mlze. Zítra se vyjasní.");
+    }
     return T("Lepší výsledek než {p} % hráčů", { p: ja.lepsi_nez });
+  }
+
+  // Výzva k profilu pod „N. místo“ (hráč 16. 12.: „těch hlášek by mělo být i víc“). Střídá se
+  // PO DNECH, ne při každém načtení: kdo si stránku obnoví, nemá vidět, že se věta mění.
+  // Bez rodu a bez slova „přezdívka“; kdo vede, tomu se nemluví o dohánění.
+  var VYZVY_PRVNI = [
+    "Zatím cestuješ inkognito. S profilem se objevíš v pořadí a ostatní uvidí, koho mají dohánět.",
+    "Zatím je to vítězství bez svědků. S profilem se zapíšeš do pořadí a všichni uvidí, kdo dnes vede.",
+    "Vedeš, jenže o tom zatím ví jen tvůj prohlížeč. Ukaž se v pořadí a nech ostatní, ať se snaží.",
+    "Zlatá medaile zatím čeká na celnici. S profilem si ji vyzvedneš a ostatní budou mít koho porážet.",
+    "Takový výsledek je škoda nechat v šuplíku. S profilem ho uvidí celé pořadí.",
+    "Na prvním místě zatím sedíš bez pasu. S profilem tě uvidí všichni a budou vědět, koho mají shodit."
+  ];
+  var VYZVY_DALSI = [
+    "Zatím cestuješ inkognito. S profilem se objevíš v pořadí a uvidíš, koho máš dohánět.",
+    "Bez profilu jedeš načerno. S ním se zapíšeš do pořadí a můžeš začít předjíždět.",
+    "Zatím o tom víš jen ty a tvůj prohlížeč. S profilem se zařadíš mezi ostatní cestovatele.",
+    "Tohle místo je zatím jen tužkou na mapě. S profilem ho zapíšeš inkoustem a můžeš se posouvat výš.",
+    "Bez profilu cestuješ bez razítek v pasu. S ním se objevíš v pořadí a uvidíš, na koho se dotahuješ.",
+    "Zatím stojíš mimo startovní listinu. S profilem se do ní zapíšeš a půjdeš s ostatními do křížku."
+  ];
+  function vyzvaKProfilu(prvni) {
+    // Pořadové číslo dne od roku 1970: každý den další věta, po šesti dnech znovu od začátku.
+    var sada = prvni ? VYZVY_PRVNI : VYZVY_DALSI, d = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String((K && K.id) || ""));
+    var den = d ? Math.round(Date.UTC(+d[1], d[2] - 1, +d[3]) / 864e5) : 0;
+    return T(sada[den % sada.length]);
   }
 
   function vysledekDne() {
@@ -2170,8 +2213,9 @@ window.ZKKviz = (function () {
     var trefy =d.rozbor.map(function (p) { return !!p.a.ja.correct; });
     // „Trefilo 100 % hráčů“ od jednoho člověka nic neříká; úspěšnost až od pěti odpovědí.
     d.rozbor.forEach(function (p) { if (p.a.odpovedelo < 5) p.a.odpovedelo = 0; });
-    say(ja.spravne >= 8 ? T("No teda! Tenhle svět znáš.") : ja.spravne >= 5 ? T("Slušná cesta. Mapu držíš správnou stranou nahoru.")
-      : T("Svět je velký. Zítra ho zkusíme znovu."));
+    // Hostitel na výsledku dne mlčí a není vidět (hráč 16. 12.): výkon hodnotí věta pod
+    // kostičkami a sova by to říkala podruhé. Viz .dn-vysledek v quiz.css.
+    say("");
     body.innerHTML =
       '<div class="qz-screen qz-end kz-wrap dn-vysledek">' +
       '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
@@ -2195,7 +2239,7 @@ window.ZKKviz = (function () {
         (poPulnoci ? '<p class="dn-uloznadpis">' + T("Zítra o vítěze dne") + "</p>"
           : '<p class="kz-stitek">' + T("V dnešním pořadí by to bylo") + "</p>" +
             '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) + "</p>" +
-            '<p class="dn-uloztext">' + T("Bez přezdívky ho ale nikdo neuvidí. Zapiš se do půlnoci a hraješ o vítěze dne.") + "</p>") +
+            '<p class="dn-uloztext">' + vyzvaKProfilu(ja.misto === 1) + "</p>") +
         '<ul class="dn-vyhody"><li>' + T("Místo v pořadí dne i týdne") + "</li><li>" + T("Šance na vítěze dne") + "</li><li>" +
           T("Dny v řadě, které nezmizí") + "</li></ul>" +
         '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>' : "") +
@@ -2219,7 +2263,7 @@ window.ZKKviz = (function () {
     body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.addEventListener("click", function () { kresliPoradi(b.dataset.p); }); });
     kresliPoradi("poradi");
     var login = body.querySelector("#dn-prihlaska");
-    if (login) prihlasovani(login, T("Stačí e-mail. Přezdívku si zvolíš hned potom."));
+    if (login) prihlasovani(login, T("Stačí e-mail. Pod jakým jménem budeš cestovat, si vybereš hned potom. Klidně Kapitán Kompas."));
     // Kostička sjede na svou otázku v přehledu a krátce ji zvýrazní.
     body.querySelectorAll(".dn-tecky button").forEach(function (b) {
       b.addEventListener("click", function () {

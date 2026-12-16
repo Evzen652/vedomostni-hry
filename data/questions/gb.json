@@ -2821,7 +2821,7 @@
   "section": "Lidé",
   "difficulty": 3,
   "type": "vyber",
-  "question": "Kterých pět slavných vědců přišlo na zahradní slavnost?",
+  "question": "Na zahradní slavnost pozvali pět největších vědců. Které? Jeden z nich se koupe ve vaně.",
   "answer": "Isaac Newton · Archimédés · Ivan Pavlov · Benjamin Franklin · Marie Curie-Skłodowská",
   "distractors": [
    "Albert Einstein",
@@ -2831,8 +2831,8 @@
    "Gregor Mendel"
   ],
   "quip_correct": "Všech pět. Nobelova cena se zatím nekoná, ale chlebíček si vezmi.",
-  "quip_wrong": "Někdo z géniů se schoval za dortem. Zahrada se vyplatí projít ještě jednou.",
-  "explanation": "Pod jabloní sedí Newton, kterému právě spadlo jablko na hlavu, a z vany vyskakuje Archimédés. Pavlov zvoní na psa, který už slintá, Franklin pouští v bouřce draka s klíčem a Marie Curie drží misku, která zeleně září.",
+  "quip_wrong": "Někdo z géniů se schoval za dortem. Génius ví, kde je dort.",
+  "explanation": "Pod jabloní sedí Newton, kterému právě spadlo jablko na hlavu i s celou gravitací. Z vany vyskakuje Archimédés a nese dobrou zprávu i mokrou podlahu. Pavlov zvoní na psa, který už slintá, Franklin pouští v bouřce draka s klíčem, což doma nezkoušejte, a Marie Curie drží misku, která zeleně září. Na chlebíčky se nikdo neptá.",
   "about": "vědcích na zahradní slavnosti",
   "more_fact": "Marie Curie-Skłodowská je dodnes jediný člověk, který dostal Nobelovu cenu ve dvou různých vědách: za fyziku a za chemii."
  },
@@ -2843,7 +2843,7 @@
   "section": "Umění",
   "difficulty": 3,
   "type": "vyber",
-  "question": "Kterých pět slavných knih se schovalo v čítárně?",
+  "question": "V čítárně je ticho, protože pět slavných knih právě ožilo. Kterých?",
   "answer": "Don Quijote · Proměna · Robinson Crusoe · Bílá velryba · Alenka v říši divů",
   "distractors": [
    "Ostrov pokladů",
@@ -2853,8 +2853,8 @@
    "Dvacet tisíc mil pod mořem"
   ],
   "quip_correct": "Všech pět. Knihovnice ti prodlouží výpůjčku bez upomínky.",
-  "quip_wrong": "Nějaká kniha zůstala zavřená. Čítárna se vyplatí projít ještě jednou.",
-  "explanation": "Rytíř s kopím útočí na větrák a za ním jede zbrojnoš na oslíkovi jako v Donu Quijotovi. Na pohovce leží obří brouk z Kafkovy Proměny, trosečník s papouškem zírá na stopu v podlaze, jednonohý kapitán Achab se mračí na bílou velrybu v akváriu a mezi stoly pospíchá bílý králík s kapesními hodinkami.",
+  "quip_wrong": "Nějaká kniha zůstala zavřená. Jako většina knih v čítárně.",
+  "explanation": "Rytíř s kopím útočí na větrák a za ním jede zbrojnoš na oslíkovi, Don Quijote zase vidí obra. Na pohovce leží obří brouk z Kafkovy Proměny a nikdo se ho neodváží zeptat, jestli je v pořádku. Trosečník s papouškem zírá na stopu v podlaze, jednonohý kapitán Achab se mračí na bílou velrybu v akváriu a mezi stoly pospíchá bílý králík s kapesními hodinkami, protože i v čítárně má zpoždění.",
   "about": "knihách v čítárně",
   "more_fact": "Kafka nechtěl, aby se brouk z Proměny kreslil. Nakladateli napsal, že obálka nesmí ukázat ani samotný hmyz."
  },
@@ -2865,7 +2865,7 @@
   "section": "Umění",
   "difficulty": 3,
   "type": "vyber",
-  "question": "Kterých pět Shakespearových her se schovalo na trhu?",
+  "question": "Na anglickém trhu se prodává zelenina a zadarmo se hraje pět Shakespearových her. Kterých?",
   "answer": "Romeo a Julie · Hamlet · Macbeth · Sen noci svatojánské · Bouře",
   "distractors": [
    "Othello",
@@ -2875,9 +2875,77 @@
    "Mnoho povyku pro nic"
   ],
   "quip_correct": "Všech pět. Divadlo Globe by ti dalo místo v první řadě.",
-  "quip_wrong": "Nějaká hra zůstala za oponou. Trh se vyplatí projít ještě jednou.",
-  "explanation": "Pod balkonem natahuje Romeo ruce k Julii a na hřbitovní zídce rozjímá Hamlet nad lebkou. V koutě míchají kotel tři čarodějnice z Macbetha, mezi květinami sedí tkadlec s oslí hlavou z Snu noci svatojánské a v sudu s vodou se zmítá loď jako v Bouři.",
+  "quip_wrong": "Nějaká hra zůstala za oponou. Být, či nebýt nalezena, to je oč tu běží.",
+  "explanation": "Pod balkonem natahuje Romeo ruce k Julii a ještě netuší, jak to skončí. Na hřbitovní zídce rozjímá Hamlet nad lebkou, jestli koupit, či nekoupit. V koutě míchají kotel tři čarodějnice z Macbetha, mezi květinami sedí tkadlec s oslí hlavou ze Snu noci svatojánské a v sudu s vodou se zmítá loď jako v Bouři.",
   "about": "hrách na trhu",
   "more_fact": "Shakespeare obohatil angličtinu o stovky slov a rčení. Bez něj by Angličané neměli třeba slovo „lonely“."
+ },
+ {
+  "id": "gb-o-ztraty-a-nalezy",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Umění",
+  "difficulty": 1,
+  "type": "vyber",
+  "question": "Ztráty a nálezy na londýnském letišti: deštníky, kufry, plyšáci a čtyři věci, kvůli kterým se pohádky málem nedohrály. Čí to jsou?",
+  "answer": "Popelka · Aladin · Mary Poppins · Červená Karkulka",
+  "distractors": [
+   "Sněhurka",
+   "Pinocchio",
+   "Petr Pan",
+   "Alenka",
+   "Šípková Růženka",
+   "Kocour v botách"
+  ],
+  "quip_correct": "Všichni čtyři. Na tu přepážku patří spíš ty než úředník s čajem.",
+  "quip_wrong": "Něco ti zůstalo ve ztrátách. Vyzvedni si to do třiceti dnů, pak to propadne.",
+  "explanation": "Na přepážce leží skleněný střevíček, takže princ zase objíždí království s botou v ruce. Na polici odpočívá létající koberec s lampou, nejspíš neprošel kontrolou příručních zavazadel. Deštník s papouščí hlavou se vznáší sám a čeká, až si pro něj chůva přiletí, a košík s červenou pelerínkou tu nechala holčička, co měla jít rovnou k babičce. Nešla.",
+  "about": "zapomenutých věcech",
+  "more_fact": "Popelčin střevíček je skleněný hlavně díky Charlesi Perraultovi. Ve starších verzích pohádky bývá zlatý nebo kožešinový."
+ },
+ {
+  "id": "gb-o-britske-zvyky",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Kultura & tradice",
+  "difficulty": 1,
+  "type": "vyber",
+  "question": "Na jedné londýnské ulici se sešly čtyři věci tak britské, že víc už to nejde. Které?",
+  "answer": "Dvoupatrový autobus · Spořádaná fronta · Čaj s mlékem · Deštník i za sluníčka",
+  "distractors": [
+   "Siesta po obědě",
+   "Gondoly na kanálu",
+   "Líbání na tváře",
+   "Smlouvání o cenu",
+   "Večeře po desáté",
+   "Tuk-tuky"
+  ],
+  "quip_correct": "Všechny čtyři. Brit by ti poděkoval a pak se omluvil, že děkuje.",
+  "quip_wrong": "Něco jsi přehlédl. Brit by se ti za to omluvil.",
+  "explanation": "Vlevo projíždí červený dvoupatrový autobus. U zastávky stojí nekonečná spořádaná fronta, a kdo by se do ní chtěl předbíhat, toho ostatní bez jediného slova probodnou pohledem. V kavárně vpravo dole přilévá dáma mléko do čaje a uprostřed nese pán za plného slunce otevřený deštník. Jen pro jistotu, je to přece Londýn.",
+  "about": "britských zvycích",
+  "more_fact": "Britové prý pijí kolem sto milionů šálků čaje denně a většinou s mlékem. Spor, jestli mléko přilít dřív, nebo až po čaji, trvá dodnes."
+ },
+ {
+  "id": "gb-o-mlha-detektivu",
+  "cc": "gb",
+  "country": "Spojené království",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Londýn, mlha, noc. Ulicí se potuluje pět slavných detektivů v přísném utajení. Kteří?",
+  "answer": "Sherlock Holmes · Hercule Poirot · Slečna Marplová · Poručík Columbo · Komisař Maigret",
+  "distractors": [
+   "Otec Brown",
+   "Nero Wolfe",
+   "Philip Marlowe",
+   "Jessica Fletcherová",
+   "Inspektor Clouseau"
+  ],
+  "quip_correct": "Všech pět. Scotland Yard ti posílá odznak a deštník.",
+  "quip_wrong": "Někdo ti zmizel v mlze. Holmes by řekl, že je to elementární, jenže on to má snazší.",
+  "explanation": "V okně nahoře někdo v noci hraje na housle, takže Holmes zase přemýšlí a sousedé zase nespí. Malý pán u kavárenského stolku rovná příbory, jeho šedé buňky nesnesou nepořádek: Poirot. Stará paní na lavičce plete a přitom sleduje úplně všechny, Marplová už ví, kdo to udělal. Muž v pomačkaném plášti se ve dveřích otáčí se zdviženou rukou, Columbo má ještě jednu otázku. A vpravo bafá z dýmky Maigret, protože v Paříži zrovna nikdo nikoho nezabil.",
+  "about": "detektivech v londýnské mlze",
+  "more_fact": "Agatha Christie Poirota v posledním románu Opona nechala zemřít. Deník New York Times mu pak otiskl nekrolog na titulní straně, což se smyšlené postavě do té doby nestalo."
  }
 ]

@@ -1973,9 +1973,10 @@
 .dn-teckypopis { margin-top: 10px; }
 @media (max-width: 420px) { .dn-tecky { gap: 4px; } .dn-tecky button { width: 29px; height: 34px; border-radius: 8px; font-size: 14px; } }
 .dn-srovnani { margin: 26px 0 6px; font-size: 20px; font-weight: 800; color: var(--teal); }
-/* Bublina hostitele je na výsledku vlevo nahoře a ležela přes datum (hráč 15. 12.). */
-.qz-end.dn-vysledek { padding-top: 96px; justify-content: flex-start; }
-@media (max-width: 767px) { .qz-end.dn-vysledek { padding-top: 118px; } }
+/* Hostitel na výsledku dne není (hráč 16. 12.): výkon hodnotí věta pod kostičkami a sova by to
+   říkala podruhé. Dřív tu bylo 96/118 px místa pro jeho bublinu, která ležela přes datum. */
+.qz-shell:has(.dn-vysledek) > .qz-host { display: none; }
+.qz-end.dn-vysledek { padding-top: 46px; justify-content: flex-start; }
 /* Výzva k přihlášení: obrázek vítěze přes celou šířku karty, velké místo, tři důvody, formulář. */
 /* `.kz-karta` je od 720 px řádek (obrázek vedle textu); tady je vždy sloupec, proto dvě třídy. */
 .kz-karta.dn-ulozit { margin: 34px auto 0; padding: 0; overflow: hidden; width: min(560px, 100%);
@@ -1990,20 +1991,29 @@
 .dn-vyhody { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .dn-vyhody li { padding: 7px 13px; border-radius: 999px; background: rgba(47, 125, 120, .1); color: #1f5f5c;
   font: 700 13.5px 'Nunito', sans-serif; }
-.dn-ulozit .kz-prihlaska { margin-top: 22px; }
-.dn-ulozit .kz-prihlaska > .kz-tichy { margin-bottom: 10px; color: var(--ink); }
+/* Přihlášení je PATIČKA karty v jiném tónu papíru (hráč 16. 12.: „je tu hodně textu… chce to
+   pro oči rozdělit“). Nahoře proč (místo, věta, důvody), dole jak; podklad má jen to, na co se klikne.
+   Uvnitř: úvod tmavý, pod polem vysvětlení a souhlas tiše a menší, odstupňované mezery. */
+.dn-ulozit .kz-prihlaska { margin: 26px -24px -24px; padding: 22px 24px 22px; background: #f4ead8;
+  border-top: 1px solid #e3d5bb; }
+.dn-ulozit .kz-prihlaska > .kz-tichy:first-child { margin: 0 0 14px; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.dn-ulozit .kz-emailjak { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.dn-ulozit .kz-souhlas { margin-top: 14px; font-size: 12px; }
 .kz-souhlas a { color: var(--teal); }
-/* Přehled otázek po denní desítce: velký obrázek vlevo, na telefonu přes celou šířku nahoře. */
-.dn-rozbor.zk-revlist { max-width: 760px; gap: 16px; margin-top: 54px; }
+/* Přehled otázek po denní desítce: obrázek přes celou šířku karty a text pod ním, na každé šířce
+   (hráč 16. 12.: „obrázek dej na celou šířku a pod něj text“; dřív byl 300 px vlevo vedle textu). */
+.dn-rozbor.zk-revlist { max-width: 760px; gap: 22px; margin-top: 54px; }
 .dn-rozbor.zk-revlist > h3 { font-size: 22px; margin-bottom: 4px; }
-.dn-rozbor .zk-rev { grid-template-columns: 300px minmax(0, 1fr); gap: 18px; padding: 14px; scroll-margin: 20px; transition: box-shadow .3s ease; }
+.dn-rozbor .zk-rev { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 14px 14px 18px; scroll-margin: 20px; transition: box-shadow .3s ease; }
 .dn-rozbor .zk-revpic { border-radius: 12px; }
-.dn-rozbor .zk-revq { font-size: 17px; }
+.dn-rozbor .zk-revtxt { display: flex; padding: 0 6px; }
+.dn-rozbor .zk-revq, .dn-rozbor .zk-revtags, .dn-rozbor .kz-revexpl, .dn-rozbor .zk-revwhy { grid-column: auto; }
+.dn-rozbor .zk-revq { font-size: 18px; }
 .dn-rozbor .zk-rev.dn-zvyrazni { box-shadow: 0 0 0 3px var(--teal); }
 @media (max-width: 640px) {
-  .dn-rozbor .zk-rev { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
-  .dn-rozbor .zk-revtxt { display: flex; }
-  .dn-rozbor .zk-revq, .dn-rozbor .zk-revtags, .dn-rozbor .kz-revexpl, .dn-rozbor .zk-revwhy { grid-column: auto; }
+  .dn-rozbor .zk-rev { gap: 12px; padding: 12px 12px 16px; }
+  .dn-rozbor .zk-revtxt { padding: 0 2px; }
+  .dn-rozbor .zk-revq { font-size: 17px; }
 }
 .dn-poradi { width: min(560px, 100%); margin: 44px auto 0; display: flex; flex-direction: column; gap: 18px; }
 .dn-prepinac { display: flex; justify-content: center; gap: 10px; }

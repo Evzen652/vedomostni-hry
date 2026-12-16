@@ -2055,5 +2055,28 @@
   "explanation": "Fado je portugalská píseň plná stesku, kterému se říká saudade. Od roku 2011 je na seznamu nehmotného dědictví UNESCO.",
   "about": "fadu",
   "more_fact": "Černý šál proslavila Amália Rodrigues, které Portugalci říkali královna fada."
+ },
+ {
+  "id": "pt-o-restaurace",
+  "cc": "pt",
+  "country": "Portugalsko",
+  "section": "Jídlo",
+  "difficulty": 1,
+  "type": "vyber",
+  "question": "Lisabonská restaurace, menu jen portugalsky a turisté bez jediného slovíčka. Které čtyři klasické situace tu nastaly?",
+  "answer": "Objednávka pantomimou · Chobotnice na talíři · Mdloby nad účtem · Číšník, který nevidí",
+  "distractors": [
+   "Vylité víno",
+   "Spálený jazyk",
+   "Hádka o stůl",
+   "Rozbitý talíř",
+   "Pes pod stolem",
+   "Moucha v polévce"
+  ],
+  "quip_correct": "Všechny čtyři. Číšník by tě obsloužil jako prvního. Kdyby tě viděl.",
+  "quip_wrong": "Něco ti uteklo. Zkus na to zamávat jako pán vpravo. Nepomůže to.",
+  "explanation": "Vlevo dole mává turista rukama a kdáká, protože kuře se portugalsky říct neumí a jinak to nejde. Vlevo zírá host na celou fialovou chobotnici, kterou si omylem objednal ukázáním prstem. Uprostřed padá ze židle pán s účtem dlouhým až na schody a vpravo kdosi zoufale mává na číšníka, který ho právě potřetí nevidí.",
+  "about": "situacích v restauraci",
+  "more_fact": "Chobotnice na grilu, polvo à lagareiro, je v Portugalsku oblíbené jídlo. Podává se s brambory a spoustou olivového oleje."
  }
 ]

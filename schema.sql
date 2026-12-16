@@ -9,6 +9,7 @@ DROP TABLE IF EXISTS question_i18n;
 DROP TABLE IF EXISTS login_links;
 DROP TABLE IF EXISTS user_identities;
 DROP TABLE IF EXISTS push_odeslano;
+DROP TABLE IF EXISTS fb_prispevky;
 DROP TABLE IF EXISTS push_odbery;
 DROP TABLE IF EXISTS denni_stat;
 DROP TABLE IF EXISTS denni_odpovedi;
@@ -520,6 +521,17 @@ CREATE TABLE IF NOT EXISTS push_odeslano (
   endpoint    TEXT NOT NULL,
   odeslano_at INTEGER NOT NULL,
   PRIMARY KEY (kviz_id, druh, endpoint)
+);
+
+-- (2026-12-16) Totéž co migrations/2026-12-16-fb-vitez.sql. Vítěz dne na facebookové stránce: co už se zveřejnilo. Jen CREATE, nic nemaže.
+-- Řádek se zapisuje PŘED odesláním (zámek proti dvojímu příspěvku), viz functions/_lib/fb-vitez.js.
+CREATE TABLE IF NOT EXISTS fb_prispevky (
+  den     TEXT PRIMARY KEY,          -- 'RRRR-MM-DD', den, jehož vítěz se zveřejňuje
+  stav    TEXT NOT NULL,             -- odesilam | ok | chyba
+  pokusy  INTEGER NOT NULL DEFAULT 1,
+  post_id TEXT,
+  chyba   TEXT,
+  at      INTEGER NOT NULL
 );
 
 -- (2026-12-13) Totéž co migrations/2026-12-14-denni.sql — při změně uprav oboje.

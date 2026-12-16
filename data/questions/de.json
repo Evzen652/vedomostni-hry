@@ -2667,7 +2667,7 @@
   "section": "Kultura & tradice",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Kterých pět pohádek bratří Grimmů si hraje na hřišti?",
+  "question": "Na dětském hřišti si hraje pět pohádek bratří Grimmů. Které? Pozor, v jedné je vlk.",
   "answer": "Červená Karkulka · Perníková chaloupka · Žabí král · Brémští muzikanti · Locika",
   "distractors": [
    "Sněhurka",
@@ -2677,9 +2677,32 @@
    "Princezna na hrášku"
   ],
   "quip_correct": "Všech pět. Bratři Grimmové by ti podepsali čítanku.",
-  "quip_wrong": "Nějaká pohádka se schovala za skluzavkou. Hřiště se vyplatí obejít ještě jednou.",
-  "explanation": "Za skluzavkou čeká vlk na Karkulku, děti ujídají z perníkové chaloupky a u fontány sedí princezna se zlatým míčkem a žábou v korunce. Osel, pes, kočka a kohout stojí na sobě jako Brémští muzikanti a po copu na prolézačce šplhá princ za Locikou.",
+  "quip_wrong": "Nějaká pohádka se schovala za skluzavkou. Vlk taky, ale tebe nechá.",
+  "explanation": "Za skluzavkou čeká vlk na Karkulku a maminky na lavičce si ničeho nevšímají. Děti ujídají z perníkové chaloupky, která porušuje všechny hygienické normy, a u fontány sedí princezna se zlatým míčkem a žábou v korunce. Osel, pes, kočka a kohout stojí na sobě jako Brémští muzikanti a po copu na prolézačce šplhá princ za Locikou.",
   "about": "pohádkách na hřišti",
   "more_fact": "Brémští muzikanti do Brém nikdy nedorazili. Po cestě vyhnali loupežníky z chaloupy v lese a zůstali bydlet tam."
+ },
+ {
+  "id": "de-o-letistni-hala",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Kultura & tradice",
+  "difficulty": 2,
+  "type": "vyber",
+  "question": "Dovolená skončila, zbyly suvenýry, které doma nikdo nechce. Ze kterých čtyř zemí se tihle turisté vracejí?",
+  "answer": "Rusko · Mexiko · Austrálie · Nizozemsko",
+  "distractors": [
+   "Japonsko",
+   "Egypt",
+   "Indie",
+   "Brazílie",
+   "Kanada",
+   "Řecko"
+  ],
+  "quip_correct": "Všechny čtyři. Celníci by si tě najali, oni to propásli.",
+  "quip_wrong": "Nějaký suvenýr ti unikl. Nevadí, doma by ho stejně šoupli do skříně.",
+  "explanation": "Pán u pásu objímá matrjošku, ve které je dalších šest matrjošek a žádné místo v obýváku. Dáma uprostřed nese sombrero, které doma vydrží na hlavě přesně jednu oslavu. Kluk zkouší bumerang na ochrance (vrátil se, ochranka ne) a babička vpravo dole se rozhodla, že dřeváky se dají nosit i mimo Holandsko. Nedají.",
+  "about": "suvenýrech z cest",
+  "more_fact": "Bumerang se nesmí vzít do kabiny letadla, patří do zavazadla k odbavení. Hlavní zbraní cestovatelů tak zůstává batoh na zádech v uličce."
  }
 ]
