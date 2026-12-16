@@ -81,7 +81,12 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
-- **2026-12-16 odpoledne — HÁDANKY S VÝBĚREM: STŘEDNÍ STYL, žádné „situace“, smí mít 3 správné. NENASAZENO, NECOMMITNUTO.**
+- **2026-12-16 odpoledne — HÁDANKY S VÝBĚREM: STŘEDNÍ STYL, žádné „situace“, smí mít 3 správné. NASAZENO 16. 12. večer: `master` = `5ad2a92`, nasazení `949a68d1`.**
+  Šlo s tím i všechno ostatní nenasazené z 16. 12. (komparz denní desítky, výsledek bez Pochlub se, vítěz dne
+  na FB/IG). Migrace `2026-12-16-fb-vitez.sql` proběhla, `d1-sync.sql` 193 INSERTů. Před i po: 5 lidí, 47 účtů,
+  4 dny; otázek 4 772 → 4 817. **7 vyřazených hádanek už v produkci bylo, nesmazaly se**, ale jsou zapsané
+  v `kviz_pouzite` jako `vyrazeno-2026-12-16`, takže je denní desítka nevylosuje. `push-worker` (FB budík)
+  NENASAZEN, chybí stránka a token.
   Hráč prošel všech 91 hádanek (přehled `.ilustrace/vsechny-hadanky/prehled.html`). Skryté z noci byly „brutálně
   těžké“, jeho původní a cestovatelské „moc jednoduché“ nebo „hloupé“. Výsledek: **v datech 67 hádanek** (38 skrytých
   + 29 dřívějších), 24 vyřazeno (obrázky zůstaly ve `vsechny-hadanky/`, seznam ve scratchpadu `opravy.js`).
