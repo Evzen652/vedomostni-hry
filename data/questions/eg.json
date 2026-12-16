@@ -2035,8 +2035,30 @@
   ],
   "quip_correct": "Všechny čtyři. Klasici cestují stylově, ty autobusem.",
   "quip_wrong": "Nějaký cestovatel ti uletěl. Většina z nich létá, takže to není ostuda.",
-  "explanation": "Nad levou pyramidou pluje balon z Pět neděl v balóně, protože Jules Verne frontu na vstupenky nedělá. Baron Prášil přiletěl na dělové kouli a tvrdí, že rychleji to nešlo. Sindibád vpravo nahoře si stopnul obřího ptáka a Gulliver leží za Sfingou svázaný drobnými lidmi, což je v podstatě obyčejný den v turistické sezóně.",
+  "explanation": "Mezi proutěnými koši na stánku se suvenýry leze pán v cylindru z koše od balonu, Pět neděl v balóně.\nMezi turisty spícími ve stínu leží obr přivázaný provázky od drobných lidiček, Gulliverovy cesty.\nMezi odpočívajícími velbloudy se námořník opírá o obřího ptáka, Sindibád.\nMezi turisty na kufrech sedí pán v paruce na dělové kouli, Baron Prášil.",
   "about": "cestovatelích u pyramid",
   "more_fact": "Baron Prášil byl skutečný německý šlechtic, Hieronymus von Münchhausen. Jeho vyprávění u stolu byla tak přehnaná, že z nich jiní autoři udělali knihu."
+ },
+ {
+  "id": "eg-o-kavarna-bohu",
+  "cc": "eg",
+  "country": "Egypt",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "V káhirské kavárně u Nilu si dává kávu pět egyptských bohů. Převlékli se za zvířata, aby je nikdo neobtěžoval. Kteří to jsou?",
+  "answer": "Anubis · Re · Thovt · Bastet · Sobek",
+  "distractors": [
+   "Isis",
+   "Usir",
+   "Hathor",
+   "Ptah",
+   "Amon"
+  ],
+  "quip_correct": "Všech pět. Kávu mají na účet faraona.",
+  "quip_wrong": "Někdo ti unikl. Bohové jsou na převleky mistři, mají na to pár tisíc let praxe.",
+  "explanation": "Černý šakal, který leží u dveří jako hodný pes, je Anubis, strážce mrtvých, takže ho nikdo nepřekračuje. Sokol na tyči vpravo má nad hlavou malý zlatý kotouč, Re si slunce nosí s sebou. Ibis na stolku vlevo stojí u písařské paletky, protože Thovt je bůh písma a moudrosti. Černá kočka se zlatým obojkem sedí na židli jako host, Bastet si místo nikdy neplatí. A krokodýl, který vykukuje z Nilu za terasou, je Sobek a čeká, jestli někdo nepřepadne přes zábradlí.",
+  "about": "egyptských bozích v kavárně",
+  "more_fact": "Kočky byly ve starém Egyptě tak uctívané, že je rodiny po smrti nechávaly mumifikovat. V Bubastidě, městě bohyně Bastet, se našly statisíce kočičích mumií."
  }
 ]

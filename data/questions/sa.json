@@ -2176,18 +2176,19 @@
   "section": "Kultura & tradice",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Na orientálním bazaru prodávají koberce, lampy a pět příběhů z Tisíce a jedné noci. Kterých?",
-  "answer": "Aladinova lampa · Ali Baba a čtyřicet loupežníků · Sindibád námořník · Létající koberec · Šeherezáda",
+  "question": "Na orientálním bazaru prodávají koberce, lampy a čtyři příběhy z Tisíce a jedné noci. Které?",
+  "answer": "Aladinova lampa · Ali Baba a čtyřicet loupežníků · Sindibád námořník · Šeherezáda",
   "distractors": [
    "Malý Muk",
    "Kalif čáp",
    "Zlatá rybka",
    "Kouzelná flétna",
-   "Krysař"
+   "Krysař",
+   "Pták Ohnivák"
   ],
-  "quip_correct": "Všech pět. Sultán by tě nechal vyprávět ještě tisíc nocí.",
+  "quip_correct": "Všechny čtyři. Sultán by tě nechal vyprávět ještě tisíc nocí.",
   "quip_wrong": "Nějaký příběh se schoval mezi koberci. Na bazaru by ti ho prodali dvakrát dráž.",
-  "explanation": "Mladík u stánku s lampami vyvolal džina, který si hned stěžuje na prach. Mezi džbány vykukuje z jednoho loupežník a zbylých třicet devět čeká v ostatních. Nad střechami nese obří pták námořníka, nad stánky letí chlapec s princeznou na koberci a vpravo nahoře vypráví Šeherezáda ospalému sultánovi už tisícátou noc.",
+  "explanation": "Mezi desítkami lamp leští mladík jednu, ze které už stoupá kouř, Aladinova lampa.\nZ jednoho velkého džbánu vykukují oči a knír loupežníka, zbylých třicet devět čeká v ostatních.\nUlicí nese námořník obří vejce ptáka Noha, Sindibád zase něco přivezl.\nV čajovně za závěsem vypráví Šeherezáda zívajícímu sultánovi už tisícátou noc.",
   "about": "příbězích na bazaru",
   "more_fact": "Aladin ani Ali Baba v nejstarších arabských rukopisech Tisíce a jedné noci nejsou. Přidal je až francouzský překladatel Antoine Galland na začátku 18. století."
  }

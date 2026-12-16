@@ -2597,26 +2597,47 @@
   "irony_prompt": "One plain banknote with a blank face and tiny running legs fills the frame, sprinting through a 1930s Tyrolean town and melting at the edges like ice cream while a baker, a cobbler and a mayor race to hand it on. Smaller and subordinate: a brand-new stone bridge behind, a stern banker in a top hat blowing a whistle, a dachshund chasing the note. MOOD: brisk, inventive, comical."
  },
  {
-  "id": "at-o-horska-tura",
+  "id": "at-o-koncertni-sal",
   "cc": "at",
   "country": "Rakousko",
-  "section": "Kultura & tradice",
-  "difficulty": 1,
+  "section": "Umění",
+  "difficulty": 3,
   "type": "vyber",
-  "question": "Alpy, čerstvý vzduch, nádherné výhledy a turisté, kteří se na túru připravovali asi deset minut. Které čtyři horské omyly tu vidíš?",
-  "answer": "Žabky na sněhu · Batoh větší než turista · Babička předbíhá mladíka · Bloudění u rozcestníku",
+  "question": "Přestávka v koncertním sále, ve foyer je plno. Mezi hosty ale postává pět slavných skladatelů a houslistů. Kteří?",
+  "answer": "Ludwig van Beethoven · Antonio Vivaldi · Antonín Dvořák · Johann Sebastian Bach · Niccolò Paganini",
   "distractors": [
-   "Spálený nos",
-   "Ztracená hůlka",
-   "Kráva na stezce",
-   "Puchýř na patě",
-   "Zapomenutá svačina",
-   "Pád do potoka"
+   "Wolfgang Amadeus Mozart",
+   "Fryderyk Chopin",
+   "Bedřich Smetana",
+   "Joseph Haydn",
+   "Petr Iljič Čajkovskij"
   ],
-  "quip_correct": "Všechny čtyři. Nahoře se pak všichni tváří, že to bylo v pohodě.",
-  "quip_wrong": "Některý omyl ti zmizel za kopcem. Jako ta parta od rozcestníku.",
-  "explanation": "Nahoře na sněhovém poli klouže turista v žabkách, protože v létě přece sníh není. Dole se plahočí chlapík pod batohem, ve kterém si nese celou domácnost včetně hrnců. Vpravo babička s hůlkami vesele předbíhá funícího mladíka a ani se nezadýchá. A u rozcestníku uprostřed ukazuje každý z party jiným směrem, takže na chatu dorazí nejdřív zítra.",
-  "about": "horských omylech",
-  "more_fact": "Horská služba v Alpách každé léto zachraňuje turisty, kteří vyrazili na túru v nevhodných botách. Sníh tam leží i v srpnu."
+  "quip_correct": "Všech pět. Druhá půlka koncertu může začít.",
+  "quip_wrong": "Někdo ti zmizel v zákulisí. Skladatelé jsou o přestávce nevyzpytatelní.",
+  "explanation": "Nahoře na galerii dirigent s rozcuchanými bílými vlasy pořád diriguje, i když lidé za ním už tleskají. Beethoven je neslyšel. Na schodech hraje zrzavý houslista, Vivaldimu se kvůli vlasům říkalo Rudý kněz. U okna vlevo nadšeně kouká na parní lokomotivy Dvořák, vlaky miloval skoro stejně jako hudbu. Po schodech jde pán v paruce a za ním dlouhá řada dětí, Bach jich měl dvacet. A vpravo dole hraje vyzáblý houslista, Paganini by to zvládl i na jedné struně.",
+  "about": "skladatelích v koncertním sále",
+  "more_fact": "Beethoven při premiéře Deváté symfonie roku 1824 už neslyšel. Jedna ze zpěvaček ho musela otočit k publiku, aby viděl, jak sál tleská."
+ },
+ {
+  "id": "at-o-plesovy-sal",
+  "cc": "at",
+  "country": "Rakousko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Vídeňský ples, lustry a valčík. Mezi tanečníky se schovalo pět slavných příběhů. Kterých?",
+  "answer": "Sissi · Amadeus · Fantom opery · Popelka · Drákula",
+  "distractors": [
+   "Kráska a zvíře",
+   "Anna Kareninová",
+   "Velký Gatsby",
+   "Pýcha a předsudek",
+   "Romeo a Julie"
+  ],
+  "quip_correct": "Všech pět. Smíš prosit o další valčík.",
+  "quip_wrong": "Někdo ti protančil mezi prsty. Na plesech je to normální.",
+  "explanation": "Dáma vlevo má v dlouhých tmavých vlasech hvězdičky z diamantů, Sissi se bez nich na ples nevydá. Pán v červeném kabátě a napudrované paruce se směje tak hlasitě, že je to Mozart z Amadea. Na zábradlí balkonu vpravo nahoře leží zapomenutá bílá maska, Fantom opery tu někde je. Na schodech zůstal skleněný střevíček, Popelka utíkala před půlnocí. A bledý pán v plášti vpravo stojí přímo před zrcadlem, jenže v zrcadle není. Drákulovi se zrcadla nevyhýbají, jen ho neukazují.",
+  "about": "příbězích na vídeňském plese",
+  "more_fact": "Císařovna Alžběta, zvaná Sissi, měla vlasy až ke kotníkům. Jejich mytí trvalo celý den a hvězdičky do nich jí nechal vyrobit vídeňský klenotník."
  }
 ]

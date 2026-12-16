@@ -2014,54 +2014,9 @@
   ],
   "quip_correct": "Všech pět, a to v dešti. Hollywood by ti dal deštník i roli.",
   "quip_wrong": "Deštníků je tu plno, jenže Mary Poppins mezi nimi nepřiletěla.",
-  "explanation": "Muž na lampě tančí Zpívání v dešti a vůbec mu nevadí, že je promoklý. Bílé šaty nad mříží patří Slaměnému vdovci a na čele tramvaje se někdo rozpažuje jako na přídi Titaniku, doufejme, že tramvaj nenajede na ledovec. Kluk veze v košíku mimozemšťana, který chce volat domů, a holčička v červených střevíčkách míří do země Oz.",
+  "explanation": "Mezi lidmi s deštníky se jeden pán točí kolem lampy se zavřeným deštníkem, Zpívání v dešti.\nMezi cyklisty veze kluk v košíku mimozemšťana zabaleného v dece, E.T.\nMezi ženami u přechodu stojí blondýna, které se nad mříží zvedají bílé šaty, Slaměný vdovec.\nV předním okně tramvaje se žena rozpažuje jako na přídi lodi, Titanic.\nMezi dětmi na chodníku stojí holčička v třpytivých červených střevíčcích s pejskem v košíku, Čaroděj ze země Oz.",
   "about": "filmech na deštivé ulici",
   "more_fact": "Střevíčky v knižním Čaroději ze země Oz jsou stříbrné. Červené dostaly až ve filmu, aby na barevném plátně vynikly."
- },
- {
-  "id": "us-o-venkovska-pout",
-  "cc": "us",
-  "country": "USA",
-  "section": "Lidé",
-  "difficulty": 3,
-  "type": "vyber",
-  "question": "Na venkovské pouti se místo cukrové vaty předvádějí vynálezy. Kterých pět vynálezců ukazuje, co umí?",
-  "answer": "Thomas Alva Edison · Bratři Wrightové · Alexander Graham Bell · Samuel Morse · Henry Ford",
-  "distractors": [
-   "Nikola Tesla",
-   "James Watt",
-   "Guglielmo Marconi",
-   "Karl Benz",
-   "Bratři Lumièrové"
-  ],
-  "quip_correct": "Všech pět. Patentový úřad by tě zaměstnal ještě dnes.",
-  "quip_wrong": "Nějaký vynález ti utekl mezi stánky. Morseovkou by se dal přivolat.",
-  "explanation": "U stánku svítí Edisonova žárovka a všichni se diví, že to nehoří. Na kopci startuje dvouplošník bratří Wrightů a mezi sloupy se telefonuje jako u Bella, zatím jen ze sloupu na sloup. Muž u stolku ťuká do telegrafu a z přístroje leze páska s tečkami a čárkami a v kůlně tlačí dělníci po pásu stejná auta jako u Forda, v jakékoli barvě, pokud je černá.",
-  "about": "vynálezcích na pouti",
-  "more_fact": "První let bratří Wrightů v roce 1903 trval dvanáct vteřin a letadlo uletělo kratší vzdálenost, než je rozpětí křídel dnešního Boeingu 747."
- },
- {
-  "id": "us-o-plaz",
-  "cc": "us",
-  "country": "USA",
-  "section": "Umění",
-  "difficulty": 2,
-  "type": "vyber",
-  "question": "Na americké pláži se sešly čtyři slavné filmy. Které? Jeden z nich vysvětluje, proč nelézt do vody.",
-  "answer": "King Kong · Čelisti · Jurský park · Mary Poppins",
-  "distractors": [
-   "Titanic",
-   "Piráti z Karibiku",
-   "E.T. – Mimozemšťan",
-   "Hvězdné války",
-   "Pán prstenů",
-   "Matrix"
-  ],
-  "quip_correct": "Všechny čtyři. Hollywood by ti nabídl lehátko v první řadě.",
-  "quip_wrong": "Nějaký film se schoval v dunách. Žralok ne, ten je ve vodě. Běž se podívat.",
-  "explanation": "Na majáku šplhá obří gorila s ženou v ruce a výhled ji vůbec nezajímá. K plavcům se blíží žraločí ploutev a nikdo z nich si jí nevšiml. Za dunou vykukuje dinosaurus u terénního auta a z nebe se snáší chůva s deštníkem a kufříkem, jediná, kdo tu má všechno pod kontrolou.",
-  "about": "filmech na pláži",
-  "more_fact": "Mechanický žralok z Čelistí se pořád porouchával. Spielberg ho proto skoro neukazoval a napětí dělal hudbou, což z filmu udělalo klasiku."
  },
  {
   "id": "us-t-nejvic-olympijskych-zlatych",
@@ -2314,5 +2269,122 @@
   "about": "navažských spojařích",
   "more_fact": "Kód zůstal tajný až do roku 1968, takže se veteráni doma dvě desetiletí nesměli pochlubit. Paradoxně to byli často lidé, kterým škola v dětství navažsky mluvit zakazovala.",
   "irony_prompt": "A large friendly desert tortoise wearing a soldier's helmet fills the frame, speaking into an old field radio handset with a knowing smile. Smaller and subordinate: a codebreaker far away pulling his hair over a heap of tangled yarn; a silver fish in a tiny captain's cap; red sandstone buttes glowing behind. MOOD: clever, warm, proud."
+ },
+ {
+  "id": "us-o-muzikalova-ulice",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Prší, svítí lampy a ulicí jde domů spousta lidí. Mezi nimi se schovaly tři slavné muzikály. Které?",
+  "answer": "Zpívání v dešti · Mary Poppins · Šumař na střeše",
+  "distractors": [
+   "Kočky",
+   "Pomáda",
+   "Evita",
+   "Chicago",
+   "Bídníci",
+   "Fantom opery",
+   "Mamma Mia!"
+  ],
+  "quip_correct": "Všechny tři. Teď si to celé zazpívej. Nebo radši ne.",
+  "quip_wrong": "Některá melodie ti utekla. Zkus si ji zabroukat, třeba se vrátí.",
+  "explanation": "Pán vlevo tančí kolem lampy s deštníkem a vůbec mu nevadí, že je mokrý, to je Zpívání v dešti.\nNa obloze se snáší chůva s otevřeným deštníkem, Mary Poppins přiletěla i v tomhle počasí.\nNa střeše domu vpravo balancuje houslista, Šumař na střeše.",
+  "about": "muzikálech na deštivé ulici",
+  "more_fact": "Píseň Zpívání v dešti je o víc než dvacet let starší než slavný film. Poprvé zazněla už roku 1929 v revue Hollywood Revue."
+ },
+ {
+  "id": "us-o-new-york",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Ráno v New Yorku, žluté taxíky a park. Mezi spěchajícími lidmi se schovaly čtyři filmy. Které?",
+  "answer": "Snídaně u Tiffanyho · Velký · Sám doma 2: Ztracen v New Yorku · Forrest Gump",
+  "distractors": [
+   "Krotitelé duchů",
+   "King Kong",
+   "Taxikář",
+   "Muži v černém",
+   "Spider-Man",
+   "Kmotr"
+  ],
+  "quip_correct": "Všechny čtyři. Taxík máš zaplacený.",
+  "quip_wrong": "Některý film ti ujel taxíkem. V New Yorku nic neobvyklého.",
+  "explanation": "Mezi lidmi u výlohy klenotnictví snídá elegantní dáma v černém croissant s kávou, Snídaně u Tiffanyho.\nVe vchodu hračkářství šlape dospělý pán v obleku po obřím klavíru na podlaze, film Velký.\nNa lavičce v parku sedí stará paní a holubi jí sedají až na klobouk, holubí paní ze Sám doma 2.\nNa zastávce sedí pán ve světlém obleku a bílých teniskách s bonboniérou na klíně. Život je jako bonboniéra, Forrest Gump.",
+  "about": "filmech v New Yorku",
+  "more_fact": "Obří klavír z filmu Velký stál v newyorském hračkářství FAO Schwarz. Pobočka na Páté avenue zavřela roku 2015 a klavír tam už nehraje."
+ },
+ {
+  "id": "us-o-hollywood-ateliery",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Hollywoodské ateliéry, kamery, kulisy a komparz. Mezi štáby se schovaly tři filmové hvězdy. Které?",
+  "answer": "Mr. Bean · Marilyn Monroe · Laurel a Hardy",
+  "distractors": [
+   "Charlie Chaplin",
+   "Buster Keaton",
+   "Audrey Hepburnová",
+   "Groucho Marx",
+   "Elvis Presley",
+   "James Dean",
+   "Humphrey Bogart"
+  ],
+  "quip_correct": "Všechny tři. Režisér volá: střih!",
+  "quip_wrong": "Některá hvězda ti zmizela v šatně. Komparzisti mají přednost.",
+  "explanation": "Vlevo u nákladního auta drží pán v saku plyšového medvídka a vedle něj parkuje malé zelené autíčko, Mr. Bean.\nVpravo u bistra stojí blondýna v bílých šatech, které nadzvedává vítr zespodu, Marilyn Monroe.\nNahoře na balkoně vpravo se hádají tlustý a hubený pán v buřinkách a vedle stojí piano, Laurel a Hardy ho zase neunesou.",
+  "about": "filmových hvězdách v ateliérech",
+  "more_fact": "Scénu s bílými šaty nad mřížkou metra natočili pro film Slaměný vdovec z roku 1955."
+ },
+ {
+  "id": "us-o-zakoureny-klub",
+  "cc": "us",
+  "country": "USA",
+  "section": "Lidé",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Zakouřený klub ve třicátých letech, kapela hraje a parket je plný. Mezi hosty se schovalo pět hudebních legend. Které?",
+  "answer": "Louis Armstrong · Ray Charles · Édith Piaf · Frank Sinatra · Marlene Dietrichová",
+  "distractors": [
+   "Elvis Presley",
+   "Johnny Cash",
+   "Freddie Mercury",
+   "Bob Marley",
+   "John Lennon"
+  ],
+  "quip_correct": "Všech pět. Kapelník ti nabízí místo u baru.",
+  "quip_wrong": "Někdo ti zmizel v kouři. V tomhle klubu není divu.",
+  "explanation": "Vlevo dole si trumpetista otírá čelo bílým kapesníkem, Louis Armstrong bez něj na pódium nechodil. U piana vlevo se kolébá pianista v tmavých brýlích, Ray Charles hrál, i když neviděl. Na pódiu zpívá drobná žena v prostých černých šatech, Édith Piaf jiné nenosila. U baru vpravo se opírá muž v klobouku s povolenou kravatou a sklenkou v ruce, Frank Sinatra. A vpravo vzadu sedí na sudu žena v cylindru a pánském obleku, Marlene Dietrichová to tak nosila už v roce 1930.",
+  "about": "hudebních legendách v klubu",
+  "more_fact": "Édith Piaf měřila jen 147 centimetrů. Přezdívka Piaf znamená v pařížském slangu vrabčák."
+ },
+ {
+  "id": "us-o-chram-v-pralese",
+  "cc": "us",
+  "country": "USA",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Zarostlý chrám v pralese, provazové mosty a tábor výpravy. Mezi badateli se schovaly tři slavné filmy. Které?",
+  "answer": "Indiana Jones · Tarzan · King Kong",
+  "distractors": [
+   "Jumanji",
+   "Kniha džunglí",
+   "Mumie",
+   "Tomb Raider",
+   "Anakonda",
+   "Apokalypsa",
+   "Godzilla"
+  ],
+  "quip_correct": "Všechny tři. Klobouk a bič máš zasloužené.",
+  "quip_wrong": "Některý film se ti schoval v liánách. Prales je hustý.",
+  "explanation": "Vlevo u brány chrámu vyměňuje muž v klobouku zlatou sošku za pytlík písku, Indiana Jones.\nNahoře se mezi stromy houpe na liáně svalnatý muž a za ním opice, Tarzan.\nVpravo zpoza kmene sahá obří opičí ruka, King Kong je blízko.",
+  "about": "filmech v pralese",
+  "more_fact": "Výměnu zlaté sošky za pytlík písku má úvod filmu Dobyvatelé ztracené archy z roku 1981. Past v chrámu se spustí stejně."
  }
 ]

@@ -1,7 +1,7 @@
 # Předávací protokol
 
 Pro novou session (i na jiném počítači). Sepsáno **7. září 2026**, **naposledy aktualizováno
-8. 12. 2026** — hlavní blok „Předání na druhý počítač“ (stav k 8. 12.) je hned pod prvním vzkazem v bodě 0.
+16. 12. 2026** — hlavní blok „Stav k 16. 12.“ je hned pod prvním vzkazem v bodě 0; vše pod ním je historie.
 Starší session z 26.–28. 9. mimo jiné:
 - **zrušila přátele s kódem a nahradila je výzvami podle přezdívky** (vlastní tabulka
   `challenges`, hra vzniká až přijetím; lobby nově ukazuje příchozí výzvy a hry na tahu),
@@ -32,7 +32,55 @@ Zkopíruj do prvního vzkazu:
 Nejdřív `git fetch` a posunout se na `origin/claude/pokracujeme-e79708` (fast-forward),
 teprve pak cokoli ověřovat.
 
-### ⇢ PŘEDÁNÍ NA DRUHÝ POČÍTAČ — stav k 8. 12. 2026 (čti TOHLE jako první)
+### ⇢ STAV K 16. 12. 2026 (čti TOHLE jako první)
+
+**Kde se pracuje:** jen na druhém počítači (`D:\weigle\dokumenty\GitHub\vedomostni-hry`, CLAUDE.md
+2026-12-16). Zdroj pravdy je GitHub, větev `claude/pokracujeme-e79708`. První počítač je pozadu.
+
+**Co appka je:** od 13. 12. **denní desítka** (`DENNI = true` v `kviz.js`): každý den stejných
+10 otázek pro všechny, hraje se i bez přihlášení, vítěz dne a pořadí jen s profilem. Živé večery
+jsou vypnuté, kód zůstal. Skladba dne (od 16. 12.): 6 klasických s vlajkou, 3 hádání z obrázku
+(nestojí za sebou), 1 hádanka s výběrem z deseti dlaždic jako desátá otázka.
+
+**Produkce:** `master` = `d9e6181`, nasazení **`d9264992`** (16. 12. po půlnoci: skladba dne,
+výběr z více možností, +40 obrázkových otázek, +96 otázek). D1: 5 lidí, 47 účtů, 4 772 otázek.
+
+**Na pracovní větvi navíc, NENASAZENO** (`1b86550` a novější):
+- výsledek dne: žádný počet hráčů pod 10 dohranými, přednost pořadí, bez sovy, 12 střídajících se
+  výzev k profilu, obrázky v přehledu přes celou šířku, tlačítko „Přihlásit se“ s vysvětlením;
+- **vítěz dne na Facebooku a Instagramu** (`functions/_lib/fb-vitez.js`, budík `push-worker/`), čeká
+  na stránku, profesionální Instagram a token, postup [facebook-vitez.md](facebook-vitez.md);
+- sekce „Pochlub se“ s kartou ke sdílení z výsledku dne zrušená;
+- **komparz denní desítky**: aspoň 20 falešných hráčů v pořadí dne a týdne (`functions/_lib/denni-komparz.js`),
+  vítěz je vždy člověk, test `npm run test:komparz-denni`;
+- další hádanky s výběrem z více možností (obrázky `img/*-o-*.jpg`).
+- **Pořadí nasazení:** `migrations/2026-12-16-fb-vitez.sql --remote` → `npm run deploy` →
+  `db:sync --remote` (nové hádanky) → případně `cd push-worker && npx wrangler deploy`.
+  Kód před obsahem, viz CLAUDE.md 2026-12-15 (starý server neumí hádanku s deseti možnostmi).
+
+**Čeká na hráče / venku:**
+- Meta: ověření firmy DATALAB (odesláno 15. 12.), pak zveřejnit aplikaci 1804794373969998,
+  klíče přihlášení do Cloudflaru a token stránky do budíku.
+- Zásoba obrázkových otázek: ~53 se čtyřmi odpověďmi (asi 17 dní) a desítky hádanek; pak den
+  potichu přejde na víc klasických. Doplňovat včas.
+- 12 nových textů výsledku dne nemá překlady (jazyky vypnuté, `npm run i18n:klice`).
+
+**Očekávaná čísla (16. 12.)**
+| Kontrola | Čekej |
+|---|---|
+| `npm run validate` | CHYBY: žádné; 6 813 otázek |
+| `data/bez-ilustrace.json` | 2 070 id |
+| `npm run test:offline` | 1 342 kontrol |
+| `npm run test:pool` | 16 kontrol |
+| `npm run test:fb` | 39 kontrol (Node 22+, používá `node:sqlite`) |
+
+**Zkušební prostředí:** vlastní kopie D1 přes `wrangler pages dev . --port 8791 --persist-to <scratchpad>/d1`
+(konfigurace `kviz-pilot` v `.claude/launch.json`, negitovat, cesta je do scratchpadu). Hlavní lokální
+D1 a port 8788/8792 mohou patřit jiné session, nesahat.
+
+---
+
+### Předání na druhý počítač — stav k 8. 12. 2026 (historie)
 
 Práce 9. 11.–7. 12. Rozhodnutí jsou v [CLAUDE.md](../CLAUDE.md) pod 2026-11-09 a 2026-12-07;
 tady je jen to, co je potřeba k převzetí.

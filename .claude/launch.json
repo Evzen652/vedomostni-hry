@@ -4,20 +4,66 @@
     {
       "name": "kviz",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["-y", "http-server", "-p", "8777", "-c-1"],
+      "runtimeArgs": [
+        "-y",
+        "http-server",
+        "-p",
+        "8777",
+        "-c-1"
+      ],
       "port": 8777
     },
     {
       "name": "kviz-online",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 8788
     },
     {
       "name": "kviz-online-worktree",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["wrangler", "pages", "dev", ".", "--port", "8790"],
+      "runtimeArgs": [
+        "wrangler",
+        "pages",
+        "dev",
+        ".",
+        "--port",
+        "8790"
+      ],
       "port": 8790
+    },
+    {
+      "name": "kviz-ukazka",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "pages",
+        "dev",
+        ".",
+        "--port",
+        "8792",
+        "--persist-to",
+        "C:/Users/weigle/AppData/Local/Temp/claude/s/246891102852/scratchpad/d1"
+      ],
+      "port": 8792
+    },
+    {
+      "name": "kviz-pilot",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "pages",
+        "dev",
+        ".",
+        "--port",
+        "8791",
+        "--persist-to",
+        "C:/Users/weigle/AppData/Local/Temp/claude/s/542477181519/scratchpad/d1"
+      ],
+      "port": 8791
     }
   ]
 }

@@ -423,7 +423,6 @@ window.ZKJazyk.pridej("sk", {
  "Stejných deset otázek na tebe čeká tady:": "Rovnakých desať otázok na teba čaká tu:",
  "Svět je velký. Zítra ho zkusíme znovu.": "Svet je veľký. Zajtra ho skúsime znova.",
  "Ulož si výsledek": "Ulož si výsledok",
- "Zatím tu není nikdo s přezdívkou.": "Zatiaľ tu nie je nikto s prezývkou.",
  "Zkopírovat výsledek jako text": "Skopírovať výsledok ako text",
  "{t} z {n}": "{t} z {n}",
  "{n} den v řadě|{n} dny v řadě|{n} dní v řadě": {"one":"{n} deň v rade","few":"{n} dni v rade","other":"{n} dní v rade"},

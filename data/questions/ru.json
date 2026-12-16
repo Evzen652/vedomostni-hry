@@ -4567,31 +4567,54 @@
   ],
   "quip_correct": "Všechny čtyři. Děda Mráz ti nadělí i bez básničky.",
   "quip_wrong": "Nějaká pohádka zapadla sněhem. Toho je v Rusku dost.",
-  "explanation": "Nad stánky letí Baba Jaga v hmoždíři a vpravo nahoře u lesa na ni čeká chaloupka na kuří nožce. Na zamrzlém rybníku zmrazuje Děda Mráz louži holí, jako by tu ledu nebylo dost, vpravo tahá celá rodina se psem a kočkou obří řepu a po cestě se kutálí kulatý bochánek přímo k lišce. Neskončí to dobře.",
+  "explanation": "Stará shrbená babka prodává košťata a vedle ní stojí dřevěný hmoždíř, Baba Jaga si přivydělává.\nMezi vousáči stojí stařík v modrém kožichu s holí a louže u jeho nohou zamrzla do hvězdy, Mrazík.\nVzadu na zahradě tahá celá rodina se psem a kočkou obří řepu.\nZe stánku s chlebem se kutálí jeden bochánek s obličejem, Koloboček zase utíká.",
   "about": "pohádkách na zimním trhu",
   "more_fact": "Mrazík z roku 1964 se v Česku vysílá každé Vánoce. V Rusku přitom tak slavný není jako u nás."
  },
  {
-  "id": "ru-o-transsib",
+  "id": "ru-o-zasnezena-ves",
   "cc": "ru",
   "country": "Rusko",
   "section": "Kultura & tradice",
-  "difficulty": 2,
+  "difficulty": 3,
   "type": "vyber",
-  "question": "Moskva – Vladivostok: sedm dní ve vlaku s cizími lidmi. Které čtyři rituály pomáhají přežít?",
-  "answer": "Čaj ze samovaru · Nudle z kelímku · Partie šachů · Sušení ponožek",
+  "question": "Zasněžená ruská vesnice, sáňky, zamrzlá řeka a břízy. Schovávají se tu čtyři postavy ruských pohádek. Které?",
+  "answer": "Baba Jaga · Mrazík · Koblížek · Pták Ohnivák",
   "distractors": [
-   "Hraní na kytaru",
-   "Mariáš",
-   "Koupání v jezeře",
-   "Kontrola pasů",
-   "Vaření boršče",
-   "Zpěv v jídelním voze"
+   "Kostěj Nesmrtelný",
+   "Vasilisa Krásná",
+   "Ilja Muromec",
+   "Žabí carevna",
+   "Zlatá rybka",
+   "Sadko"
   ],
-  "quip_correct": "Všechny čtyři. Do Vladivostoku zbývá už jen šest dní.",
-  "quip_wrong": "Nějaký rituál ti ujel. Nevadí, vlak jede týden, stihneš to.",
-  "explanation": "Vlevo nalévají cestující čaj ze samovaru, protože čaj je v Rusku odpověď na všechno, včetně sedmi dní ve vlaku. Pán ve šusťákovce srká nudle z kelímku, třetí den po sobě. Dva cizí lidé hrají šachy a do Vladivostoku se z nich stanou nejlepší přátelé nebo nepřátelé. A vpravo se na provázku přes kupé suší ponožky. Spolucestující to nesou statečně.",
-  "about": "rituálech ve vlaku",
-  "more_fact": "Transsibiřská magistrála z Moskvy do Vladivostoku měří přes 9 200 kilometrů a protíná sedm časových pásem. Vlak jede zhruba týden."
+  "quip_correct": "Všechny čtyři. Nastěnka by ti uvařila čaj.",
+  "quip_wrong": "Někdo ti utekl do březového lesa. Rusko je velké.",
+  "explanation": "Vpravo nahoře na kraji lesa vykračuje chaloupka na kuřích nožkách, Baba Jaga bude někde poblíž. Vlevo u plotu sahá bělovousý děd s holí na strom a ten mrzne, to je Mrazík. Ze stejné pohádky je i mladík s medvědí hlavou uprostřed, Ivan si to zasloužil. Vpravo dole se po sněhu kutálí kulatý koblížek pryč od dědečka a babičky, Koblížek utíká každému. A vlevo dole nese žena klec s ptákem z ohnivého peří, Pták Ohnivák.",
+  "about": "postavách ruských pohádek",
+  "more_fact": "Mrazíka natočil Alexandr Rou v roce 1964. Česká televize ho vysílá skoro každé Vánoce."
+ },
+ {
+  "id": "ru-o-zasnezeny-bulvar",
+  "cc": "ru",
+  "country": "Rusko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Zasněžený moskevský bulvár na začátku 20. století, tramvaje a kožichy. Schovaly se tu čtyři slavné ruské knihy. Které?",
+  "answer": "Mistr a Markétka · Anna Karenina · Doktor Živago · Dvanáct křesel",
+  "distractors": [
+   "Vojna a mír",
+   "Zločin a trest",
+   "Bratři Karamazovi",
+   "Revizor",
+   "Evžen Oněgin",
+   "Tři sestry"
+  ],
+  "quip_correct": "Všechny čtyři. Kocour Behemot ti uvaří čaj na primusu.",
+  "quip_wrong": "Některá kniha ti ujela tramvají. V Moskvě to jde rychle.",
+  "explanation": "Vlevo za lidmi kráčí po dvou obrovský černý kocour, Behemot z knihy Mistr a Markétka. Vlevo dole píše muž v kabátě u svíčky za zamrzlým oknem, Doktor Živago skládá básně. Vpravo u tramvaje čeká dáma v černém, Anna Karenina a koleje nejsou dobré znamení. A vpravo rozpárává muž obrácenou židli, ve Dvanácti křeslech se pořád hledají briliánty.",
+  "about": "ruských knihách v Moskvě",
+  "more_fact": "Bulgakov psal Mistra a Markétku přes deset let. Kniha vyšla až v letech 1966 a 1967, víc než čtvrt století po jeho smrti."
  }
 ]

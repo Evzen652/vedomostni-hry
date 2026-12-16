@@ -2240,5 +2240,28 @@
   "explanation": "Pirohy se vaří ve vodě a podávají se se smaženou cibulkou a zakysanou smetanou. Opečené srpky jsou japonské gjózy, čtverečky italské ravioli a pečená kapsa jihoamerická empanada.",
   "about": "polských pirozích",
   "more_fact": "Nejoblíbenější náplň z brambor a tvarohu se jmenuje ruskie. S Ruskem nemá nic společného, název odkazuje na Červenou Rus, dnešní západní Ukrajinu."
+ },
+ {
+  "id": "pl-o-krakovsky-rynek",
+  "cc": "pl",
+  "country": "Polsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Krakovské náměstí s tržnicí a kostelem se dvěma věžemi. Mezi trhovci se schovaly čtyři polské postavy z pověstí a pohádek. Které?",
+  "answer": "Wawelský drak · Mistr Twardowski · Varšavská mořská panna · Bolek a Lolek",
+  "distractors": [
+   "Lajkonik",
+   "Reksio",
+   "Koziołek Matołek",
+   "Pan Kleks",
+   "Mikuláš Koperník",
+   "Jánošík"
+  ],
+  "quip_correct": "Všechny čtyři. Obwarzanek máš na účet tržnice.",
+  "quip_wrong": "Někdo ti zmizel pod podloubím. Na rynku je plno.",
+  "explanation": "Vpravo pod hradním kopcem vykukuje z jeskyně drak, Wawelský drak pořád hlídá. Pod stánkem vpravo jede pán na obřím kohoutovi, Mistr Twardowski upsal duši čertu. Vlevo u tržnice stojí socha mořské panny s mečem a štítem, symbol Varšavy. A vlevo dole si hrají dva kluci, jeden vysoký a hubený, druhý malý a kulatý, Bolek a Lolek.",
+  "about": "polských postavách v Krakově",
+  "more_fact": "Wawelského draka podle pověsti přelstil ševcovský učeň Skuba. Podstrčil mu ovci vycpanou sírou a drak se pak k smrti napil z Visly."
  }
 ]

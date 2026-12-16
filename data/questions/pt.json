@@ -2057,26 +2057,25 @@
   "more_fact": "Černý šál proslavila Amália Rodrigues, které Portugalci říkali královna fada."
  },
  {
-  "id": "pt-o-restaurace",
+  "id": "pt-o-pristav-objevitelu",
   "cc": "pt",
   "country": "Portugalsko",
-  "section": "Jídlo",
-  "difficulty": 1,
+  "section": "Lidé",
+  "difficulty": 3,
   "type": "vyber",
-  "question": "Lisabonská restaurace, menu jen portugalsky a turisté bez jediného slovíčka. Které čtyři klasické situace tu nastaly?",
-  "answer": "Objednávka pantomimou · Chobotnice na talíři · Mdloby nad účtem · Číšník, který nevidí",
+  "question": "Rušný přístav, bedny, sudy a plachetnice. Mezi přístavními dělníky se ztratilo pět slavných cestovatelů. Kteří?",
+  "answer": "Kryštof Kolumbus · Marco Polo · Roald Amundsen · Hanzelka a Zikmund · Charles Darwin",
   "distractors": [
-   "Vylité víno",
-   "Spálený jazyk",
-   "Hádka o stůl",
-   "Rozbitý talíř",
-   "Pes pod stolem",
-   "Moucha v polévce"
+   "Vasco da Gama",
+   "James Cook",
+   "Fernão de Magalhães",
+   "Thor Heyerdahl",
+   "Ernest Shackleton"
   ],
-  "quip_correct": "Všechny čtyři. Číšník by tě obsloužil jako prvního. Kdyby tě viděl.",
-  "quip_wrong": "Něco ti uteklo. Zkus na to zamávat jako pán vpravo. Nepomůže to.",
-  "explanation": "Vlevo dole mává turista rukama a kdáká, protože kuře se portugalsky říct neumí a jinak to nejde. Vlevo zírá host na celou fialovou chobotnici, kterou si omylem objednal ukázáním prstem. Uprostřed padá ze židle pán s účtem dlouhým až na schody a vpravo kdosi zoufale mává na číšníka, který ho právě potřetí nevidí.",
-  "about": "situacích v restauraci",
-  "more_fact": "Chobotnice na grilu, polvo à lagareiro, je v Portugalsku oblíbené jídlo. Podává se s brambory a spoustou olivového oleje."
+  "quip_correct": "Všech pět. Mapu světa už máš v hlavě, tak hurá na palubu.",
+  "quip_wrong": "Někdo ti odplul. Cestovatelé na nikoho nečekají.",
+  "explanation": "Muž v plášti vlevo staví na sudu vejce na špičku, Kolumbus všem ukazuje, že je to snadné, když se to umí. Uprostřed stojí polárník v kožešině se smečkou psů, Amundsen se chystá na jih. Vpravo vybaluje obchodník balíky hedvábí z Dálného východu, Marco Polo se vrátil. Úplně vzadu stojí stříbrné auto s kufry na střeše, Hanzelka a Zikmund vyrážejí kolem světa. A na palubě lodi si pán zapisuje poznámky o obří želvě, Darwin zrovna přemýšlí o evoluci.",
+  "about": "cestovatelích v přístavu",
+  "more_fact": "Hanzelka a Zikmund projeli Afriku a Jižní Ameriku ve stříbrné Tatře 87. Na druhou cestu, přes Asii a Oceánii, vyrazili ve dvou nákladních Tatrách 805."
  }
 ]

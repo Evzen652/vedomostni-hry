@@ -2291,43 +2291,19 @@
   "section": "Kultura & tradice",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Japonské nádraží: tisíc lidí v tmavém obleku, ticho a dokonalé fronty. Ze kterých čtyř zemí přijeli turisté, kteří tu atmosféru úspěšně zničili?",
-  "answer": "Skotsko · Německo · Mexiko · Řecko",
+  "question": "Japonské nádraží: tisíc lidí v tmavém obleku, ticho a dokonalé fronty. Z kterých pěti zemí přijeli turisté, kteří tu atmosféru úspěšně zničili?",
+  "answer": "Skotsko · Německo · Mexiko · Řecko · Indie",
   "distractors": [
-   "Indie",
+   "Argentina",
    "Kanada",
    "Brazílie",
    "Egypt",
-   "Švédsko",
-   "Austrálie"
+   "Švédsko"
   ],
-  "quip_correct": "Všechny čtyři. Japonci se tváří, že nic nevidí. Jsou zdvořilí, ne slepí.",
+  "quip_correct": "Všech pět. Japonci se tváří, že nic nevidí. Jsou zdvořilí, ne slepí.",
   "quip_wrong": "Nějaký kroj ti splynul s davem. Ani dudy tu nejsou tak nápadné, jak by se zdálo.",
-  "explanation": "Skot v kiltu hraje na dudy přímo mezi frontami a Japonci se tváří, že ten zvuk neexistuje. Bavor v kožených kalhotách nese pivo, protože co kdyby v Tokiu nebylo. Mexičan v sombreru stojí u automatů a kloboukem zabírá místo pro tři lidi. A řecký gardista pochoduje v botách s bambulemi, jako by střežil nástupiště číslo 4.",
+  "explanation": "Skot v kiltu hraje na dudy přímo mezi frontami a Japonci se tváří, že ten zvuk neexistuje.\nBavor v kožených kalhotách nese pivo, protože co kdyby v Tokiu nebylo.\nMexičan v sombreru stojí u automatů a kloboukem zabírá místo pro tři lidi.\nŘecký gardista pochoduje v botách s bambulemi, jako by střežil nástupiště.\nInd v turbanu a dlouhé bílé košili si mezi frontami v klidu popíjí čaj.",
   "about": "krojích na nádraží",
   "more_fact": "Boty řecké prezidentské gardy, tsarouchia, mají v podrážce přes padesát hřebíků a jedna váží kolem tří kil. Pochodovat v nich vážně je samo o sobě výkon."
- },
- {
-  "id": "jp-o-turista-v-japonsku",
-  "cc": "jp",
-  "country": "Japonsko",
-  "section": "Kultura & tradice",
-  "difficulty": 2,
-  "type": "vyber",
-  "question": "Japonsko: země, kde je zdvořilost národní sport. Které čtyři zvyky tu nešikovní turisté právě porušují?",
-  "answer": "Boty na tatami · Smrkání u jídla · Nechávání spropitného · Telefonování ve vlaku",
-  "distractors": [
-   "Klanění při pozdravu",
-   "Jedení hůlkami",
-   "Fronta na nástupišti",
-   "Koupel v onsenu",
-   "Přezouvání do pantoflí",
-   "Placení v hotovosti"
-  ],
-  "quip_correct": "Všechny čtyři. Japonci ti to odpustí. Nahlas nic neřeknou, ale pamatovat si to budou.",
-  "quip_wrong": "Nějaký prohřešek ti unikl. Japoncům ne, jen o tom zdvořile mlčí.",
-  "explanation": "Vlevo dole dupe turista v zablácených botách po tatami, zatímco přezůvky u dveří na něj marně čekají. U nudlového baru smrká host do kapesníku, a to je v Japonsku asi jako kýchnout někomu do polévky. Ulicí běží číšník vrátit minci, kterou mu turista nechal jako spropitné, a ve vlaku vpravo telefonuje cestující tak nahlas, že ho slyší i řidič.",
-  "about": "japonských zvycích",
-  "more_fact": "Spropitné se v Japonsku nedává a obsluha ho bere spíš jako urážku: dobrá práce je samozřejmost, ne služba navíc."
  }
 ]

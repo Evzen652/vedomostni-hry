@@ -2,6 +2,7 @@ import { correctIndex, json, fail } from '../../../_lib/game.js';
 import { jazykPozadavku, preloz } from '../../../_lib/jazyky.js';
 import { ted, kdo, prevezmi, sada, odpovediHrace, dokonci, dohrali, poradiDne, lepsi, tyden, tabulka, pondeli, serie, konecDne,
          moznosti, jeVyber, spravneIndexy, tipyZMasky } from '../../../_lib/denni.js';
+import { komparzDneZDb, smichej, tydenSKomparzem } from '../../../_lib/denni-komparz.js';
 
 /**
  * GET /api/denni/:den/vysledek — hráčův výsledek, pořadí dne a týdne a rozbor všech deseti
@@ -19,7 +20,9 @@ export async function onRequestGet({ params, request, env }) {
   const den = await dohrali(env, s.den);
   // Paměť workeru nemusí čerstvý výsledek ještě znát, proto se vlastní řádek bere z databáze.
   const ja = await env.DB.prepare('SELECT score, spravne, cas_ms FROM denni_hraci WHERE den = ? AND hrac = ?').bind(s.den, k.hrac).first();
-  const ostatni = den.filter(r => r.hrac !== k.hrac);
+  // Komparz (2026-12-16): falešní hráči jen v tom, co hráč vidí; vítěze dne určuje databáze bez nich.
+  const komparz = await komparzDneZDb(env, s.den, now);
+  const ostatni = [...den.filter(r => r.hrac !== k.hrac), ...komparz];
   // Místo se počítá jen mezi hráči s přezdívkou; host se dozví, kolikátý BY byl.
   const souperi = ostatni.filter(r => r.soutez);
   const horsi = ostatni.filter(r => r.score < ja.score).length;
@@ -49,6 +52,7 @@ export async function onRequestGet({ params, request, env }) {
           pocet: ostatni.length + 1, horsich: horsi,
           lepsi_nez: ostatni.length ? Math.round(100 * horsi / ostatni.length) : null },
     serie: await serie(env, k.hrac, s.den),
-    poradi: tabulka(await poradiDne(env, s.den), k.hrac), tyden: tabulka(await tyden(env, pondeli(s.den)), k.hrac), rozbor,
+    poradi: tabulka(smichej(await poradiDne(env, s.den), komparz), k.hrac),
+    tyden: tabulka(await tydenSKomparzem(env, pondeli(s.den), await tyden(env, pondeli(s.den)), now), k.hrac), rozbor,
   });
 }

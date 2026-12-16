@@ -34,7 +34,7 @@
     "zatez:kviz": "node scripts/zatez-kviz.js",
     "simulace:kviz": "node scripts/simulace-vecera.js",
     "db:init:remote": "npm run db:seed && wrangler d1 execute zemekviz --remote --file=schema.sql && wrangler d1 execute zemekviz --remote --file=data/d1-seed.sql",
-    "predeploy": "npm run validate && npm run test:offline && npm run test:pool && npm run test:fb && npm run test:auth && npm run test:facebook && npm run test:jazyky && node scripts/test-push.js --bez-serveru",
+    "predeploy": "npm run validate && npm run test:offline && npm run test:pool && npm run test:fb && npm run test:komparz-denni && npm run test:auth && npm run test:facebook && npm run test:jazyky && node scripts/test-push.js --bez-serveru",
     "deploy": "npm run build && wrangler pages deploy dist --project-name zemekviz --branch master",
     "build": "node scripts/build-public.js",
     "nahledy": "node scripts/gen-nahledy.js",
@@ -54,7 +54,8 @@
     "i18n:rychla": "node scripts/i18n/rychla.js",
     "push:klice": "node scripts/push-klice.js",
     "test:push": "node scripts/test-push.js",
-    "test:fb": "node scripts/test-fb-vitez.js"
+    "test:fb": "node scripts/test-fb-vitez.js",
+    "test:komparz-denni": "node scripts/test-denni-komparz.js"
   },
   "devDependencies": {
     "sharp": "^0.35.2",

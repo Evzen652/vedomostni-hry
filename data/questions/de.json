@@ -2667,7 +2667,7 @@
   "section": "Kultura & tradice",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Na dětském hřišti si hraje pět pohádek bratří Grimmů. Které? Pozor, v jedné je vlk.",
+  "question": "Na dětském hřišti si hraje pět pohádek bratří Grimmů. Které?",
   "answer": "Červená Karkulka · Perníková chaloupka · Žabí král · Brémští muzikanti · Locika",
   "distractors": [
    "Sněhurka",
@@ -2678,7 +2678,7 @@
   ],
   "quip_correct": "Všech pět. Bratři Grimmové by ti podepsali čítanku.",
   "quip_wrong": "Nějaká pohádka se schovala za skluzavkou. Vlk taky, ale tebe nechá.",
-  "explanation": "Za skluzavkou čeká vlk na Karkulku a maminky na lavičce si ničeho nevšímají. Děti ujídají z perníkové chaloupky, která porušuje všechny hygienické normy, a u fontány sedí princezna se zlatým míčkem a žábou v korunce. Osel, pes, kočka a kohout stojí na sobě jako Brémští muzikanti a po copu na prolézačce šplhá princ za Locikou.",
+  "explanation": "Mezi psy na vodítku sedí u keře vlk a sleduje holčičku v červené kapuci, Červená Karkulka.\nMezi dřevěnými domečky na hřišti stojí jeden z perníku a děti z něj ujídají.\nU fontány sedí holčička se zlatým míčkem a vedle ní žába v korunce, Žabí král.\nZa živým plotem stojí na sobě osel, pes, kočka a kohout, Brémští muzikanti.\nMezi lany na prolézačce visí dlouhý zlatý cop a šplhá po něm kluk, Locika.",
   "about": "pohádkách na hřišti",
   "more_fact": "Brémští muzikanti do Brém nikdy nedorazili. Po cestě vyhnali loupežníky z chaloupy v lese a zůstali bydlet tam."
  },
@@ -2689,20 +2689,64 @@
   "section": "Kultura & tradice",
   "difficulty": 2,
   "type": "vyber",
-  "question": "Dovolená skončila, zbyly suvenýry, které doma nikdo nechce. Ze kterých čtyř zemí se tihle turisté vracejí?",
-  "answer": "Rusko · Mexiko · Austrálie · Nizozemsko",
+  "question": "Dovolená skončila, zbyly suvenýry, které doma nikdo nechce. Z kterých pěti zemí se tihle turisté vracejí?",
+  "answer": "Rusko · Mexiko · Austrálie · Nizozemsko · Egypt",
   "distractors": [
    "Japonsko",
-   "Egypt",
+   "Turecko",
    "Indie",
    "Brazílie",
-   "Kanada",
-   "Řecko"
+   "Kanada"
   ],
-  "quip_correct": "Všechny čtyři. Celníci by si tě najali, oni to propásli.",
+  "quip_correct": "Všech pět. Celníci by si tě najali, oni to propásli.",
   "quip_wrong": "Nějaký suvenýr ti unikl. Nevadí, doma by ho stejně šoupli do skříně.",
-  "explanation": "Pán u pásu objímá matrjošku, ve které je dalších šest matrjošek a žádné místo v obýváku. Dáma uprostřed nese sombrero, které doma vydrží na hlavě přesně jednu oslavu. Kluk zkouší bumerang na ochrance (vrátil se, ochranka ne) a babička vpravo dole se rozhodla, že dřeváky se dají nosit i mimo Holandsko. Nedají.",
+  "explanation": "Pán u pásu objímá matrjošku, ve které je dalších šest matrjošek a žádné místo v obýváku.\nDáma uprostřed nese sombrero, které doma vydrží na hlavě přesně jednu oslavu.\nKluk zkouší bumerang na ochrance (vrátil se, ochranka ne).\nBabička vpravo dole se rozhodla, že dřeváky se dají nosit i mimo Holandsko. Nedají.\nTurista veze na vozíku malovaný sarkofág a doufá, že je opravdu prázdný.",
   "about": "suvenýrech z cest",
   "more_fact": "Bumerang se nesmí vzít do kabiny letadla, patří do zavazadla k odbavení. Hlavní zbraní cestovatelů tak zůstává batoh na zádech v uličce."
+ },
+ {
+  "id": "de-o-hrackarstvi",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Staré hračkářství je plné panenek, vláčků a medvídků. Mezi obyčejnými hračkami se ale schovalo pět pohádkových postav. Kterých?",
+  "answer": "Pinocchio · Louskáček · Medvídek Pú · Petr Pan · Statečný cínový vojáček",
+  "distractors": [
+   "Alenka v říši divů",
+   "Malý princ",
+   "Kocour v botách",
+   "Krtek",
+   "Ferda Mravenec"
+  ],
+  "quip_correct": "Všech pět. Prodavač ti nabízí místo na plný úvazek.",
+  "quip_wrong": "Některá hračka se ti schovala. Hračky jsou v tom dobré, hlavně když se nedíváš.",
+  "explanation": "Na ponku vlevo sedí dřevěný panáček s dlouhým nosem a vedle něj cvrček, Pinocchio zase nemluví pravdu. Na horní polici vpravo se louskáček s mečem utkává s myším králem v koruně. Vlevo dole strčil medvídek hlavu do hrnce s medem, Pú se zase nemohl ovládnout. Na zdi uprostřed letí stín kluka, ale kluk nikde, Petr Pan ho zase ztratil. A na polici vpravo stojí na jedné noze cínový vojáček vedle papírové baletky.",
+  "about": "pohádkových hračkách",
+  "more_fact": "Hans Christian Andersen napsal Statečného cínového vojáčka roku 1838. Vojáček má jen jednu nohu, protože na něj při odlévání nezbylo dost cínu."
+ },
+ {
+  "id": "de-o-hrazdene-namesti",
+  "cc": "de",
+  "country": "Německo",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Středověké německé náměstí s hrázděnými domy a studnou. Schovaly se tu čtyři slavné německé pohádky a pověsti. Které?",
+  "answer": "Krysař · Jeníček a Mařenka · Baron Prášil · Červená Karkulka",
+  "distractors": [
+   "Sněhurka",
+   "Popelka",
+   "Šípková Růženka",
+   "Locika",
+   "Žabí král",
+   "Paní Zima"
+  ],
+  "quip_correct": "Všechny čtyři. Bratři Grimmové by tě vzali do party.",
+  "quip_wrong": "Někdo ti utekl branou. Krysař jich tak odvedl víc.",
+  "explanation": "Branou vzadu odchází pištec a za ním se táhne řada krys, Krysař z Hamelnu.\nVpravo dole okusují dvě děti chaloupku z perníku, Jeníček a Mařenka.\nNad střechami letí pán na dělové kouli, Baron Prášil.\nUprostřed u stánků stojí holčička v červeném čepečku a kousek od ní šedý vlk, Červená Karkulka.",
+  "about": "německých pohádkách na náměstí",
+  "more_fact": "Podle kroniky z Hamelnu odešlo z města 26. června 1284 sto třicet dětí. Pověst o krysaři se k té události připojila až později."
  }
 ]

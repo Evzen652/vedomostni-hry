@@ -2594,5 +2594,28 @@
   "about": "Létajícím Jakobovi",
   "more_fact": "Autorův soused Anders Tunberg pracoval v časopise Allt om Mat, a tak recept ještě téhož roku vyšel tiskem. Podává se horký z trouby, obvykle s rýží a salátem.",
   "irony_prompt": "A deep rectangular baking dish filled with chunks of chicken, long curved peeled bananas, crispy bacon strips and round peanuts in bubbling cream fills the frame, soaring through the clouds on two small airplane wings. Smaller and subordinate: a cheerful 1970s man in flared trousers and pilot goggles riding on its edge with a wooden spoon, a seagull stealing a peanut, a puzzled rooster waving from the ground. MOOD: retro, daring, delicious."
+ },
+ {
+  "id": "se-o-svedska-ves",
+  "cc": "se",
+  "country": "Švédsko",
+  "section": "Kultura & tradice",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Prší na švédskou vesnici s červenými domky. Mezi vesničany se schovaly čtyři švédské postavy. Které?",
+  "answer": "Pipi Dlouhá punčocha · Emil z Lönnebergy · Karkulín ze střechy · Svatá Lucie",
+  "distractors": [
+   "Mumínci",
+   "Ronja, dcera loupežníka",
+   "Bratři Lví srdce",
+   "Heidi, děvčátko z hor",
+   "Malá mořská víla",
+   "Pettson a Findus"
+  ],
+  "quip_correct": "Všechny čtyři. Astrid Lindgrenová by tě pozvala na skořicové šneky.",
+  "quip_wrong": "Někdo ti utekl do lesa. Ve Švédsku je lesů dost.",
+  "explanation": "Vlevo nahoře zvedá holka s copánky trčícími do stran puntíkatého koně, Pipi je nejsilnější na světě.\nVlevo dole má kluk na hlavě kovovou konvici a nemůže ji sundat, Emil zase něco provedl.\nNad střechami letí tlouštík s vrtulkou na zádech, Karkulín ze střechy.\nU domu vpravo stojí dívka v bílém s věncem svíček na hlavě, svatou Lucii Švédové slaví v prosinci.",
+  "about": "švédských postavách na vesnici",
+  "more_fact": "Mumínci nejsou švédští, ale finští. Napsala je Tove Janssonová, Finka, která psala švédsky."
  }
 ]

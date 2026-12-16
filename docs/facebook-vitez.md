@@ -1,53 +1,62 @@
-# Vítěz dne na facebookové stránce
+# Vítěz dne na Facebooku a Instagramu
 
-Každé ráno v 8:00 (pražského času) zveřejní služba s budíkem (`push-worker/`) na facebookové
-stránce Cestokvízu příspěvek s obrázkem vítěze (`assets/kviz-vitez-siroky.jpg`) a textem typu
-„Vítěz dne 16. prosince: Kapitán Kompas! 8 z 10 správně…“. Text se střídá po dnech a **nikdy
-neříká, kolik lidí hrálo**. Kód: `functions/_lib/fb-vitez.js`, test `npm run test:fb`.
+Každé ráno v 8:00 (pražského času) zveřejní služba s budíkem (`push-worker/`) vítěze včerejší
+desítky na facebookové stránce i na Instagramu Cestokvízu: obrázek `assets/vitez-dne.jpg`
+(vítěz v autě) a text typu „Zlatý kufr za 16. prosince si odnáší Kapitán Kompas (8 z 10)…“.
+Pět textů se střídá po dnech, na Instagramu je k nim „Odkaz… je v profilu“ a štítky.
+**Text nikdy neříká, kolik lidí hrálo.** Kód: `functions/_lib/fb-vitez.js`, test `npm run test:fb`.
 
-Zapne se samo, až má Worker dvě hodnoty. Bez nich nedělá nic.
+Proč to děláme my a ne hráč: hráč 16. 12. — „lidi se nechtějí chlubit… uděláme to za ně“.
+Sekce „Pochlub se“ s kartou ke sdílení proto z výsledku dne zmizela.
 
-| Hodnota | Kde | Tajné? |
-|---|---|---|
-| `FB_PAGE_ID` | `push-worker/wrangler.toml`, sekce `[vars]` | ne |
-| `FB_PAGE_TOKEN` | `npx wrangler secret put FB_PAGE_TOKEN` ve složce `push-worker` | **ano**, nikam ho nevkládej ani nefoť |
+Každá síť se zapne sama, až má budík její klíče. Bez nich nedělá nic.
+
+| Hodnota | K čemu | Kde | Tajné? |
+|---|---|---|---|
+| `FB_PAGE_ID` | Facebook | `push-worker/wrangler.toml`, `[vars]` | ne |
+| `IG_USER_ID` | Instagram | `push-worker/wrangler.toml`, `[vars]` | ne |
+| `FB_PAGE_TOKEN` | obojí | `npx wrangler secret put FB_PAGE_TOKEN` ve složce `push-worker` | **ano**, nikam ho nevkládej ani nefoť |
 
 ## Co musíš udělat ty (jednou)
 
-1. **Facebooková stránka Cestokvízu.** Pokud ještě není: facebook.com → Stránky → Vytvořit.
-   Musíš být její správce.
-2. **Aplikace u Mety.** Stačí ta, kterou zakládáš kvůli přihlášení přes Facebook
-   (`docs/prihlaseni.md`, bod 4). V developers.facebook.com → aplikace → přidat případ užití
-   „Správa všeho na stránce“ (Manage everything on your Page) s oprávněními
-   `pages_manage_posts` a `pages_read_engagement`.
-3. **Token stránky.** V Graph API Explorer (developers.facebook.com/tools/explorer):
-   vyber aplikaci, „Získat token uživatele“ s oběma oprávněními, potvrď stránku Cestokvízu.
-   Pak token prodluž (tlačítko „i“ u tokenu → Access Token Tool → Extend) a s prodlouženým
-   tokenem zavolej `GET /me/accounts`. U stránky Cestokvízu je `id` (to je `FB_PAGE_ID`)
-   a `access_token` (to je `FB_PAGE_TOKEN`). Token stránky získaný z prodlouženého tokenu
+1. **Facebooková stránka Cestokvízu**, ve které jsi správce.
+2. **Instagram pro firmy (nebo autory) propojený s touhle stránkou.** V aplikaci Instagram →
+   Nastavení → Typ účtu → Přepnout na profesionální účet, pak ve stránce na Facebooku →
+   Nastavení → Propojené účty → Instagram. Osobní instagramový účet publikovat přes API neumí.
+3. **Aplikace u Mety.** Už existuje: „Cestokvíz“, ID 1804794373969998, připojená k firemnímu
+   portfoliu „Cestokvíz“ (CLAUDE.md 2026-12-14). **Čeká na ověření firmy DATALAB** (odesláno 15. 12.);
+   bez něj Meta zveřejňování nejspíš nepustí, takže tenhle krok má smysl až po schválení.
+   V developers.facebook.com → aplikace → přidat oprávnění `pages_manage_posts`,
+   `pages_read_engagement`, `pages_show_list`, `instagram_basic` a `instagram_content_publish`.
+4. **Token stránky a čísla účtů.** V Graph API Explorer (developers.facebook.com/tools/explorer):
+   vyber aplikaci, „Získat token uživatele“ se všemi oprávněními z bodu 3 a potvrď stránku
+   i Instagram. Token prodluž (tlačítko „i“ → Access Token Tool → Extend) a s prodlouženým
+   tokenem zavolej `GET /me/accounts`: u stránky je `id` (= `FB_PAGE_ID`) a `access_token`
+   (= `FB_PAGE_TOKEN`). Pak `GET /{FB_PAGE_ID}?fields=instagram_business_account` vrátí
+   `id` instagramového účtu (= `IG_USER_ID`). Token stránky z prodlouženého tokenu
    nevyprší, dokud nezměníš heslo nebo neodebereš aplikaci oprávnění.
-4. **Uložit do Workeru** (v terminálu, ve složce repa):
+5. **Uložit do budíku** (v terminálu, ve složce repa):
    ```
    cd push-worker
    npx wrangler secret put FB_PAGE_TOKEN
    ```
-   do `push-worker/wrangler.toml` vyplnit `FB_PAGE_ID = "…"` a pak `npx wrangler deploy`.
-5. **Na produkci spustit migraci** (jen CREATE): `migrations/2026-12-16-fb-vitez.sql --remote`.
+   do `push-worker/wrangler.toml` vyplnit `FB_PAGE_ID` a `IG_USER_ID` a pak `npx wrangler deploy`.
+6. **Na produkci spustit migraci** (jen CREATE): `migrations/2026-12-16-fb-vitez.sql --remote`.
 
 ## Neověřeno
 
-- **Jestli příspěvky uvidí veřejnost, když je aplikace ve vývojovém režimu.** Pro vlastní
-  stránku by mělo stačit základní oprávnění bez App Review, ale Meta to během let měnila.
-  Kdyby první příspěvek viděl jen správce, je potřeba aplikaci přepnout do režimu Live
-  (chce adresu zásad ochrany údajů, ta je: https://cestokviz.cz/soukromi) a případně
-  požádat o rozšířený přístup k `pages_manage_posts`.
-- Skutečné zveřejnění se nezkoušelo, chybí stránka a token. Test ověřuje požadavek proti
-  falešnému Facebooku a zámek proti skutečné SQLite.
+- **Jestli příspěvky uvidí veřejnost, když je aplikace ve vývojovém režimu**, a jestli Meta pro
+  publikování na vlastní stránku a Instagram nebude chtít App Review. Kdyby první příspěvek viděl
+  jen správce, je potřeba aplikaci přepnout do režimu Live (adresa zásad:
+  https://cestokviz.cz/soukromi) a případně požádat o rozšířený přístup.
+- Skutečné zveřejnění se nezkoušelo, chybí stránka, Instagram a token. Test ověřuje požadavky
+  proti falešnému Graph API a zámek proti skutečné SQLite.
 
 ## Jak poznat, že to jede
 
-- Tabulka `fb_prispevky`: řádek za každý den se stavem `ok` a číslem příspěvku, nebo `chyba`
-  s hláškou od Facebooku (typicky vypršelý token).
-  `npx wrangler d1 execute zemekviz --remote --command "SELECT * FROM fb_prispevky ORDER BY den DESC LIMIT 5"`
-- Nepovedený příspěvek se zkusí znovu nejdřív za 15 minut, nejvýš třikrát.
-- Když vítěz napíše, že na Facebooku být nechce, příspěvek stačí smazat nebo upravit na stránce.
+- Tabulka `fb_prispevky`: řádek za každý den a síť (`fb`, `ig`) se stavem `ok` a číslem příspěvku,
+  nebo `chyba` s hláškou od Mety (typicky vypršelý token nebo neprofesionální instagramový účet).
+  `npx wrangler d1 execute zemekviz --remote --command "SELECT * FROM fb_prispevky ORDER BY den DESC LIMIT 6"`
+- Nepovedený příspěvek se zkusí znovu nejdřív za 15 minut, nejvýš třikrát. Výpadek jedné sítě
+  druhou neblokuje.
+- Když vítěz napíše, že zveřejněný být nechce, příspěvek stačí smazat nebo upravit přímo na síti.

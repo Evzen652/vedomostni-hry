@@ -387,7 +387,6 @@ window.ZKJazyk.pridej("en", {
  "Stejných deset otázek na tebe čeká tady:": "The same ten questions are waiting for you here:",
  "Svět je velký. Zítra ho zkusíme znovu.": "It's a big world. We'll try it again tomorrow.",
  "Ulož si výsledek": "Save your result",
- "Zatím tu není nikdo s přezdívkou.": "Nobody with a nickname here yet.",
  "Zkopírovat výsledek jako text": "Copy the result as text",
  "{t} z {n}": "{t} of {n}",
  "{n} den v řadě|{n} dny v řadě|{n} dní v řadě": {"one":"{n} day in a row","other":"{n} days in a row"},

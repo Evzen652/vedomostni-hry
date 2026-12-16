@@ -2356,75 +2356,31 @@
   ],
   "quip_correct": "Všech pět. Na Olympu by ti dali permanentku.",
   "quip_wrong": "Bohové se dívají a kroutí hlavou. Koupaliště se vyplatí obejít ještě jednou.",
-  "explanation": "Na skokanské věži stojí Ikaros s křídly, ze kterých kape vosk, a pořád věří, že slunce nepálí. Po schodech na tobogán valí balvan Sisyfos, dole na něj čeká znovu. Medúza proměnila sousedy na dece v kámen, Narcis se zhlíží v hladině a do vody nikdy nevleze a Odysseus je přivázaný k plavčíkově židli, aby neskočil za Sirénami. Navíc tudy jde Achilles s obvázanou patou.",
+  "explanation": "Ve frontě na skokanskou věž stojí mladík s křídly, Ikaros.\nPo schodech na tobogán valí jeden muž balvan, Sisyfos.\nMezi opalujícími se ženami má jedna místo vlasů hady a sousedi vedle ní zkameněli, Medúza.\nNa kraji bazénu se jeden mladík obdivuje v hladině, Narcis.\nPlavčík je přivázaný ke své židli a na skále mezi racky zpívají ptačí ženy, Odysseus a Sirény.",
   "about": "bájích na koupališti",
   "more_fact": "Sirény v řeckých bájích nebyly mořské panny, ale ženy s ptačími křídly. Rybí ocas jim přimalovali až ve středověku."
  },
  {
-  "id": "gr-o-zverolekar",
+  "id": "gr-o-ezopova-ves",
   "cc": "gr",
   "country": "Řecko",
   "section": "Kultura & tradice",
-  "difficulty": 2,
+  "difficulty": 3,
   "type": "vyber",
-  "question": "U zvěrolékaře je narváno: čeká tu pět bájných tvorů a doktor sní o dovolené. Kteří?",
-  "answer": "Kentaur · Pegas · Kerberos · Kyklop · Mínótauros",
-  "distractors": [
-   "Fénix",
-   "Jednorožec",
-   "Hydra",
-   "Sfinga",
-   "Gryf"
-  ],
-  "quip_correct": "Všech pět. Zvěrolékař by ti dal přednost v pořadníku.",
-  "quip_wrong": "Nějaký tvor se schoval mezi kočkami. Kerberos ne, ten se nevejde nikam.",
-  "explanation": "Uprostřed stojí kentaur s obvázaným kopytem a přemýšlí, jestli nepatří spíš k obvodnímu lékaři. Vpravo čeká bílý okřídlený Pegas s křídlem na pásce, tříhlavý pes Kerberos má tři límce a trojnásobný účet. Na lavici se mačká jednooký Kyklop s ovečkou a vlevo sedí Mínótauros s klubkem červené nitě, aby trefil zpátky.",
-  "about": "bájných tvorech u zvěrolékaře",
-  "more_fact": "Klubko nitě dala Théseovi Ariadna, aby trefil z labyrintu ven. Mínótaura pak hrdina zabil a nit ho dovedla zpátky."
- },
- {
-  "id": "gr-o-statek",
-  "cc": "gr",
-  "country": "Řecko",
-  "section": "Kultura & tradice",
-  "difficulty": 2,
-  "type": "vyber",
-  "question": "Řecký statek, kde zvířata nejen žijí, ale i poučují. Kterých pět Ezopových bajek tu najdeš?",
-  "answer": "Liška a vrána · Želva a zajíc · Mravenec a cvrček · Liška a hrozny · Vlk v rouše beránčím",
+  "question": "Slunečná vesnice, pole a pastviny plné zvířat. Mezi nimi se odehrávají čtyři Ezopovy bajky. Které?",
+  "answer": "Liška a havran · Zajíc a želva · Cvrček a mravenec · Pasáček a vlk",
   "distractors": [
    "Lev a myš",
+   "Liška a čáp",
    "Městská a venkovská myš",
-   "Pes a jeho stín",
    "Husa se zlatými vejci",
+   "Vlk a beránek",
    "Žába a vůl"
   ],
-  "quip_correct": "Všech pět. A ponaučení si nech na večer.",
-  "quip_wrong": "Nějaká bajka se schovala ve vinici. Ponaučení: dívej se pozorněji.",
-  "explanation": "Vlevo nahoře drží vrána sýr a liška pod stromem ji chválí, jak krásně zpívá. Dole dobíhá želva do cíle, zatímco zajíc spí pod olivou, cvrček hraje na housličky u mraveniště a na zimu nemyslí, ve vinici vyskakuje liška po hroznech, které stejně byly kyselé, a mezi ovcemi na stráni se schovává vlk v ovčí kůži.",
-  "about": "bajkách na statku",
-  "more_fact": "Ezop byl podle tradice otrok, kterého jeho bajky proslavily natolik, že ho pán propustil na svobodu."
- },
- {
-  "id": "gr-o-hotel-z-katalogu",
-  "cc": "gr",
-  "country": "Řecko",
-  "section": "Kultura & tradice",
-  "difficulty": 1,
-  "type": "vyber",
-  "question": "V katalogu: luxusní hotel s výhledem na moře. Ve skutečnosti: tenhle. Která čtyři zklamání tu čekají na hosty?",
-  "answer": "Výhled na moře škvírou · Bazén bez vody · Prohnutá postel · Ledová sprcha",
-  "distractors": [
-   "Švábi v kuchyni",
-   "Hlučná diskotéka",
-   "Výtah mimo provoz",
-   "Komáři v pokoji",
-   "Zamčený minibar",
-   "Ztracený klíč od pokoje"
-  ],
-  "quip_correct": "Všechna čtyři. Recenzi s pěti hvězdičkami psal majitel.",
-  "quip_wrong": "Nějaké zklamání ti uniklo. Neboj, pobyt je dlouhý, ještě se dostaví.",
-  "explanation": "Vlevo stojí host na židli na balkóně a mezi rozestavěným betonem a jeřábem vyhlíží proužek moře, za který si připlatil. V pokoji nahoře se postel prolomila a spáčovi trčí nohy ke stropu, dole modrá pán pod sprchou, ve které je teplá voda jen v katalogu, a vpravo sedí turista s nafukovacím kruhem na dně vyschlého bazénu, protože voda nebyla v ceně.",
-  "about": "hotelových zklamáních",
-  "more_fact": "Výraz „výhled na moře“ v katalozích často znamená jen to, že moře je odněkud z pokoje vidět. Třeba z balkónu a s hlavou vykloněnou doleva."
+  "quip_correct": "Všechny čtyři. Ponaučení: kdo hledá, najde.",
+  "quip_wrong": "Některá bajka ti utekla. A ponaučení k tomu.",
+  "explanation": "Na stromě vlevo sedí havran se sýrem v zobáku a pod ním liška, která mu za chvíli začne lichotit. Na kopci leze želva a o kus dál spí zajíc pod stromem, závod je tedy rozhodnutý. Vpravo dole u mraveniště hraje cvrček na housle, mravenci zatím pracují. A nahoře na kopci mává kluk, jenže ve vsi se nikdo neotočí. Pasáček už vlka volal moc často.",
+  "about": "Ezopových bajkách ve vesnici",
+  "more_fact": "Ezop byl podle tradice otrok, který žil v Řecku v 6. století před naším letopočtem. Za své bajky a důvtip prý dostal svobodu."
  }
 ]

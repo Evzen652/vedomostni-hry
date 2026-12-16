@@ -63,7 +63,7 @@ při psaní nového CSS s tím počítej.
 
 ## ⇢ ZAČNI TADY, KDYŽ POKRAČUJEŠ PO PŘESTÁVCE
 
-1. **[docs/predavaci-protokol.md](docs/predavaci-protokol.md)** — **nejdřív blok „Předání na druhý počítač“ (stav k 8. 11.)**: co převzít, co ověřit
+1. **[docs/predavaci-protokol.md](docs/predavaci-protokol.md)** — **nejdřív blok „Stav k 16. 12. 2026“**: co převzít, co ověřit
    (s očekávanými čísly, ať se pozná rozdíl mezi „jiné prostředí" a „regrese"), tvrdá
    pravidla a fronta práce. **Proveď převzetí podle bodu 2, než začneš cokoli měnit.**
 2. **[docs/pokracovani.md](docs/pokracovani.md)** — popisný stav: co je hotové, jak
@@ -81,12 +81,79 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-16 odpoledne — HÁDANKY S VÝBĚREM: STŘEDNÍ STYL, žádné „situace“, smí mít 3 správné. NENASAZENO, NECOMMITNUTO.**
+  Hráč prošel všech 91 hádanek (přehled `.ilustrace/vsechny-hadanky/prehled.html`). Skryté z noci byly „brutálně
+  těžké“, jeho původní a cestovatelské „moc jednoduché“ nebo „hloupé“. Výsledek: **v datech 67 hádanek** (38 skrytých
+  + 29 dřívějších), 24 vyřazeno (obrázky zůstaly ve `vsechny-hadanky/`, seznam ve scratchpadu `opravy.js`).
+  - **VEČER PŘEKONÁNO: styl „SCHOVAT MEZI PODOBNÉ“** (hráč: „ano, předělej tak i ostatní“, pak „nech je tak“).
+    Střední styl vyšel u 14 hádanek pořád „moc lehký“: pohádková postava je i ve středním plánu nejnápadnější
+    věc obrazu. Nově **každá stopa stojí mezi mnoha podobnými věcmi nebo lidmi** (Koloboček mezi bochníky,
+    Mrazík mezi vousáči, babička se zlatou rybkou mezi pacienty se sklenicemi), nic nelétá, nic není přehnané.
+    Zadání: scratchpad `prompty8.js` (šablona B1+B2+B3). Předěláno 14 obrázků (zálohy `.ilustrace/podobne/`,
+    přehled `vsechny-hadanky/podobne.html`), i hráčova mokrá ulice. Zatoulané stavby stojí nově na méně
+    okatých stavbách (Atomium, Braniborská brána…), slavné jsou mezi špatnými. **Gemini neumí zkroucenou
+    lžičku** (2× selhalo), proto hospoda má 3 správné a Pelíšky jsou mezi špatnými. Přístav, hřiště a mokrá
+    ulice jsou pořád spíš snazší, hráč je nechal.
+  - **Střední styl = vzor `it-o-namesti-se-sochami`** (hráč: „líp“): ~25 lidí, hledané postavy STEJNĚ VELKÉ ve
+    středním plánu mezi ostatními, ne vystavené v popředí ani drobné u kraje, každá s JEDNOU jasnou rekvizitou
+    nebo akcí, jemný vtip. Zadání pro Gemini: scratchpad `prompty7.js` (předloha stylu dál `us-o-mokra-ulice.jpg`).
+    Tak bylo přegenerováno 13 obrázků (původní v `.ilustrace/puvodni-snadne/`) a do dvou přidán pátý turista
+    (Indie na japonském nádraží, Egypt na letišti). **Hráčova mokrá ulice zůstala** — Gemini ji jen okopíroval.
+  - **Typ „situace místo postav“ (turistické trapasy, kulinářské hříchy, letištní utrpení…) se už NEDĚLÁ** —
+    odpověď nemá znalostní kotvu, hádá se jen, co bylo v zadání. Hádanka musí stát na tom, co hráč ZNÁ (postava,
+    film, pohádka, stavba, socha). Totéž platí pro dvě hádanky na stejné téma (Ezop, vědci) — jedna stačí.
+  - **Hádanka smí mít 3 správné** (hráč: „tak tam budou tři… to je taky ok“). Appka i `validate` to unesou;
+    nepoznatelná postava se vyřazuje, ne nechává. Postava neznámá u nás (sob Rudolf, Nils Holgersson, Čchang-e,
+    Za zvukem hudby) do hádanky nepatří ani jako odpověď.
+  - **Text v otázce nesmí napovídat** („Pozor, v jedné je vlk“, „Čtyři pohádky a jeden kovboj“).
+  - Nápad na později: jemně chvějící se sklenice v CSS jako nápověda (Jurský park), hráč: „asi ano“.
+  - Kontroly: `validate` bez chyb, `test:offline` 1373, `test:pool` 16, `db:sync` lokálně.
+
 - **2026-12-16 — OD TEĎ SE PRACUJE JEN NA DRUHÉM POČÍTAČI.** Hráč: „chci teď pracovat jen na druhém PC“.
   Na prvním počítači (`C:\Users\Evzen\Desktop\kviz`) je všechno commitnuté a pushnuté (poslední `fc5e489`),
   nic necommitnutého ani ve stashi nezůstalo a jeho sezení ke kvízu jsou archivovaná. **Zdroj pravdy je
   GitHub, větev `claude/pokracujeme-e79708`.** Do gitu nejde `.dev.vars` (klíče): na tomto počítači musí
   existovat vlastní, vzor je `.dev.vars.example`. Kdyby se někdy pracovalo zase na prvním počítači, nejdřív
   `git pull`, jeho kopie je od 16. 12. pozadu.
+
+- **2026-12-16 — Vysvětlení hádanek s výběrem je PO BODECH: jedna věc na obrázku = jeden řádek = jedna odrážka.**
+  Hráč nad odstavcem u deštivé ulice: „ideálně v bodech“. Všech 52 hádanek přepsáno: `explanation` má řádky
+  oddělené `\n`, každý je celá věta o jedné věci (bez „Film: …“, aby za dvojtečkou nebylo malé písmeno),
+  „Navíc tu…“ je poslední řádek. `vysvetleni()` v `kviz.js` kreslí víc řádků jako `<ul class="kz-body">`
+  (tečky v barvě appky), jeden řádek dál jako odstavec; platí u odpovědi i v přehledu dne.
+  **Nové hádanky psát rovnou takhle.** Ověřeno v přehledu dne; odhalení hned po odpovědi v prohlížeči ne.
+
+- **2026-12-16 — KOMPARZ DENNÍ DESÍTKY: v pořadí dne a týdne je aspoň 20 falešných hráčů. NENASAZENO.**
+  Hráč nad „Zatím tu není nikdo s přezdívkou.“: „to tam být nesmí… aspoň dvacet fejkových, než se to rozjede“.
+  Stejné rozhodnutí jako komparz živých večerů (2026-11-09), ale `functions/_lib/denni-komparz.js` nemá účty
+  ani odpovědi: falešní se jen PŘIMÍCHAJÍ do toho, co hráč vidí v `api/denni/[den]/vysledek.js` (pořadí dne,
+  pořadí týdne, „N. místo“, „lepší než X %“). V databázi nic není.
+  - **Vítěz dne i týdne je VŽDYCKY ČLOVĚK:** každý falešný má vlastní strop 55–93 % nejlepšího skutečného hráče
+    s přezdívkou. `vitezDne`, minulý týden na úvodu a příspěvek na sítě čtou databázi a komparz nevidí (hlídá test).
+  - **Počet:** 20–26 na den MÍNUS lidé s přezdívkou z PŘEDCHOZÍHO dne (ať během dne nikdo nemizí). Jak lidí
+    přibude, komparz sám odejde; s 26+ lidmi denně je nula.
+  - **Během dne přibývají:** tři noční sovy dohrají 0:02–1:30, ostatní 6:30–23:30. Kdo je dnes v komparzu,
+    se vybere napřed a čas rozhoduje jen o tom, kdy je vidět (jinak falešný hráč během dne zmizel, chyceno testem).
+  - Přezdívky: 24 z komparzu večerů + 25 z fiktivního žebříčku (bez „Kapitána Kompase“, ten je v příkladu u e-mailu).
+    Shoda se skutečnou přezdívkou se vynechá. Deterministické podle data.
+  - Prázdné pořadí (už jen výjimečně) říká „Den teprve začal, pořadí se plní během dne.“, ne že tu nikdo není.
+  - `npm run test:komparz-denni` 307 kontrol (v `predeploy`), mutace 4 ze 4.
+  - **Vypnutí:** v `vysledek.js` vrátit `poradiDne`/`tyden` bez `smichej`/`tydenSKomparzem` a `ostatni` bez komparzu.
+
+- **2026-12-16 — SEKCE „POCHLUB SE“ Z VÝSLEDKU DNE PRYČ; vítěze dne zveřejňujeme sami i na INSTAGRAMU. NENASAZENO.**
+  Hráč nad kartou ke sdílení: „tohle vůbec nechápu“, „k čemu bych si stahoval obrázek… kam bych si to zkopírované
+  dával?“ a pak „lidi se myslím moc nechtějí chlubit… uděláme to za ně na fb i insta“.
+  - Z `kresliVysledekDne` zmizela sekce s kartou, „Sdílet výsledek“, „Zkopírovat výsledek jako text“ a „Uložit
+    obrázek“; `kartaDne` a `textKeSdileni` smazané. **Karta ke sdílení v živém kvízu zůstává** (vypnutý režim).
+  - `fb-vitez.js` má kanály `fb` a `ig`, každý se zapne sám (`FB_PAGE_ID` / `IG_USER_ID` + společný `FB_PAGE_TOKEN`).
+    Instagram jde ve dvou krocích (`/{ig}/media` → `/media_publish`), text má navíc „odkaz je v profilu“ a štítky.
+    Zámek je po (den, kanál), výpadek jedné sítě druhou neblokuje. Migrace se kvůli tomu změnila (ještě nebyla na produkci).
+  - **Obrázek `assets/vitez-dne.jpg` (1344×704, 1,909 : 1)**, výřez z `img/ar-q-fangio.jpg`: Instagram bere nejvýš
+    1,91 : 1, široký pruh z úvodu (2,6 : 1) by odmítl. Hlídá `test:fb` (39 kontrol, 5 mutací z 5).
+  - **Past (znovu):** zpětné apostrofy v `node -e "…"` v Bashi se vykonají jako příkaz a z textu zmizí. Zápisy
+    s kódem v `…` dělat nástrojem Edit/Write.
+  - Zásady, podmínky a věta u volby přezdívky zmiňují i Instagram. Instagram musí být profesionální a propojený se
+    stránkou, postup v docs/facebook-vitez.md.
 
 - **2026-12-16 — VÍTĚZ DNE SE KAŽDÉ RÁNO SÁM ZVEŘEJNÍ NA FACEBOOKOVÉ STRÁNCE. Kód hotový, NENASAZENO, čeká na stránku a token.**
   Hráč: „nejde udělat, že bysme na fb každý zveřejnili vítěze dne?“ → „chci automaticky“ (ruční varianta s obrázkem
@@ -100,6 +167,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - `npm run test:fb` 24 kontrol (v `predeploy`), běží proti **skutečné SQLite** (`node:sqlite`) s tabulkou
     z migrace: falešná databáze napodobující SQL první mutaci zámku propustila. 4 mutace ze 4 chyceny.
   - Zásady a podmínky doplněné (vítěz dne s výsledkem i na facebookové stránce, kdo nechce, napíše).
+  - **Hráč se to dozví v appce při volbě přezdívky** (hráč: „měli bysme mu dát info, že to zveřejňujeme na fb,
+    ale pod nickem“, pak „to není vtipné“): „Tahle přezdívka půjde do světa: do pořadí, a když vyhraješ den, i na náš
+    Facebook. Skutečné jméno zůstane doma.“ (vybral asistent na hráčovo „vyber“) Bublina profilu nově jen „Ostatní z něj vidí jen přezdívku.“
   - **Při nasazení:** migrace `--remote`, `npm run deploy` (zásady), `cd push-worker && npx wrangler deploy`.
     NEOVĚŘENO: skutečný příspěvek a jestli ho při aplikaci ve vývojovém režimu uvidí veřejnost.
 
@@ -128,6 +198,11 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   **Tlačítko u e-mailu je „Přihlásit se“, ne „Poslat odkaz“** (hráč: „nějak jednoznačně!“, „Poslat odkaz“
   se četlo jako posílání někomu). Pod polem řádek „Pošleme ti e-mail s odkazem. Klepneš na něj a je hotovo,
   žádné heslo.“, po odeslání zmizí (`#kz-emailjak`). Platí pro všechna místa, kde se kreslí `prihlasovani()`.
+  **Přezdívka se NEzadává vedle e-mailu** (hráč se ptal, pak „nechat jak je“): platí jen pro nové hráče,
+  Google/Facebook ji stejně chtějí až potom, obsazená by se ukázala až po odkazu a s ní by se stěhovalo
+  i zaškrtnutí 13+. Volí se až po kliknutí na odkaz, jako dosud.
+  Tři štítky pod výzvou jsou krátké: „Pořadí“, „Vítěz dne“, „Dny v řadě“ (hráč: „jednodušší“), vejdou se
+  do jednoho řádku.
   **Přihlášení na kartě výsledku je patička v tmavším papíru** (`#f4ead8`, linka nahoře, přes celou šířku
   karty; hráč: „hodně textu… chce to pro oči rozdělit“): nahoře PROČ (místo, věta, důvody), dole JAK.
   Vysvětlení pod polem a souhlas jsou menší a tiché.
@@ -220,6 +295,20 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     > skutečného člověka do appky nepatří. Obrázky ve „zřejmém“ stylu (velké pózující postavy) se nepoužívají.
     > Postup do Gemini zrychlil vklad textu přes JS `document.execCommand('insertText', …)` do `.ql-editor`
     > (žádné psaní do cizí karty). **Limit Plus došel po ~25 obrázcích za okno** (stav: gemini.google.com/usage).
+    > **Ráno 16. 12. (okno od 8:22) dalších 15, celkem 42 skrytých v datech** (texty `scratchpad/hadanky6.js`):
+    > jazz, ruské pohádky, Vánoce, česká literatura, prales, Transylvánie, sídliště, Perrault, Krakov, Moskva,
+    > pláž s filmy, německé pohádky, Klondike, rockové zákulisí, viktoriánský Londýn. Pomohlo do zkC přidat „every listed character must really
+    > appear“ a u slabých obrázků **poslat stejné zadání znovu s přesnějším popisem chybějící postavy**
+    > (Perrault, německé pohádky i Klondike napodruhé 4–5 z 5). **Pozor: kartu, kde se obrázek ještě
+    > generuje, nepřepínat na nový chat**, obrázek se pak ztratí (pláž šla dvakrát).
+    > **Noc 16. 12.: 27 skrytých hádanek v datech** (zapisovač `scratchpad/hadanky4.js` + texty `hadanky5.js`,
+    > obrázky `.ilustrace/skryte/`, galerie `.ilustrace/hadanky-skryte.html`). Témata: bozi, knihy, muzikály,
+    > legendy, skladatelé, vědci, cestovatelé, Shakespeare, bajky, hračky, filmy, panovníci, malíři, pověsti…
+    > Okno ~33 obrázků (3 karty souběžně, 3 obrázky za ~1,5 min). **Na každém obrázku vyjde jen 3–5 z 5
+    > zadaných narážek** (Gemini část vynechá), takže správné odpovědi se píšou AŽ podle výřezů, ne podle
+    > zadání. Kde vyšly jen 3, obrázek šel do `.ilustrace/slabe/` (koncert, stadion, fotbal, zimní, Londýn,
+    > nádraží, saloon, princezny). Text zadání vkládat přes `localStorage` šablonu (zkA/zkB/zkC) na doméně
+    > gemini.google.com, ušetří to opakování dlouhého úvodu v každém volání.
   - **V datech je šest hádanek:** `cz-o-plna-hospoda`, `cz-o-plny-vlak`, `cz-o-plna-cekarna` (4 pohádky
     + Limonádový Joe), `cz-o-sberny-dvur`, `us-o-mokra-ulice` (řešení od hráče, `RESENI.md` u jeho
     obrázků) a `gr-o-plne-koupaliste` (řecké báje; Midas na obrázku chybí, je mezi špatnými).

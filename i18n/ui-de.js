@@ -333,7 +333,6 @@ window.ZKJazyk.pridej("de", {
  "Stejných deset otázek na tebe čeká tady:": "Dieselben zehn Fragen warten hier auf dich:",
  "Svět je velký. Zítra ho zkusíme znovu.": "Die Welt ist groß. Morgen versuchen wir es noch einmal.",
  "Ulož si výsledek": "Ergebnis speichern",
- "Zatím tu není nikdo s přezdívkou.": "Noch steht hier niemand mit Spitznamen.",
  "Zkopírovat výsledek jako text": "Ergebnis als Text kopieren",
  "{t} z {n}": "{t} von {n}",
  "{n} den v řadě|{n} dny v řadě|{n} dní v řadě": {"one":"{n} Tag in Folge","other":"{n} Tage in Folge"},

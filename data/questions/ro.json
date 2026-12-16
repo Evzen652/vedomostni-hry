@@ -2192,5 +2192,27 @@
   "about": "stěhování kostelů",
   "more_fact": "První se roku 1982 stěhoval kostel Schitul Maicilor, asi o 245 metrů. Takhle zachránil kolem dvanácti kostelů a řadu dalších domů. Mnohé z nich dnes stojí schované mezi vysokými paneláky.",
   "irony_prompt": "One whole old stone Orthodox church with a round dome dominates the frame, rolling along railway tracks on a giant round silver waiter's tray, with a calm engineer in a suit walking ahead and carrying it like a waiter on one hand in forced perspective. Smaller and subordinate: a priest leaning from the window and waving a handkerchief, a surprised tram waiting at a crossing, grey apartment blocks squeezing aside. MOOD: daring, gentle, wondrous."
+ },
+ {
+  "id": "ro-o-horska-krcma",
+  "cc": "ro",
+  "country": "Rumunsko",
+  "section": "Umění",
+  "difficulty": 3,
+  "type": "vyber",
+  "question": "Horská krčma v noci, za okny úplněk. Mezi pocestnými se ohřívá pět slavných strašidel. Kterých?",
+  "answer": "Drákula · Frankenstein · Vlkodlak · Mumie · Frankensteinova nevěsta",
+  "distractors": [
+   "Dr. Jekyll a pan Hyde",
+   "Fantom opery",
+   "Golem",
+   "Zvoník u Matky Boží",
+   "Netvor z Černé laguny"
+  ],
+  "quip_correct": "Všech pět. Krčmář ti dá česnek zdarma.",
+  "quip_wrong": "Někdo ti zmizel ve tmě. Strašidla to umí.",
+  "explanation": "U velkého zrcadla stojí bledý muž v plášti s kápí, Drákula se v zrcadle nevidí. Vpravo u stolu sedí obr s plochou hlavou, Frankensteinova obluda si sedá opatrně. U okna vpravo zírá na úplněk zarostlý muž a chlupy mu přibývají, vlkodlak. Vlevo u krbu se hřeje postava celá v obvazech, Mumie je zimomřivá. A uprostřed vzadu prochází dáma s vysokým černým účesem s bílým pruhem, Frankensteinova nevěsta.",
+  "about": "strašidlech v horské krčmě",
+  "more_fact": "Bram Stoker Drákulu napsal, aniž by v Transylvánii kdy byl. Kraj znal jen z knih a cestopisů."
  }
 ]

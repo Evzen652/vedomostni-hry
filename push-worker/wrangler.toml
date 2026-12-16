@@ -20,7 +20,8 @@ database_id = "70ea7dcf-aec5-4145-959b-d4753acfed35"
 # Veřejný klíč VAPID není tajemství. Doplní se po `npm run push:klice` (stejný jako u Pages).
 VAPID_PUBLIC = ""
 VAPID_SUBJECT = "mailto:ahoj@cestokviz.cz"
-# Vítěz dne na facebookové stránce (docs/facebook-vitez.md). Číslo stránky není tajemství;
+# Vítěz dne na facebookové stránce a Instagramu (docs/facebook-vitez.md). Čísla nejsou tajemství;
 # přístupový token stránky ano: npx wrangler secret put FB_PAGE_TOKEN
-# Dokud je FB_PAGE_ID prázdné, příspěvky se neposílají.
+# Prázdné číslo = ten kanál se neposílá. IG_USER_ID je číslo instagramového účtu pro firmy.
 FB_PAGE_ID = ""
+IG_USER_ID = ""

@@ -686,8 +686,8 @@ function jazykovyKontextKvizu(jazyk) {
   const texty = (uvod.slice(uvod.indexOf("datumDne("), uvod.indexOf("+ vcera")).match(/<p |<ul/g) || []).length;
   kontrola(uvod.includes('id="dn-hrat"') && !uvod.includes("kz-fakta3") && texty <= 5, "denní desítka: na kartě úvodu se zase hromadí texty (hráč: „strašně moc textu“)");
   kontrola(!/host\(true\)/.test(k.replace(uvod, "")) && /host\(true\)/.test(uvod), "denní desítka: číslo hosta vzniká jinde než po kliknutí na Hrát (slibují to zásady)");
-  const karta = telo("kartaDne") + telo("textKeSdileni");
-  kontrola(karta && !/img\/"|\.about|correct_answer|\.question/.test(karta), "denní desítka: karta ke sdílení prozrazuje otázku nebo odpověď");
+  // Sekci „Pochlub se“ hráč 16. 12. zrušil (vítěze zveřejňujeme sami na Facebooku a Instagramu).
+  kontrola(!/kz-pochlub|Pochlub se|kartaDne\(/.test(telo("kresliVysledekDne")), "denní desítka: na výsledku je zase sekce Pochlub se");
   kontrola(/host: DENNI \? host\(\)/.test(telo("posliOdkaz")), "denní desítka: odkaz e-mailem nenese hosta (výsledek by se v jiném prohlížeči ztratil)");
   kontrola(fs.readFileSync("soukromi.html", "utf8").includes("<code>dn_host</code>"), "soukromi.html nezmiňuje dn_host");
   const srv = fs.readFileSync("functions/_lib/denni.js", "utf8");
@@ -906,7 +906,12 @@ function jazykovyKontextKvizu(jazyk) {
   kontrola(/id="kz-rozbor"/.test(telo("konec")) && /ukazRozbor\(/.test(telo("konec")), "kviz.js: vyhlášení nekreslí rozbor posledního kola");
 
   const esc = funkce("esc", {}, SRC_KVIZ), velke = funkce("velke", {}, SRC_KVIZ);
-  const rozborHtml = funkce("rozborHtml", Object.assign({ esc, velke }, jazykovyKontextKvizu("cs")), SRC_KVIZ);
+  const vysvetleni = funkce("vysvetleni", { esc }, SRC_KVIZ);
+  const rozborHtml = funkce("rozborHtml", Object.assign({ esc, velke, vysvetleni }, jazykovyKontextKvizu("cs")), SRC_KVIZ);
+  // Víc řádků vysvětlení = odrážky (hádanky s výběrem, hráč 2026-12-16: „ideálně v bodech“).
+  const body = vysvetleni("První věc.\nDruhá věc.", "kz-revexpl");
+  kontrola(/<ul class="kz-revexpl kz-body"><li>První věc\.<\/li><li>Druhá věc\.<\/li><\/ul>/.test(body) && /^<p /.test(vysvetleni("Jen jedna.", "x")),
+    "kviz.js: vysvětlení na víc řádků se nekreslí jako odrážky, nebo se odrážky dělají i z jednoho řádku");
   const h = rozborHtml(2, [
     { q: { id: "cz-q-a", v_kole: 1, question: "Otázka A?", options: ["Praha", "Brno", "Ostrava", "Plzeň"] },
       a: { correct_answer: "Praha", explanation: "Vysvětlení A.", more_fact: "Fakt A.", about: "Praze", ja: { pick: 0, correct: true } } },
