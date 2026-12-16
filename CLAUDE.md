@@ -223,6 +223,22 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - **Při kliknutí podle souřadnic hrozí jiné tlačítko**: omylem vznikl veřejný odkaz na obrázek (hned smazán
     v gemini.google.com/sharing). Klikat jen po ověření prvku pod bodem (`elementFromPoint`).
 
+- **2026-12-14 — PROVOZOVATEL JE DATALAB spol. s r.o. (na webu) a FACEBOOK U METY ČEKÁ NA OVĚŘENÍ FIRMY.**
+  V `soukromi.html` a `podminky.html` je provozovatel s IČO a sídlem (souhlasil hráč, je jednatel). Nasazeno
+  (`master` = `a079cd4`, nasazení `43559359`). Právní stránky se od `dist` liší jen adresou e-mailu,
+  kterou Cloudflare na webu maskuje proti spamu; není to chyba nasazení.
+  - **Meta: aplikace „Cestokvíz“ (ID 1804794373969998) je založená a nastavená**, stav Unpublished: domény,
+    adresy zásad, ikona (glóbus), návratová adresa, jen `public_profile`. Připojené firemní portfolio „Cestokvíz“
+    (ID 1693618625776816), ne ZoneFor.
+  - **Pro `public_profile` chce Meta Business Verification a dotazník o údajích**, App Review ne (výpis
+    Requirements). Bez ověření se přihlásí jen lidé s rolí v aplikaci.
+  - **Past:** Meta nedovolila založit portfolio („omezený přístup k reklamám“). Nebyl to trest, jen chybělo
+    dvoufázové ověření osobního účtu; po zapnutí omezení hned zmizelo, i pro reklamu.
+  - **Ověření firmy odesláno 15. 12., Meta slibuje asi 2 pracovní dny** (stav: business.facebook.com → Nastavení →
+    Centrum zabezpečení). Pošta na `ahoj@cestokviz.cz` se přeposílá hráči (nastavení: muj.cesky-hosting.cz → E-maily).
+  - **ZBÝVÁ:** schválení firmy → zveřejnit aplikaci → `FACEBOOK_APP_ID` a `FACEBOOK_APP_SECRET` do Cloudflaru
+    → nasadit → zkusit s cizím účtem. Do té doby klíče do Cloudflaru nedávat, tlačítko by se ukázalo všem.
+
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
   - **V `kviz.js` je mezi textem a `handArrowSvg` nezlomitelná mezera** (`" "`) u všech
