@@ -81,6 +81,13 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-16 — OD TEĎ SE PRACUJE JEN NA DRUHÉM POČÍTAČI.** Hráč: „chci teď pracovat jen na druhém PC“.
+  Na prvním počítači (`C:\Users\Evzen\Desktop\kviz`) je všechno commitnuté a pushnuté (poslední `fc5e489`),
+  nic necommitnutého ani ve stashi nezůstalo a jeho sezení ke kvízu jsou archivovaná. **Zdroj pravdy je
+  GitHub, větev `claude/pokracujeme-e79708`.** Do gitu nejde `.dev.vars` (klíče): na tomto počítači musí
+  existovat vlastní, vzor je `.dev.vars.example`. Kdyby se někdy pracovalo zase na prvním počítači, nejdřív
+  `git pull`, jeho kopie je od 16. 12. pozadu.
+
 - **2026-12-15 — SKLADBA DENNÍ DESÍTKY: 6 klasických (vlajka) + 3 hádání z obrázku + 1 výběr z více možností NA KONCI. NENASAZENO.**
   Hráč: „6 otázek s klasickou podobou, tři hádám z obrázku, 1 (poslední) s hádáním témat… těch šest a tři se
   budou náhodně střídat, ideálně aby nešly za sebou“. Ruší „každý den právě jedna obrázková“ z pilotu.
