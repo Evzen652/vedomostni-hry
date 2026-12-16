@@ -1138,7 +1138,7 @@ window.ZKOnline = (function () {
           '<div class="qz-timerbar" id="zk-timer"><div style="width:100%"></div></div>' +
           // Štítek obtížnosti kreslí quiz.js (`window.ZKDiff`) — SVG hvězd se nekopíruje.
           // Když modul chybí, řádek prostě zůstane bez štítku, stejně jako do teď.
-          '<div class="qz-meta"><span class="qz-misto">' + esc(q.country) + " · " + esc(q.section) + " ·</span> " +
+          '<div class="qz-meta"><span class="qz-misto">' + esc(q.country) + " · " + esc(window.ZKSekce ? ZKSekce(q.section) : q.section) + " ·</span> " +
             (window.ZKDiff ? window.ZKDiff.html(q) : "") + "</div>" +
           '<div class="qz-q">' + esc(q.question) + "</div>" +
           '<div class="qz-ans">' + q.options.map(function (o, i) {

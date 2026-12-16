@@ -117,7 +117,7 @@
   const jazyk = () => (window.ZKJazyk ? ZKJazyk.jazyk() : "cs");
   // Název země u otázky v jazyce hráče; bez otázkové země (rychlá hra) vybraný COUNTRY.
   const zemeOtazky = q => q.country ? (window.ZKJazyk ? ZKJazyk.zeme(q.cc, q.country) : q.country) : COUNTRY;
-  const sekceOtazky = q => q.section ? T(q.section) : "";
+  const sekceOtazky = q => q.section ? T(window.ZKSekce ? ZKSekce(q.section) : q.section) : "";
   // Soubor dat v jazyce hráče (data/x.{lang}.json); chybí-li, česká verze (data/x.json).
   function nactiJazykove(zaklad, prazdno){
     const cesky = () => fetch("data/" + zaklad + ".json").then(r=>r.ok?r.json():prazdno).catch(()=>prazdno);
@@ -196,7 +196,9 @@
   // zobrazovaný název dlaždice/drobečku — jen kosmetika. Klíč "Místa" zůstává beze změny,
   // protože je to zároveň hodnota q.section u 1279 otázek napříč všemi zeměmi; přejmenovat
   // by se smělo jen tohle popisné jméno, ne samotný klíč, jinak dlaždice ztratí napojení na data.
-  const SECTION_LABEL = { "Místa":"Co je kde" };
+  const SECTION_LABEL = { "Místa":"Památky a města" };
+  // Totéž jméno potřebuje kvíz (kviz.js) a online (online.js) u otázky, proto okno ven.
+  window.ZKSekce = s => SECTION_LABEL[s] || s;
   // Jména pásem pro člověka. Dlaždice v renderStart je mají zapsaná zvlášť (jsou tam
   // i s popiskem a ilustrací), tohle je pro místa, kde se pásmo jen zmiňuje v textu.
   const BAND_NAMES = { deti:"děti", starsi:"puberťáci", dospeli:"dospělí" };
@@ -1741,7 +1743,7 @@
           </div>
         </div>
       </div>
-      <div class="qz-setnote">Fond: ${data.questions.length} otázek · ${flagStamp(S.sel&&S.sel.cc)} ${esc(COUNTRY)}${(S.sel&&S.sel.section&&S.sel.section!=="__all__")?" · "+esc(S.sel.section):""} · ${S.players.length} ${plur(S.players.length,"hráč","hráči","hráčů")}</div>
+      <div class="qz-setnote">Fond: ${data.questions.length} otázek · ${flagStamp(S.sel&&S.sel.cc)} ${esc(COUNTRY)}${(S.sel&&S.sel.section&&S.sel.section!=="__all__")?" · "+esc(SECTION_LABEL[S.sel.section]||S.sel.section):""} · ${S.players.length} ${plur(S.players.length,"hráč","hráči","hráčů")}</div>
       <button class="qz-go" id="qz-setup-go" style="align-self:center">Jdeme na to ${handArrowSvg(false)}</button>
     </div>`;
     // wiring

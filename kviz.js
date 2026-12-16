@@ -1268,7 +1268,7 @@ window.ZKKviz = (function () {
         // Vteřiny i číslem (2026-12-10): proužek sám neříkal, jestli jde o čas otázky, nebo kola.
         '<div class="kz-casrow"><div class="qz-timerbar" id="kz-timer"><div style="width:100%"></div></div>' +
           '<span class="kz-sec" id="kz-sec"></span></div>' +
-        '<div class="qz-meta"><span class="qz-misto">' + esc(ZKJazyk.zeme(q.cc, q.country)) + " · " + esc(T(q.section)) + " ·</span> " + (window.ZKDiff ? window.ZKDiff.html(q) : "") + "</div>" +
+        '<div class="qz-meta"><span class="qz-misto">' + esc(ZKJazyk.zeme(q.cc, q.country)) + " · " + esc(T(window.ZKSekce ? ZKSekce(q.section) : q.section)) + " ·</span> " + (window.ZKDiff ? window.ZKDiff.html(q) : "") + "</div>" +
         '<div class="qz-q">' + esc(q.question) + "</div>" +
         (q.vyber ? vyberHtml(q) : '<div class="qz-ans">' + q.options.map(function (o, i) {
           return '<button class="qz-a" data-i="' + i + '">' + esc(o) + "<small>" + "ABCD"[i] + "</small></button>";
