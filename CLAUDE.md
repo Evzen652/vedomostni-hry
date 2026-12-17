@@ -432,6 +432,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     ukáže jen tomu, kdo přišel přes `cestokviz.cz/?fb=1` (`FB_JEN_S_PARAMETREM` + `fbPovolen()` v `kviz.js`, pamatuje
     se v sessionStorage `kz_fb`). Ostatní hráči ho nevidí, Google se ve facebookové appce dál ukazuje.
     **Po schválení App Review:** `FB_JEN_S_PARAMETREM = false` a nasadit.
+  - **17. 12. ŽÁDOST O APP REVIEW ODESLÁNA** (stav „Review in progress“, Meta: „většinou do 20 dnů“; výsledek
+    v Alert Inboxu aplikace). Vyplněno: zpracovatel Cloudflare, Inc. (IT/cloud, USA + Česko), správce DATALAB
+    spol. s r.o. (CZ), žádosti úřadů „No“, postupy: prověření zákonnosti + minimalizace dat; návod pro kontrolora
+    míří na `cestokviz.cz/?fb=1`. Hráč výslovně schválil i potvrzení Meta Platform Terms. Žádost už nejde upravit.
 
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
