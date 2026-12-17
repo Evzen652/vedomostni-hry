@@ -910,7 +910,7 @@ function jazykovyKontextKvizu(jazyk) {
   const rozborHtml = funkce("rozborHtml", Object.assign({ esc, velke, vysvetleni }, jazykovyKontextKvizu("cs")), SRC_KVIZ);
   // Víc řádků vysvětlení = odrážky (hádanky s výběrem, hráč 2026-12-16: „ideálně v bodech“).
   const body = vysvetleni("První věc.\nDruhá věc.", "kz-revexpl");
-  kontrola(/<ul class="kz-revexpl kz-body"><li>První věc\.<\/li><li>Druhá věc\.<\/li><\/ul>/.test(body) && /^<p /.test(vysvetleni("Jen jedna.", "x")),
+  kontrola(/<ul class="kz-revexpl kz-odrazky"><li>První věc\.<\/li><li>Druhá věc\.<\/li><\/ul>/.test(body) && /^<p /.test(vysvetleni("Jen jedna.", "x")),
     "kviz.js: vysvětlení na víc řádků se nekreslí jako odrážky, nebo se odrážky dělají i z jednoho řádku");
   const h = rozborHtml(2, [
     { q: { id: "cz-q-a", v_kole: 1, question: "Otázka A?", options: ["Praha", "Brno", "Ostrava", "Plzeň"] },
@@ -1827,6 +1827,12 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(/Array\.isArray\(pick\) \? \{ n: n, picks: pick \} : \{ n: n, pick: pick \}/.test(SRC_KVIZ), "kviz.js: výběr se neposílá jako seznam picks");
   kontrola(/\(q\.limit_s \|\| K\.limit_s\) \* 1000/.test(SRC_KVIZ), "kviz.js: proužek času nebere limit z otázky");
   kontrola(/'<div class="qz-hl points kz-body">' \+ \(ja\.points > 0/.test(SRC_KVIZ), "kviz.js: zisk bodů se má řídit body, ne úplnou správností");
+  // Zisk bodů nese třídu kz-body; odrážky vysvětlení ji nesmí sdílet, jinak jejich sloupcový flex
+  // rozloží hvězdu, číslo a „bodů“ pod sebe (telefon 17. 12.).
+  kontrola(!/^\.kz-body\b/m.test(fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8")) && /' kz-odrazky">'/.test(SRC_KVIZ),
+    "kviz.js/quiz.css: odrážky vysvětlení nesmí používat třídu kz-body zisku bodů");
+  kontrola(/: vyb \? T\("Nalezeno \{p\}\.", \{ p: zPoctu\(vyb\.nalezeno \|\| 0, vyb\.kolik\) \}\)\s*: ja\.pick == null \? T\("Tahle ti utekla\."\)/.test(SRC_KVIZ),
+    "kviz.js: výběr bez označení má hlásit „Nalezeno 0 ze 4“, ne „Tahle ti utekla“");
   kontrola(/vybrane\(\)\.length >= q\.vyber\.kolik\) return;/.test(SRC_KVIZ), "kviz.js: jde označit víc možností, než je správných");
   kontrola(/id="kz-hotovo" type="button" disabled>' \+ T\("Hotovo"\) \+ "\\u00a0" \+ handArrowSvg\(false\)/.test(SRC_KVIZ), "kviz.js: Hotovo má mít malovanou šipku za nezlomitelnou mezerou a začínat zablokované");
   const css = fs.readFileSync(path.join(process.cwd(), "quiz.css"), "utf8");

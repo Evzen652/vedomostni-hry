@@ -72,7 +72,7 @@ window.ZKKviz = (function () {
   function vysvetleni(text, trida) {
     var radky = String(text || "").split("\n").filter(function (r) { return r.trim(); });
     if (radky.length < 2) return '<p class="' + trida + '">' + esc(text || "") + "</p>";
-    return '<ul class="' + trida + ' kz-body">' + radky.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+    return '<ul class="' + trida + ' kz-odrazky">' + radky.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
   }
   function token() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
   // Číslo hosta: podle něj server pozná výsledek hráče bez profilu. Vzniká až kliknutím na
@@ -1505,8 +1505,11 @@ window.ZKKviz = (function () {
     // JEDEN HLAS HOSTITELE: verdikt patří do bubliny pod odpověďmi spolu s hláškou,
     // horní bublina u odhalení mlčí (konzultace person 2026-12-07).
     say("");
-    var verdikt = trefa ? T("Správně!") : ja.pick == null ? T("Tahle ti utekla.")
-      : vyb ? T("Nalezeno {p}.", { p: zPoctu(vyb.nalezeno, vyb.kolik) }) : T("Tentokrát vedle.");
+    // Výběr má vždy počet nalezených, i když hráč nic neoznačil: „Tahle ti utekla“ je jednotné
+    // číslo a nad čtyřmi štítky „Uteklo ti“ zněla jako chyba (hráč 17. 12.).
+    var verdikt = trefa ? T("Správně!")
+      : vyb ? T("Nalezeno {p}.", { p: zPoctu(vyb.nalezeno || 0, vyb.kolik) })
+      : ja.pick == null ? T("Tahle ti utekla.") : T("Tentokrát vedle.");
     if (window.ZKPicframe) window.ZKPicframe.reveal();
     var stary = stav.score || 0;
     stav.score = ja.score || 0;
@@ -2280,7 +2283,7 @@ window.ZKKviz = (function () {
       // Prázdné pořadí nesmí působit, že nikdo nehraje (hráč 16. 12.). Server ho plní komparzem,
       // takže tohle nastane jen výjimečně; i pak věta mluví o čase, ne o samotě.
       if (!po.top.length) el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("Den teprve začal, pořadí se plní během dne.") + "</p>");
-      if (co === "poradi" && po.top.length) el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("Jen hráči s přezdívkou. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.") + "</p>");
+      if (co === "poradi" && po.top.length) el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("V pořadí jsou jen hráči s profilem. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.") + "</p>");
       if (co === "tyden") el.insertAdjacentHTML("beforeend", '<p class="kz-tichy">' + T("Body se sčítají od pondělí do neděle. Počítají se jen hráči s profilem.") + "</p>");
       body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.p === co ? "true" : "false"); });
     };

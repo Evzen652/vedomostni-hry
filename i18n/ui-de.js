@@ -346,7 +346,7 @@ window.ZKJazyk.pridej("de", {
  "To jsi ty. Gratulujeme!": "Das bist du. Glückwunsch!",
  "Tvoje včerejší místo: <b>{misto}.</b> z {pocet}": "Dein Platz gestern: <b>{misto}.</b> von {pocet}",
  "Dnešní místo: <b>{misto}.</b> z {pocet}": "Platz heute: <b>{misto}.</b> von {pocet}",
- "Jen hráči s přezdívkou. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.": "Nur Spieler mit Spitznamen. Bei Gleichstand entscheidet das Tempo. Den Sieger geben wir nach Mitternacht bekannt.",
+ "V pořadí jsou jen hráči s profilem. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.": "In der Rangliste stehen nur Spieler mit Profil. Bei Gleichstand entscheidet das Tempo. Den Sieger geben wir nach Mitternacht bekannt.",
  "Teď by to bylo <b>{misto}. místo</b>. Přihlas se do půlnoci, ať se počítá.": "Das wäre gerade <b>Platz {misto}</b>. Melde dich bis Mitternacht an, damit es zählt.",
  "S profilem ti zůstanou i dny v řadě.": "Mit Profil bleibt auch deine Serie erhalten.",
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Für jede Frage hast du <b>{n} Sekunden</b>, und sie laufen erst, wenn du sie öffnest. Zwischendurch ist Zeit für einen Tee, nur bis Mitternacht solltest du fertig sein."},

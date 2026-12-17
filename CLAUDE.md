@@ -81,6 +81,16 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-17 — Tři opravy ze screenshotů z telefonu. NENASAZENO.**
+  - **Zisk bodů se rozpadal do tří řádků** (★ / +161 / bodů): zisk nese třídu `kz-body` a tutéž dostal
+    16. 12. seznam odrážek ve vysvětlení, takže na něj padl jejich `flex-direction: column`. Odrážky se
+    nově jmenují **`kz-odrazky`**. **Než dáš nové třídě jméno, grepni, jestli už neexistuje.**
+  - **Hádanka s výběrem bez označení hlásila „Tahle ti utekla.“** (jednotné číslo nad čtyřmi štítky
+    „Uteklo ti“). Výběr má teď vždy „Nalezeno 0 ze 4.“, bez ohledu na to, jestli hráč něco označil.
+  - **`eg-o-u-pyramid` měla v zadání „knižní cestovatelé“, ale v možnostech míchala postavy a názvy knih.**
+    Sjednoceno na knihy („Hrdinové kterých čtyř slavných knih…“, „Dobrodružství Toma Sawyera“).
+    **Při nasazení nutný `db:sync --remote`.** Obě kódové opravy hlídá `test:offline` (1375, ověřeno mutací).
+
 - **2026-12-16 odpoledne — HÁDANKY S VÝBĚREM: STŘEDNÍ STYL, žádné „situace“, smí mít 3 správné. NASAZENO 16. 12. večer: `master` = `5ad2a92`, nasazení `949a68d1`.**
   Šlo s tím i všechno ostatní nenasazené z 16. 12. (komparz denní desítky, výsledek bez Pochlub se, vítěz dne
   na FB/IG). Migrace `2026-12-16-fb-vitez.sql` proběhla, `d1-sync.sql` 193 INSERTů. Před i po: 5 lidí, 47 účtů,

@@ -436,7 +436,7 @@ window.ZKJazyk.pridej("sk", {
  "To jsi ty. Gratulujeme!": "To si ty. Gratulujeme!",
  "Tvoje včerejší místo: <b>{misto}.</b> z {pocet}": "Tvoje včerajšie miesto: <b>{misto}.</b> z {pocet}",
  "Dnešní místo: <b>{misto}.</b> z {pocet}": "Dnešné miesto: <b>{misto}.</b> z {pocet}",
- "Jen hráči s přezdívkou. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.": "Len hráči s prezývkou. Pri rovnakých bodoch rozhoduje rýchlosť. Víťaza vyhlásime po polnoci.",
+ "V pořadí jsou jen hráči s profilem. Při stejných bodech rozhoduje rychlost. Vítěze vyhlásíme po půlnoci.": "V poradí sú len hráči s profilom. Pri rovnakých bodoch rozhoduje rýchlosť. Víťaza vyhlásime po polnoci.",
  "Teď by to bylo <b>{misto}. místo</b>. Přihlas se do půlnoci, ať se počítá.": "Teraz by to bolo <b>{misto}. miesto</b>. Prihlás sa do polnoci, nech sa počíta.",
  "S profilem ti zůstanou i dny v řadě.": "S profilom ti zostanú aj dni v rade.",
  "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.|Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.": {"other":"Na každú otázku je <b>{n} sekúnd</b> a bežia, až keď si ju otvoríš. Medzi otázkami si pokojne daj čaj, len to stihni do polnoci."},
