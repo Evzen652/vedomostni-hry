@@ -674,7 +674,7 @@
   function close(){ stopTTS(); clearTimer(); releaseWake();
     if(window.ZKOnline){ if(ZKOnline.stopAll) ZKOnline.stopAll(); if(ZKOnline.leaveQueue) ZKOnline.leaveQueue(); }
     if(window.ZKKviz && ZKKviz.stop) ZKKviz.stop();
-    document.getElementById("qz-shell").classList.remove("qz-school");
+    document.getElementById("qz-shell").classList.remove("qz-school", "dn-rychlahra");
     renderModePick(); }
 
   // Odpovídání z klávesnice: 1–4 nebo A–D, Enter/mezera posune dál. Bez toho šlo hrát
@@ -1519,7 +1519,11 @@
     S.pickMode = "solo"; S.sel = { section: "__all__" };
     S.band = "dospeli"; S.bandTouched = true;
     S.qLimit = RYCHLA_OTAZEK; S.qLimitTouched = true;
-    showHomeBtn(true);
+    // V denní desítce (2026-12-17) vypadá rychlá hra jako desítka: bez hostitele a křížku nahoře,
+    // domů vede domeček v liště (hráč: „proč je tam pořád ta horní lišta… to už jsme přece řešili“).
+    const denni = window.ZKKviz && ZKKviz.denni && ZKKviz.denni();
+    document.getElementById("qz-shell").classList.toggle("dn-rychlahra", !!denni);
+    showHomeBtn(!denni);
     S.rychlaStart = true;
     startGame();
     try { localStorage.setItem(RYCHLA_VIDENE, JSON.stringify(videne.concat(S.order.map(q => q.id)))); } catch(e){}
@@ -1930,6 +1934,11 @@
         <div class="qz-subtop"><span class="qz-progress">Kolo ${S.round}/${S.totalRounds} · otázka ${n}</span>
           <button class="qz-rotbtn" id="qz-rot" type="button">Otoč obrazovku</button></div>`;
     }
+    if(document.getElementById("qz-shell").classList.contains("dn-rychlahra")){
+      return `<div class="qz-top"><span class="kz-uvodobal"><button class="kz-uvod" id="qz-uvod" type="button" aria-label="${esc(T("Na úvod"))}" title="${esc(T("Na úvod"))}"><img src="assets/ico-domu.png" alt=""></button></span>
+        <span class="qz-progress">${T("Otázka {n}/{total}", {n, total})}</span>
+        <span class="kz-skoreobal"><span class="qz-scorepill" id="qz-scorepill">${scorePillHtml()}</span></span></div>`;
+    }
     return `<div class="qz-top">
       <span class="qz-progress">${T("Otázka {n}/{total}", {n, total})}</span>
       <span style="margin-left:auto;display:flex;gap:8px;align-items:center">
@@ -1937,6 +1946,8 @@
       </span></div>`;
   }
   function wireTop(q){
+    const domu=body.querySelector("#qz-uvod");
+    if(domu) domu.addEventListener("click", close);
     const mb=body.querySelector("#qz-mute");
     if(mb) mb.addEventListener("click", () => {
       S.voice=!S.voice;
@@ -2206,9 +2217,10 @@
   // u jeho praporku). Štítky nemají minulý čas s rodem — appka pohlaví hráčů nezná.
   // Stojí POD tlačítky: po hře je hlavní akce „znovu" nebo „domů", rozbor je pro zvědavé
   // a u dlouhé párty (12 kol × 6 hráčů) by jinak tlačítka odsunul o desítky obrazovek.
-  function rozborHtml(){
+  function rozborHtml(denni){
     const zaznamy = (S.log||[]).filter(Boolean);
     if(!zaznamy.length) return "";
+    if(denni) return rozborDenniHtml(zaznamy);
     const najdi = id => S.order.find(x=>x && x.id===id) || (data && data.questions.find(x=>x.id===id));
     const party = S.mode==="party";
     const tipLabel = party ? T("Tip") : (S.school ? T("Tip třídy") : T("Tvůj tip"));
@@ -2237,6 +2249,60 @@
     const souhrn = party ? `${zaznamy.length} ${plur(zaznamy.length,"otázka","otázky","otázek")}`
                          : T("{trefy} z {n} správně", {trefy, n: zaznamy.length});
     return `<section class="zk-revlist"><h3>${T("Rozbor")} <span class="zk-revsum">${souhrn}</span></h3>${karty}</section>`;
+  }
+
+  // Rychlá hra po denní desítce (2026-12-17): přehled otázek vypadá jako u desítky (hráč: „i ten
+  // rozbor… musí to být stejný vizuál“). Velký obrázek nad textem, vysvětlení rovnou vidět,
+  // kostičky s čísly otázek pod nadpisem. Stejné třídy jako rozborHtml() v kviz.js.
+  function rozborDenniHtml(zaznamy){
+    const najdi = id => S.order.find(x=>x && x.id===id) || (data && data.questions.find(x=>x.id===id));
+    const tecky = `<div class="dn-tecky" role="group" aria-label="${T("Tvoje odpovědi popořadě")}">` + zaznamy.map((e,i) =>
+      `<button type="button" class="${e.ok?"ok":"bad"}" data-n="${i+1}" aria-label="${T("Otázka {n}", {n: i+1})}: ${e.ok?T("Správně"):T("Špatně")}">${i+1}</button>`).join("") + "</div>";
+    const karty = zaznamy.map((e,i)=>{
+      const q = najdi(e.id); if(!q) return "";
+      const stitky = `<span class="zk-tag ok">✓ ${esc(q.answer)}</span>` +
+        (e.pick==null ? `<span class="zk-tag miss">${T("Bez tipu")}</span>`
+          : !e.ok ? `<span class="zk-tag miss">${T("Tvůj tip: {tip}", {tip: esc(e.pick)})}</span>` : "");
+      return `<article class="zk-rev ${e.ok?"ok":"miss"}" id="dn-q-${i+1}">
+        <div class="zk-revpic"><img src="img/${esc(q.id)}.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="zk-revno" aria-label="${e.ok?T("Správně"):T("Špatně")}">${e.ok?"✓":"✕"}</span></div>
+        <div class="zk-revtxt">
+          <p class="zk-revq"><span class="zk-revn">${i+1}.</span> ${esc(q.question)}</p>
+          <div class="zk-revtags">${stitky}</div>
+          ${q.explanation?`<p class="kz-revexpl">${esc(q.explanation)}</p>`:""}
+        </div></article>`;
+    }).join("");
+    return `<section class="zk-revlist kz-rozbor dn-rozbor"><h3>${T("Otázky a odpovědi")}</h3>${tecky}${karty}</section>`;
+  }
+
+  // Konec rychlé hry po denní desítce vypadá jako výsledek dne: domeček vlevo nahoře, počet
+  // správných, karta s obrázkem a body, pod čarou co bude zítra, a přehled otázek.
+  function endRychlaDenni(spravne, n, score){
+    say("");
+    body.innerHTML = `<div class="qz-screen qz-end kz-wrap dn-vysledek">
+      <span class="kz-uvodobal"><button class="kz-uvod" id="qz-uvod" type="button" aria-label="${esc(T("Na úvod"))}" title="${esc(T("Na úvod"))}"><img src="assets/ico-domu.png" alt=""></button></span>
+      <h2>${T("{t} z {n} správně", {t: spravne, n})}</h2>
+      <section class="kz-karta dn-ulozit dn-mojemisto"><img class="dn-ulozobr" src="assets/kviz-rychla-siroky.jpg" alt="" onerror="this.remove()">
+        <div class="kz-obsah">
+          <p class="kz-stitek">${T("Rychlá hra")}</p>
+          <p class="dn-ulozbody">${ICO_STAR} ${N(score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů")}</p>
+          <p class="dn-uloztext">${T("Do pořadí se nepočítá, je jen pro radost.")}</p>
+          <button class="qz-go dn-hlavni" id="qz-again">${T("Dalších 10 otázek")}\u00a0${handArrowSvg(false)}</button>
+          <div class="dn-kartaspod"><p class="dn-srovnani">${T("Zítra nová desítka")}</p>
+            <p class="kz-tichy">${T("O půlnoci přijde deset nových otázek a nový souboj o vítěze dne.")}</p></div>
+        </div></section>
+      ${rozborHtml(true)}
+    </div>`;
+    body.querySelector("#qz-uvod").addEventListener("click", close);
+    body.querySelector("#qz-again").addEventListener("click", function(){ rychlaHra(this); });
+    body.querySelectorAll(".dn-tecky button").forEach(b => b.addEventListener("click", () => {
+      const cil = body.querySelector("#dn-q-" + b.dataset.n);
+      if(!cil) return;
+      cil.scrollIntoView({ behavior: "smooth", block: "center" });
+      cil.classList.add("dn-zvyrazni");
+      setTimeout(() => cil.classList.remove("dn-zvyrazni"), 1600);
+    }));
+    const root = document.getElementById("quiz-root"); if(root) root.scrollTop = 0;
   }
 
   function endCeremony(){
@@ -2291,6 +2357,7 @@
     const spravne = (S.log || []).filter(e => e && e.ok).length;
     // Hostitel reaguje na výsledek. Dřív bral fond `victory` (ten patří vítězi párty),
     // takže gratuloval ke koruně i při 1 z 10 — vedle velkého „1 z 10“ to byl nesmysl.
+    if(document.getElementById("qz-shell").classList.contains("dn-rychlahra")) return endRychlaDenni(spravne, n, score);
     const vic = hlaskaVysledku(spravne, n);
     say(vic); if(S.voice) speakTTS(vic);
     // Srovnání s kamarádem, který výzvu poslal. Minulý čas s rodem tu být nesmí — appka

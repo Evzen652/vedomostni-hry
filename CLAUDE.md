@@ -85,7 +85,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   tak má vlastně šlus, kdyby se chtěl ještě něco zahrát“; ze tří cest (rychlá hra, archiv dní, hra podle
   země) zvolil rychlou hru. Karta „Ještě nemáš dost? / Zahraj si rychlou hru / 10 otázek navíc z celého
   světa. Do pořadí se nepočítají.“ (`rychlaDenniHtml()` v `kviz.js`) je na výsledku dne pod odpočtem
-  a na úvodu pod hlavní kartou, **obojí jen při `dohrano`**. Na úvodu je po dohrání hlavní tlačítko „Zahrát si ještě“, které sjede ke kartě
+  a na úvodu pod hlavní kartou, **obojí jen při `dohrano`**. Na úvodu je po dohrání hlavní tlačítko „Chci si ještě zahrát“ (bez šipky), které sjede ke kartě
   rychlé hry, a „Můj výsledek“ je pod ním vedlejší (hráč: „svůj výsledek už znám, když jsem to dohrál“) — před dohráním by desítce konkurovala
   (důvod, proč ji 13. 12. z úvodu sundal). Hru vede beze změny `rychlaHraKviz()` v `quiz.js` (500 veřejných
   otázek z `data/rychla-hra.json`, denní desítka je nebere přes `BEZ_RYCHLE`). Na jejím konci je místo
@@ -100,6 +100,15 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   **Pravidla na úvodu to nově zmiňují** (hráč: „je tu zmíněna rychlá hra, poznávání osob z obrázků atd.?“):
   desátá hádanka s výběrem a jejích 90 s (z `limit_vyber_s`), poměrné body za ni a rychlá
   hra po dohrání (řádek o obrázkových otázkách hráč vyřadil: „tohle tam není potřeba“). Věta „na každou otázku je 30 vteřin“ zůstala, hned pod ní je výjimka pro desátou.
+  **Lišta rychlé hry je jako u desítky** (hráč: „proč je tam pořád ta horní lišta… to už jsme přece řešili“):
+  bez hostitele a křížku, domeček vlevo, „Otázka N/10“, skóre vpravo. Třída `dn-rychlahra` na `#qz-shell`
+  (nasazuje `rychlaHraKviz()` jen v denní desítce, sundává `close()`).
+  **Šířky jsou na úvodu i na výsledku stejné, 840 px od 768 px** (hráč: „ty šířky jsou jiné na úvodu a pak
+  u konce… je to pak matoucí“): karta s místem, karta rychlé hry, pořadí i přehled otázek (dřív 560/760).
+  **Konec rychlé hry vypadá jako výsledek dne** (hráč: „vypadá úplně jinak než u klasické desítky… i ten rozbor…
+  musí to být stejný vizuál“): `endRychlaDenni()` v `quiz.js` kreslí domeček, „N z 10 správně“, kartu s obrázkem
+  kufru, „Rychlá hra“, body, Hrát znovu a pod čarou „Zítra nová desítka“; `rozborDenniHtml()` dělá přehled
+  „Otázky a odpovědi“ s kostičkami a velkými obrázky stejnými třídami jako `rozborHtml()` v `kviz.js`.
   Archiv minulých dnů zůstává kandidátem na později. Hlídá `test:offline`.
 
 - **2026-12-17 — Výsledek dne bez profilu začíná KARTOU S MÍSTEM. NENASAZENO.** Hráč nad screenshotem

@@ -2183,6 +2183,16 @@
    Říkal tu jen „Tak schválně…“ a po odpovědi mlčí, hlášku nese bublina s žárovkou v kartě.
    Na výsledcích, v přestávce a při vyhlášení zůstává. Vrací se místo, které pro něj držel .qz-top. */
 .qz-shell:has(.kz-play) > .qz-host { display: none; }
+/* Rychlá hra po denní desítce (17. 12.) má stejnou lištu: bez hostitele a křížku, domeček vlevo,
+   „Otázka N/10“ uprostřed, skóre vpravo. Třídu dn-rychlahra nasazuje rychlaHraKviz(), sundává close(). */
+.qz-shell.dn-rychlahra > .qz-host, .qz-shell.dn-rychlahra > .qz-close { display: none; }
+.dn-rychlahra .qz-play > .qz-top { padding-top: 24px; gap: 12px; flex-wrap: nowrap; }
+.dn-rychlahra .qz-play > .qz-top > .kz-uvodobal, .dn-rychlahra .qz-play > .qz-top > .kz-skoreobal { flex: 1 1 0; display: flex; min-width: 0; }
+.dn-rychlahra .qz-play > .qz-top > .kz-skoreobal { justify-content: flex-end; }
+.dn-rychlahra .qz-play > .qz-top .qz-progress { flex: 0 0 auto; text-align: center; font-size: 17px; }
+.dn-rychlahra .qz-play > .qz-top .qz-scorepill { margin-left: 0; }
+.dn-rychlahra .qz-end { padding-top: 46px; }
+@media (max-width: 767px) { .dn-rychlahra .qz-play > .qz-top { padding-top: 18px; } }
 .kz-play > .qz-top { padding-top: 24px; }
 @media (max-width: 767px) { .kz-play > .qz-top { padding-top: 18px; } }
 
@@ -2302,4 +2312,11 @@
     width: min(100%, calc((100vh - 150px) * 16 / 9)); }
   .qz-play:has(.kz-vyber) > .qz-box { margin: 18px 0 0; }
   .kz-vyber { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Výsledek dne a konec rychlé hry mají stejnou šířku jako karty na úvodu (hráč 17. 12.: „ty šířky jsou
+   jiné na úvodu a pak u konce… ať je to vždy stejně široké jako na úvodu“). */
+@media (min-width: 768px) {
+  .dn-vysledek > .dn-ulozit, .dn-vysledek > .dn-rychla, .dn-vysledek > .dn-poradi { width: min(840px, 100%); }
+  .dn-vysledek > .dn-rozbor.zk-revlist { max-width: 840px; }
 }

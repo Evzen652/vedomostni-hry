@@ -2238,7 +2238,7 @@ window.ZKKviz = (function () {
         (d.serie > 1 ? '<p class="dn-serie">' + serieText(d.serie) + "</p>" : "") +
         // Po dohrání je hlavní akce hrát dál (hráč 17. 12.: „svůj výsledek už znám… co kdyby tam bylo
         // tlačítko, které mě posune na rychlou hru, tj. o kousek dolů?“). Výsledek zůstává jako vedlejší.
-        (dohrano ? '<button class="qz-go dn-hlavni" id="dn-dalsi">' + T("Zahrát si ještě") + "\u00a0" + handArrowSvg(false) + "</button>" +
+        (dohrano ? '<button class="qz-go dn-hlavni" id="dn-dalsi">' + T("Chci si ještě zahrát") + "</button>" +
             '<button class="qz-more dn-vedlejsi" id="dn-hrat">' + T("Můj dnešní výsledek") + "</button>"
           : '<button class="qz-go dn-hlavni" id="dn-hrat">' + (rozehrano
           ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + "\u00a0" + handArrowSvg(false) + "</button>") +
