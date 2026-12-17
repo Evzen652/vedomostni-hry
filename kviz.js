@@ -2273,7 +2273,7 @@ window.ZKKviz = (function () {
     body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.addEventListener("click", function () { kresliPoradi(b.dataset.p); }); });
     kresliPoradi("poradi");
     var login = body.querySelector("#dn-prihlaska");
-    if (login) prihlasovani(login, T("Stačí e-mail. Pod jakým jménem budeš cestovat, si vybereš hned potom. Klidně Kapitán Kompas."));
+    if (login) prihlasovani(login, T("Založ si profil a ukaž ostatním, kdo tu má nejlepší mapu v hlavě. Stačí e-mail, přezdívku vybereš hned potom. Klidně Kapitán Kompas."));
     // Kostička sjede na svou otázku v přehledu a krátce ji zvýrazní.
     body.querySelectorAll(".dn-tecky button").forEach(function (b) {
       b.addEventListener("click", function () {

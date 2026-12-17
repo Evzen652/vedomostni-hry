@@ -199,7 +199,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   (hráč: „obrázek dej na celou šířku a pod něj text“). Ruší 300 px vlevo z 15. 12. Naměřeno: počítač
   obrázek 730×410, telefon 301×169, text 16/12 px pod obrázkem.
   Nad polem pro e-mail vybral hráč místo „Přezdívku si zvolíš hned potom“: „Stačí e-mail. Pod jakým jménem
-  budeš cestovat, si vybereš hned potom. Klidně Kapitán Kompas.“
+  budeš cestovat, si vybereš hned potom. Klidně Kapitán Kompas.“ **17. 12. přepsáno** (hráč: „mělo by to
+  začínat nějakým pokynem… nějak vtipně“), vybral ze čtyř: „Založ si profil a ukaž ostatním, kdo tu má
+  nejlepší mapu v hlavě. Stačí e-mail, přezdívku vybereš hned potom. Klidně Kapitán Kompas.“
   **Tlačítko u e-mailu je „Přihlásit se“, ne „Poslat odkaz“** (hráč: „nějak jednoznačně!“, „Poslat odkaz“
   se četlo jako posílání někomu). Pod polem řádek „Pošleme ti e-mail s odkazem. Klepneš na něj a je hotovo,
   žádné heslo.“, po odeslání zmizí (`#kz-emailjak`). Platí pro všechna místa, kde se kreslí `prihlasovani()`.
