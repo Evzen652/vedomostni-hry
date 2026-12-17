@@ -81,10 +81,39 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-17 — RYCHLÁ HRA SE VRACÍ, ALE JEN PO DOHRÁNÍ DENNÍ DESÍTKY. NENASAZENO.** Hráč: „když hráč dohraje,
+  tak má vlastně šlus, kdyby se chtěl ještě něco zahrát“; ze tří cest (rychlá hra, archiv dní, hra podle
+  země) zvolil rychlou hru. Karta „Ještě nemáš dost? / Zahraj si rychlou hru / 10 otázek navíc z celého
+  světa. Do pořadí se nepočítají.“ (`rychlaDenniHtml()` v `kviz.js`) je na výsledku dne pod odpočtem
+  a na úvodu pod hlavní kartou, **obojí jen při `dohrano`**. Na úvodu je po dohrání hlavní tlačítko „Zahrát si ještě“, které sjede ke kartě
+  rychlé hry, a „Můj výsledek“ je pod ním vedlejší (hráč: „svůj výsledek už znám, když jsem to dohrál“) — před dohráním by desítce konkurovala
+  (důvod, proč ji 13. 12. z úvodu sundal). Hru vede beze změny `rychlaHraKviz()` v `quiz.js` (500 veřejných
+  otázek z `data/rychla-hra.json`, denní desítka je nebere přes `BEZ_RYCHLE`). Na jejím konci je místo
+  pozvánky „na večer“ box „Zítra nová desítka“ (`ZKKviz.denni()`), „Domů“ vrací na úvod denní desítky.
+  **Karta vypadá jako karta pravidel** (hráč: „ať je to ve stejném stylu jako nad tím a pod tím“): široký
+  obrázek `assets/kviz-rychla-siroky.jpg` (1100×535) nahoře, pod ním na středu „Ještě nemáš dost?“, věta, akce
+  „Zahrát rychlou hru“ jako tlačítko se šipkou (`.dn-rychlatlac`), korálové a stejně velké
+  jako hlavní tlačítko denní desítky (třídy `qz-go dn-hlavni`; hráč: „taky červené a stejně velké“); **„Ukázat/Schovat pravidla“ je stejné tealové tlačítko, ale bez šipky** (hráč: „tlačítko.
+  bez šipky“); malovaná šipka dolů z karty pravidel zmizela; na úvodu široká jako ostatní karty (840 px). Obrázek: Gemini přes Chrome,
+  přiložený čtverec `mode-quick.jpg` a zadání „keep this attached illustration… only extend the scene to the left
+  and right… wide 16:9“ (překreslil ho, ale ve stejném duchu), ořez 1344×653 → 1100×535.
+  **Pravidla na úvodu to nově zmiňují** (hráč: „je tu zmíněna rychlá hra, poznávání osob z obrázků atd.?“):
+  obrázkové otázky, desátá hádanka s výběrem a jejích 90 s (z `limit_vyber_s`), poměrné body za ni a rychlá
+  hra po dohrání. Věta „na každou otázku je 30 vteřin“ zůstala, hned pod ní je výjimka pro desátou.
+  Archiv minulých dnů zůstává kandidátem na později. Hlídá `test:offline`.
+
 - **2026-12-17 — Výsledek dne bez profilu začíná KARTOU S MÍSTEM. NENASAZENO.** Hráč nad screenshotem
   z telefonu: „ideální by bylo, aby to začínalo rovnou tímto, max tam nad to dát to 6 z 10“. Pořadí
   v `kresliVysledekDne`: „6 z 10 správně“ → karta s vítězem a místem (`kartaHtml`) → datum, kostičky,
-  srovnání, body a zbytek. Přihlášený karty nemá, ten má pořadí beze změny (datum nad nadpisem).
+  srovnání, body a zbytek. **Přihlášený v pořadí má od 17. 12. tutéž kartu bez výzvy** (hráč: „po
+  přihlášení zmizela ta část s obrázkem?“ → „přidej kartu“): štítek „V dnešním pořadí“ (po půlnoci „Konečné
+  pořadí dne“), velké „N. místo z M“ a před půlnocí „Do půlnoci se to ještě může hnout.“ (`mojeKarta`);
+  první znění „Z 28 cestovatelů v dnešním pořadí.“ hráč vrátil jako „češtinsky dost divné“;
+  pod místem jsou i body s hvězdou („body tam dej taky“), **i na kartě hosta** s přihlášením (hráč: „to jsem
+  chtěl přidat k obrázku“; po půlnoci host karta bez místa, body zůstanou dole); **datum a srovnání („Lepší výsledek než X %“)
+  jsou na kartě pod dělicí čarou** (`.dn-kartaspod`; hráč: „to dej taky k obrázku… třeba pod nějakou dělící čáru“),
+  u hosta nad patičkou s přihlášením; pod nimi i odpočet „Nová desítka: za …“ („tohle patří taky k obrázku“). Bez karty (přihlášený bez přezdívky) zůstávají volně jako dřív a v řádku pod srovnáním pak zůstanou jen dny v řadě;
+  řádek „Dnešní místo: N. z M“ pod body pak zmizí, ať se místo neukazuje dvakrát. Bez přezdívky beze změny.
   Naměřeno 375×812: nadpis 46–87, karta od 109 (mezera 22), datum pod kartou o 40 px.
 
 - **2026-12-17 — HÁDANKA S VÝBĚREM: PŘEDOKNO, 90 s a na telefonu obrázek rovnou zvětšený. ZKUŠEBNĚ, NENASAZENO.**
@@ -112,7 +141,8 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     hráč sjede dolů, a odpočet v kartě při prohlížení obrázku nevidí. Na nízkém notebooku (~650 px
     výšky) je obrázek menší než dřívější rozložení vedle sebe; neověřeno.
   - **„Na úvod“ je kulaté tlačítko s domečkem** (`tlacitkoDomu()` v `kviz.js`, `assets/ico-domu.png`),
-    u všech otázek denní desítky i v předokně. Hráč: textový odkaz v liště „tam nesedí“. Text zůstává
+    u všech otázek denní desítky, v předokně a od 17. 12. i na výsledku dne (vlevo nahoře na výšce nadpisu,
+    místo tlačítka „Na úvod“ pod odpočtem; hráč: „na úvod se tam nehodí… dej ho někde nahoru“). Hráč: textový odkaz v liště „tam nesedí“. Text zůstává
     v `aria-label` a `title`. **Ikona = jednoduchý tealový doodle na pár tahů štětcem** (Gemini, zadání
     „simple HOME ICON… hand-drawn doodle, single colour deep teal #2a7f7f… roof, square body, arched door,
     nothing more“). Dvě bohatší verze hráč zamítl: hladká klipartová chaloupka („nezapadá do konceptu“)
@@ -253,19 +283,30 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   budeš cestovat, si vybereš hned potom. Klidně Kapitán Kompas.“ **17. 12. přepsáno** (hráč: „mělo by to
   začínat nějakým pokynem… nějak vtipně“), vybral ze čtyř: „Založ si profil a ukaž ostatním, kdo tu má
   nejlepší mapu v hlavě. Stačí e-mail, přezdívku vybereš hned potom. Klidně Kapitán Kompas.“
+  **Týž den zkráceno** na „Založ si profil, stačí e-mail. Přezdívku vybereš hned potom, klidně Kapitán Kompas.“
+  (hráč: „to se opakuje trochu to samé“ — věta nad patičkou už říká, proč se ukázat ostatním; patička říká jen jak).
   **Tlačítko u e-mailu je „Přihlásit se“, ne „Poslat odkaz“** (hráč: „nějak jednoznačně!“, „Poslat odkaz“
   se četlo jako posílání někomu). Pod polem řádek „Pošleme ti e-mail s odkazem. Klepneš na něj a je hotovo,
   žádné heslo.“, po odeslání zmizí (`#kz-emailjak`). Platí pro všechna místa, kde se kreslí `prihlasovani()`.
   **Přezdívka se NEzadává vedle e-mailu** (hráč se ptal, pak „nechat jak je“): platí jen pro nové hráče,
   Google/Facebook ji stejně chtějí až potom, obsazená by se ukázala až po odkazu a s ní by se stěhovalo
   i zaškrtnutí 13+. Volí se až po kliknutí na odkaz, jako dosud.
-  Tři štítky pod výzvou jsou krátké: „Pořadí“, „Vítěz dne“, „Dny v řadě“ (hráč: „jednodušší“), vejdou se
-  do jednoho řádku.
+  ~~Tři štítky pod výzvou „Pořadí“, „Vítěz dne“, „Dny v řadě“~~ — **17. 12. ODSTRANĚNY** (hráč: „to je tam
+  zbytečné… evokuje to, že je to klikací“). Pilulky v appce znamenají tlačítko; nevracet je ani jinak
+  nastylované. Hlídá `test:offline`.
   **Přihlášení na kartě výsledku je patička v tmavším papíru** (`#f4ead8`, linka nahoře, přes celou šířku
   karty; hráč: „hodně textu… chce to pro oči rozdělit“): nahoře PROČ (místo, věta, důvody), dole JAK.
   Vysvětlení pod polem a souhlas jsou menší a tiché.
   **Výzva k profilu zůstává JEN po desáté otázce** (hráč 16. 12. potvrdil rozhodnutí z 13. 12.): na úvod se
   nepřidává ani řádek pod Hrát, ani připomínka „včera by to bylo N. místo“.
+  **17. 12. jen přejmenován odkaz pod Hrát** na „Přihlásit se a hrát o vítěze dne“ (hráč: „není tam uveden
+  důvod, proč bych se měl přihlásit“). Řádek navíc pořád ne; důvod nese text odkazu.
+  Za odkazem je kulaté **„i“** (hráč: „dej za to i s vysvětlivkou… v popup“), otevře okno „Proč se přihlásit?“
+  se čtyřmi důvody (`procPrihlasit()` v `kviz.js`): pořadí dne i týdne, vítěz dne („Druhý den ho tu uvidí všichni.“,
+  blok Vítěz včerejška na úvodu od 0:30), jen e-mail bez hesla. Řádek o sérii dní v řadě a výsledcích na
+  každém zařízení hráč vyřadil („tomu nerozumím, k čemu to je“); dny v řadě jsou osobní, nikde se nesoutěží,
+  a celkové pořadí hráč zvažoval a nechal být, nováček by vedoucího nikdy nedohnal. Facebook tam schválně NENÍ, dokud
+  příspěvky s vítězem neběží. Zavírá „Rozumím“, Escape i klepnutí vedle.
   Čtyři nové věty nemají překlad, tři zastaralé zmizely z `i18n/ui-*.js`.
 
 - **2026-12-15 — SKLADBA DENNÍ DESÍTKY: 6 klasických (vlajka) + 3 hádání z obrázku + 1 výběr z více možností NA KONCI. NENASAZENO.**
@@ -392,7 +433,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   Čtyři výtky ze zkoušky pilotu: bublina hostitele ležela přes datum, „Rozbor“ je blbé slovo a obrázky
   v něm moc malé, „co mi ty kostičky ukazují?“ a „musí to být atraktivní, abych měl chuť se registrovat“.
   - **Kostičky jsou očíslovaná tlačítka** (`.dn-tecky button`), pod nimi věta, co znamenají; klepnutí sjede
-    na otázku v přehledu (`#dn-q-N`) a krátce ji orámuje.
+    na otázku v přehledu (`#dn-q-N`) a krátce ji orámuje. **17. 12. přesunuty z horní části výsledku
+    pod nadpis „Dnešní otázky a odpovědi“** (hráč: „úplně odělej všude, nebo to dej až k tomuhle“);
+    věta pod nimi i „2 z 10 správně“ u nadpisu přehledu zmizely (počet nese nadpis výsledku).
+    Mezery: nadpis → kostičky 16, kostičky → první otázka 22. Nadpis i kostičky jsou na středu (hráč: „na střed“).
   - **Přehled se jmenuje „Dnešní otázky a odpovědi“** a obrázek má 300 px (bylo 132), na telefonu je přes
     celou šířku nad textem. Jen denní desítka (`.dn-rozbor`); živý kvíz a offline hra mají „Rozbor“ dál.
   - **Výzva k přihlášení je karta s vítězem v autě** (`kviz-vitez-siroky.jpg`), velkým „1. místo“, jednou

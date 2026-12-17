@@ -666,6 +666,28 @@ window.ZKKviz = (function () {
   // jsou zmrazený výběr data/rychla-hra.json, který server z kvízu vynechává; hru samotnou
   // vede quiz.js (window.ZKHra). Nadpis má třídu .t — rychlaHra() do ní napíše „Chystám otázky…“.
   // Den se skloňuje jen pro naše dva termíny; jindy „Nechceš čekat na večer?“.
+  // RYCHLÁ HRA PO DOHRÁNÍ DENNÍ DESÍTKY (hráč 17. 12.: „když hráč dohraje, má vlastně šlus“).
+  // Až po desáté otázce, ať nekonkuruje desítce (proto ji 13. 12. z úvodu sundal). Do pořadí se
+  // nepočítá; otázky jsou veřejné a denní desítka je nebere (BEZ_RYCHLE v denni.js).
+  function rychlaDenniHtml() {
+    // Stejná stavba jako karta pravidel pod ní (hráč 17. 12.: „ať je to ve stejném stylu jako nad
+    // tím a pod tím“): široký obrázek nahoře, nadpis, vtip, akce a šipka na středu.
+    return '<button type="button" class="kz-rychla dn-rychla" id="kz-rychla">' +
+      '<img src="assets/kviz-rychla-siroky.jpg" alt="" onerror="this.remove()">' +
+      '<span class="kz-pravidlatext"><span class="kz-pravidlah t">' + T("Ještě nemáš dost?") + "</span>" +
+      '<span class="kz-pravidlavtip">' + T("10 otázek navíc z celého světa. Do pořadí se nepočítají.") + "</span>" +
+      // Akce vypadá jako tlačítko (hráč 17. 12.: nad textem „Zahrát rychlou hru“ jen „tlačítko“).
+      // Celá karta je <button>, proto je to span ve stylu tlačítka, ne vnořené tlačítko.
+      '<span class="qz-go dn-hlavni dn-rychlatlac">' + T("Zahrát rychlou hru") + "\u00a0" + handArrowSvg(false) + "</span></span></button>";
+  }
+  function zapojRychlou() {
+    var rh = body.querySelector("#kz-rychla");
+    if (rh) rh.addEventListener("click", function () {
+      if (!window.ZKHra) return;
+      zastav();            // odpočty úvodu a výsledku by jinak tikaly i pod hrou
+      window.ZKHra.rychla(rh);
+    });
+  }
   function rychlaHtml(k) {
     // Celé věty podle dne (pražského), ať je jde přeložit i s pádem.
     var den = k ? new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "Europe/Prague" }).format(new Date(k.starts_at)) : "";
@@ -767,8 +789,10 @@ window.ZKKviz = (function () {
       (DENNI ? '<img src="assets/kviz-pravidla-siroky.jpg" alt="" onerror="this.remove()">' : '<img src="assets/kviz-pravidla.jpg" alt="" onerror="this.remove()">') +
       '<span class="kz-pravidlatext"><span class="kz-pravidlah">' + T("Pravidla") + "</span>" +
       '<span class="kz-pravidlavtip">' + T("Kratší než podmínky u letenky. A bez příplatku za zavazadlo.") + "</span>" +
+      // „Ukázat/Schovat pravidla“ je tlačítko bez šipky (hráč 17. 12.: „tlačítko. bez šipky“),
+      // ve stejném stylu jako „Zahrát rychlou hru“ nad ním. Celé shrnutí zůstává klikací.
       '<span class="kz-pravidlaakce"><span class="kz-ukaz">' + T("Ukázat pravidla") + '</span><span class="kz-schovej">' + T("Schovat pravidla") + "</span></span></span>" +
-      '<span class="kz-pravidlasip">' + handArrowSvg(false) + "</span></summary>" +
+      "</summary>" +
       '<div class="kz-pravidlaobsah">' + obsah +
       "</div></details>";
   }
@@ -1437,6 +1461,32 @@ window.ZKKviz = (function () {
   }
   // Obrázek přes celou obrazovku. Na telefonu má plnou VÝŠKU a posouvá se do stran: na šířku
   // displeje by byl stejně velký jako v rámu. Čas otázky běží dál; konec otázky lupu zavře (zastav).
+  // Okno „Proč se přihlásit?“ z úvodu denní desítky. Bez rodu; slibuje jen to, co appka opravdu dělá.
+  function procPrihlasit() {
+    var stare = document.querySelector(".dn-procov"); if (stare) stare.remove();
+    var ov = document.createElement("div");
+    ov.className = "qz-cardov dn-procov";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", T("Proč se přihlásit?"));
+    ov.innerHTML = '<div class="qz-cardbox"><div class="qz-cardbody"><h3>' + T("Proč se přihlásit?") + "</h3>" +
+      '<ul class="kz-odrazky">' + [
+        T("Hrát jde i bez profilu. Jen tě pak nikdo neuvidí v pořadí."),
+        T("S profilem se objevíš v pořadí dne i týdne."),
+        T("Kdo má po půlnoci nejvíc bodů, je <b>vítěz dne</b>. Druhý den ho tu uvidí všichni."),
+        T("Stačí e-mail, žádné heslo. Ostatní uvidí jen tvou přezdívku.")
+      ].map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
+      '<button type="button" class="qz-cardclose">' + T("Rozumím") + "</button></div></div>";
+    var zavri = function () { ov.remove(); var p = document.getElementById("dn-proc"); if (p) p.focus(); };
+    ov.addEventListener("click", function (e) { if (e.target === ov) zavri(); });
+    ov.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); zavri(); }
+    });
+    ov.querySelector(".qz-cardclose").addEventListener("click", zavri);
+    document.getElementById("qz-shell").appendChild(ov);
+    ov.querySelector(".qz-cardclose").focus();
+  }
   function zavriLupu() { var l = document.querySelector(".kz-lupa"); if (l) l.remove(); }
   function otevriLupu(img, kVyberu) {
     if (!img || !img.getAttribute("src")) return;
@@ -1736,10 +1786,19 @@ window.ZKKviz = (function () {
             esc(a.more_fact) + "</p></details>" : "") +
         "</div></article>";
     }).join("");
+    // Denní desítka: kostičky jsou až tady, u otázek, na které vedou (hráč 17. 12.: „tohle úplně
+    // odělej, nebo to dej až k tomuhle“). Nahoře výsledku byly navíc. Číslo je pořadí otázky,
+    // barva výsledek, klepnutí sjede na otázku. Počet správných nese nadpis výsledku, tady by byl podruhé.
+    var tecky = denni ? '<div class="dn-tecky" role="group" aria-label="' + T("Tvoje odpovědi popořadě") + '">' +
+      polozky.map(function (p, i) {
+        var t = !!(p.a.ja || {}).correct;
+        return '<button type="button" class="' + (t ? "ok" : "bad") + '" data-n="' + (i + 1) + '" aria-label="' +
+          T("Otázka {n}", { n: i + 1 }) + ": " + (t ? T("Správně") : T("Špatně")) + '">' + (i + 1) + "</button>";
+      }).join("") + "</div>" : "";
     // Denní desítka: „Rozbor“ je školní slovo (hráč 15. 12.), a obrázky jsou tu velké (.dn-rozbor).
     return '<section class="zk-revlist kz-rozbor' + (denni ? " dn-rozbor" : "") + '"><h3>' +
-      (denni ? T("Dnešní otázky a odpovědi") : kolo ? T("Rozbor {kolo}. kola", { kolo: kolo }) : T("Rozbor")) + ' <span class="zk-revsum">' +
-      T("{t} z {n} správně", { t: trefy, n: polozky.length }) + "</span></h3>" + karty + "</section>";
+      (denni ? T("Dnešní otázky a odpovědi") : (kolo ? T("Rozbor {kolo}. kola", { kolo: kolo }) : T("Rozbor")) + ' <span class="zk-revsum">' +
+      T("{t} z {n} správně", { t: trefy, n: polozky.length }) + "</span>") + "</h3>" + tecky + karty + "</section>";
   }
 
   function ukazRozbor(kolo, poradiP) {
@@ -2177,19 +2236,31 @@ window.ZKKviz = (function () {
         '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
         '<p class="kz-datum">' + (dohrano ? T("{t} z {n} správně", { t: h.spravne, n: d.pocet_otazek }) : T("Dnešních {n} otázek", { n: d.pocet_otazek })) + "</p>" +
         (d.serie > 1 ? '<p class="dn-serie">' + serieText(d.serie) + "</p>" : "") +
-        '<button class="qz-go dn-hlavni" id="dn-hrat">' + (dohrano ? T("Můj výsledek") : rozehrano
-          ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + "\u00a0" + handArrowSvg(false) + "</button>" +
+        // Po dohrání je hlavní akce hrát dál (hráč 17. 12.: „svůj výsledek už znám… co kdyby tam bylo
+        // tlačítko, které mě posune na rychlou hru, tj. o kousek dolů?“). Výsledek zůstává jako vedlejší.
+        (dohrano ? '<button class="qz-go dn-hlavni" id="dn-dalsi">' + T("Zahrát si ještě") + "\u00a0" + handArrowSvg(false) + "</button>" +
+            '<button class="qz-more dn-vedlejsi" id="dn-hrat">' + T("Můj výsledek") + "</button>"
+          : '<button class="qz-go dn-hlavni" id="dn-hrat">' + (rozehrano
+          ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + "\u00a0" + handArrowSvg(false) + "</button>") +
         (dohrano ? '<p class="kz-odpocet" id="kz-odpocet"></p>' : "") +
-        (data.ja ? "" : '<div class="kz-prihlaska"><button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Přihlásit se") + "</button></div>") +
-        "</div></section>" + vcera +
+        (data.ja ? "" : '<div class="kz-prihlaska dn-prihlasradek"><button type="button" class="kz-pinodkaz" id="dn-prihlasit">' + T("Přihlásit se a hrát o vítěze dne") + "</button>" +
+          '<button type="button" class="dn-info" id="dn-proc" aria-label="' + esc(T("Proč se přihlásit?")) + '" title="' + esc(T("Proč se přihlásit?")) + '">i</button></div>') +
+        "</div></section>" + (dohrano ? rychlaDenniHtml() : "") + vcera +
       pravidlaObal(
-        skupina("zk-tourney", T("Body"), bodyPravidla()) +
+        // Pravidla znají i obrázkové otázky, hádanku s výběrem a rychlou hru (hráč 17. 12.: „je tu
+        // zmíněna rychlá hra, poznávání osob z obrázků atd.?“ — nebyly, a 30 s neplatilo pro desátou).
+        skupina("zk-tourney", T("Body"), bodyPravidla().concat([
+          T("U hádanky s výběrem se počítá <b>poměrná část</b>: 3 nalezené z 5 jsou tři pětiny bodů. Špatně označená možnost nic neodečítá."),
+        ])) +
         skupina("zk-live", T("Odpovídání"), [
           T("Každý den od půlnoci do půlnoci je tu <b>deset nových otázek</b>, pro všechny stejných. Včerejší se nevracejí, svět je dost velký."),
           T("Odpovědět jde <b>jen jednou</b>. Klik je jako razítko v pase, zpátky ho nesmažeš."),
           N(d.limit_s, "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.",
             "Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.",
             "Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci."),
+          T("Některé otázky mají místo vlajky <b>obrázek</b>. Odpověď se z něj dá vyčíst, stačí se pořádně podívat."),
+          T("Desátá otázka je <b>hádanka s výběrem</b>: v obrázku se schovalo několik známých postav, filmů nebo míst a hledáš je mezi deseti možnostmi. Je na ni <b>{n} vteřin</b>.",
+            { n: d.limit_vyber_s || 90 }),
         ]) +
         skupina("zk-parta", T("Pořadí"), [
           T("Hrát můžeš <b>i bez přihlášení</b>. Do pořadí se ale dostaneš jen s přezdívkou."),
@@ -2197,6 +2268,7 @@ window.ZKKviz = (function () {
           T("Body se sčítají i za týden, <b>od pondělí do neděle</b>. Kdo jich má nejvíc, je cestovatel týdne."),
           T("Hraješ každý den? Počítáme ti, <b>kolik dní za sebou</b> to zvládneš. S profilem o to nepřijdeš, ani když změníš telefon."),
           T("Hraje se <b>o slávu, ne o ceny</b>. Profil si může založit každý <b>od 13 let</b>."),
+          T("Po dohrání si můžeš dát <b>rychlou hru</b>, 10 otázek navíc z celého světa. Do pořadí se nepočítá, je jen pro radost."),
         ])) +
       (mt ? '<p class="kz-minule">' + T("Cestovatel minulého týdne: <b>{nick}</b> ({body})", { nick: esc(mt.vitez.nick),
         body: N(mt.vitez.score, "{n} bod", "{n} body", "{n} bodů") }) + "</p>" : "") +
@@ -2214,9 +2286,21 @@ window.ZKKviz = (function () {
       host(true);
       hrajKolo(0);
     });
-    var prihl = body.querySelector("#dn-prihlasit");
+    zapojRychlou();
+    var dalsi = body.querySelector("#dn-dalsi");
+    if (dalsi) dalsi.addEventListener("click", function () {
+      var rh = body.querySelector("#kz-rychla");
+      if (!rh) return;
+      rh.scrollIntoView({ behavior: "smooth", block: "center" });
+      rh.focus({ preventScroll: true });
+    });
+    var prihl = body.querySelector("#dn-prihlasit"), proc = body.querySelector("#dn-proc");
+    // „i“ za odkazem (hráč 17. 12.: „dej za to i s vysvětlivkou, které zobrazí v popup“). Na úvod se
+    // tím nepřidává řádek textu (zápis 2026-12-13), důvody jsou schované za klepnutím.
+    if (proc) proc.addEventListener("click", procPrihlasit);
     if (prihl) prihl.addEventListener("click", function () {
       var el = document.createElement("div"); el.className = "kz-prihlaska dn-prihlaseni";
+      if (proc) proc.remove();
       prihl.replaceWith(el);
       prihlasovani(el, T("Přihlas se a výsledky najdeš pod svou přezdívkou."));
     });
@@ -2258,7 +2342,7 @@ window.ZKKviz = (function () {
   var VYZVY_PRVNI = [
     "Zatím cestuješ inkognito. S profilem se objevíš v pořadí a ostatní uvidí, koho mají dohánět.",
     "Zatím je to vítězství bez svědků. S profilem se zapíšeš do pořadí a všichni uvidí, kdo dnes vede.",
-    "Vedeš, jenže o tom zatím ví jen tvůj prohlížeč. Ukaž se v pořadí a nech ostatní, ať se snaží.",
+    "Vedeš, jenže o tom zatím ví jen tvůj prohlížeč. S profilem tě uvidí v pořadí a ostatní začnou nervózně hledat atlas.",
     "Zlatá medaile zatím čeká na celnici. S profilem si ji vyzvedneš a ostatní budou mít koho porážet.",
     "Takový výsledek je škoda nechat v šuplíku. S profilem ho uvidí celé pořadí.",
     "Na prvním místě zatím sedíš bez pasu. S profilem tě uvidí všichni a budou vědět, koho mají shodit."
@@ -2292,7 +2376,6 @@ window.ZKKviz = (function () {
 
   function kresliVysledekDne(d) {
     var ja = d.ja, celkem = K.pocet_otazek, poPulnoci = ted() >= K.konec_at;
-    var trefy =d.rozbor.map(function (p) { return !!p.a.ja.correct; });
     // „Trefilo 100 % hráčů“ od jednoho člověka nic neříká; úspěšnost až od pěti odpovědí.
     d.rozbor.forEach(function (p) { if (p.a.odpovedelo < 5) p.a.odpovedelo = 0; });
     // Hostitel na výsledku dne mlčí a není vidět (hráč 16. 12.): výkon hodnotí věta pod
@@ -2301,41 +2384,56 @@ window.ZKKviz = (function () {
     var datumHtml = '<p class="kz-stitek dn-datum">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>";
     // Výzva k přihlášení má být lákavá, ne formulář (hráč 15. 12.: „musí to být atraktivní,
     // abych měl chuť se registrovat“): vítěz v autě, velké místo a co za to hráč dostane.
+    // Body patří k místu na kartě (hráč 17. 12.: „body tam dej taky“ / „to jsem chtěl přidat k obrázku“),
+    // u hosta i u přihlášeného; řádek pod srovnáním je pak bez nich.
+    var bodyKarty = '<p class="dn-ulozbody">' + ICO_STAR + " " + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") + "</p>";
+    var bodyNaKarte = d.host ? !poPulnoci : !!d.poradi.ja;
+    var bodyRadek = bodyNaKarte ? (d.serie > 1 ? '<p class="kz-tichy">' + serieText(d.serie) + "</p>" : "")
+      : '<p class="kz-tichy">' + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") +
+        (d.serie > 1 ? " · " + serieText(d.serie) : "") + "</p>";
+    // Datum a srovnání jsou na kartě pod dělicí čarou (hráč 17. 12.: „to dej taky k obrázku… třeba
+    // pod nějakou dělící čáru“), ať výsledek dne drží pohromadě a nerozsype se do volných řádků.
+    // Odpočet do nové desítky taky (hráč 17. 12.: „tohle patří taky k obrázku“).
+    var odpocetHtml = '<p class="kz-odpocet" id="kz-odpocet"></p>';
+    var spodekKarty = '<div class="dn-kartaspod">' + datumHtml + '<p class="dn-srovnani">' + esc(srovnani(ja)) + "</p>" + bodyRadek + odpocetHtml + "</div>";
     var kartaHtml = '<section class="kz-karta dn-ulozit"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
         '<div class="kz-obsah">' +
         (poPulnoci ? '<p class="dn-uloznadpis">' + T("Zítra o vítěze dne") + "</p>"
           : '<p class="kz-stitek">' + T("V dnešním pořadí by to bylo") + "</p>" +
             '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) + "</p>" +
+            bodyKarty +
             '<p class="dn-uloztext">' + vyzvaKProfilu(ja.misto === 1) + "</p>") +
-        '<ul class="dn-vyhody"><li>' + T("Pořadí") + "</li><li>" + T("Vítěz dne") + "</li><li>" +
-          T("Dny v řadě") + "</li></ul>" +
+        spodekKarty +
         '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>';
+    // Přihlášený hráč v pořadí dostane tutéž kartu bez výzvy (hráč 17. 12.: „po přihlášení zmizela
+    // ta část s obrázkem?“ → „přidej kartu“). Místo se tím z řádku pod body stěhuje sem.
+    var mojeKarta = !d.host && d.poradi.ja ? '<section class="kz-karta dn-ulozit dn-mojemisto"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
+        // „Z 28 cestovatelů v dnešním pořadí“ hráč 17. 12. vrátil („češtinsky dost divné“): počet
+        // patří k místu („3. místo z 28“), štítek říká kde a věta pod tím jen to, že se může hnout.
+        '<div class="kz-obsah"><p class="kz-stitek">' + (poPulnoci ? T("Konečné pořadí dne") : T("V dnešním pořadí")) + "</p>" +
+        '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) +
+          ' <span class="dn-ulozz">' + T("z {pocet}", { pocet: ja.v_poradi }) + "</span></p>" +
+        bodyKarty +
+        (poPulnoci ? "" : '<p class="dn-uloztext">' + T("Do půlnoci se to ještě může hnout.") + "</p>") + spodekKarty + "</div></section>" : "";
+    var karta = d.host ? kartaHtml : mojeKarta;
     body.innerHTML =
       '<div class="qz-screen qz-end kz-wrap dn-vysledek">' +
+      // Cesta zpět je domeček vlevo nahoře jako u otázek (hráč 17. 12.: „na úvod se tam nehodí…
+      // používejme ten domeček, ale dej ho někde nahoru“), ne tlačítko mezi odpočtem a pořadím.
+      tlacitkoDomu() +
       // Hráč bez profilu (hráč 17. 12.: „ideálně by to začínalo rovnou tímhle, max nad to 6 z 10“)
       // vidí nahoře jen počet správných a hned kartu s místem; datum a kostičky jdou pod ni.
-      (d.host ? "" : datumHtml) +
+      (karta ? "" : datumHtml) +
       "<h2>" + T("{t} z {n} správně", { t: ja.spravne, n: celkem }) + "</h2>" +
-      (d.host ? kartaHtml + datumHtml : "") +
-      // Kostičky jsou očíslované a klikací (hráč 15. 12.: „co mi ty kostičky ukazují?“):
-      // číslo je pořadí otázky, barva výsledek, klepnutí sjede na otázku v přehledu dole.
-      '<div class="dn-tecky" role="group" aria-label="' + T("Tvoje odpovědi popořadě") + '">' +
-        trefy.map(function (t, i) {
-          return '<button type="button" class="' + (t ? "ok" : "bad") + '" data-n="' + (i + 1) + '" aria-label="' +
-            T("Otázka {n}", { n: i + 1 }) + ": " + (t ? T("Správně") : T("Špatně")) + '">' + (i + 1) + "</button>";
-        }).join("") + "</div>" +
-      '<p class="kz-tichy dn-teckypopis">' + T("Tvoje odpovědi popořadě. Klepni na číslo a uvidíš otázku.") + "</p>" +
-      '<p class="dn-srovnani">' + esc(srovnani(ja)) + "</p>" +
-      '<p class="kz-tichy">' + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") +
-        (d.serie > 1 ? " · " + serieText(d.serie) : "") + "</p>" +
-      (d.poradi.ja ? '<p class="dn-misto">' + T("Dnešní místo: <b>{misto}.</b> z {pocet}", { misto: ja.misto, pocet: ja.v_poradi }) + "</p>" : "") +
-      '<p class="kz-odpocet" id="kz-odpocet"></p>' +
-      '<button class="qz-more" id="kz-domu">' + T("Na úvod") + "\u00a0" + handArrowSvg(false) + "</button>" +
+      (karta ? karta : '<p class="dn-srovnani">' + esc(srovnani(ja)) + "</p>" + bodyRadek) +
+      (d.poradi.ja && !mojeKarta ? '<p class="dn-misto">' + T("Dnešní místo: <b>{misto}.</b> z {pocet}", { misto: ja.misto, pocet: ja.v_poradi }) + "</p>" : "") +
+      (karta ? "" : odpocetHtml) + rychlaDenniHtml() +
       '<section class="dn-poradi"><div class="dn-prepinac" role="group" aria-label="' + T("Pořadí") + '">' +
         '<button type="button" data-p="poradi" aria-pressed="true">' + T("Dnešní pořadí") + "</button>" +
         '<button type="button" data-p="tyden" aria-pressed="false">' + T("Pořadí týdne") + '</button></div><div id="kz-poradi"></div></section>' +
       rozborHtml(0, d.rozbor) + "</div>";
-    body.querySelector("#kz-domu").addEventListener("click", nacti);
+    body.querySelector("#kz-uvod").addEventListener("click", nacti);
+    zapojRychlou();
     var kresliPoradi = function (co) {
       var po = d[co], el = body.querySelector("#kz-poradi");
       el.innerHTML = po.top.length || po.ja ? tabulka(po) : "";
@@ -2349,7 +2447,7 @@ window.ZKKviz = (function () {
     body.querySelectorAll(".dn-prepinac button").forEach(function (b) { b.addEventListener("click", function () { kresliPoradi(b.dataset.p); }); });
     kresliPoradi("poradi");
     var login = body.querySelector("#dn-prihlaska");
-    if (login) prihlasovani(login, T("Založ si profil a ukaž ostatním, kdo tu má nejlepší mapu v hlavě. Stačí e-mail, přezdívku vybereš hned potom. Klidně Kapitán Kompas."));
+    if (login) prihlasovani(login, T("Založ si profil, stačí e-mail. Přezdívku vybereš hned potom, klidně Kapitán Kompas."));
     // Kostička sjede na svou otázku v přehledu a krátce ji zvýrazní.
     body.querySelectorAll(".dn-tecky button").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -2373,5 +2471,6 @@ window.ZKKviz = (function () {
   return {
     aktivni: AKTIVNI, open: open, stop: zastav,
     pristi: function () { return K && !K.denni ? { kdy: kdy(K.starts_at), prihlasen: !!K.prihlasen } : null; },
+    denni: function () { return !!(K && K.denni); },
   };
 })();

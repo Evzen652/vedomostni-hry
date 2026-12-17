@@ -2304,7 +2304,12 @@
     // otázky). Místo ní pozvánka na nejbližší večer — rychlá hra má na kvíz přivádět.
     const kviz = window.ZKKviz && ZKKviz.aktivni;
     const pristi = kviz && ZKKviz.pristi ? ZKKviz.pristi() : null;
-    const kvizBox = !kviz ? "" : `<div class="qz-vyzvabox">
+    // Denní desítka (2026-12-17): rychlá hra je přídavek po dohrání, žádný večer se nekoná.
+    const denni = kviz && ZKKviz.denni && ZKKviz.denni();
+    const kvizBox = !kviz ? "" : denni ? `<div class="qz-vyzvabox">
+        <div class="qz-vyzvah">${T("Zítra nová desítka")}</div>
+        <p class="qz-vyzvap">${T("O půlnoci přijde deset nových otázek a nový souboj o vítěze dne.")}</p>
+      </div>` : `<div class="qz-vyzvabox">
         <div class="qz-vyzvah">${pristi ? T("Příští kvíz: {kdy}", {kdy: esc(pristi.kdy)}) : T("Naostro se hraje každý týden")}</div>
         <p class="qz-vyzvap">${pristi && pristi.prihlasen
           ? T("Na večer máš místo. Čtyři kola, živé pořadí a na konci vítěz.")

@@ -1714,6 +1714,16 @@
 .kz-souhlas { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); max-width: 30em; }
 .kz-pinodkaz { margin-top: 6px; background: none; border: 0; padding: 4px 6px; font: 600 13.5px 'Nunito', sans-serif;
   color: var(--teal); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* „i“ za odkazem na přihlášení na úvodu (17. 12.): otevře okno s důvody. */
+.dn-prihlasradek { flex-direction: row; justify-content: center; align-items: center; gap: 4px; }
+.dn-info { margin-top: 6px; width: 22px; height: 22px; padding: 0; flex: none; border-radius: 50%; border: 1.5px solid var(--teal);
+  background: none; color: var(--teal); font: italic 800 13px Georgia, serif; line-height: 1; cursor: pointer; position: relative; }
+.dn-info::after { content: ""; position: absolute; inset: -11px; }   /* dotyková plocha 44 px */
+.dn-info:hover { background: var(--teal); color: #fffdf6; }
+.dn-procov .qz-cardbody { padding: 22px 24px 24px; text-align: left; }
+.dn-procov .qz-cardbody h3 { margin: 0 0 14px; font-size: 21px; color: var(--ink); }
+.dn-procov .kz-odrazky { gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.dn-procov .qz-cardclose { display: block; margin: 22px auto 0; }
 .kz-pinform { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;
   margin-top: 6px; padding-top: 18px; border-top: 1px dashed #dccdb0; }
 .kz-pinform[hidden] { display: none; }
@@ -1752,12 +1762,12 @@
 .kz-pravidlatext { display: flex; flex-direction: column; min-width: 0; }
 .kz-pravidlah { font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; }
 .kz-pravidlavtip { margin-top: 6px; font-size: 14px; line-height: 1.55; }
-.kz-pravidlaakce { margin-top: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.kz-pravidlaakce { margin-top: 16px; align-self: center; display: inline-block; background: var(--teal); color: #fffdf6;
+  font: 650 16px 'Nunito', sans-serif; border-radius: 14px; padding: 11px 26px; box-shadow: 0 3px 0 #1f5f5c; transition: transform .12s; }
+.kz-pravidlasum:hover .kz-pravidlaakce { transform: translateY(-1px); }
 .kz-schovej, .kz-pravidla[open] .kz-ukaz { display: none; }
 .kz-pravidla[open] .kz-schovej { display: inline; }
 /* Malovaná šipka (handArrowSvg) otočená dolů; rozbalené ukazuje nahoru. */
-.kz-pravidlasip { display: inline-flex; font-size: 22px; color: var(--teal); transform: rotate(90deg); transition: transform .2s; }
-.kz-pravidla[open] .kz-pravidlasip { transform: rotate(-90deg); }
 .kz-pravidlaobsah { display: flex; flex-direction: column; gap: 32px; text-align: left; max-width: 640px; margin: 34px auto 0; }
 @media (min-width: 720px) {
   .kz-pravidla { width: min(720px, 100%); }
@@ -1771,9 +1781,8 @@
   .kz-pravidlasum img { width: 64px; height: 64px; }
   .kz-pravidlah { font-size: 17px; }
   .kz-pravidlavtip { margin-top: 4px; }
-  .kz-pravidlaakce { margin-top: 6px; }
 }
-@media (prefers-reduced-motion: reduce) { .kz-pravidlasum, .kz-pravidlasip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kz-pravidlasum, .kz-pravidlaakce { transition: none; } }
 /* Skupina = ilustrace vlevo (bývalé „Jak to probíhá“) + nadpis a body vpravo. */
 .kz-pravidlo { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 22px; align-items: start; }
 .kz-pravidlo img { width: 96px; height: 96px; object-fit: cover; border-radius: 16px; border: 3px solid #fffdf6;
@@ -1806,6 +1815,19 @@
 .kz-rychla .t { margin: 6px 0 0; font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; }
 .kz-rychlap { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .kz-rychlasip { font-size: 22px; color: var(--teal); }
+/* Po dohrání denní desítky (17. 12.): na výsledku mezi odpočtem a pořadím, na úvodu pod kartou.
+   Vypadá jako karta pravidel na úvodu: obrázek přes celou šířku nahoře, text na středu pod ním. */
+.kz-rychla.dn-rychla { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; padding: 0 0 20px;
+  overflow: hidden; text-align: center; background: #fffdf8; }
+.kz-rychla.dn-rychla img { width: 100%; height: auto; aspect-ratio: 1100 / 535; border-radius: 0; border-bottom: 1.6px solid #dccdb0; }
+.dn-rychla .kz-pravidlatext { padding: 0 20px; align-items: center; }
+/* Korálové a stejně velké jako hlavní tlačítko denní desítky (hráč 17. 12.): třídy qz-go dn-hlavni. */
+.dn-rychlatlac { display: inline-block; box-sizing: border-box; transition: transform .12s; }
+.kz-rychla .dn-rychlatlac { margin-top: 10px; }
+.dn-rychla:hover .dn-rychlatlac { transform: translateY(-1px); }
+.dn-vysledek > .dn-rychla { margin: 8px auto 0; width: min(560px, 100%); }
+.dn-domu .dn-rychla { margin: 22px auto 0; }
+@media (min-width: 720px) { .dn-domu .dn-rychla { width: min(840px, 100%); } }
 /* Od 720 px na celou šířku karty večera nad ní (hráč 8. 12.: „taky na celou šířku“), ať obě
    karty drží jednu svislou linku. Širší dlaždice snese větší obrázek a víc vzduchu. */
 @media (min-width: 720px) {
@@ -1909,12 +1931,12 @@
 /* Domeček (17. 12.): kulaté tlačítko ve stylu skóre. Obal má flex 1 1 0 jako obal skóre, takže
    „Otázka N/10“ zůstává opravdu uprostřed. 44 px = dotykové minimum. */
 .kz-play > .qz-top > .kz-uvodobal { flex: 1 1 0; display: flex; justify-content: flex-start; min-width: 0; }
-.kz-play > .qz-top .kz-uvod { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;
+.kz-uvod { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 50%; box-shadow: 0 3px 0 #e3d5b8; cursor: pointer;
   transition: transform .12s ease; }
-.kz-play > .qz-top .kz-uvod img { width: 28px; height: 28px; display: block; }
-.kz-play > .qz-top .kz-uvod:hover { transform: translateY(-1px); }
-.kz-play > .qz-top .kz-uvod:active { transform: translateY(1px); box-shadow: 0 1px 0 #e3d5b8; }
+.kz-uvod img { width: 28px; height: 28px; display: block; }
+.kz-uvod:hover { transform: translateY(-1px); }
+.kz-uvod:active { transform: translateY(1px); box-shadow: 0 1px 0 #e3d5b8; }
 .kz-play > .qz-top:has(.kz-uvod) .qz-progress { flex: 0 0 auto; text-align: center; font-size: 17px; }
 .kz-play > .qz-top:has(.kz-uvod) .qz-scorepill { margin-left: 0; }
 .kz-play > .qz-top:has(.kz-uvod) > .kz-skoreobal { flex: 1 1 0; display: flex; justify-content: flex-end; }
@@ -1993,13 +2015,17 @@
 .dn-tecky button.ok { background: var(--ok); }
 .dn-tecky button:hover { transform: translateY(-2px); }
 .dn-tecky button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-.dn-teckypopis { margin-top: 10px; }
+/* Kostičky stojí pod nadpisem přehledu otázek, oboje na středu (hráč 17. 12.: „na střed“). */
+.dn-rozbor > h3 { justify-content: center; }
+.dn-rozbor > .dn-tecky { justify-content: center; flex-wrap: wrap; margin: -10px 0 0; } /* k nadpisu 16, ke kartám 22 (gap) */
 @media (max-width: 420px) { .dn-tecky { gap: 4px; } .dn-tecky button { width: 29px; height: 34px; border-radius: 8px; font-size: 14px; } }
 .dn-srovnani { margin: 26px 0 6px; font-size: 20px; font-weight: 800; color: var(--teal); }
 /* Hostitel na výsledku dne není (hráč 16. 12.): výkon hodnotí věta pod kostičkami a sova by to
    říkala podruhé. Dřív tu bylo 96/118 px místa pro jeho bublinu, která ležela přes datum. */
 .qz-shell:has(.dn-vysledek) > .qz-host { display: none; }
-.qz-end.dn-vysledek { padding-top: 46px; justify-content: flex-start; }
+.qz-end.dn-vysledek { padding-top: 46px; justify-content: flex-start; position: relative; }
+/* Domeček vlevo nahoře, na výšce nadpisu „N z 10 správně“ (nadpis je na středu, takže se nepotkají). */
+.dn-vysledek > .kz-uvodobal { position: absolute; top: 44px; left: 24px; }
 /* Výzva k přihlášení: obrázek vítěze přes celou šířku karty, velké místo, tři důvody, formulář. */
 /* `.kz-karta` je od 720 px řádek (obrázek vedle textu); tady je vždy sloupec, proto dvě třídy. */
 .kz-karta.dn-ulozit { margin: 34px auto 0; padding: 0; overflow: hidden; width: min(560px, 100%);
@@ -2009,11 +2035,18 @@
 .dn-ulozit .kz-stitek { margin: 0; }
 .dn-ulozmisto { margin: 2px 0 0; font: 800 26px 'Nunito', sans-serif; color: var(--ink); line-height: 1.1; }
 .dn-ulozmisto b { font-size: 58px; font-weight: 900; color: var(--coral); }
+.dn-ulozz { font-size: 20px; font-weight: 700; color: var(--muted); }
+.dn-ulozbody { margin: 8px 0 0; font-size: 20px; color: var(--ink); }
+.dn-ulozbody b { font-weight: 900; }
+/* Datum a srovnání na kartě výsledku pod dělicí čarou (17. 12.). */
+.dn-kartaspod { margin: 22px -24px 0; padding: 20px 24px 0; border-top: 1px solid #e6d9bf; }
+.dn-kartaspod > .dn-datum { margin: 0; }
+.dn-kartaspod > .dn-srovnani { margin: 8px 0 0; }
+.dn-kartaspod > .kz-tichy { margin: 8px 0 0; }
+.dn-kartaspod > .kz-odpocet { margin: 14px 0 0; }
+.dn-vysledek > .dn-ulozit + .dn-rychla { margin-top: 22px; }
 .dn-uloznadpis { margin: 0; font: 900 26px 'Nunito', sans-serif; color: var(--ink); }
 .dn-uloztext { margin: 10px 0 0; max-width: 26em; font-size: 16px; line-height: 1.55; color: var(--ink); }
-.dn-vyhody { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.dn-vyhody li { padding: 7px 13px; border-radius: 999px; background: rgba(47, 125, 120, .1); color: #1f5f5c;
-  font: 700 13.5px 'Nunito', sans-serif; }
 /* Přihlášení je PATIČKA karty v jiném tónu papíru (hráč 16. 12.: „je tu hodně textu… chce to
    pro oči rozdělit“). Nahoře proč (místo, věta, důvody), dole jak; podklad má jen to, na co se klikne.
    Uvnitř: úvod tmavý, pod polem vysvětlení a souhlas tiše a menší, odstupňované mezery. */
@@ -2047,6 +2080,7 @@
 #kz-poradi > .kz-tichy { margin-top: 14px; }
 .dn-dokdy { margin: 0; font-size: 15px; color: var(--ink); }
 .dn-hlavni { margin-top: 18px; }
+.dn-domu .dn-vedlejsi { margin-top: 14px; }
 .dn-domu .kz-obsah > .kz-tichy, .dn-domu .kz-obsah > .kz-odpocet { margin: 14px 0 0; }
 .dn-domu .kz-obsah > .kz-prihlaska { margin-top: 18px; }
 .dn-domu .kz-datum { margin-top: 6px; }
