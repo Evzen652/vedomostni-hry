@@ -421,7 +421,14 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     **Past: „Retry deployment“ v Cloudflaru u tohoto projektu NENÍ** (nahrává se ručně, ne z GitHubu). Znovunasazení
     beze změny kódu = `git worktree` z `origin/master` → `node scripts/build-public.js` → `wrangler pages deploy dist
     --branch master` spuštěný Z TÉ KOPIE (functions/ se berou z aktuální složky).
-  - **ZBÝVÁ:** zkusit přihlášení s cizím účtem (ne hráčovým, ten má v aplikaci roli).
+  - **ALE PŘIHLÁŠENÍ ZATÍM NEJDE:** hráč ho zkusil a Facebook ukázal „Funkce není dostupná… aktualizujeme
+    dodatečné podrobnosti“. Příčina: u `public_profile` čeká **neodeslaná žádost o App Review** (Review → Kontrola
+    aplikace; sekce Verification, App settings, Allowed usage, Data handling, Reviewer instructions). „Dotazník
+    o údajích“ ze 14. 12. je její součástí. **Mylné bylo „App Review ne“** — bez odeslané a schválené kontroly
+    se přihlásí jen lidé s rolí. **Proto je tlačítko SCHOVANÉ:** secret `FACEBOOK_APP_ID` smazán z Cloudflaru
+    (`wrangler pages secret delete`), nasazení `bc252643` (kód beze změny), `/api/kviz` vrací `facebook: false`.
+    `FACEBOOK_APP_SECRET` v Cloudflaru ZŮSTAL. **Po schválení App Review:** vrátit `FACEBOOK_APP_ID`
+    = `1804794373969998` (Secret) a znovu nasadit stejným postupem.
 
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
