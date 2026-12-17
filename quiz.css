@@ -2143,9 +2143,9 @@
   .qz-play:has(.qz-picframe.obr) .qz-picframe { order: 2; }
   .qz-play:has(.qz-picframe.obr) .qz-box { order: 3; }
   .qz-play:has(.qz-picframe.obr) .qz-extra { order: 4; }
-  /* Přes celou šířku by měl obrázek ~480 px a čtvrtá odpověď by spadla pod okraj. Zmenšuje
-     se CELÝ, neořezává: u hádanky může být odpověď v rohu (kivi s kufříkem). */
-  .qz-picframe.obr .qz-obr { width: auto; max-width: 100%; max-height: 40vh; margin: 0 auto; }
+  /* Obrázek jde přes CELOU šířku rámu (hráč 2026-12-17: „proč obrázek není na celou šířku?“).
+     Strop 40 % výšky okna z 15. 12. ho zmenšoval a po stranách zůstávaly rozmazané pruhy.
+     Daň: obrázek je o ~70 px vyšší a k poslední odpovědi se na tabletu posune. */
 }
 /* Země u otázky „Ve které zemi…?“ by byla nápověda: do odpovědi se neukáže nikde,
    ani na 768–899 px, kde ji karta jinak nese pořád. */
