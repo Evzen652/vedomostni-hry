@@ -103,11 +103,14 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     stránky uprostřed otázky předokno nepřijde znovu (čas mezitím běží).
   - **Telefon (do 767 px): lupa se otevře sama** hned po načtení obrázku, s časem a tlačítkem „Vybrat
     odpovědi“ místo „Zavřít“ (`otevriLupu(img, true)`).
-  - **Počítač (od 900 px): obrázek je velký, lupa není potřeba** (hráč: „na pc ten obrázek může být
-    normálně velký“). Jen u výběru se `#qz-body` rozšíří na 1440 px a mřížka je `minmax(380px, 460px) 1fr`,
-    takže karta zůstane úzká a obrázek dostane zbytek. **Výjimka z „hrací plocha drží 980 px“
-    (2026-09-01) platí jen pro tento typ.** Naměřeno: 1920 → obrázek 920×518 (předtím ~406×232),
-    1366 → 831×467, nic nepřetéká.
+  - **Počítač (od 900 px): obrázek NAHOŘE přes celou šířku, karta s dlaždicemi POD NÍM** (hráč: „na pc
+    ten obrázek může být normálně velký“, pak „na velkém monitoru… větší obrázek a pod ním ten text“,
+    po ukázce „nechat takhle“). Jen u výběru se `#qz-body` rozšíří na 1280 px; šířka obrázku je
+    `min(100%, (100vh − 150px) · 16/9)`, takže je vždy vidět celý i s lištou. Dlaždice v 5 sloupcích.
+    **Výjimka z „hrací plocha drží 980 px“ (2026-09-01) platí jen pro tento typ.** Naměřeno 1920×855:
+    obrázek 1238×696 (vedle karty bylo 920×518). **Vědomá daň:** dlaždice a Hotovo jsou pod okrajem,
+    hráč sjede dolů, a odpočet v kartě při prohlížení obrázku nevidí. Na nízkém notebooku (~650 px
+    výšky) je obrázek menší než dřívější rozložení vedle sebe; neověřeno.
   - **„Na úvod“ je kulaté tlačítko s domečkem** (`tlacitkoDomu()` v `kviz.js`, `assets/ico-domu.png`),
     u všech otázek denní desítky i v předokně. Hráč: textový odkaz v liště „tam nesedí“. Text zůstává
     v `aria-label` a `title`. **Ikona = jednoduchý tealový doodle na pár tahů štětcem** (Gemini, zadání

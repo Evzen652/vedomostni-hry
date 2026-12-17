@@ -2256,9 +2256,16 @@
 .kz-lupacas:empty { display: none; }
 .kz-lupazavri svg { vertical-align: -0.15em; }
 /* Počítač: obrázek hádanky s výběrem velký, ať není potřeba lupa (hráč 17. 12.: „na pc ten obrázek
-   může být normálně velký“). Jen u tohoto typu se hrací plocha rozšíří přes 980 px; karta s dlaždicemi
-   zůstane úzká a obrázek si vezme zbytek. Ostatní otázky drží 980 (zápis 2026-09-01). */
+   může být normálně velký“). Jen u tohoto typu se hrací plocha rozšíří přes 980 px (na 1280). Ostatní otázky drží 980 (zápis 2026-09-01). */
 @media (min-width: 900px) {
-  #qz-body:has(.kz-vyber) { width: min(1440px, 100%); }
-  .qz-play:has(.kz-vyber) { grid-template-columns: minmax(380px, 460px) minmax(0, 1fr); }
+  /* Obrázek NAHOŘE přes celou šířku a karta s dlaždicemi POD NÍM (hráč 17. 12.: „na velkém
+     monitoru… může být větší obrázek a pod ním ten text“). Obrázek je vždy celý vidět
+     i s lištou nahoře; dlaždice jsou v pěti sloupcích, ať karta pod obrázkem zabere málo. */
+  #qz-body:has(.kz-vyber) { width: min(1280px, 100%); }
+  .qz-play:has(.kz-vyber) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "pic" "box"; }
+  .qz-play:has(.kz-vyber) > .qz-picwrap,
+  .qz-play:has(.kz-vyber) > .qz-picframe { justify-self: center; align-self: start; margin: 8px 0 0;
+    width: min(100%, calc((100vh - 150px) * 16 / 9)); }
+  .qz-play:has(.kz-vyber) > .qz-box { margin: 18px 0 0; }
+  .kz-vyber { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
