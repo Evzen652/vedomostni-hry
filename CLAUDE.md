@@ -412,8 +412,16 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     dvoufázové ověření osobního účtu; po zapnutí omezení hned zmizelo, i pro reklamu.
   - **Ověření firmy odesláno 15. 12., Meta slibuje asi 2 pracovní dny** (stav: business.facebook.com → Nastavení →
     Centrum zabezpečení). Pošta na `ahoj@cestokviz.cz` se přeposílá hráči (nastavení: muj.cesky-hosting.cz → E-maily).
-  - **ZBÝVÁ:** schválení firmy → zveřejnit aplikaci → `FACEBOOK_APP_ID` a `FACEBOOK_APP_SECRET` do Cloudflaru
-    → nasadit → zkusit s cizím účtem. Do té doby klíče do Cloudflaru nedávat, tlačítko by se ukázalo všem.
+  - **17. 12.: firma OVĚŘENÁ** (Centrum zabezpečení „Ověřeno“; e-mail o tom nepřišel, ověřuj stav tam, ne poštou)
+    **a aplikace ZVEŘEJNĚNÁ** (Published / live mode, jen `public_profile`, 0 požadovaných akcí).
+  - **17. 12.: PŘIHLÁŠENÍ PŘES FACEBOOK JE ZAPNUTÉ.** Hráč dal `FACEBOOK_APP_ID` i `FACEBOOK_APP_SECRET` do Cloudflaru,
+    obě jako **Secret** (běžné proměnné dashboard nepustí, spravuje je `wrangler.toml`; appka čte obojí stejně).
+    Nasazení `f229a25f` = tentýž kód jako `803d1ef`, jen kvůli načtení klíčů. `/api/kviz` vrací `facebook: true`
+    a `/api/auth/facebook` přesměruje na dialog Mety se `scope=public_profile`.
+    **Past: „Retry deployment“ v Cloudflaru u tohoto projektu NENÍ** (nahrává se ručně, ne z GitHubu). Znovunasazení
+    beze změny kódu = `git worktree` z `origin/master` → `node scripts/build-public.js` → `wrangler pages deploy dist
+    --branch master` spuštěný Z TÉ KOPIE (functions/ se berou z aktuální složky).
+  - **ZBÝVÁ:** zkusit přihlášení s cizím účtem (ne hráčovým, ten má v aplikaci roli).
 
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
