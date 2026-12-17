@@ -1263,7 +1263,9 @@ window.ZKKviz = (function () {
       // server, úvod nabídne „Pokračovat od otázky N“. Živý kvíz ji nemá — odchod = zmeškané otázky.
       '<div class="qz-top">' + (K.denni ? '<button class="qz-back kz-uvod" id="kz-uvod" type="button">' + handArrowSvg(true) + "\u00a0" + T("Na úvod") + "</button>" : "") +
         '<span class="qz-progress" id="kz-prubeh">' + esc(prubehText(q)) + "</span>" +
-        '<span class="qz-scorepill" id="kz-score">' + ICO_STAR + " <b>" + (stav.score || 0) + "</b></span></div>" +
+        (K.denni ? '<span class="kz-skoreobal">' : "") +
+        '<span class="qz-scorepill" id="kz-score">' + ICO_STAR + " <b>" + (stav.score || 0) + "</b></span>" +
+        (K.denni ? "</span>" : "") + "</div>" +
       '<div class="qz-box" id="qz-box">' +
         // Vteřiny i číslem (2026-12-10): proužek sám neříkal, jestli jde o čas otázky, nebo kola.
         '<div class="kz-casrow"><div class="qz-timerbar" id="kz-timer"><div style="width:100%"></div></div>' +

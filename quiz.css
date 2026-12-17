@@ -1901,6 +1901,18 @@
    v rohu (konzultace person 2026-12-07: „skóre je malé"). Jen kvíz, offline beze změny. */
 .kz-play .qz-scorepill { padding: 7px 16px; gap: 9px; }
 .kz-play .qz-scorepill b { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+/* Lišta denní desítky (hráč 2026-12-17: „tohle není moc hezké uspořádání“): tlačítko „Na úvod“
+   v rámečku se lepilo na „Otázka 3/10“ a soupeřilo se skóre. Teď tři místa: vlevo tichý odkaz
+   zpět bez rámečku, uprostřed pořadí otázky, vpravo skóre. Odkaz a skóre mají stejnou šířku
+   (flex 1 1 0), takže střed lišty je opravdu uprostřed. */
+.kz-play > .qz-top:has(.kz-uvod) { gap: 12px; flex-wrap: nowrap; }
+.kz-play > .qz-top .kz-uvod { flex: 1 1 0; justify-content: flex-start; min-width: 0; background: none;
+  border: 0; box-shadow: none; padding: 10px 4px; font-size: 14px; font-weight: 650; color: var(--muted); }
+.kz-play > .qz-top .kz-uvod:hover { color: var(--ink); transform: none; }
+.kz-play > .qz-top .kz-uvod svg { color: var(--teal); }
+.kz-play > .qz-top:has(.kz-uvod) .qz-progress { flex: 0 0 auto; text-align: center; font-size: 17px; }
+.kz-play > .qz-top:has(.kz-uvod) .qz-scorepill { margin-left: 0; }
+.kz-play > .qz-top:has(.kz-uvod) > .kz-skoreobal { flex: 1 1 0; display: flex; justify-content: flex-end; }
 /* Vysvětlení po odpovědi mělo 12,5–13,5 px (hráč 2026-12-08: „hrozně malým písmem") a čte se
    pod tlakem času — odhalení trvá ~10 s. V kvízu proto běžná velikost textu. Tři třídy, aby
    přebily `.qz-picwrap > .qz-extra .qz-expl` z bloků výš (stejná specificita, pozdější vyhrává). */
