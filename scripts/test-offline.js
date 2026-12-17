@@ -1807,7 +1807,7 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(/correct = nalezeno === order\.k \? 1 : 0/.test(srv), "výběr: jako správná se má počítat jen úplná odpověď");
   kontrola(/tip\.length > order\.k/.test(srv) && /new Set\(tip\)\.size !== tip\.length/.test(srv), "výběr: chybí strop počtu označených nebo kontrola opakování");
   kontrola(/vyber !== Array\.isArray\(tip\)/.test(srv), "tvar odpovědi se nekontroluje proti typu otázky");
-  kontrola(/LIMIT_VYBER_S = 60/.test(srv) && /lhuta = \(s, n, otevreno_at\) => otevreno_at \+ limitS\(s, n\) \* 1000/.test(srv), "výběr nemá vlastní delší limit");
+  kontrola(/LIMIT_VYBER_S = 90/.test(srv) && /lhuta = \(s, n, otevreno_at\) => otevreno_at \+ limitS\(s, n\) \* 1000/.test(srv), "výběr nemá vlastní delší limit");
   const qn = fs.readFileSync(path.join(process.cwd(), "functions/api/denni/[den]/q/[n].js"), "utf8");
   kontrola(!/spravne|correct/.test(qn.slice(qn.indexOf("return json({"))), "otázka dne nesmí v payloadu nést správné možnosti");
 
@@ -1846,7 +1846,17 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   const zv = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function zapojVyber"), SRC_KVIZ.indexOf("function zavriLupu"));
   kontrola(/lupa\.className = "kz-lupabtn"; lupa\.textContent = T\("Zvětšit"\)/.test(zv) && /ram\.addEventListener\("click", function \(\) \{ otevriLupu\(/.test(zv),
     "kviz.js: obrázek hádanky nejde zvětšit klepnutím");
-  kontrola((SRC_KVIZ.match(/otevriLupu\(/g) || []).length === 2, "kviz.js: zvětšení obrázku má být jen u výběru (jedno volání v zapojVyber)");
+  kontrola((SRC_KVIZ.match(/otevriLupu\(/g) || []).length === 3 && (zv.match(/otevriLupu\(/g) || []).length === 2,
+    "kviz.js: zvětšení obrázku má být jen u výběru (klepnutí a samo na telefonu, obojí v zapojVyber)");
+  // Předokno před výběrem (hráč 17. 12.): stopky běží od vydání otázky serverem, takže předokno
+  // se musí ukázat DŘÍV, než se otázka stáhne, a samo na server sahat nesmí.
+  const ot = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function otazka(n)"), SRC_KVIZ.indexOf("function stahniOtazku"));
+  kontrola(/if \(potrebujePredokno\(n\)\) return predokno\(n\);\s*hlidejKonecKola\(n\);/.test(ot), "kviz.js: předokno se má ukázat před stažením otázky");
+  const pk = ot.slice(ot.indexOf("function predokno"));
+  kontrola(pk.length > 0 && !/req\(/.test(pk) && /localStorage\.setItem\(klicPredokna\(n\)/.test(pk), "kviz.js: předokno nesmí stahovat otázku a musí si pamatovat, že bylo potvrzené");
+  kontrola(/zapojVyber[\s\S]*otevriLupu\(ram\.querySelector\("img"\), true\)/.test(zv), "kviz.js: na telefonu se obrázek výběru neotevírá rovnou zvětšený");
+  const di = fs.readFileSync(path.join(process.cwd(), "functions/api/denni/index.js"), "utf8");
+  kontrola(/vyber: s\.orders\.map\(\(o, i\) => \(jeVyber\(o\) \? i : -1\)\)/.test(di) && /limit_vyber_s: LIMIT_VYBER_S/.test(di), "/api/denni: chybí seznam otázek s výběrem pro předokno");
   kontrola(/casovace = \[\]; zavriLupu\(\); \}/.test(SRC_KVIZ), "kviz.js: konec otázky nezavře zvětšený obrázek");
   kontrola(/if \(e\.key === "Escape"\) \{ e\.preventDefault\(\); zavriLupu\(\); \}/.test(SRC_KVIZ), "kviz.js: zvětšený obrázek nejde zavřít klávesou Escape");
   kontrola(/\.kz-lupaplocha img \{[^}]*height: 100%; width: auto; max-width: none; margin: auto/.test(css), "quiz.css: zvětšený obrázek na telefonu nemá plnou výšku s posouváním do stran");

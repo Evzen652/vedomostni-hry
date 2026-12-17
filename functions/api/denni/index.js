@@ -2,7 +2,7 @@ import { json, fail } from '../../_lib/game.js';
 import { cestyPrihlaseni } from '../../_lib/prihlaseni.js';
 import { zapnute } from '../../_lib/jazyky.js';
 import { ted, denZCasu, konecDne, pondeli, posunDen, kdo, zajistiSadu, prevezmi, hracDne, odpovediHrace,
-         hotove, dokonci, dohrali, tyden, vitezDne, serie, POCET, LIMIT_S } from '../../_lib/denni.js';
+         hotove, dokonci, dohrali, tyden, vitezDne, serie, POCET, LIMIT_S, LIMIT_VYBER_S, jeVyber } from '../../_lib/denni.js';
 
 /**
  * GET /api/denni — dnešní desítka: kde v ní hráč je, kolik lidí dohrálo a kdo vyhrál
@@ -29,6 +29,9 @@ export async function onRequestGet({ request, env }) {
   return json({
     server_now: now, ja: k.me ? k.me.nick : null,
     denni: { id: den, starts_at: konecDne(posunDen(den, -1)), konec_at: konecDne(den), pocet_otazek: POCET, limit_s: LIMIT_S,
+             // Které otázky jsou výběr: klient před nimi ukáže předokno, ještě než spustí stopky.
+             // Nic neprozrazuje, výběr bývá vždy desátý.
+             vyber: s.orders.map((o, i) => (jeVyber(o) ? i : -1)).filter(i => i >= 0), limit_vyber_s: LIMIT_VYBER_S,
              dohralo: (await dohrali(env, den)).length, hrac: ja, serie: await serie(env, k.hrac, den) },
     vcera: await vitezDne(env, posunDen(den, -1), k.hrac, now),
     minuly_tyden: minuly.length ? { vitez: { nick: minuly[0].nick, score: minuly[0].score }, pocet: minuly.length } : null,

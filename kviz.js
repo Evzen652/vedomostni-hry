@@ -1237,11 +1237,54 @@ window.ZKKviz = (function () {
   function otazka(n) {
     zastav();
     stav = { n: n, tip: null, score: stav.score };
+    if (potrebujePredokno(n)) return predokno(n);
     hlidejKonecKola(n);
     // Na začátku kola sáhnou na server všichni naráz; rozptyl 0–600 ms je rozloží.
     // Stopky běží až od chvíle, kdy server otázku vydá, takže to nikoho nic nestojí.
     var zacatek = !K.denni && ted() - casKola(K, Math.floor(n / K.na_kolo)).od < 3000;
     za(zacatek ? Math.random() * 600 : 0, function () { stahniOtazku(n); });
+  }
+
+  // PŘEDOKNO PŘED HÁDANKOU S VÝBĚREM (hráč 17. 12.): „před tou poslední otázkou by mělo být okno,
+  // kde bude vtipně řečeno, že je to těžké a že na to má víc času“. Stopky běží od chvíle, kdy server
+  // otázku vydá, proto se otázka stáhne až po tlačítku. Kdo už tlačítko jednou stiskl (obnovení
+  // stránky uprostřed otázky), předokno znovu nedostane: čas mu mezitím běží.
+  // „Na úvod“ jako kulaté tlačítko s malovaným domečkem (hráč 17. 12.: textový odkaz v liště „tam nesedí“).
+  // Lišta je tak souměrná: domeček, pořadí otázky, skóre. Text zůstává pro odečítač a jako bublina myši.
+  function tlacitkoDomu() {
+    return '<span class="kz-uvodobal"><button class="kz-uvod" id="kz-uvod" type="button" aria-label="' + esc(T("Na úvod")) +
+      '" title="' + esc(T("Na úvod")) + '"><img src="assets/ico-domu.png" alt=""></button></span>';
+  }
+  function klicPredokna(n) { return "dn_predokno:" + K.id + ":" + n; }
+  function potrebujePredokno(n) {
+    if (!K.denni || !K.vyber || K.vyber.indexOf(n) < 0) return false;
+    try { return !localStorage.getItem(klicPredokna(n)); } catch (e) { return true; }
+  }
+  function predokno(n) {
+    say("");
+    var telefon = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
+    body.innerHTML =
+      // Stejná lišta jako u otázky (hráč 17. 12.: samotné „Na úvod“ nad obrázkem „tam nesedí“),
+      // takže předokno a otázka po něm na sebe navazují.
+      '<div class="qz-screen qz-play kz-play dn-predplay">' +
+      '<div class="qz-top">' + tlacitkoDomu() +
+        '<span class="qz-progress">' + T("Otázka {n}/{z}", { n: n + 1, z: K.na_kolo }) + "</span>" +
+        '<span class="kz-skoreobal"><span class="qz-scorepill">' + ICO_STAR + " <b>" + (stav.score || 0) + "</b></span></span></div>" +
+      '<div class="qz-end kz-wrap dn-predokno">' +
+      '<img class="dn-predobr" src="assets/dn-predokno.jpg" alt="" onerror="this.remove()">' +
+      "<h2>" + T("Finále pro bystré oči") + "</h2>" +
+      '<p class="dn-predtext">' + T("V davu se schovalo pár známých kousků. Najdi je a označ v nabídce.") + "</p>" +
+      '<p class="dn-predtext">' + T("Máš na to <b>{n} vteřin</b> místo {m}. Nasaď si brýle, čas běží až po tlačítku.", { n: K.limit_vyber_s, m: K.limit_s }) + "</p>" +
+      (telefon ? '<p class="dn-predtext dn-predtip">' + T("Obrázek se otevře přes celou obrazovku.") + "</p>" : "") +
+      '<button class="qz-go" id="dn-pustit" type="button">' + T("Pustit se do toho") + "\u00a0" + handArrowSvg(false) + "</button></div></div>";
+    body.querySelector("#kz-uvod").addEventListener("click", nacti);
+    var tl = body.querySelector("#dn-pustit");
+    tl.addEventListener("click", function () {
+      try { localStorage.setItem(klicPredokna(n), "1"); } catch (e) { /* bez úložiště jen přijde předokno znovu */ }
+      tl.disabled = true;
+      if (stav.n === n) otazka(n);
+    });
+    tl.focus();
   }
 
   function stahniOtazku(n) {
@@ -1275,7 +1318,7 @@ window.ZKKviz = (function () {
       '<div class="qz-screen qz-play kz-play">' +
       // Denní desítka: cesta na úvod (hráč 14. 12.: „jak se odsud dostanu zpět?“). Postup drží
       // server, úvod nabídne „Pokračovat od otázky N“. Živý kvíz ji nemá — odchod = zmeškané otázky.
-      '<div class="qz-top">' + (K.denni ? '<button class="qz-back kz-uvod" id="kz-uvod" type="button">' + handArrowSvg(true) + "\u00a0" + T("Na úvod") + "</button>" : "") +
+      '<div class="qz-top">' + (K.denni ? tlacitkoDomu() : "") +
         '<span class="qz-progress" id="kz-prubeh">' + esc(prubehText(q)) + "</span>" +
         (K.denni ? '<span class="kz-skoreobal">' : "") +
         '<span class="qz-scorepill" id="kz-score">' + ICO_STAR + " <b>" + (stav.score || 0) + "</b></span>" +
@@ -1358,6 +1401,10 @@ window.ZKKviz = (function () {
       var obr = ram.querySelector("img");
       if (obr && !obr.complete) obr.addEventListener("load", posun);
       za(80, posun);
+      // Varianta 1 (hráč 17. 12.): v rámu 340×190 px se postavy schované v davu poznat nedají.
+      // Obrázek se proto na telefonu otevře rovnou zvětšený; k dlaždicím vede tlačítko v lupě.
+      var hned = function () { if (pripojeno(ram) && stav.tip == null && !stav.vyprselo) otevriLupu(ram.querySelector("img"), true); };
+      if (obr && !obr.complete) obr.addEventListener("load", hned); else za(0, hned);
     }
     // Zvětšení klepnutím (hráč 2026-12-15, jen u tohoto typu): postavy vzadu mají na telefonu
     // kolem 40 px a co dělají, není poznat. Rám zůstává i po odpovědi, takže jde zvětšit i potom.
@@ -1391,7 +1438,7 @@ window.ZKKviz = (function () {
   // Obrázek přes celou obrazovku. Na telefonu má plnou VÝŠKU a posouvá se do stran: na šířku
   // displeje by byl stejně velký jako v rámu. Čas otázky běží dál; konec otázky lupu zavře (zastav).
   function zavriLupu() { var l = document.querySelector(".kz-lupa"); if (l) l.remove(); }
-  function otevriLupu(img) {
+  function otevriLupu(img, kVyberu) {
     if (!img || !img.getAttribute("src")) return;
     zavriLupu();
     var ov = document.createElement("div");
@@ -1400,7 +1447,9 @@ window.ZKKviz = (function () {
     ov.setAttribute("aria-label", T("Zvětšený obrázek"));
     ov.innerHTML = '<div class="kz-lupaplocha"><img src="' + esc(img.getAttribute("src")) + '" alt=""></div>' +
       '<span class="kz-lupatip">' + T("Posouvej prstem do stran") + "</span>" +
-      '<button type="button" class="kz-lupazavri">' + T("Zavřít") + "</button>";
+      // Otevřená sama před výběrem: tlačítko vede k odpovědím a čas je vidět, jinak by pod lupou utíkal tajně.
+      (kVyberu ? '<span class="kz-lupacas" id="kz-lupacas" aria-live="off"></span>' : "") +
+      '<button type="button" class="kz-lupazavri">' + (kVyberu ? T("Vybrat odpovědi") + "\u00a0" + handArrowSvg(false) : T("Zavřít")) + "</button>";
     ov.addEventListener("click", zavriLupu);
     ov.addEventListener("keydown", function (e) {
       e.stopPropagation();
@@ -1410,6 +1459,11 @@ window.ZKKviz = (function () {
     var plocha = ov.querySelector(".kz-lupaplocha"), velky = plocha.querySelector("img");
     var naStred = function () { plocha.scrollLeft = (plocha.scrollWidth - plocha.clientWidth) / 2; };
     if (velky.complete) naStred(); else velky.addEventListener("load", naStred);
+    var cas = ov.querySelector("#kz-lupacas");
+    if (cas) {
+      var obnov = function () { var sec = document.getElementById("kz-sec"); if (pripojeno(cas) && sec) cas.textContent = sec.textContent; };
+      obnov(); kazdych(250, obnov);
+    }
     ov.querySelector(".kz-lupazavri").focus();
   }
   // „4 ze 6“: před čtyřkou, šestkou a sedmičkou se čte „ze“.
@@ -2075,7 +2129,8 @@ window.ZKKviz = (function () {
       data = r.body;
       var d = data.denni, h = d.hrac;
       K = { id: d.id, denni: true, starts_at: d.starts_at, konec_at: d.konec_at, kol: 1, na_kolo: d.pocet_otazek,
-        pocet_otazek: d.pocet_otazek, limit_s: d.limit_s, odhaleni_s: 0, prestavka_s: 0 };
+        pocet_otazek: d.pocet_otazek, limit_s: d.limit_s, odhaleni_s: 0, prestavka_s: 0,
+        vyber: d.vyber || [], limit_vyber_s: d.limit_vyber_s || d.limit_s };
       ZKJazyk.nastavDostupne(data.jazyky);
       hotove = {}; trefene = {}; hotoveKviz = K.id; stav = { score: h ? h.score : 0 };
       if (h) {
@@ -2243,10 +2298,25 @@ window.ZKKviz = (function () {
     // Hostitel na výsledku dne mlčí a není vidět (hráč 16. 12.): výkon hodnotí věta pod
     // kostičkami a sova by to říkala podruhé. Viz .dn-vysledek v quiz.css.
     say("");
+    var datumHtml = '<p class="kz-stitek dn-datum">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>";
+    // Výzva k přihlášení má být lákavá, ne formulář (hráč 15. 12.: „musí to být atraktivní,
+    // abych měl chuť se registrovat“): vítěz v autě, velké místo a co za to hráč dostane.
+    var kartaHtml = '<section class="kz-karta dn-ulozit"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
+        '<div class="kz-obsah">' +
+        (poPulnoci ? '<p class="dn-uloznadpis">' + T("Zítra o vítěze dne") + "</p>"
+          : '<p class="kz-stitek">' + T("V dnešním pořadí by to bylo") + "</p>" +
+            '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) + "</p>" +
+            '<p class="dn-uloztext">' + vyzvaKProfilu(ja.misto === 1) + "</p>") +
+        '<ul class="dn-vyhody"><li>' + T("Pořadí") + "</li><li>" + T("Vítěz dne") + "</li><li>" +
+          T("Dny v řadě") + "</li></ul>" +
+        '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>';
     body.innerHTML =
       '<div class="qz-screen qz-end kz-wrap dn-vysledek">' +
-      '<p class="kz-stitek">' + esc(datumDne({ weekday: "long", day: "numeric", month: "long" })) + "</p>" +
+      // Hráč bez profilu (hráč 17. 12.: „ideálně by to začínalo rovnou tímhle, max nad to 6 z 10“)
+      // vidí nahoře jen počet správných a hned kartu s místem; datum a kostičky jdou pod ni.
+      (d.host ? "" : datumHtml) +
       "<h2>" + T("{t} z {n} správně", { t: ja.spravne, n: celkem }) + "</h2>" +
+      (d.host ? kartaHtml + datumHtml : "") +
       // Kostičky jsou očíslované a klikací (hráč 15. 12.: „co mi ty kostičky ukazují?“):
       // číslo je pořadí otázky, barva výsledek, klepnutí sjede na otázku v přehledu dole.
       '<div class="dn-tecky" role="group" aria-label="' + T("Tvoje odpovědi popořadě") + '">' +
@@ -2259,17 +2329,6 @@ window.ZKKviz = (function () {
       '<p class="kz-tichy">' + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") +
         (d.serie > 1 ? " · " + serieText(d.serie) : "") + "</p>" +
       (d.poradi.ja ? '<p class="dn-misto">' + T("Dnešní místo: <b>{misto}.</b> z {pocet}", { misto: ja.misto, pocet: ja.v_poradi }) + "</p>" : "") +
-      // Výzva k přihlášení má být lákavá, ne formulář (hráč 15. 12.: „musí to být atraktivní,
-      // abych měl chuť se registrovat“): vítěz v autě, velké místo a co za to hráč dostane.
-      (d.host ? '<section class="kz-karta dn-ulozit"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
-        '<div class="kz-obsah">' +
-        (poPulnoci ? '<p class="dn-uloznadpis">' + T("Zítra o vítěze dne") + "</p>"
-          : '<p class="kz-stitek">' + T("V dnešním pořadí by to bylo") + "</p>" +
-            '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) + "</p>" +
-            '<p class="dn-uloztext">' + vyzvaKProfilu(ja.misto === 1) + "</p>") +
-        '<ul class="dn-vyhody"><li>' + T("Pořadí") + "</li><li>" + T("Vítěz dne") + "</li><li>" +
-          T("Dny v řadě") + "</li></ul>" +
-        '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>' : "") +
       '<p class="kz-odpocet" id="kz-odpocet"></p>' +
       '<button class="qz-more" id="kz-domu">' + T("Na úvod") + "\u00a0" + handArrowSvg(false) + "</button>" +
       '<section class="dn-poradi"><div class="dn-prepinac" role="group" aria-label="' + T("Pořadí") + '">' +

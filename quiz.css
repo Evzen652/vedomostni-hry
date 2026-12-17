@@ -1906,10 +1906,15 @@
    zpět bez rámečku, uprostřed pořadí otázky, vpravo skóre. Odkaz a skóre mají stejnou šířku
    (flex 1 1 0), takže střed lišty je opravdu uprostřed. */
 .kz-play > .qz-top:has(.kz-uvod) { gap: 12px; flex-wrap: nowrap; }
-.kz-play > .qz-top .kz-uvod { flex: 1 1 0; justify-content: flex-start; min-width: 0; background: none;
-  border: 0; box-shadow: none; padding: 10px 4px; font-size: 14px; font-weight: 650; color: var(--muted); }
-.kz-play > .qz-top .kz-uvod:hover { color: var(--ink); transform: none; }
-.kz-play > .qz-top .kz-uvod svg { color: var(--teal); }
+/* Domeček (17. 12.): kulaté tlačítko ve stylu skóre. Obal má flex 1 1 0 jako obal skóre, takže
+   „Otázka N/10“ zůstává opravdu uprostřed. 44 px = dotykové minimum. */
+.kz-play > .qz-top > .kz-uvodobal { flex: 1 1 0; display: flex; justify-content: flex-start; min-width: 0; }
+.kz-play > .qz-top .kz-uvod { width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 50%; box-shadow: 0 3px 0 #e3d5b8; cursor: pointer;
+  transition: transform .12s ease; }
+.kz-play > .qz-top .kz-uvod img { width: 28px; height: 28px; display: block; }
+.kz-play > .qz-top .kz-uvod:hover { transform: translateY(-1px); }
+.kz-play > .qz-top .kz-uvod:active { transform: translateY(1px); box-shadow: 0 1px 0 #e3d5b8; }
 .kz-play > .qz-top:has(.kz-uvod) .qz-progress { flex: 0 0 auto; text-align: center; font-size: 17px; }
 .kz-play > .qz-top:has(.kz-uvod) .qz-scorepill { margin-left: 0; }
 .kz-play > .qz-top:has(.kz-uvod) > .kz-skoreobal { flex: 1 1 0; display: flex; justify-content: flex-end; }
@@ -2047,6 +2052,11 @@
 .dn-domu .kz-datum { margin-top: 6px; }
 @media (max-width: 767px) { .dn-domu .kz-hero { width: 104px; height: 104px; } .dn-domu .kz-karta { margin-top: 22px; } }
 .dn-vysledek > .kz-odpocet { margin: 34px 0 14px; }
+/* Bez profilu jde karta s místem hned pod „6 z 10“ (hráč 17. 12.), datum s kostičkami až pod ni
+   jako další skupina. Nadpis a karta patří k sobě, proto menší mezera než mezi skupinami. */
+.dn-vysledek > h2:has(+ .dn-ulozit) { margin-bottom: 0; }
+.dn-vysledek > h2 + .dn-ulozit { margin-top: 22px; }
+.dn-vysledek > .dn-ulozit + .dn-datum { margin-top: 40px; }
 .dn-misto { margin: 10px 0 0; font-size: 17px; color: var(--ink); }
 .dn-vcera { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; width: min(520px, 100%); box-sizing: border-box;
   margin-top: 22px; padding: 14px 18px; text-align: left; }
@@ -2229,4 +2239,26 @@
      jinak ležely pod okrajem a hráč by nevěděl, čím výběr potvrdit. Přechod místo ostré hrany. */
   .kz-vyberakce { margin: 4px -20px -24px; padding: 16px 20px 14px; position: sticky; bottom: 0; z-index: 2;
     background: linear-gradient(to bottom, rgba(255,250,240,0), var(--paper2) 16px); border-radius: 0 0 18px 18px; }
+}
+/* Předokno před hádankou s výběrem (hráč 17. 12.). Próza bez rámečku, odstupňované mezery:
+   štítek → nadpis 6, nadpis → text 22, mezi odstavci 12, text → tlačítko 34. */
+.dn-predokno { align-items: center; text-align: center; }
+/* Obsah předokna pod lištou: přes obě kolony mřížky .qz-play, na telefonu pod lištou (order). */
+.dn-predplay > .dn-predokno { grid-column: 1 / -1; order: 2; padding-top: 34px; display: flex; flex-direction: column; align-items: center; }
+/* Ilustrace (cestovatel s obří lupou, Gemini 17. 12.) nad textem, v rámečku jako ostatní obrázky. */
+.dn-predobr { display: block; width: min(560px, 100%); height: auto; border-radius: 16px; border: 3px solid var(--paper2);
+  box-shadow: 0 2px 0 #e3d5b8, 0 10px 24px rgba(61,50,41,.12); margin: 0 0 30px; }
+.dn-predtext { max-width: 520px; margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.dn-predtip { font-size: 15px; color: var(--muted); }
+.kz-wrap.dn-predokno > .qz-go { margin-top: 22px; }
+/* Čas v lupě, která se před výběrem otevřela sama: pod ní by čas utíkal tajně. */
+.kz-lupacas { flex: 0 0 auto; align-self: center; margin-top: 10px; font-size: 15px; font-weight: 800; color: #f3e6cc; }
+.kz-lupacas:empty { display: none; }
+.kz-lupazavri svg { vertical-align: -0.15em; }
+/* Počítač: obrázek hádanky s výběrem velký, ať není potřeba lupa (hráč 17. 12.: „na pc ten obrázek
+   může být normálně velký“). Jen u tohoto typu se hrací plocha rozšíří přes 980 px; karta s dlaždicemi
+   zůstane úzká a obrázek si vezme zbytek. Ostatní otázky drží 980 (zápis 2026-09-01). */
+@media (min-width: 900px) {
+  #qz-body:has(.kz-vyber) { width: min(1440px, 100%); }
+  .qz-play:has(.kz-vyber) { grid-template-columns: minmax(380px, 460px) minmax(0, 1fr); }
 }

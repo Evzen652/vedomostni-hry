@@ -37,7 +37,8 @@ const dva = x => String(x).padStart(2, '0');
 //    zamíchané pořadí zdrojů a zdroj menší než `k` je správná možnost;
 //  - odpověď hráče je v `denni_odpovedi.pick` bitová maska označených možností.
 export const ODDELOVAC = ' · ';
-export const LIMIT_VYBER_S = 60;
+// 90 s (hráč 17. 12.): obrázek s davem se na telefonu musí prohlédnout zvětšený a posouvat.
+export const LIMIT_VYBER_S = 90;
 /** Rozloží otázku s výběrem na správné a špatné možnosti; u běžné otázky vrací null. */
 export function vyberZ(q) {
   const ne = JSON.parse(q.distractors);

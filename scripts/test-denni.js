@@ -26,14 +26,24 @@ async function profil(j) {
   const r = await api('/auth/register', {}, Date.now(), { nick, pin: '4821', band: 'dospeli', age13: true });
   return { nick, T: r.b.token };
 }
+// Tělo odpovědi: správně, nebo špatně. Výběr z více možností (od 15. 12. bývá desátý) se
+// odpovídá seznamem označených dlaždic, ostatní otázky jedním číslem.
+function telo(q, n, dobre) {
+  if (q.vyber) {
+    const ano = odpovedi[q.id].answer.split(' · ');
+    const i = q.options.map((o, j) => j).filter(j => ano.includes(q.options[j]) === dobre);
+    return { n, picks: dobre ? i : i.slice(0, 1) };
+  }
+  const i = q.options.indexOf(odpovedi[q.id].answer);
+  return { n, pick: dobre ? i : (i + 1) % 4 };
+}
 // Odehraje den: `spravne` prvních otázek správně, zbytek špatně. Vrací čas konce.
 async function zahraj(den, kdo, ted, spravne, od = 0) {
   for (let n = od; n < 10; n++) {
     const q = await api(`/denni/${den}/q/${n}`, kdo, ted);
     if (q.s !== 200) throw new Error('otázka ' + n + ' → ' + q.s + ' ' + JSON.stringify(q.b));
-    const i = q.b.options.indexOf(odpovedi[q.b.id].answer);
     ted += 5000;
-    const o = await api(`/denni/${den}/odpoved`, kdo, ted, { n, pick: n < spravne ? i : (i + 1) % 4 });
+    const o = await api(`/denni/${den}/odpoved`, kdo, ted, telo(q.b, n, n < spravne));
     if (o.s !== 200) throw new Error('odpověď ' + n + ' → ' + o.s);
     ted += 1000;
   }
@@ -74,7 +84,8 @@ async function zahraj(den, kdo, ted, spravne, od = 0) {
   let t = await zahraj(D, H, poledne + 70000, 7, 2);
   const vh = await api(`/denni/${D}/vysledek`, H, t);
   kontrola(vh.s === 200 && vh.b.ja.spravne === 6 && vh.b.host === true && vh.b.rozbor.length === 10, 'host má výsledek 6 z 10 a rozbor deseti otázek');
-  kontrola(vh.b.rozbor.every(p => p.q.options[p.a.correct_index] === p.a.correct_answer && p.a.odpovedelo >= (p.q.n === 1 ? 0 : 1)), 'rozbor sedí na odpovědi a zná úspěšnost');
+  kontrola(vh.b.rozbor.every(p => (p.a.vyber ? p.a.vyber.spravne.every(i => p.a.correct_answer.split(' · ').includes(p.q.options[i]))
+    : p.q.options[p.a.correct_index] === p.a.correct_answer) && p.a.odpovedelo >= (p.q.n === 1 ? 0 : 1)), 'rozbor sedí na odpovědi a zná úspěšnost');
   kontrola(vh.b.poradi.top.every(r => r.nick && !r.ja) && vh.b.poradi.ja === null && vh.b.ja.misto >= 1, 'host v pořadí není, ale ví, kolikátý by byl');
   kontrola(!JSON.stringify(vh.b).includes(H.host), 'číslo hosta server nikdy nevrací');
 
@@ -108,13 +119,14 @@ async function zahraj(den, kdo, ted, spravne, od = 0) {
     await zahraj(V, X, odp, 8);
     // Y má stejné body (čas se zaokrouhluje na setinu bonusu), ale o 20 ms rychlejší odpovědi.
     for (let n = 0, t0 = odp; n < 10; n++, t0 += 10000) {
-      const q = await api(`/denni/${V}/q/${n}`, Y, t0), i = q.b.options.indexOf(odpovedi[q.b.id].answer);
-      await api(`/denni/${V}/odpoved`, Y, t0 + 4980, { n, pick: n < 8 ? i : (i + 1) % 4 });
+      const q = await api(`/denni/${V}/q/${n}`, Y, t0);
+      await api(`/denni/${V}/odpoved`, Y, t0 + 4980, telo(q.b, n, n < 8));
     }
     await zahraj(V, Z, odp, 10);
     const vx = (await api(`/denni/${V}/vysledek`, X, odp + 100000)).b, vy = (await api(`/denni/${V}/vysledek`, Y, odp + 100000)).b, vz = (await api(`/denni/${V}/vysledek`, Z, odp + 100000)).b;
     kontrola(vx.ja.score === vy.ja.score && vy.ja.misto === 1 && vx.ja.misto === 2, 'při stejných bodech vyhrává rychlejší');
-    kontrola(vz.ja.misto === 1 && vz.ja.v_poradi === 3 && vx.poradi.pocet === 2, 'nejlepší host by byl první, v pořadí ale není');
+    // Od 16. 12. je v pořadí i komparz, proto ne pevné počty: host je o místo za X a pořadí ho nepočítá.
+    kontrola(vz.ja.misto === 1 && vz.ja.v_poradi === vx.ja.v_poradi + 1 && vx.poradi.pocet === vz.poradi.pocet, 'nejlepší host by byl první, v pořadí ale není');
     kontrola((await api('/denni', {}, konec + 10 * 60000)).b.vcera === null, 'do 00:30 se vítěz nehlásí (ještě se dohrává)');
     const ra = (await api('/denni', X, konec + 31 * 60000)).b.vcera;
     kontrola(ra && ra.vitez === undefined && ra.nick === Y.nick && ra.spravne === 8 && ra.pocet === 2 && ra.moje_misto === 2, 'od 00:30 úvod zná vítěze včerejška a moje místo');

@@ -81,6 +81,44 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-17 — Výsledek dne bez profilu začíná KARTOU S MÍSTEM. NENASAZENO.** Hráč nad screenshotem
+  z telefonu: „ideální by bylo, aby to začínalo rovnou tímto, max tam nad to dát to 6 z 10“. Pořadí
+  v `kresliVysledekDne`: „6 z 10 správně“ → karta s vítězem a místem (`kartaHtml`) → datum, kostičky,
+  srovnání, body a zbytek. Přihlášený karty nemá, ten má pořadí beze změny (datum nad nadpisem).
+  Naměřeno 375×812: nadpis 46–87, karta od 109 (mezera 22), datum pod kartou o 40 px.
+
+- **2026-12-17 — HÁDANKA S VÝBĚREM: PŘEDOKNO, 90 s a na telefonu obrázek rovnou zvětšený. ZKUŠEBNĚ, NENASAZENO.**
+  Hráč nad pyramidami: „když si to nezvětším, tak nemám šanci to poznat“ → „zkus variantu 1, když to bude
+  blbé, tak to vrátíme“. V rámu 340×190 px má postava schovaná v davu ~20 px.
+  - **`LIMIT_VYBER_S` 60 → 90** (`functions/_lib/denni.js`). `GET /api/denni` nově posílá `vyber` (indexy
+    otázek s výběrem) a `limit_vyber_s`; nic to neprozrazuje, výběr je vždy desátý.
+  - **Předokno** (`predokno()` v `kviz.js`): „Finále pro bystré oči“, kolik je času a že se spustí až
+    tlačítkem „Pustit se do toho“. **Text nemluví jen o postavách** (hráč: „jsou to vždy jen postavy?“):
+    hádanky hledají i filmy, pohádky, knihy, stavby, sochy, zvyky, vynálezy, jídla nebo země.
+    Ilustrace `assets/dn-predokno.jpg` (1100×472): cestovatel s obří lupou, v ní zvětšený kolemjdoucí,
+    za ním náměstí s davem. Vygenerováno v Gemini přes Chrome s `kviz-pravidla-siroky.jpg` jako předlohou
+    stylu; zadání „SCENE: cheerful tourist in a safari hat… enormous brass magnifying glass…“, MOOD
+    cheerful. Do `ui-irony-prompts.json` nepatří (ten generuje čtverce).
+    **Otázka se stáhne AŽ po tlačítku**, protože stopky běží od jejího vydání serverem. Potvrzení se pamatuje v `localStorage dn_predokno:<den>:<n>`, takže po obnovení
+    stránky uprostřed otázky předokno nepřijde znovu (čas mezitím běží).
+  - **Telefon (do 767 px): lupa se otevře sama** hned po načtení obrázku, s časem a tlačítkem „Vybrat
+    odpovědi“ místo „Zavřít“ (`otevriLupu(img, true)`).
+  - **Počítač (od 900 px): obrázek je velký, lupa není potřeba** (hráč: „na pc ten obrázek může být
+    normálně velký“). Jen u výběru se `#qz-body` rozšíří na 1440 px a mřížka je `minmax(380px, 460px) 1fr`,
+    takže karta zůstane úzká a obrázek dostane zbytek. **Výjimka z „hrací plocha drží 980 px“
+    (2026-09-01) platí jen pro tento typ.** Naměřeno: 1920 → obrázek 920×518 (předtím ~406×232),
+    1366 → 831×467, nic nepřetéká.
+  - **„Na úvod“ je kulaté tlačítko s domečkem** (`tlacitkoDomu()` v `kviz.js`, `assets/ico-domu.png`),
+    u všech otázek denní desítky i v předokně. Hráč: textový odkaz v liště „tam nesedí“. Text zůstává
+    v `aria-label` a `title`. **Ikona = jednoduchý tealový doodle na pár tahů štětcem** (Gemini, zadání
+    „simple HOME ICON… hand-drawn doodle, single colour deep teal #2a7f7f… roof, square body, arched door,
+    nothing more“). Dvě bohatší verze hráč zamítl: hladká klipartová chaloupka („nezapadá do konceptu“)
+    a malovaná chaloupka s kufrem („přeplácané“). **Ikona v liště má být znak, ne ilustrace.**
+    Pozadí se odstraňuje zaplavením od okrajů (scratchpad skript, potřebuje `NODE_PATH` na `node_modules`).
+  - **Vrácení:** v `zapojVyber` smazat volání `hned`, z `otazka()` řádek s `potrebujePredokno`, limit zpět na 60.
+  - `test-denni.js` nepočítal s výběrem (od 15. 12.) ani s komparzem v pořadí (od 16. 12.) a na čerstvé
+    databázi padal; opraveno, 47/47. Nové texty nemají překlad (jazyky jsou vypnuté).
+
 - **2026-12-17 — Tři opravy ze screenshotů z telefonu. NENASAZENO.**
   - **Zisk bodů se rozpadal do tří řádků** (★ / +161 / bodů): zisk nese třídu `kz-body` a tutéž dostal
     16. 12. seznam odrážek ve vysvětlení, takže na něj padl jejich `flex-direction: column`. Odrážky se
