@@ -820,7 +820,11 @@ window.ZKKviz = (function () {
   }
 
   function prihlasovani(el, uvod) {
-    var P = (data && data.prihlaseni) || {};
+    var P = Object.assign({}, (data && data.prihlaseni) || {});
+    // Facebook čeká na schválení App Review (17. 12.): bez něj se přihlásí jen lidé s rolí v aplikaci
+    // a ostatní by tlačítko poslalo do chyby. Proto ho uvidí jen ten, kdo přijde přes ?fb=1
+    // (kontrolor Mety). Po schválení stačí FB_JEN_S_PARAMETREM = false.
+    if (FB_JEN_S_PARAMETREM && !fbPovolen()) P.facebook = false;
     // Google odmítá přihlášení ve vestavěném prohlížeči Facebooku a Instagramu, kde se otevírají
     // odkazy z reklamy. Tlačítko by tam vedlo do chyby, takže se schová, když je jiná cesta.
     var googlem = P.google && !(vestavenyProhlizec() && (P.facebook || P.email));
@@ -876,6 +880,16 @@ window.ZKKviz = (function () {
   // Logo Facebooku (bílé „f“ na modré #1877F2), taky předepsaná značka, ne naše malba.
   var F_LOGO = '<svg class="kz-glogo" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>';
   function vestavenyProhlizec() { return /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent); }
+
+  // ?fb=1 si pamatuje záložka (sessionStorage), protože adresa parametr během hry ztratí.
+  var FB_JEN_S_PARAMETREM = true;
+  function fbPovolen() {
+    try {
+      if (/[?&]fb=1(&|$)/.test(location.search)) sessionStorage.setItem("kz_fb", "1");
+      return sessionStorage.getItem("kz_fb") === "1";
+    } catch (e) { return /[?&]fb=1(&|$)/.test(location.search); }
+  }
+  fbPovolen();   // hned při načtení, než appka adresu přepíše
 
   // Záměr „chci hrát“ přežije odchod ke Googlu i otevření odkazu z e-mailu v nové
   // záložce (proto localStorage, ne sessionStorage). Platí hodinu.

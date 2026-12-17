@@ -427,8 +427,11 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     o údajích“ ze 14. 12. je její součástí. **Mylné bylo „App Review ne“** — bez odeslané a schválené kontroly
     se přihlásí jen lidé s rolí. **Proto je tlačítko SCHOVANÉ:** secret `FACEBOOK_APP_ID` smazán z Cloudflaru
     (`wrangler pages secret delete`), nasazení `bc252643` (kód beze změny), `/api/kviz` vrací `facebook: false`.
-    `FACEBOOK_APP_SECRET` v Cloudflaru ZŮSTAL. **Po schválení App Review:** vrátit `FACEBOOK_APP_ID`
-    = `1804794373969998` (Secret) a znovu nasadit stejným postupem.
+    `FACEBOOK_APP_SECRET` v Cloudflaru ZŮSTAL.
+    **Kvůli kontrolorovi Mety (hráč: „jen s ?fb=1“):** `FACEBOOK_APP_ID` je zase v Cloudflaru, ale klient tlačítko
+    ukáže jen tomu, kdo přišel přes `cestokviz.cz/?fb=1` (`FB_JEN_S_PARAMETREM` + `fbPovolen()` v `kviz.js`, pamatuje
+    se v sessionStorage `kz_fb`). Ostatní hráči ho nevidí, Google se ve facebookové appce dál ukazuje.
+    **Po schválení App Review:** `FB_JEN_S_PARAMETREM = false` a nasadit.
 
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
