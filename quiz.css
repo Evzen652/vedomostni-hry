@@ -2071,6 +2071,10 @@
 /* Hostitel (žárovka s bublinou) na úvodu denní desítky není: uvítání nese věta pod nadpisem. Při hře
    zůstává. Na telefonu se vrací místo, které pro bublinu rezervuje .qz-modepick a .qz-topmenu. */
 .qz-shell:has(.dn-domu) > .qz-host { display: none; }
+/* Než se cokoli vykreslí (#qz-body je prázdné), hostitel s „Chystám ti mapu…“ taky není: v hra.html
+   je natvrdo a úvod desítky ho schová až po načtení dat, takže na pár vteřin vyskočil a zmizel
+   (hráč 2026-12-17). Kdo se dočká obrazovky s hostitelem (hra, chyba načítání), uvidí ho dál. */
+.qz-shell:has(> #qz-body:empty) > .qz-host { display: none; }
 /* Telefon: glóbus objímá jen nadpis jako na počítači (obal má jeho výšku, střed na středu nadpisu).
    Dokud byl průhledný, mohl přesahovat pod podtitulek; neprůhledný by ho přes mapu nešlo číst. */
 @media (max-width: 767px) {
