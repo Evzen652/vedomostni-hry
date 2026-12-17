@@ -675,7 +675,7 @@ window.ZKKviz = (function () {
     return '<button type="button" class="kz-rychla dn-rychla" id="kz-rychla">' +
       '<img src="assets/kviz-rychla-siroky.jpg" alt="" onerror="this.remove()">' +
       '<span class="kz-pravidlatext"><span class="kz-pravidlah t">' + T("Ještě nemáš dost?") + "</span>" +
-      '<span class="kz-pravidlavtip">' + T("10 otázek navíc z celého světa. Do pořadí se nepočítají.") + "</span>" +
+      '<span class="kz-pravidlavtip">' + T("Deset otázek navíc, bez pořadí a bez stresu. Jako výlet bez itineráře.") + "</span>" +
       // Akce vypadá jako tlačítko (hráč 17. 12.: nad textem „Zahrát rychlou hru“ jen „tlačítko“).
       // Celá karta je <button>, proto je to span ve stylu tlačítka, ne vnořené tlačítko.
       '<span class="qz-go dn-hlavni dn-rychlatlac">' + T("Zahrát rychlou hru") + "\u00a0" + handArrowSvg(false) + "</span></span></button>";
@@ -1020,7 +1020,8 @@ window.ZKKviz = (function () {
 
   function profil(chybaText) {
     zastav();
-    say(T("Tvůj profil. Ostatní z něj vidí jen přezdívku."));
+    // Bez hostitele s bublinou (hráč 17. 12.: „zase je tam nahoře bublina s panáčkem… to jsme všude zrušili“).
+    say("");
     body.innerHTML = '<div class="qz-screen qz-end kz-wrap kz-profil"><h2>' + T("Můj profil") + '</h2><p class="kz-tichy">' + T("Moment…") + "</p></div>";
     req("/me").then(function (r) {
       if (r.status === 401) { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} return nacti(); }
@@ -1049,37 +1050,44 @@ window.ZKKviz = (function () {
       smazani = '<button type="button" class="zk-dangerlink" id="kz-smazat">' + T("Smazat profil natrvalo") + "</button>";
     } else {
       smazani =
-        '<p class="kz-tichy">' + T("Profil nemá PIN, takže smazání potvrdíš novým přihlášením. Pak tě vrátíme sem.") + "</p>" +
+        // Hráč 17. 12.: „tohle nechápu“ („Profil nemá PIN, takže smazání potvrdíš novým přihlášením“).
+        // Říká se jen, co udělat a proč, bez PINu: profil z e-mailu nebo Googlu žádný PIN nemá.
+        '<p class="kz-tichy">' + (mailem && !googlem && !facebookem
+          ? T("Pro jistotu ti pošleme e-mail s odkazem. Klepneš na něj, vrátíš se sem a profil smažeš.")
+          : T("Pro jistotu se ještě jednou přihlas. Pak se vrátíš sem a profil smažeš.")) + "</p>" +
         '<div class="kz-akce">' +
         (googlem ? '<button class="kz-google" id="kz-reg">' + G_LOGO + T("Přihlásit se přes Google") + "</button>" : "") +
         (facebookem ? '<button class="kz-google kz-facebook" id="kz-ref">' + F_LOGO + T("Přihlásit se přes Facebook") + "</button>" : "") +
-        (mailem ? '<button class="qz-more" id="kz-rem">' + (m.email ? T("Poslat odkaz na {email}", { email: esc(m.email) }) : T("Poslat odkaz na e-mail")) + "</button>" : "") +
+        (mailem ? '<button class="qz-more" id="kz-rem">' + (m.email ? T("Poslat potvrzení na {email}", { email: esc(m.email) }) : T("Poslat potvrzení na e-mail")) + "</button>" : "") +
         "</div>" +
         (googlem || facebookem || mailem ? "" : '<p class="kz-tichy">' + T("Tahle cesta přihlášení teď není v provozu. Napiš nám a profil smažeme ručně.") + "</p>");
     }
 
+    // Profil vypadá jako výsledek dne (hráč 17. 12.: „je to oproti ostatnímu dost nudné, bez ilustrací“):
+    // domeček vlevo nahoře, karta s obrázkem (zatím velbloud z pravidel, viz CLAUDE.md) a sekce pod čarami.
     body.innerHTML =
-      '<div class="qz-screen qz-end kz-wrap kz-profil">' +
-      '<button class="qz-back" id="kz-zpet">' + handArrowSvg(true) + "\u00a0" + T("Zpět na kvíz") + "</button>" +
+      '<div class="qz-screen qz-end kz-wrap kz-profil">' + tlacitkoDomu() +
       "<h2>" + T("Můj profil") + "</h2>" +
+      '<section class="kz-karta dn-ulozit dn-mojemisto kz-profilkarta"><img class="dn-ulozobr" src="assets/kviz-pravidla-siroky.jpg" alt="" onerror="this.remove()">' +
+      '<div class="kz-obsah"><p class="kz-stitek">' + T("Cestuješ jako") + "</p>" +
       '<p class="kz-profilnick">' + esc(m.nick) + "</p>" +
       '<p class="kz-tichy">' + (m.email
         ? T("Přihlašování: {cesty}. E-mail: {email}.", { cesty: esc(cesty.join(", ") || T("Neznámé")), email: esc(m.email) })
         : T("Přihlašování: {cesty}.", { cesty: esc(cesty.join(", ") || T("Neznámé")) })) + "</p>" +
       (chybaText ? '<p class="qz-vyzvachyba" role="alert">' + esc(velke(chybaText)) + "</p>" : "") +
 
-      '<section class="kz-sekce"><h3>' + T("Odhlášení") + "</h3>" +
-        '<p class="kz-tichy">' + T("Odpojíš se jen na tomhle zařízení. Profil i místo v kvízu zůstávají.") + "</p>" +
+      '<section class="kz-sekce dn-kartaspod"><h3>' + T("Odhlášení") + "</h3>" +
+        '<p class="kz-tichy">' + T("Odpojíš se jen na tomhle zařízení. Profil i výsledky zůstávají.") + "</p>" +
         '<button class="qz-more" id="kz-odhlasit">' + T("Odhlásit se") + "</button></section>" +
 
-      '<section class="kz-sekce"><h3>' + T("Smazání profilu") + "</h3>" +
-        '<p class="kz-tichy">' + T("Zmizí přezdívka, e-mail i propojení s Googlem nebo Facebookem a z nadcházejících kvízů tě odhlásíme. V pořadí odehraných večerů zůstaneš jako „Smazaný hráč“, ať se ostatním nepřepíše umístění. Vrátit to nejde.") + "</p>" +
+      '<section class="kz-sekce dn-kartaspod"><h3>' + T("Smazání profilu") + "</h3>" +
+        '<p class="kz-tichy">' + T("Zmizí přezdívka, e-mail i propojení s Googlem nebo Facebookem a vrátit to nejde. Ve starších pořadích zůstaneš jako „Smazaný hráč“, ať se ostatním nepřepíše umístění.") + "</p>" +
         '<div class="kz-smazani" id="kz-smazani">' + smazani + "</div>" +
         '<p class="kz-souhlas"><a href="smazani-uctu" target="_blank" rel="noopener">' + T("Co se smaže a co zůstane") + "</a> · " +
           '<a href="soukromi" target="_blank" rel="noopener">' + T("Ochrana údajů") + "</a></p>" +
-      "</section></div>";
+      "</section></div></section></div>";
 
-    body.querySelector("#kz-zpet").addEventListener("click", nacti);
+    body.querySelector("#kz-uvod").addEventListener("click", nacti);
     body.querySelector("#kz-odhlasit").addEventListener("click", function () {
       try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
       say(T("Odhlášeno. Profil na tebe počká."));
@@ -1776,7 +1784,10 @@ window.ZKKviz = (function () {
           : '<span class="zk-tag miss">' + T("Tvůj tip: {tip}", { tip: esc(velke(tip)) }) + "</span>") +
         (a.odpovedelo ? '<span class="zk-tag soft kz-uspesnost">' + T("Trefilo {p} % hráčů", { p: Math.round((a.trefilo || 0) / a.odpovedelo * 100) }) + "</span>" : "");
       return '<article class="zk-rev ' + (ok ? "ok" : "miss") + '"' + (denni ? ' id="dn-q-' + (i + 1) + '"' : "") + ">" +
-        '<div class="zk-revpic"><img src="img/' + esc(q.id) + '.jpg" alt="" loading="lazy" onerror="this.remove()">' +
+        // Hádanka s výběrem jde zvětšit i v přehledu (hráč 17. 12.), stejně jako u otázky.
+        '<div class="zk-revpic' + (a.vyber ? ' kz-luparam" role="button" tabindex="0" aria-label="' + T("Zvětšit obrázek") : "") + '">' +
+          '<img src="img/' + esc(q.id) + '.jpg" alt="" loading="lazy" onerror="this.remove()">' +
+          (a.vyber ? '<span class="kz-lupabtn" aria-hidden="true">' + T("Zvětšit") + "</span>" : "") +
           '<span class="zk-revno" aria-label="' + (ok ? T("Správně") : T("Špatně")) + '">' + (ok ? "✓" : "✕") + "</span></div>" +
         '<div class="zk-revtxt">' +
           '<p class="zk-revq"><span class="zk-revn">' + (i + 1) + ".</span> " + esc(q.question) + "</p>" +
@@ -2269,6 +2280,12 @@ window.ZKKviz = (function () {
           T("Hraje se <b>o slávu, ne o ceny</b>."),
           T("Po dohrání si můžeš dát <b>rychlou hru</b>, 10 otázek navíc z celého světa. Do pořadí se nepočítá, je jen pro radost."),
         ])) +
+      // Pozvánka na připravovanou párty hru pod pravidly (hráč 17. 12.). Jen ohlášení, nic se nespouští,
+      // proto <section>, ne tlačítko. Stejná stavba jako karta pravidel nad ní.
+      '<section class="dn-pripravujeme"><img src="assets/kviz-party-siroky.jpg" alt="" onerror="this.remove()">' +
+        '<span class="kz-pravidlatext"><span class="kz-stitek">' + T("Připravujeme") + "</span>" +
+        '<span class="kz-pravidlah">' + T("Párty hra") + "</span>" +
+        '<span class="kz-pravidlavtip">' + T("Jeden telefon nebo tablet, celá parta u stolu a otázky z celého světa. Kdo prohraje, myje nádobí.") + "</span></span></section>" +
       (mt ? '<p class="kz-minule">' + T("Cestovatel minulého týdne: <b>{nick}</b> ({body})", { nick: esc(mt.vitez.nick),
         body: N(mt.vitez.score, "{n} bod", "{n} body", "{n} bodů") }) + "</p>" : "") +
       '<div class="qz-legalfoot"><a href="podminky">' + T("Podmínky použití") + '</a> · <a href="soukromi">' + T("Ochrana údajů") +
@@ -2447,6 +2464,11 @@ window.ZKKviz = (function () {
     kresliPoradi("poradi");
     var login = body.querySelector("#dn-prihlaska");
     if (login) prihlasovani(login, T("Založ si profil, stačí e-mail. Přezdívku vybereš hned potom, klidně Kapitán Kompas."));
+    body.querySelectorAll(".dn-rozbor .zk-revpic.kz-luparam").forEach(function (r) {
+      var otevri = function () { otevriLupu(r.querySelector("img")); };
+      r.addEventListener("click", otevri);
+      r.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); otevri(); } });
+    });
     // Kostička sjede na svou otázku v přehledu a krátce ji zvýrazní.
     body.querySelectorAll(".dn-tecky button").forEach(function (b) {
       b.addEventListener("click", function () {

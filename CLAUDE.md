@@ -81,6 +81,39 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-17 — VYSOKÉ OKNO POČÍTAČE: obrázek přes celou šířku, pod ním otázka a odpovědi 2 × 2. NENASAZENO.**
+  Hráč po náhledu: „u velkého monitoru je to ok“ → „jen vysoká okna“. Blok na konci `quiz.css`, `@media (min-width: 900px)
+  and (min-height: 850px)`: karta 840 px, rám s vlajkou 300 px, po odpovědi ilustrace 16:9 přes celou šířku, hláška
+  a „Další otázka“ (`.qz-extra`) pod otázkou. **Práh 850 px výšky okna:** monitor 1920×1080 má okno ~910 (hráčův),
+  notebook 1366×768 ~650 a tam by vysvětlení po odpovědi spadlo pod okraj, takže zůstává rozložení vedle sebe
+  (ověřeno na 1366×700). Hádanka s výběrem se vynechává (`:not(:has(.kz-vyber))`), má vlastní rozložení. **Obrázková otázka** (obrázek je zadání, `.obr`) má rám
+  16:9 celý už u otázky (hráč: „tenhle obrázek může být klidně i vyšší“), strop `100vh − 430px`, aby se vešly odpovědi
+  (naměřeno 1920×911: rám 852×482, odpovědi končí na 869). Ruší pro
+  vysoká okna „sloupce vedle sebe od 900 px“ z 2026-07-31.
+
+- **2026-12-17 — Pod pravidly na úvodu je ohlášení „Připravujeme / Párty hra“. NENASAZENO.** Hráč: „tuhle ilustraci
+  dej pod pravidla a napiš tam, že připravujeme Párty hru“. Karta `.dn-pripravujeme` ve stylu pravidel, nic se na
+  ni nekliká; text „Jeden telefon nebo tablet, celá parta u stolu a otázky z celého světa. Kdo prohraje, myje nádobí.“
+  Obrázek `assets/kviz-party-siroky.jpg` (pikník na glóbu) je složený lokálně z čtverce `auth-hero.jpg` (512 px,
+  okraje rozmazané, mírně měkký); Gemini měl 17. 12. vyčerpaný limit. **Až bude limit, nechat rozšířit v Gemini**
+  jako `kviz-rychla-siroky.jpg`.
+
+- **2026-12-17 — MŮJ PROFIL VYPADÁ JAKO VÝSLEDEK DNE. NENASAZENO.** Hráč: „zase je tam nahoře bublina s panáčkem…
+  to jsme všude zrušili… je to oproti ostatnímu dost nudné, bez ilustrací“. `kresliProfil()` v `kviz.js`: bez hostitele,
+  domeček vlevo nahoře místo „Zpět na kvíz“, karta s obrázkem; **zatím velbloud z pravidel** (`kviz-pravidla-siroky.jpg`). Ruku s pasem
+  i devět ilustrací k otázkám hráč zamítl („vůbec se nehodí“, „ani jedna“). **Až bude limit Gemini, vyrobit obrázek
+  na míru:** cestovatel u hraniční budky, úředník mu dává razítko do pasu, bez nápisů, „Cestuješ jako“ + přezdívka, Odhlášení a Smazání jako sekce karty pod čarami, 840 px jako úvod.
+  Texty bez živých večerů („Profil i výsledky zůstávají“, „V pořadí odehraných dní…“).
+
+- **2026-12-17 — ILUSTRACE KE ZBÝVAJÍCÍM OTÁZKÁM SE GENERUJÍ PRŮBĚŽNĚ VE WEBOVÉM GEMINI, POSTUP A PRAVIDLA. NASAZENO PO DÁVKÁCH.**
+  Hráč: „vytvářej průběžně nové ilustrace… generuj primárně pro otázky pro dospělé… ověř, že se hodí k otázce, a nasaď na ostrý web“.
+  Stav po první dávce: 34 hotových, na webu; bez ilustrace zbývá ~1 984 (z toho ~1 461 dospěláckých).
+  - **Pořadí fronty** (`fronta.js` ve scratchpadu): nejdřív nedětské, pak země s nejmenším počtem hratelných otázek (fj, ke, tw, mn, ph…).
+  - **Postup:** web Gemini s přiloženým `assets/country-ch.jpg`; skript vloží `irony_prompt` do `.ql-editor`, počká na obrázek a stáhne ho jako `zk__{id}.png` (1344×756); `prevezmi.js` zkontroluje rozměr a duplicitu (otisk 16×9, práh 9) a uloží `img/{id}.jpg` 1344×768 q84. Tři záložky souběžně, v každé 6 otázek. **Skripty a fronta jsou jen ve scratchpadu.**
+  - **Past:** stažený obrázek se jednou přiřadil ke špatnému id (housle místo papriček), duplicitní otisk to nezachytil při prahu 4 → práh 9. Každou dávku projít očima (archy.js) a porovnat s otázkou.
+  - **Limit Plus:** ~35 obrázků na okno, reset ve 0:22 (gemini.google.com/usage). Hráč: minutu po resetu vždy rozjet další dávku, ve weekly limitu nechat 10 % volných pro jeho generování (stop při 90 %). Weekly bylo 42 %.
+  - **Nasazení bez cizích rozdělaných změn:** `git worktree` z `origin/master` + zkopírované nové `img/`, `build-index`, `db:sync` (+34 otázek v D1, 4 817 → 4 851), `wrangler pages deploy dist --branch master` z worktree. V pracovní větvi leží neposlané změny (předokno, rychlá hra), ty se tím nenasadily.
+
 - **2026-12-17 — RYCHLÁ HRA SE VRACÍ, ALE JEN PO DOHRÁNÍ DENNÍ DESÍTKY. NENASAZENO.** Hráč: „když hráč dohraje,
   tak má vlastně šlus, kdyby se chtěl ještě něco zahrát“; ze tří cest (rychlá hra, archiv dní, hra podle
   země) zvolil rychlou hru. Karta „Ještě nemáš dost? / Zahraj si rychlou hru / 10 otázek navíc z celého
@@ -151,7 +184,8 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     výšky) je obrázek menší než dřívější rozložení vedle sebe; neověřeno.
   - **„Na úvod“ je kulaté tlačítko s domečkem** (`tlacitkoDomu()` v `kviz.js`, `assets/ico-domu.png`),
     u všech otázek denní desítky, v předokně a od 17. 12. i na výsledku dne (vlevo nahoře na výšce nadpisu,
-    místo tlačítka „Na úvod“ pod odpočtem; hráč: „na úvod se tam nehodí… dej ho někde nahoru“). Hráč: textový odkaz v liště „tam nesedí“. Text zůstává
+    místo tlačítka „Na úvod“ pod odpočtem; hráč: „na úvod se tam nehodí… dej ho někde nahoru“). Na počítači
+    lícuje s levou hranou karty pod ním („ten domek je tu ustřelený“). Hráč: textový odkaz v liště „tam nesedí“. Text zůstává
     v `aria-label` a `title`. **Ikona = jednoduchý tealový doodle na pár tahů štětcem** (Gemini, zadání
     „simple HOME ICON… hand-drawn doodle, single colour deep teal #2a7f7f… roof, square body, arched door,
     nothing more“). Dvě bohatší verze hráč zamítl: hladká klipartová chaloupka („nezapadá do konceptu“)
@@ -427,6 +461,9 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     jsou ale vysoké ~40 px, proto jde obrázek zvětšit, viz níž. **Krteček na sběrném dvoře je nahrazený
     krtinou s kalhotkami**; Pat a Mat, Bob a Bobek a Fík jsou nakreslení obecně. Prošlo kontrolou očima
     (nástěnka v čekárně má jen linky, SPZ jsou prázdné).
+  - **17. 12. jde hádanka s výběrem zvětšit i v přehledu „Dnešní otázky a odpovědi“** (hráč: „i v rozboru bych
+    měl mít možnost si to zvětšit“): štítek „Zvětšit“ v rohu obrázku, klepnutí i Enter otevře `otevriLupu`. Ostatní
+    obrázky v přehledu zvětšit nejde. Hlídá `test:offline`.
   - **Obrázek hádanky jde zvětšit klepnutím, JEN u výběru** (hráč: „jen tady u tohoto typu“). Štítek
     „Zvětšit“ v rohu rámu, celý rám je tlačítko (`zapojVyber` → `otevriLupu` v `kviz.js`, `.kz-lupa`).
     Na telefonu má obrázek plnou VÝŠKU a posouvá se do stran (16:9 vyjde 1316×740; na šířku displeje

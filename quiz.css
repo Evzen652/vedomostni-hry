@@ -1882,7 +1882,6 @@
 /* Můj profil v režimu kvízu (2026-11-06). Sekce jsou próza bez rámečku, oddělené
    vzduchem a tenkou čarou; rámeček má jen to, na co se klikne. Odsazení shora 76 px
    jako u ostatních obrazovek se „Zpět“ — hostitel sahá do 62 px a jinak by ho zakryl. */
-@media (min-width: 768px) { .qz-end.kz-profil { padding-top: 76px; } }
 .kz-profil > .qz-back { align-self: flex-start; margin-bottom: 18px; }
 .kz-profil h2 { margin-bottom: 10px; }
 .kz-profilnick { margin: 0; font-family: 'Nunito', sans-serif; font-size: 24px; font-weight: 800; color: var(--teal); overflow-wrap: anywhere; }
@@ -1895,7 +1894,7 @@
 .kz-smazani { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .kz-smazani .qz-pname-in { width: min(260px, 100%); }
 .kz-smazani .zk-dangerlink { margin-top: 0; }
-.kz-smazani .kz-tichy { margin: 0; }
+.kz-smazani .kz-tichy { margin: 0 0 6px; }
 .kz-sekce .kz-souhlas { margin-top: 18px; }
 .kz-sekce .kz-souhlas a { color: var(--teal); }
 
@@ -2025,7 +2024,15 @@
 .qz-shell:has(.dn-vysledek) > .qz-host { display: none; }
 .qz-end.dn-vysledek { padding-top: 46px; justify-content: flex-start; position: relative; }
 /* Domeček vlevo nahoře, na výšce nadpisu „N z 10 správně“ (nadpis je na středu, takže se nepotkají). */
-.dn-vysledek > .kz-uvodobal { position: absolute; top: 44px; left: 24px; }
+.dn-vysledek > .kz-uvodobal, .kz-profil > .kz-uvodobal { position: absolute; top: 44px; left: 24px; }
+.qz-end.kz-profil { position: relative; padding-top: 46px; justify-content: flex-start; }
+.qz-shell:has(.kz-profil) > .qz-host { display: none; }
+.kz-profilkarta { margin-top: 22px; }
+.kz-profilkarta .kz-sekce > .kz-tichy { margin: 0 0 16px; }
+.kz-profilkarta .kz-sekce { width: auto; align-self: stretch; border-top-style: solid; border-top-color: #e6d9bf; }
+/* Na počítači lícuje s levou hranou karty pod ním (hráč 17. 12.: „ten domek je tu ustřelený… dej ho nad obrázek“). */
+@media (min-width: 768px) { .dn-vysledek > .kz-uvodobal, .kz-profil > .kz-uvodobal { left: max(24px, calc(50% - 420px)); }
+  .kz-profil > .kz-karta.kz-profilkarta { width: min(840px, 100%); } }
 /* Výzva k přihlášení: obrázek vítěze přes celou šířku karty, velké místo, tři důvody, formulář. */
 /* `.kz-karta` je od 720 px řádek (obrázek vedle textu); tady je vždy sloupec, proto dvě třídy. */
 .kz-karta.dn-ulozit { margin: 34px auto 0; padding: 0; overflow: hidden; width: min(560px, 100%);
@@ -2155,6 +2162,14 @@
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 18px; margin-top: 22px; }
 .dn-domu .dn-vcera > div { padding: 0 20px; }
 .dn-domu .kz-pravidla { margin-top: 22px; }
+/* Ohlášení párty hry pod pravidly (17. 12.): vypadá jako karta pravidel, ale nic se na ni neklikne. */
+.dn-pripravujeme { position: relative; z-index: 1; width: min(520px, 100%); margin-top: 22px; box-sizing: border-box;
+  display: grid; justify-items: center; gap: 16px; padding: 0 0 20px; overflow: hidden; text-align: center;
+  border: 1.6px solid #d6c7a6; border-radius: 18px; background: #fffdf8; color: var(--ink); }
+.dn-pripravujeme img { width: 100%; height: auto; aspect-ratio: 1100 / 535; object-fit: cover; border-bottom: 1.6px solid #dccdb0; }
+.dn-pripravujeme .kz-pravidlatext { padding: 0 20px; align-items: center; }
+.dn-pripravujeme .kz-stitek { margin: 0 0 4px; }
+@media (min-width: 720px) { .dn-domu .dn-pripravujeme { width: min(840px, 100%); } }
 .dn-domu .dn-vcera .kz-stitek { text-align: center; }
 .dn-domu .kz-pravidlasum { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; padding: 0 0 20px; overflow: hidden; text-align: center; }
 .dn-domu .kz-pravidlatext { padding: 0 20px; }
@@ -2319,4 +2334,27 @@
 @media (min-width: 768px) {
   .dn-vysledek > .dn-ulozit, .dn-vysledek > .dn-rychla, .dn-vysledek > .dn-poradi { width: min(840px, 100%); }
   .dn-vysledek > .dn-rozbor.zk-revlist { max-width: 840px; }
+}
+
+/* Vysoké okno počítače (17. 12., hráč: „u velkého monitoru je to ok“): obrázek přes celou šířku karty, pod ním
+   otázka a odpovědi 2 × 2, po odpovědi ilustrace 16:9 a pod otázkou hláška a „Další otázka“. Na nižším okně
+   (notebook) by po odpovědi vysvětlení spadlo pod okraj, proto tam zůstává rozložení vedle sebe. Hádanka
+   s výběrem má vlastní rozložení (výš), tady se vynechává. Práh 850 px: monitor 1920×1080 má okno ~910. */
+@media (min-width: 900px) and (min-height: 850px) {
+  #qz-body:has(.qz-play):not(:has(.kz-vyber)) { max-width: 888px; }
+  .qz-play:not(:has(.kz-vyber)) { grid-template-columns: 1fr; grid-template-areas: none; row-gap: 18px; align-content: start; }
+  .qz-play:not(:has(.kz-vyber)) > * { grid-area: auto; }
+  .qz-play:not(:has(.kz-vyber)) .qz-picwrap { display: contents; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-top { order: 0; }
+  .qz-play:not(:has(.kz-vyber)) .qz-picframe { order: 1; height: 300px; min-height: 0; align-self: auto; }
+  .qz-play:not(:has(.kz-vyber)) .qz-picframe.revealed { height: auto; aspect-ratio: 16 / 9; }
+  /* Obrázková otázka (obrázek je zadání): vyšší rám hned u otázky (hráč: „tenhle obrázek může být klidně i vyšší“),
+     ale jen tolik, aby se pod něj vešly odpovědi. */
+  .qz-play:not(:has(.kz-vyber)) .qz-picframe.obr { height: auto; aspect-ratio: 16 / 9; max-height: calc(100vh - 430px); }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box { order: 2; margin-top: 0; }
+  .qz-play:not(:has(.kz-vyber)) .qz-extra { order: 3; }
+  .qz-play:not(:has(.kz-vyber)) .qz-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  /* Hláška pod odpověďmi: 28 px místo 14, ať se nelepí na odpovědi (hráč 17. 12.). */
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-quipbox { margin-top: 20px; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box { padding-bottom: 20px; }
 }

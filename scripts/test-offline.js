@@ -1858,8 +1858,10 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   const zv = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function zapojVyber"), SRC_KVIZ.indexOf("function zavriLupu"));
   kontrola(/lupa\.className = "kz-lupabtn"; lupa\.textContent = T\("Zvětšit"\)/.test(zv) && /ram\.addEventListener\("click", function \(\) \{ otevriLupu\(/.test(zv),
     "kviz.js: obrázek hádanky nejde zvětšit klepnutím");
-  kontrola((SRC_KVIZ.match(/otevriLupu\(/g) || []).length === 3 && (zv.match(/otevriLupu\(/g) || []).length === 2,
-    "kviz.js: zvětšení obrázku má být jen u výběru (klepnutí a samo na telefonu, obojí v zapojVyber)");
+  // Čtvrté volání je přehled dne (17. 12.), i tam jen u výběru (a.vyber).
+  kontrola((SRC_KVIZ.match(/otevriLupu\(/g) || []).length === 4 && (zv.match(/otevriLupu\(/g) || []).length === 2,
+    "kviz.js: zvětšení obrázku má být jen u výběru (klepnutí a samo na telefonu v zapojVyber, a v přehledu dne)");
+  kontrola(/\(a\.vyber \? ' kz-luparam/.test(SRC_KVIZ), "kviz.js: v přehledu dne jde zvětšit i jiný obrázek než hádanka s výběrem");
   // Předokno před výběrem (hráč 17. 12.): stopky běží od vydání otázky serverem, takže předokno
   // se musí ukázat DŘÍV, než se otázka stáhne, a samo na server sahat nesmí.
   const ot = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function otazka(n)"), SRC_KVIZ.indexOf("function stahniOtazku"));
