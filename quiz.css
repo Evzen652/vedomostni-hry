@@ -77,6 +77,8 @@
 .qz-chip.on { background: var(--teal); border-color: var(--teal); color: #fffdf6; box-shadow: 0 2px 0 #1f5f5c; }
 .qz-go { background: var(--coral); color: #fffdf6; font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 650;
   border: none; border-radius: 16px; padding: 14px 40px; cursor: pointer; box-shadow: 0 4px 0 #b1543f, 0 10px 24px rgba(226,114,91,.35); }
+/* Šipka za textem hlavního tlačítka trochu odsazená (hráč 17. 12.: „před šipku dej větší odsazení“). */
+.qz-go > svg:last-child { margin-left: .35em; }
 .qz-go:disabled { opacity: .38; cursor: not-allowed; box-shadow: 0 3px 0 #cca090; }
 
 /* ---- play ---- */
@@ -180,11 +182,9 @@
 .qz-vlajkatext span { font-size: 16px; font-weight: 650; color: #3f5d57; }
 .qz-vlajka.bez .qz-vlajkatext b { font-size: 32px; }
 /* Název a okruh nese rám, v kartě by byly podruhé. Vrátí se tam po odpovědi, kdy vlajku
-   vystřídá ilustrace, a na šířkách, kde je rám až POD kartou (viz 768–899 px níž). */
+   vystřídá ilustrace. Platí na všech šířkách: výjimku pro 768–899 px, kde je rám pod kartou,
+   hráč 17. 12. zrušil („proč je nahoře napsáno Jižní Korea, když to mám u vlajky?“). */
 .qz-play:has(.qz-picframe:not(.revealed)) .qz-misto { display: none; }
-@media (min-width: 768px) and (max-width: 899px) {
-  .qz-play:has(.qz-picframe:not(.revealed)) .qz-misto { display: inline; }
-}
 /* u otázky: fotka schovaná (žádný spoiler), vlajka vyplní rám */
 .qz-picframe:not(.revealed) .qz-pic,
 .qz-picframe:not(.revealed) .qz-picbg,

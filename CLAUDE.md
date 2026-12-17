@@ -98,8 +98,8 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   přiložený čtverec `mode-quick.jpg` a zadání „keep this attached illustration… only extend the scene to the left
   and right… wide 16:9“ (překreslil ho, ale ve stejném duchu), ořez 1344×653 → 1100×535.
   **Pravidla na úvodu to nově zmiňují** (hráč: „je tu zmíněna rychlá hra, poznávání osob z obrázků atd.?“):
-  obrázkové otázky, desátá hádanka s výběrem a jejích 90 s (z `limit_vyber_s`), poměrné body za ni a rychlá
-  hra po dohrání. Věta „na každou otázku je 30 vteřin“ zůstala, hned pod ní je výjimka pro desátou.
+  desátá hádanka s výběrem a jejích 90 s (z `limit_vyber_s`), poměrné body za ni a rychlá
+  hra po dohrání (řádek o obrázkových otázkách hráč vyřadil: „tohle tam není potřeba“). Věta „na každou otázku je 30 vteřin“ zůstala, hned pod ní je výjimka pro desátou.
   Archiv minulých dnů zůstává kandidátem na později. Hlídá `test:offline`.
 
 - **2026-12-17 — Výsledek dne bez profilu začíná KARTOU S MÍSTEM. NENASAZENO.** Hráč nad screenshotem
@@ -663,9 +663,13 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   - `vlajkaHtml()` v `quiz.js` sdílí všechny režimy. Vlajka je čtverec 512 px (ne náhled 320),
     natočená o 4°, bez animace. Na telefonu je vlevo a text vedle ní.
   - **Otázka na vlajku ji neukáže** (`PTA_SE_NA_VLAJKU`, asi 45 otázek) — prozradila by odpověď.
+    **Zpřesněno 17. 12.** (hráč: „proč tu nevidím vlajku?“ u pověsti o rakouské vlajce): 14 otázek se slovem
+    vlajka, které se ptají na pověst, historii nebo význam, a ne na vzhled, má vlajku zpátky (`VLAJKA_NEVADI`
+    v `quiz.js`, prošlo se všech 61). Nová otázka se slovem vlajka je tajná, dokud ji tam někdo vědomě nepřidá.
     Kvíz i online proto posílají do rámu i text otázky.
-  - Země a okruh v kartě (`.qz-misto`) se během otázky skryjí, po odpovědi se vrátí. Na
-    768–899 px zůstávají pořád, protože rám je tam až pod kartou.
+  - Země a okruh v kartě (`.qz-misto`) se během otázky skryjí, po odpovědi se vrátí. ~~Na
+    768–899 px zůstávají pořád~~ — **17. 12. výjimka zrušena** (hráč: „proč je nahoře napsáno Jižní Korea,
+    když to mám u vlajky?“), skrývají se na všech šířkách.
 - **2026-12-13 — Tlačítka pod kartou výsledku: „Sdílet výsledek“, pod ním tichý odkaz „Uložit
   obrázek“, s mezerou 34 px „Na úvod“. NASAZENO (`0a5d46c`).** Chrome na Windows soubory sdílet umí, takže se tam
   ukázala telefonní trojice vedle sebe a „Na úvod“ zajelo pod sdílení: mezera visela na třídě

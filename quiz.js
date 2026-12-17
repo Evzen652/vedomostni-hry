@@ -81,8 +81,16 @@
   // náhled 320 by byl na hustém displeji měkký. Nenačtená se schová, text zůstane.
   // Otázka, která se ptá na vlajku, ji až do odpovědi NEUKÁŽE — obrázek by ji prozradil.
   const PTA_SE_NA_VLAJKU = /vlaj[ck]|flag|bander/i;
+  // Výjimky (hráč 2026-12-17: „proč tu nevidím vlajku?“ u pověsti o rakouské vlajce). Slovo „vlajka“
+  // je v zadání, ale ptá se na pověst, historii nebo význam, ne na to, jak vlajka vypadá, takže ji
+  // obrázek neprozradí. Prošlo se všech 61 otázek se slovem vlajka; nová otázka je tajná, dokud
+  // ji sem někdo vědomě nepřidá (radši bez vlajky než s prozrazenou odpovědí).
+  const VLAJKA_NEVADI = new Set(["ar-t-modre-hrozny-z-mendozy", "at-t-vlajka-povest", "au-a-eureka-vlajka-jizni-kriz",
+    "cz-k-vlajka-sport", "cz-k-vlajka-proc-klin-polsko", "cz-k-vlajka-barvy-slovane", "dk-t-dannebrog", "fi-t-vlajka",
+    "gb-t-union-jack-wales", "gb-k-velsska-vlajka-drak", "kp-s-vlajka-sjednoceni", "th-x-slon-na-zerdi", "ua-k-vlajka",
+    "us-k-vlajka-hvezdy"]);
   function vlajkaHtml(q, country, section){
-    const tajna = !q.cc || PTA_SE_NA_VLAJKU.test(q.question||"");
+    const tajna = !q.cc || (PTA_SE_NA_VLAJKU.test(q.question||"") && !VLAJKA_NEVADI.has(q.id));
     return `<div class="qz-vlajka${tajna?" bez":""}">${tajna ? "" : `<img src="assets/country-${esc(q.cc)}.jpg" alt="" onerror="this.style.display='none'">`}<span class="qz-vlajkatext"><b>${country}</b><span>${section}</span></span></div>`;
   }
 

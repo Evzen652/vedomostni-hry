@@ -2239,7 +2239,7 @@ window.ZKKviz = (function () {
         // Po dohrání je hlavní akce hrát dál (hráč 17. 12.: „svůj výsledek už znám… co kdyby tam bylo
         // tlačítko, které mě posune na rychlou hru, tj. o kousek dolů?“). Výsledek zůstává jako vedlejší.
         (dohrano ? '<button class="qz-go dn-hlavni" id="dn-dalsi">' + T("Zahrát si ještě") + "\u00a0" + handArrowSvg(false) + "</button>" +
-            '<button class="qz-more dn-vedlejsi" id="dn-hrat">' + T("Můj výsledek") + "</button>"
+            '<button class="qz-more dn-vedlejsi" id="dn-hrat">' + T("Můj dnešní výsledek") + "</button>"
           : '<button class="qz-go dn-hlavni" id="dn-hrat">' + (rozehrano
           ? T("Pokračovat od otázky {n}", { n: h.hotove.length + 1 }) : T("Hrát")) + "\u00a0" + handArrowSvg(false) + "</button>") +
         (dohrano ? '<p class="kz-odpocet" id="kz-odpocet"></p>' : "") +
@@ -2258,16 +2258,15 @@ window.ZKKviz = (function () {
           N(d.limit_s, "Na každou otázku je <b>{n} vteřina</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.",
             "Na každou otázku jsou <b>{n} vteřiny</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci.",
             "Na každou otázku je <b>{n} vteřin</b> a běží, až když si ji otevřeš. Mezi otázkami si dej klidně čaj, jen to stihni do půlnoci."),
-          T("Některé otázky mají místo vlajky <b>obrázek</b>. Odpověď se z něj dá vyčíst, stačí se pořádně podívat."),
           T("Desátá otázka je <b>hádanka s výběrem</b>: v obrázku se schovalo několik známých postav, filmů nebo míst a hledáš je mezi deseti možnostmi. Je na ni <b>{n} vteřin</b>.",
             { n: d.limit_vyber_s || 90 }),
         ]) +
         skupina("zk-parta", T("Pořadí"), [
-          T("Hrát můžeš <b>i bez přihlášení</b>. Do pořadí se ale dostaneš jen s přezdívkou."),
+          T("Hrát můžeš <b>i bez přihlášení</b>. Do pořadí se ale dostaneš jen po přihlášení."),
           T("<b>Vítězem dne</b> je přihlášený hráč s nejvíc body. Při stejných bodech rozhoduje rychlost. Jméno najdeš druhý den na úvodu."),
           T("Body se sčítají i za týden, <b>od pondělí do neděle</b>. Kdo jich má nejvíc, je cestovatel týdne."),
           T("Hraješ každý den? Počítáme ti, <b>kolik dní za sebou</b> to zvládneš. S profilem o to nepřijdeš, ani když změníš telefon."),
-          T("Hraje se <b>o slávu, ne o ceny</b>. Profil si může založit každý <b>od 13 let</b>."),
+          T("Hraje se <b>o slávu, ne o ceny</b>."),
           T("Po dohrání si můžeš dát <b>rychlou hru</b>, 10 otázek navíc z celého světa. Do pořadí se nepočítá, je jen pro radost."),
         ])) +
       (mt ? '<p class="kz-minule">' + T("Cestovatel minulého týdne: <b>{nick}</b> ({body})", { nick: esc(mt.vitez.nick),

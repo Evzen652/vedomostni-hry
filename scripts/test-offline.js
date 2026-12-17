@@ -1682,6 +1682,11 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   const tajne = new RegExp((SRC.match(/PTA_SE_NA_VLAJKU = \/(.*?)\/i;/) || [0, "^$"])[1], "i");
   for (const t of ["Kolik pruhů má malajsijská vlajka?", "Co je na vietnamské vlajce?", "Jaké barvy mají vlajky?", "What is on the flag?", "Welche Flagge hat"])
     kontrola(tajne.test(t), "vlajka by prozradila odpověď: " + t);
+  // Výjimky smí jen otázky, které se na vzhled vlajky neptají (2026-12-17). Kdo by sem přidal
+  // otázku na barvy nebo znak, tenhle seznam zakázaných ho chytí.
+  const nevadi = ((SRC.match(/VLAJKA_NEVADI = new Set\(\[([\s\S]*?)\]\)/) || [0, ""])[1].match(/"[^"]+"/g) || []).map(s => s.slice(1, -1));
+  kontrola(nevadi.length > 0 && !nevadi.some(id => (id !== "ua-k-vlajka" && /-k-(vlajka|flag)(-barvy|-colors|-poradi-pruhu|-pocet-barev)?$/.test(id)) || ["my-t-vlajka", "sa-t-den-vlajky", "sa-q-podoba-vlajky", "bg-q-shopska"].includes(id)),
+    "vlajka by prozradila odpověď: ve výjimkách VLAJKA_NEVADI je otázka na vzhled vlajky");
   kontrola(/question: q\.question \}, true\)/.test(SRC_KVIZ) && /question: q\.question,\s*\}, true\)/.test(SRC_ONLINE),
     "kvíz nebo online neposílá do rámu text otázky, takže by vlajka prozradila odpověď");
   kontrola(/\.kz-play \.qz-picframe:not\(\.revealed\) \{[^}]*height: 120px/.test(css),
