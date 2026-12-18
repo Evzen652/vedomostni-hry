@@ -81,6 +81,15 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 — ÚČET PROVOZOVATELE HRAJE DENNÍ DESÍTKU MIMO SOUTĚŽ. NASAZENO (`master` `d005b22`, nasazení `2b54b0da`).** Hráč nad
+  „Vítěz včerejška: Evzen“: „moje jméno tam nedávej!!“. `MIMO_SOUTEZ` v `functions/_lib/denni.js` (id účtu): není vítěz dne
+  ani týdne (ani v příspěvku na sítě) a přezdívka není v pořadí; on sám po dohrání nevidí své místo. Když den nedohraje nikdo jiný
+  s přezdívkou, blok Vítěz včerejška na úvodu prostě není. **Jméno provozovatele na web nikdy nedávat, ani v ukázkách.**
+
+- **2026-12-18 — Karta s otázkou má na počítači víc vzduchu. NENASAZENO.** Hráč: „pořád je to moc nahuštěné na sebe. nedýchá to“.
+  Vysoké okno: okraj karty 28/32 px, štítek → otázka 12, otázka → odpovědi 28 (bylo 8), odpovědi → hláška 34, obrázek → karta 24,
+  dlaždice odpovědí stejně vysoké. Notebook mírněji (20/26), na 1366×650 se vše vejde. Výběr z více možností a telefon beze změny.
+
 - **2026-12-18 — Hláška už neopakuje verdikt ani s předponou a pomlčkou. NASAZENO 18. 12. i s databází.** Na webu zůstalo „Tentokrát vedle. Tentokrát
   vedle – …“: `bezOpakovani()` znala jen „Vedle“ s tečkou nebo čárkou. Teď stříhá i „Tentokrát vedle –“, „Odvážný tip, bohužel vedle –“,
   „Bez zaváhání správně.“ a spol., ne obraty jako „Vedle mísy“. `test:offline` projde všechny hlášky ve fondu.
