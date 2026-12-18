@@ -81,6 +81,13 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 večer — VYČERPANÝ DENNÍ LIMIT ZÁPISŮ D1: nejpozději od 20:30 se neuložil jediný tip.** Hráč: „to je to nejhorší, co se může stát“.
+  Bezplatný D1 má 100 000 zápisů denně ZA CELÝ ÚČET (reset 1:00 našeho času), naměřeno 176 402. Vyčerpalo je opakované nahrávání otázek:
+  `db:sync` přepisoval pokaždé celý fond i s indexy. **Opraveno:** `ON CONFLICT … DO UPDATE … WHERE sloupec IS NOT excluded.sloupec`
+  (beze změn 0 řádků místo 4 931), totéž u překladů, hlídá `test:offline`. Nebyla to síť ani nasazení, jak tvrdí zápis níž.
+  **Klamavý příznak:** INSERT (otevření otázky) procházel, UPDATE (tip) ne. „Spojení vázne“ ve hře tedy může být i chyba serveru:
+  příčinu ukáže `wrangler pages deployment tail`, spotřebu `wrangler d1 info zemekviz`. Doporučený Workers Paid (5 USD měsíčně) rozhodne hráč.
+
 - **2026-12-18 večer — Okno po přihlášení: fokus dostává OKNO, ne tlačítko. NASAZENO.** Hráč: „proč má to tlačítko jiný vizuál než všechny
   ostatní?“ Svítil na něm rámeček pro klávesnici: `okno()` v `kviz.js` dávalo fokus tlačítku a po návratu z Facebooku (nové načtení, bez kliknutí)
   ho prohlížeč bere jako ovládání klávesnicí. Enter okno potvrdí dál, Tab rámeček ukáže. Obecné `:focus-visible` v `quiz.css` už nemá `border-radius`,

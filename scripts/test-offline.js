@@ -1938,6 +1938,13 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(pust([0, 409]).co === "odhal", "kviz.js: tip, který dorazil napoprvé a odpověď se ztratila, neukáže odhalení");
 }
 
+// Nahrávání obsahu smí zapsat jen změněné řádky: 18. 12. 2026 opakované nahrávání celého fondu vyčerpalo
+// denní limit zápisů D1 a hráčům se celý večer neuložil jediný tip.
+for (const f of ["sync-d1-questions.js", "i18n/sync-d1.js"]) {
+  const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+  kontrola(/IS NOT excluded\./.test(src) && /WHERE (?:" \+ ZMENA|\$\{POLE)/.test(src), f + ": nahrávání přepisuje i nezměněné řádky a vyčerpá limit zápisů D1");
+}
+
 console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"
                          : "VŠE V POŘÁDKU: " + ok + " kontrol"));
 process.exit(chyb ? 1 : 0);

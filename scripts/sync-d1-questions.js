@@ -85,6 +85,10 @@ for (const file of fs.readdirSync(SRC).filter(f => f.endsWith(".json"))) {
 
 // `rating` v seznamu schválně NENÍ: patří databázi, ne datům (počítá se z úspěšnosti hráčů).
 const UPDATE = SLOUPCE.filter(c => c !== "id").map(c => c + "=excluded." + c).join(", ");
+// Přepisuje se JEN řádek, ve kterém se opravdu něco změnilo. Bez podmínky každý běh zapsal celý fond
+// znovu (řádek i indexy, desítky tisíc zápisů) a 18. 12. 2026 tím vyčerpal denní limit 100 000 zápisů
+// D1: otázky se načítaly, ale celý večer se neuložil jediný tip. IS NOT zvládá i NULL.
+const ZMENA = SLOUPCE.filter(c => c !== "id").map(c => "questions." + c + " IS NOT excluded." + c).join(" OR ");
 
 // Dávka po 25: otázka i s hláškami a vysvětlením má ~1–2 kB, takže při 200 řádcích
 // jeden příkaz přeteče limit D1 na délku SQL (SQLITE_TOOBIG). Ověřeno u seedu.
@@ -93,7 +97,7 @@ const out = ["-- Generováno scripts/sync-d1-questions.js — přírůstkově, b
 for (let i = 0; i < rows.length; i += BATCH) {
   out.push("INSERT INTO questions (" + SLOUPCE.join(",") + ") VALUES\n" +
     rows.slice(i, i + BATCH).join(",\n") +
-    "\nON CONFLICT(id) DO UPDATE SET " + UPDATE + ";");
+    "\nON CONFLICT(id) DO UPDATE SET " + UPDATE + " WHERE " + ZMENA + ";");
 }
 
 // ---- --check: co má databáze navíc proti datům ---------------------------------

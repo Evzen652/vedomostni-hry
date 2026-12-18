@@ -20,7 +20,8 @@ for (const lang of JAZYKY) {
     if (t.vyrazeno) continue;
     const hod = POLE.map(p => sql(p === "distractors" ? JSON.stringify(t[p]) : t[p]));
     radky.push(`INSERT INTO question_i18n (id, lang, ${POLE.join(", ")}) VALUES (${sql(id)}, ${sql(lang)}, ${hod.join(", ")})
-  ON CONFLICT(id, lang) DO UPDATE SET ${POLE.map(p => `${p} = excluded.${p}`).join(", ")};`);
+  ON CONFLICT(id, lang) DO UPDATE SET ${POLE.map(p => `${p} = excluded.${p}`).join(", ")}
+  WHERE ${POLE.map(p => `question_i18n.${p} IS NOT excluded.${p}`).join(" OR ")};`);
   }
 }
 const out = path.join(KOREN, "data/d1-preklady.sql");

@@ -52,6 +52,10 @@ přepíše, `rating` otázky zůstane (patří databázi, ne datům). Předtím 
 `npm run db:sync -- --check`, který vypíše, co má databáze navíc proti datům —
 po přejmenování id tam jinak zůstane stará i nová verze a online losuje obě.
 
+**Bezplatný D1 má limit 100 000 zápisů denně za celý účet** (obnoví se v 1:00, v létě ve 2:00). Když se vyčerpá,
+otázky se načítají, ale tipy se neuloží (500). Od 18. 12. 2026 sync zapisuje jen změněné řádky.
+Stav: `npx wrangler d1 info zemekviz` → `rows_written_24h`.
+
 ### 4. Nasazení kódu
 
 ```
