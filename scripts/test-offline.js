@@ -1884,6 +1884,7 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     ["Tentokrát vedle – čtyři roky", false, "Čtyři roky"],
     ["Vedle — kongres", false, "Kongres"],
     ["Odvážný tip, bohužel vedle – žádná stezka", false, "Žádná stezka"],
+    ["Vedle, tentokrát — kurt", false, "Kurt"],
     ["Vedle mísy — etymologie", false, "Vedle mísy — etymologie"],
     ["Správně — a nečekaně", true, "A nečekaně"],
     ["Bez zaváhání správně. Z ostrůvku", true, "Z ostrůvku"],

@@ -1502,7 +1502,7 @@ window.ZKKviz = (function () {
     // Bez oddělovače se nestříhá: „Vedle mísy — …“ je obrat, ne verdikt.
     var zbytek = h.replace(trefa
       ? /^(?:(?:Jupí|Bravo|Výborně|Super|Bez mrknutí oka),\s+|(?:Bez zaváhání|Bez váhání,? a|Chladnokrevně|Zaslouženě)\s+)?správně(?:[.!,]|\s*[—–-](?=\s))\s+/i
-      : /^(?:[^.!?—–]{0,40},\s+(?:ale|bohužel|přesto|ovšem)\s+|(?:Ne|Škoda),\s+)?(?:tentokrát\s+)?vedle(?:\s+tentokrát)?(?:[.!,]|\s*[—–-](?=\s))\s+/i, "");
+      : /^(?:[^.!?—–]{0,40},\s+(?:ale|bohužel|přesto|ovšem)\s+|(?:Ne|Škoda),\s+)?(?:tentokrát\s+)?vedle(?:,?\s+tentokrát)?(?:[.!,]|\s*[—–-](?=\s))\s+/i, "");
     return zbytek === h ? h : velke(zbytek);
   }
   function textHlasky(x) {

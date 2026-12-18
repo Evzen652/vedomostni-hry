@@ -81,6 +81,11 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 — Hláška už neopakuje verdikt ani s předponou a pomlčkou. NASAZENO 18. 12. i s databází.** Na webu zůstalo „Tentokrát vedle. Tentokrát
+  vedle – …“: `bezOpakovani()` znala jen „Vedle“ s tečkou nebo čárkou. Teď stříhá i „Tentokrát vedle –“, „Odvážný tip, bohužel vedle –“,
+  „Bez zaváhání správně.“ a spol., ne obraty jako „Vedle mísy“. `test:offline` projde všechny hlášky ve fondu.
+  `pe-q-futbol`: Peru se vrátilo po 36 letech, ne „více než 36“ (1982 → 2018); vysvětlení už neopakuje odpověď. **Při nasazení `db:sync --remote`.**
+
 - **2026-12-18 — V POŘADÍ DNE JE VŽDY ASPOŇ 27 HRÁČŮ a úvod říká „Nejlepší z N hráčů“.** Hráč: „není tam z kolika… vždy musí být min. 27 lidí, i když budou fejkový“.
   Mění komparz z 16. 12.: CIL 27, prvních 27 je vidět hned od půlnoci (noční sovy zrušené), dalších 3–9 přibývá přes den. Od 27 skutečných hráčů
   předchozí den komparz jen doplňuje do 27. Úvod bere počet i „moje místo“ přes vceraSKomparzem(), takže sedí s výsledkem dne; vítěze dál určuje databáze.
