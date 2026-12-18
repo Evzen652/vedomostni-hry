@@ -81,6 +81,11 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 odpoledne — NASAZENO VŠECHNO Z 17.–18. 12.** Zápisy z těchto dvou dnů níž s „NENASAZENO“ jsou tím na webu.
+  `db:sync --remote` proběhl (8 hlášek „[object Object]“ → 0, Mandela opravený), účty a odpovědi beze změny (5 lidí, 47 účtů).
+  94 ilustrací, které byly jen na webu, je teď v gitu i v `master`, takže se dá nasazovat rovnou z pracovní složky.
+  `sw.js` VERZE v7 kvůli vyměněnému `kviz-hero-siroky.jpg`. **Po výměně obrázku pod stejným názvem zvednout VERZI**, jinak vracející se hráč vidí starý.
+
 - **2026-12-18 — Druhá várka podle person (hráč vybral body). NENASAZENO.**
   - **Výsledek dne:** pořadí hned pod kartou s místem, rychlá hra až pod pořadím (Ondra: „jde mi hlavně o pořadí“).
   - **Úvod:** podtitulek zkrácen na „Každý den deset otázek o světě. Vízum nechceme, kufr nevážíme.“ (Tadeáš: moc textu).
