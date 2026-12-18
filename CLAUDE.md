@@ -81,6 +81,11 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 večer — Okno po přihlášení: fokus dostává OKNO, ne tlačítko. NASAZENO.** Hráč: „proč má to tlačítko jiný vizuál než všechny
+  ostatní?“ Svítil na něm rámeček pro klávesnici: `okno()` v `kviz.js` dávalo fokus tlačítku a po návratu z Facebooku (nové načtení, bez kliknutí)
+  ho prohlížeč bere jako ovládání klávesnicí. Enter okno potvrdí dál, Tab rámeček ukáže. Obecné `:focus-visible` v `quiz.css` už nemá `border-radius`,
+  jinak tlačítkům měnilo zaoblení (16 → 6 px). **Nové okno nebo obrazovka: fokus na obal s `tabIndex = -1`, ne na hlavní tlačítko.**
+
 - **2026-12-18 — PO PŘIHLÁŠENÍ SE UKÁŽE OKNO „Přihlášení se povedlo!“. Přihlášení přes Facebook hráč ověřil cizím účtem, funguje.** Hráč:
   „mělo tam naskočit nějaké popup okno… nikde jsem to z toho nepoznal“. `vitejOkno()` v `kviz.js`: přezdívka, kde je profil, „Hrát dnešní
   desítku“ (rozehráno „Pokračovat ve hře“), u nového profilu „Profil je na světě!“. Platí pro Facebook, Google, e-mail i PIN, jednou po

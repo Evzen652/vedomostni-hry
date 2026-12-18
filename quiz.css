@@ -1139,8 +1139,10 @@
 
 /* ---- přístupnost ----
    Viditelný fokus: bez něj hráč na klávesnici (a projektor ve třídě) neví, kde stojí.
-   :focus-visible = jen při ovládání klávesnicí, myš rámeček nerozsvítí. */
-#quiz-root :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+   :focus-visible = jen při ovládání klávesnicí, myš rámeček nerozsvítí.
+   Bez border-radius: přebíjel by zaoblení samotného tlačítka (18. 12.). */
+#quiz-root :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+#quiz-root .dn-procov:focus { outline: none; }
 
 /* Kdo má v systému „omezit pohyb", nemá se mu nic samo točit ani přijíždět.
    Rotaci 3D glóbu vypíná zvlášť quiz.js (konstanta REDUCED_MOTION). */

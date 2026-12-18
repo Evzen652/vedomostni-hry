@@ -1483,6 +1483,7 @@ window.ZKKviz = (function () {
     ov.className = "qz-cardov dn-procov";
     ov.setAttribute("role", "dialog");
     ov.setAttribute("aria-modal", "true");
+    ov.tabIndex = -1;
     ov.setAttribute("aria-label", nadpis);
     ov.innerHTML = '<div class="qz-cardbox"><div class="qz-cardbody"><h3>' + esc(nadpis) + "</h3>" + obsah +
       (akce ? '<button type="button" class="qz-go dn-oknoakce">' + akce.text + "</button>" : "") +
@@ -1493,12 +1494,14 @@ window.ZKKviz = (function () {
     ov.addEventListener("keydown", function (e) {
       e.stopPropagation();
       if (e.key === "Escape") { e.preventDefault(); zavri(); }
+      if (e.key === "Enter" && e.target === ov) { e.preventDefault(); ov.querySelector(".dn-oknoakce, .qz-cardclose").click(); }
     });
     ov.querySelector(".qz-cardclose, .dn-oknozavri").addEventListener("click", zavri);
     var a = ov.querySelector(".dn-oknoakce");
     if (a) a.addEventListener("click", function () { ov.remove(); akce.klik(); });
     document.getElementById("qz-shell").appendChild(ov);
-    (a || ov.querySelector(".qz-cardclose")).focus({ preventScroll: true });
+    // Fokus dostane okno, ne tlačítko: po návratu z přihlášení by na tlačítku svítil rámeček pro klávesnici.
+    ov.focus({ preventScroll: true });
     return ov;
   }
   // Okno „Proč se přihlásit?“ z úvodu denní desítky. Bez rodu; slibuje jen to, co appka opravdu dělá.

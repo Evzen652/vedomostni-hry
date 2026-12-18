@@ -1709,6 +1709,14 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola((SRC_KVIZ.match(/ulozToken\([^)]*\); cerstve = "(?:zpet|novy)";/g) || []).length === (SRC_KVIZ.match(/ulozToken\((?!t\))/g) || []).length,
     "přihlášení: některá cesta uloží token, ale neukáže okno, že se přihlášení povedlo");
   kontrola((SRC_KVIZ.match(/vitejOkno\((?:true|false)\)/g) || []).length === 3, "přihlášení: okno s potvrzením chybí na úvodu, u výsledku nebo v profilu");
+  {
+    const telo = SRC_KVIZ.slice(SRC_KVIZ.indexOf("function okno("), SRC_KVIZ.indexOf("function procPrihlasit"));
+    const css = fs.readFileSync(path.join(__dirname, "..", "quiz.css"), "utf8");
+    const pravidlo = (css.match(/#quiz-root :focus-visible \{([^}]*)\}/) || [])[1] || "border-radius";
+    kontrola(/\bov\.tabIndex = -1/.test(telo) && /\n\s*ov\.focus\(/.test(telo) && !/qz-cardclose"\)\)\.focus/.test(telo),
+      "okno po otevření dává fokus tlačítku, to pak vypadá jinak než ostatní (rámeček pro klávesnici)");
+    kontrola(!/border-radius/.test(pravidlo), "rámeček pro klávesnici mění zaoblení tlačítek");
+  }
   kontrola(/id="dn-proc"/.test(SRC_KVIZ) && /function procPrihlasit()/.test(SRC_KVIZ) && /Escape/.test(SRC_KVIZ.slice(SRC_KVIZ.indexOf("function okno("), SRC_KVIZ.indexOf("function procPrihlasit"))),
     "úvod: zmizelo „i“ s důvody přihlášení (hráč 17. 12.) nebo okno nejde zavřít Escapem");
   kontrola(SRC_KVIZ.includes('(dohrano ? rychlaDenniHtml() : "")')
