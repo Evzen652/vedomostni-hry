@@ -58,3 +58,7 @@ jobs:
       # zneplatnit. Čistá kryptografie nad falešným env.DB, žádná síť.
       - name: Přihlašovací token
         run: npm run test:auth
+
+      # Zámek zkušebního webu a kontrola ukládání tipů po nasazení. Falešný server, žádná síť.
+      - name: Zkušební web
+        run: npm run test:zkouska

@@ -56,18 +56,31 @@ po přejmenování id tam jinak zůstane stará i nová verze a online losuje ob
 otázky se načítají, ale tipy se neuloží (500). Od 18. 12. 2026 sync zapisuje jen změněné řádky.
 Stav: `npx wrangler d1 info zemekviz` → `rows_written_24h`.
 
-### 4. Nasazení kódu
+### 4. Nasazení kódu: nejdřív zkouška, pak ostrý web
 
 ```
+npm run zkouska
+```
+
+Pustí testy, sestaví web a nasadí ho na **https://cestokviz-test.pages.dev** (vlastní databáze `zemekviz-test`,
+zamčeno heslem `ZKOUSKA_HESLO` z `.dev.vars`, v rohu štítek „Zkušební verze"). Chce commitnuté změny.
+Hráč si to projde a **teprve na jeho výslovné „nasaď"**:
+
+```
+git fetch . <větev>:master
+git push origin master
 npm run deploy
 ```
 
-Skript nejdřív pustí `predeploy` (validace dat + offline testy + test fondu), pak
-`build` a teprve pak nahrává. Dvě věci, na kterých to už jednou selhalo:
+`deploy` nic nesestavuje: pošle přesně balíček ze zkoušky (`.zkouska/`). Odmítne se, když je na zkušebním webu
+jiná verze, `master` na GitHubu není na vyzkoušeném commitu, ostrý web má něco, co verze neobsahuje, ostré
+databázi chybí sloupec, nebo by zmizely ilustrace. Nakonec pošle tři skutečné tipy a přečte je zpátky. Jen tu kontrolu pustí `npm run kontrola`.
 
-- **`--branch master` musí zůstat.** Bez něj Cloudflare nasadí NÁHLED: dostaneš
-  adresu typu `nazev-vetve.zemekviz.pages.dev`, kdežto ostrá adresa dál servíruje
-  starý kód. Vypadá to, že se nic nestalo.
+- **Migrace a obsah nejdřív do zkušební databáze**, stejné příkazy s `zemekviz-test` místo `zemekviz`
+  (`npx wrangler d1 execute zemekviz-test --remote --file=…`). Na ostrou až po schválení.
+- **Limit zápisů D1 je společný pro celý účet**, zkušební databáze ho ubírá i hráčům.
+- Na zkušebním webu jde přihlášení PINem a e-mailem; Google a Facebook tam klíče nemají.
+
 - **Posuň `master` dřív, než nasadíš**, ať produkce neběží na kódu, který ve větvi
   není. Fast-forward: `git -C <repo> merge --ff-only <vetev>`.
 - **Po nasazení se hned přepni zpátky na pracovní větev** (`git checkout <vetev>`).

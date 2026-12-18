@@ -24,6 +24,8 @@
  *   ÚKLIDOVÝ worker, který smaže cache, odregistruje se a otevřené karty znovu načte —
  *   tím se dostanou na přesměrování.
  */
+import { zamek, oznac } from './_lib/zkouska.js';
+
 const STARA_ADRESA = 'zemekviz.pages.dev';
 const NOVA_ADRESA = 'https://cestokviz.cz';
 const UKLIDOVY_SW = `self.addEventListener('install', () => self.skipWaiting());
@@ -45,11 +47,14 @@ function presmerovani(request) {
   return Response.redirect(NOVA_ADRESA + url.pathname + url.search, status);
 }
 
-export async function onRequest({ next, request }) {
+export async function onRequest({ next, request, env }) {
   const jinam = presmerovani(request);
   if (jinam) return jinam;
+  // Zkušební web je jen pro provozovatele, na ostrém webu zámek nedělá nic (_lib/zkouska.js).
+  const zavreno = await zamek(request, env);
+  if (zavreno) return zavreno;
   try {
-    return await next();
+    return oznac(request, await next());
   } catch (e) {
     console.log('[api] neošetřená výjimka na ' + new URL(request.url).pathname + ': ' + (e && e.stack || e));
     return new Response(JSON.stringify({ error: 'na naší straně se něco pokazilo, zkus to prosím znovu' }), {

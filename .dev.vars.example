@@ -14,3 +14,5 @@ ALLOW_DEV_SECRET=1
 # VAPID_PUBLIC=
 # VAPID_PRIVATE=
 # VAPID_SUBJECT=mailto:ahoj@cestokviz.cz
+# Heslo na zkušební web cestokviz-test.pages.dev (docs/nasazeni.md). Stejné je v Cloudflaru jako secret.
+# ZKOUSKA_HESLO=

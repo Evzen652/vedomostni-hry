@@ -81,6 +81,12 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 noc — NASAZUJE SE VE DVOU KROCÍCH: nejdřív zamčený zkušební web, na ostrý až po schválení hráčem.** Hráč: „nejde udělat nějaká verze
+  na webu jenom pro mě, a když si ověřím, že je to ok, tak to dáme na skutečně ostrou?“ **Platí pro každou session i pro ilustrace:**
+  `npm run zkouska` → odkaz hráči → jeho „nasaď“ → `npm run deploy`. Nikdy `wrangler pages deploy` ručně na projekt `zemekviz`.
+  Ven jde přesně vyzkoušený balíček (`scripts/nasad.js`, otisk v `verze.json`) a po nasazení se třemi tipy ověří, že databáze ukládá.
+  Zámek `functions/_lib/zkouska.js` platí jen na `cestokviz-test.pages.dev`, heslo je v `.dev.vars`. Podrobnosti docs/nasazeni.md, hlídá `test:zkouska`.
+
 - **2026-12-18 večer — VYČERPANÝ DENNÍ LIMIT ZÁPISŮ D1: nejpozději od 20:30 se neuložil jediný tip.** Hráč: „to je to nejhorší, co se může stát“.
   Bezplatný D1 má 100 000 zápisů denně ZA CELÝ ÚČET (reset 1:00 našeho času), naměřeno 176 402. Vyčerpalo je opakované nahrávání otázek:
   `db:sync` přepisoval pokaždé celý fond i s indexy. **Opraveno:** `ON CONFLICT … DO UPDATE … WHERE sloupec IS NOT excluded.sloupec`

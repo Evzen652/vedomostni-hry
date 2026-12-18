@@ -34,3 +34,6 @@ data/d1-sync.sql
 data/d1-preklady.sql
 data/i18n/_casti/
 data/i18n/_zdroj/
+
+# balíček vyzkoušený na zkušebním webu, odtud se nasazuje naostro (scripts/nasad.js)
+.zkouska/
