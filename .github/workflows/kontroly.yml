@@ -62,3 +62,7 @@ jobs:
       # Zámek zkušebního webu a kontrola ukládání tipů po nasazení. Falešný server, žádná síť.
       - name: Zkušební web
         run: npm run test:zkouska
+
+      # Brzda nahrávání do D1 (nejvýš 70 000 zápisů denně).
+      - name: Limit databáze
+        run: npm run test:limit

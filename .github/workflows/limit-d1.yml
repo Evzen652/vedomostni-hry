@@ -1,0 +1,36 @@
+# Upozornění na limit zápisů D1: od 70 000 zápisů za den běh skončí chybou a GitHub pošle e-mail.
+# Jen jednou denně. Potřebuje secret CF_ANALYTIKA (token Cloudflaru „Account Analytics: Read“),
+# postup je v docs/nasazeni.md. Plánované běhy GitHub spouští JEN z větve master.
+name: Limit databáze
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  limit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/limit-d1.js
+          sparse-checkout-cone-mode: false
+      - name: Upozornilo se už dnes?
+        id: dnes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/limit-d1.yml/runs?status=failure&created=>=$(date -u +%F)" --jq .total_count)
+          echo "pocet=$n" >> "$GITHUB_OUTPUT"
+      - name: Zápisy do databáze
+        if: steps.dnes.outputs.pocet == '0' || github.event_name == 'workflow_dispatch'
+        env:
+          CF_ANALYTIKA: ${{ secrets.CF_ANALYTIKA }}
+        run: |
+          if [ -z "$CF_ANALYTIKA" ]; then echo "::warning::Chybí secret CF_ANALYTIKA, limit se nehlídá."; exit 0; fi
+          node scripts/limit-d1.js

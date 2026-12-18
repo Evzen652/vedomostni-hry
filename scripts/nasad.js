@@ -25,7 +25,7 @@ const ZKOUSKA = { projekt: "cestokviz-test", vetev: "main", web: "https://cestok
 const OSTRY = { projekt: "zemekviz", vetev: "master", web: "https://cestokviz.cz",
   db: "zemekviz", dbId: "70ea7dcf-aec5-4145-959b-d4753acfed35" };
 const TESTY = ["validate", "test:offline", "test:pool", "test:fb", "test:komparz-denni", "test:auth",
-  "test:facebook", "test:jazyky", "test:zkouska"];
+  "test:facebook", "test:jazyky", "test:zkouska", "test:limit"];
 
 const pockej = (ms) => new Promise(r => setTimeout(r, ms));
 function konec(zprava) { throw new Error(zprava); }

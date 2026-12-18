@@ -81,6 +81,10 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-19 — NAŠE ZÁPISY DO D1 KONČÍ NA 70 000 DENNĚ, zbytek limitu patří hráčům.** Hráč: „kdyby to dosáhlo 70 000, ať to stopneme a nedotkne se to hráčů“.
+  Na web se SQL nahrává JEN přes `npm run db:nahraj -- <databáze> <soubor>` (brzda po dávkách), nikdy `wrangler d1 execute --remote --file`.
+  Stav `npm run limit`. E-mail při 70 000 posílá GitHub (`limit-d1.yml`, z `master`, secret `CF_ANALYTIKA`). Hlídá `test:limit`. Běžné dny mají 14 až 43 tisíc.
+
 - **2026-12-18 noc — NASAZUJE SE VE DVOU KROCÍCH: nejdřív zamčený zkušební web, na ostrý až po schválení hráčem.** Hráč: „nejde udělat nějaká verze
   na webu jenom pro mě, a když si ověřím, že je to ok, tak to dáme na skutečně ostrou?“ **Platí pro každou session i pro ilustrace:**
   `npm run zkouska` → odkaz hráči → jeho „nasaď“ → `npm run deploy`. Nikdy `wrangler pages deploy` ručně na projekt `zemekviz`.

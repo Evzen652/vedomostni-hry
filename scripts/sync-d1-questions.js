@@ -32,7 +32,7 @@
  * Spuštění:
  *   npm run db:sync                                        # vyrobí SQL
  *   wrangler d1 execute zemekviz --local  --file=data/d1-sync.sql
- *   wrangler d1 execute zemekviz --remote --file=data/d1-sync.sql     # produkce
+ *   npm run db:nahraj -- zemekviz data/d1-sync.sql     # produkce
  *   npm run db:sync -- --check           # co je v LOKÁLNÍ databázi navíc proti datům
  *   npm run db:sync -- --check --remote  # totéž proti produkci
  */
@@ -139,5 +139,5 @@ console.log("zapsáno " + rows.length + " otázek do " + path.relative(process.c
   " (" + out.length + " příkazů" + (preskoceno ? ", přeskočeno " + preskoceno : "") +
   (bezObrazku ? ", bez ilustrace vynecháno " + bezObrazku : "") + ")");
 console.log("\nlokálně:  npx wrangler d1 execute zemekviz --local  --file=data/d1-sync.sql");
-console.log("produkce: npx wrangler d1 execute zemekviz --remote --file=data/d1-sync.sql");
+console.log("produkce: npm run db:nahraj -- zemekviz data/d1-sync.sql   (nejdřív zemekviz-test)");
 console.log("kontrola: npm run db:sync -- --check");

@@ -44,7 +44,8 @@ npx wrangler d1 execute zemekviz --remote --file=migrations/2026-09-06-online-on
 ### 3. Obsah otázek
 
 ```
-npm run db:sync -- --remote
+npm run db:sync
+npm run db:nahraj -- zemekviz-test data/d1-sync.sql     (po schválení hráčem zemekviz)
 ```
 
 `ON CONFLICT(id) DO UPDATE`, tedy bez mazání: nová otázka se vloží, změněný text
@@ -54,7 +55,14 @@ po přejmenování id tam jinak zůstane stará i nová verze a online losuje ob
 
 **Bezplatný D1 má limit 100 000 zápisů denně za celý účet** (obnoví se v 1:00, v létě ve 2:00). Když se vyčerpá,
 otázky se načítají, ale tipy se neuloží (500). Od 18. 12. 2026 sync zapisuje jen změněné řádky.
-Stav: `npx wrangler d1 info zemekviz` → `rows_written_24h`.
+**Naše hranice je 70 000, zbytek patří hráčům.** Na web se nahrává VÝHRADNĚ přes `npm run db:nahraj`: jede po dávkách
+a před hranicí zastaví (zbytek dokončí týž příkaz po resetu). `npm run limit` ukáže dnešní stav celého účtu;
+`wrangler d1 info` ukazuje klouzavých 24 hodin, takže po resetu straší včerejškem.
+
+Upozornění: `.github/workflows/limit-d1.yml` kontroluje stav každých 15 minut a od 70 000 skončí chybou, na což
+GitHub pošle e-mail (jednou denně). Běží jen z `master` a potřebuje secret `CF_ANALYTIKA` (zakládá hráč): Cloudflare →
+My Profile → API Tokens → Create Custom Token → Account · Account Analytics · Read; token vložit v GitHubu do
+Settings → Secrets and variables → Actions → New repository secret.
 
 ### 4. Nasazení kódu: nejdřív zkouška, pak ostrý web
 
@@ -77,7 +85,7 @@ jiná verze, `master` na GitHubu není na vyzkoušeném commitu, ostrý web má 
 databázi chybí sloupec, nebo by zmizely ilustrace. Nakonec pošle tři skutečné tipy a přečte je zpátky. Jen tu kontrolu pustí `npm run kontrola`.
 
 - **Migrace a obsah nejdřív do zkušební databáze**, stejné příkazy s `zemekviz-test` místo `zemekviz`
-  (`npx wrangler d1 execute zemekviz-test --remote --file=…`). Na ostrou až po schválení.
+  (`npm run db:nahraj -- zemekviz-test migrations/…sql`). Na ostrou až po schválení.
 - **Limit zápisů D1 je společný pro celý účet**, zkušební databáze ho ubírá i hráčům.
 - Na zkušebním webu jde přihlášení PINem a e-mailem; Google a Facebook tam klíče nemají.
 

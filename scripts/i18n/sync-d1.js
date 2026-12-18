@@ -28,3 +28,4 @@ const out = path.join(KOREN, "data/d1-preklady.sql");
 fs.writeFileSync(out, "-- GENEROVÁNO scripts/i18n/sync-d1.js, needitovat.\n" +
   fs.readFileSync(path.join(KOREN, "migrations/2026-12-09-preklady.sql"), "utf8") + "\n" + radky.join("\n") + "\n");
 console.log(`${radky.length} překladů → data/d1-preklady.sql`);
+console.log("na web: npm run db:nahraj -- zemekviz-test data/d1-preklady.sql, po schválení zemekviz");
