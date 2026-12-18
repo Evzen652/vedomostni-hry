@@ -474,14 +474,15 @@ window.ZKKviz = (function () {
     body.innerHTML =
       '<div class="qz-screen qz-end kz-wrap kz-dokonceni">' +
       "<h2>" + T("Ještě přezdívka") + "</h2>" +
-      '<p class="kz-tichy">' + (email ? T("Přihlášení přes <b>{email}</b> proběhlo.", { email: esc(email) }) : T("Přihlášení proběhlo.")) + " " +
+      '<section class="kz-karta dn-ulozit"><img class="dn-ulozobr" src="assets/kviz-prezdivka-siroky.jpg" alt="" onerror="this.remove()">' +
+      '<div class="kz-obsah"><p class="kz-tichy">' + (email ? T("Přihlášení přes <b>{email}</b> proběhlo.", { email: esc(email) }) : T("Přihlášení proběhlo.")) + " " +
       T("Tahle přezdívka půjde do světa: do pořadí, a když vyhraješ den, i na náš Facebook a Instagram. Skutečné jméno zůstane doma.") + "</p>" +
       '<div class="kz-prihlaska">' +
         '<input class="qz-pname-in" id="kz-nick" maxlength="20" autocomplete="nickname" aria-label="' + T("Přezdívka") + '" placeholder="' + T("Přezdívka") + '">' +
         '<label class="qz-vyzvasouhlas"><input type="checkbox" id="kz-13"> ' + T('Je mi aspoň 13 let a souhlasím s <a href="/podminky" target="_blank" rel="noopener">Podmínkami použití</a>.') + "</label>" +
         '<button class="qz-go" id="kz-hotovo" disabled>' + T("Hotovo") + "\u00a0" + handArrowSvg(false) + "</button>" +
         '<p class="qz-vyzvachyba" role="alert"></p>' +
-      "</div></div>";
+      "</div></div></section></div>";
     var nick = body.querySelector("#kz-nick"), ch13 = body.querySelector("#kz-13"), btn = body.querySelector("#kz-hotovo");
     var chybaEl = body.querySelector(".qz-vyzvachyba");
     var hlidej = function () { btn.disabled = !(nick.value.trim().length >= 3 && ch13.checked); };
