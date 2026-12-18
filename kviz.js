@@ -882,7 +882,7 @@ window.ZKKviz = (function () {
   function vestavenyProhlizec() { return /FBAN|FBAV|FB_IAB|Instagram/.test(navigator.userAgent); }
 
   // ?fb=1 si pamatuje záložka (sessionStorage), protože adresa parametr během hry ztratí.
-  var FB_JEN_S_PARAMETREM = true;
+  var FB_JEN_S_PARAMETREM = false;   // Meta schválila App Review 17. 12. 2026
   function fbPovolen() {
     try {
       if (/[?&]fb=1(&|$)/.test(location.search)) sessionStorage.setItem("kz_fb", "1");
