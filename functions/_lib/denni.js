@@ -331,9 +331,16 @@ async function zPameti(env, klic, ms, fn) {
   return co;
 }
 
+/**
+ * Účet provozovatele hraje mimo soutěž (hráč 18. 12. 2026: „moje jméno tam nedávej!!“): nikdy není
+ * vítěz dne ani týdne a jeho přezdívka se neukazuje v pořadí. Hrát může dál, jen bez místa v pořadí.
+ */
+export const MIMO_SOUTEZ = ['umurmnoqw39977v'];
+const mimo = MIMO_SOUTEZ.map(id => `'${id}'`).join(',');
+
 /** Všichni, kdo den dohráli, i hosté. Z nich se počítá „lepší než X % hráčů“. */
 export const dohrali = (env, den) => zPameti(env, 'den:' + den, 30000, async () => (await env.DB.prepare(
-  `SELECT h.hrac, h.soutez, h.score, h.spravne, h.cas_ms, u.nick FROM denni_hraci h LEFT JOIN users u ON u.id = h.user_id
+  `SELECT h.hrac, CASE WHEN h.user_id IN (${mimo}) THEN 0 ELSE h.soutez END AS soutez, h.score, h.spravne, h.cas_ms, u.nick FROM denni_hraci h LEFT JOIN users u ON u.id = h.user_id
     WHERE h.den = ? AND h.dokonceno_at IS NOT NULL ORDER BY h.score DESC, h.cas_ms, h.dokonceno_at`).bind(den).all()).results);
 
 /** Pořadí dne: JEN hráči s přezdívkou. Při stejných bodech rozhoduje celkový čas. */
@@ -345,7 +352,7 @@ export const lepsi = (a, b) => a.score > b.score || (a.score === b.score && a.ca
 export const tyden = (env, od) => zPameti(env, 'tyden:' + od, 60000, async () => (await env.DB.prepare(
   `SELECT h.user_id AS hrac, u.nick, SUM(h.score) AS score, COUNT(*) AS dnu, SUM(h.cas_ms) AS cas
      FROM denni_hraci h JOIN users u ON u.id = h.user_id
-    WHERE h.den BETWEEN ? AND ? AND h.dokonceno_at IS NOT NULL AND h.soutez = 1
+    WHERE h.den BETWEEN ? AND ? AND h.dokonceno_at IS NOT NULL AND h.soutez = 1 AND h.user_id NOT IN (${mimo})
     GROUP BY h.user_id ORDER BY score DESC, dnu DESC, cas`).bind(od, posunDen(od, 6)).all()).results.map((r, i) => ({ ...r, misto: i + 1 })));
 
 /** Kdo vyhrál den. Až po vyhlášení, tedy když už nikdo nemůže dohrávat. */
