@@ -16,6 +16,9 @@ const OUT = path.join(__dirname, '..', 'data', 'd1-seed.sql');
 
 const band = q => (q.kids === true ? 'deti' : (q.difficulty || 1) <= 2 ? 'starsi' : 'dospeli');
 const sql = v => (v == null ? 'NULL' : "'" + String(v).replace(/'/g, "''") + "'");
+// Pár starších otázek má hlášku po pásmech ({deti, starsi, dospeli}); String() z ní dělal "[object Object]"
+// a ten se ukázal hráči (persony 2026-12-18). Do D1 jde text pro pásmo otázky.
+const hlaska = (q, v) => (v && typeof v === "object" ? (v[band(q)] || v.dospeli || v.starsi || v.deti || Object.values(v)[0] || null) : v);
 
 // Otázka bez ilustrace se nehraje nikde (pravidlo v hratelne.js). db:sync to hlídal
 // odjakživa, seed ne — a živý kvíz pak z lokální databáze vybral otázku bez obrázku
@@ -35,7 +38,7 @@ for (const file of fs.readdirSync(SRC).filter(f => f.endsWith('.json'))) {
     rows.push('(' + [
       sql(q.id), sql(q.cc), sql(q.country), sql(band(q)), sql(q.section),
       sql(q.question), sql(q.answer), sql(JSON.stringify(q.distractors)),
-      sql(q.quip_correct), sql(q.quip_wrong), sql(q.explanation),
+      sql(hlaska(q, q.quip_correct)), sql(hlaska(q, q.quip_wrong)), sql(q.explanation),
       sql(q.more_fact), sql(q.about), Number(q.difficulty) || 1,
       // Serverová otázka se do veřejných dat nekopíruje (build-public.js), ale do
       // databáze patří — online hra je z ní losuje přednostně.

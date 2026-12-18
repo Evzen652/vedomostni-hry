@@ -92,7 +92,7 @@
 .qz-progress { font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 650; color: var(--ink); }
 .qz-scorepill { margin-left: auto; background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 13px;
   padding: 6px 14px; font-family: 'Nunito', sans-serif; font-weight: 650; box-shadow: 0 3px 0 #e3d5b8; display: flex; gap: 8px; align-items: center; }
-.qz-scorepill b { font-size: 17px; }
+.qz-scorepill b, .qz-scorepill .qz-pilltext { font-size: 17px; }
 
 /* rám = jedno okno: u otázky v něm visí vlajka země, u odpovědi se odhalí fotka */
 .qz-picframe { position: relative; margin: 12px 16px 0; height: 320px; border-radius: 18px; overflow: hidden;
@@ -1921,7 +1921,7 @@
 /* Skóre je to, o co se celý večer hraje — v kvízu ho nese velké číslo, ne poznámka
    v rohu (konzultace person 2026-12-07: „skóre je malé"). Jen kvíz, offline beze změny. */
 .kz-play .qz-scorepill { padding: 7px 16px; gap: 9px; }
-.kz-play .qz-scorepill b { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kz-play .qz-scorepill b, .kz-play .qz-scorepill .qz-pilltext { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 /* Lišta denní desítky (hráč 2026-12-17: „tohle není moc hezké uspořádání“): tlačítko „Na úvod“
    v rámečku se lepilo na „Otázka 3/10“ a soupeřilo se skóre. Teď tři místa: vlevo tichý odkaz
    zpět bez rámečku, uprostřed pořadí otázky, vpravo skóre. Odkaz a skóre mají stejnou šířku
@@ -1936,7 +1936,7 @@
 .kz-uvod img { width: 28px; height: 28px; display: block; }
 .kz-uvod:hover { transform: translateY(-1px); }
 .kz-uvod:active { transform: translateY(1px); box-shadow: 0 1px 0 #e3d5b8; }
-.kz-play > .qz-top:has(.kz-uvod) .qz-progress { flex: 0 0 auto; text-align: center; font-size: 17px; }
+.kz-play > .qz-top:has(.kz-uvod) .qz-progress { flex: 0 0 auto; text-align: center; }
 .kz-play > .qz-top:has(.kz-uvod) .qz-scorepill { margin-left: 0; }
 .kz-play > .qz-top:has(.kz-uvod) > .kz-skoreobal { flex: 1 1 0; display: flex; justify-content: flex-end; }
 /* Vysvětlení po odpovědi mělo 12,5–13,5 px (hráč 2026-12-08: „hrozně malým písmem") a čte se
@@ -2079,10 +2079,12 @@
   .dn-rozbor .zk-revq { font-size: 17px; }
 }
 .dn-poradi { width: min(560px, 100%); margin: 44px auto 0; display: flex; flex-direction: column; gap: 18px; }
-.dn-prepinac { display: flex; justify-content: center; gap: 10px; }
-.dn-prepinac button { min-height: 44px; padding: 8px 18px; border-radius: 12px; border: 1.5px solid var(--teal); background: none;
+/* Přepínač pořadí je JEDNA lišta se dvěma záložkami (18. 12., persony: plné a obrysové tlačítko vedle sebe nešlo
+   přečíst, co je vybrané). Vybraná je plná, druhá jen text v téže liště. */
+.dn-prepinac { display: flex; width: fit-content; margin: 0 auto; padding: 4px; gap: 4px; border: 1.5px solid var(--teal); border-radius: 14px; background: #fffdf8; }
+.dn-prepinac button { min-height: 40px; padding: 8px 18px; border-radius: 10px; border: 0; background: none;
   color: var(--teal); font: 700 14.5px 'Nunito', sans-serif; cursor: pointer; }
-.dn-prepinac button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+.dn-prepinac button[aria-pressed="true"] { background: var(--teal); color: #fff; box-shadow: 0 2px 0 #1f5f5c; }
 .dn-prepinac button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 #kz-poradi > .kz-tichy { margin-top: 14px; }
 .dn-dokdy { margin: 0; font-size: 15px; color: var(--ink); }
@@ -2156,7 +2158,9 @@
    kresba na výšku: hlava nahoře, mapa v půlce. Při ukotvení shora zbyla na pruhu 840×190 jen hlava
    a z mapy horní okraj. 25 % drží obličej i mapu s rukou na všech výškách pruhu od 230 do 340 px. */
 .dn-domu .kz-hero { width: 100%; height: clamp(170px, 34vh, 340px); margin: 0; border: 0; outline: 0; border-radius: 0; box-shadow: none;
-  object-position: 50% 25%; border-bottom: 1.6px solid #dccdb0; }
+  object-position: 50% 10%; border-bottom: 1.6px solid #dccdb0; }
+/* 18. 12.: nový obrázek (turista s mapou, korálová cesta k X). 10 % shora drží celé vlasy i křížek na mapě
+   i na nízkém pruhu notebooku (271 px); předtím ořez usekl hlavu (hráč: „neuřež mu tu hlavu“). */
 .dn-domu .kz-obsah { flex: none; padding: 0 20px; box-sizing: border-box; }
 .dn-domu .dn-vcera { flex-direction: column; text-align: center; gap: 18px; padding: 0 0 24px; overflow: hidden;
   background: var(--paper2); border: 1.6px solid #dccdb0; border-radius: 18px; margin-top: 22px; }
@@ -2169,6 +2173,12 @@
 .dn-pripravujeme img { width: 100%; height: auto; aspect-ratio: 1100 / 535; object-fit: cover; border-bottom: 1.6px solid #dccdb0; }
 .dn-pripravujeme .kz-pravidlatext { padding: 0 20px; align-items: center; }
 .dn-pripravujeme .kz-stitek { margin: 0 0 4px; }
+.qz-pilltext { font-weight: 800; }
+.qz-scorepill:has(.qz-pilltext) { white-space: nowrap; }
+/* Lišta nad otázkou: „Otázka 5/10“ a „Body: 0“ stejným písmem (hráč 18. 12.: „každý je jiná velikost“). */
+.qz-top:has(.qz-pilltext) .qz-progress, .qz-top:has(.qz-pilltext) .qz-scorepill b, .qz-top:has(.qz-pilltext) .qz-scorepill .qz-pilltext {
+  font-size: 19px; font-weight: 800; line-height: 1.1; color: var(--ink); }
+@media (max-width: 420px) { .qz-top:has(.qz-pilltext) .qz-progress, .qz-top:has(.qz-pilltext) .qz-scorepill b, .qz-top:has(.qz-pilltext) .qz-scorepill .qz-pilltext { font-size: 17px; } }
 @media (min-width: 720px) { .dn-domu .dn-pripravujeme { width: min(840px, 100%); } }
 .dn-domu .dn-vcera .kz-stitek { text-align: center; }
 .dn-domu .kz-pravidlasum { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; padding: 0 0 20px; overflow: hidden; text-align: center; }
@@ -2204,7 +2214,7 @@
 .dn-rychlahra .qz-play > .qz-top { padding-top: 24px; gap: 12px; flex-wrap: nowrap; }
 .dn-rychlahra .qz-play > .qz-top > .kz-uvodobal, .dn-rychlahra .qz-play > .qz-top > .kz-skoreobal { flex: 1 1 0; display: flex; min-width: 0; }
 .dn-rychlahra .qz-play > .qz-top > .kz-skoreobal { justify-content: flex-end; }
-.dn-rychlahra .qz-play > .qz-top .qz-progress { flex: 0 0 auto; text-align: center; font-size: 17px; }
+.dn-rychlahra .qz-play > .qz-top .qz-progress { flex: 0 0 auto; text-align: center; }
 .dn-rychlahra .qz-play > .qz-top .qz-scorepill { margin-left: 0; }
 .dn-rychlahra .qz-end { padding-top: 46px; }
 @media (max-width: 767px) { .dn-rychlahra .qz-play > .qz-top { padding-top: 18px; } }
@@ -2240,6 +2250,7 @@
    označí několik a potvrdí „Hotovo“. Dva sloupce na každé šířce, jinak by deset možností
    pod čtvercovým obrázkem odjelo daleko pod okraj telefonu. */
 .kz-vyber { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kz-vyberpokyn { margin: 2px 0 12px; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; color: var(--teal); }
 .kz-volba { background: #fff; border: 1.8px solid #dccdb0; border-radius: 12px; padding: 9px 8px; min-height: 52px;
   font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 650; line-height: 1.25; color: var(--ink);
   box-shadow: 0 3px 0 #e3d5b8; cursor: pointer; display: flex; flex-direction: column; align-items: center;
@@ -2263,7 +2274,8 @@
 .kz-vyberakce { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
 .kz-vyberpocet { font-size: 15px; font-weight: 700; color: var(--ink); }
 .kz-vyberakce .qz-next { flex: 0 0 auto; min-width: 150px; min-height: 48px; }
-.kz-vyberakce .qz-next:disabled { opacity: .4; cursor: not-allowed; }
+/* Vypnuté Hotovo nevypadá rozbitě (persony 18. 12.): obrys a tlumený text místo vybledlé plné plochy. */
+.kz-vyberakce .qz-next:disabled { opacity: 1; background: none; color: #8a9a96; border: 1.5px dashed #b9c7c3; box-shadow: none; cursor: not-allowed; }
 /* Zvětšení obrázku hádanky klepnutím. Štítek v rohu říká, že to jde; celý rám je tlačítko. */
 .kz-luparam { cursor: zoom-in; }
 .kz-lupabtn { position: absolute; right: 10px; bottom: 10px; z-index: 2; background: rgba(255,250,240,.94);
@@ -2358,3 +2370,13 @@
   .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-quipbox { margin-top: 20px; }
   .qz-play:not(:has(.kz-vyber)) > .qz-box { padding-bottom: 20px; }
 }
+
+/* Persony 18. 12. (babička, Klára): řádek nad otázkou a vysvětlení byly drobné a šedé. */
+.qz-play .qz-meta { font-size: 13px; font-weight: 700; color: #5c4f43; }
+.qz-play .qz-meta .qz-diff i { color: inherit; }
+.qz-play .qz-expl, .qz-play .qz-extra .qz-expl { color: var(--ink); }
+/* Popisek pod domečkem (persona babička 18. 12.: bez textu nevěděla, kam ikona vede). Mimo tok, lišta se nehne. */
+.kz-uvod { position: relative; }
+.kz-uvodpopis { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font: 800 11px/1 'Nunito', sans-serif; color: var(--teal); letter-spacing: .02em; white-space: nowrap; pointer-events: none; }
+/* Rychlá hra je od 18. 12. pod pořadím: mezi nimi vzduch jako mezi kartami. */
+.dn-vysledek > .dn-poradi + .kz-rychla { margin-top: 34px; }

@@ -45,6 +45,8 @@ window.ZKOnline = (function () {
   // vytkl jako nejednotné (2026-09-03). Rating (číslo bez „b") hvězdu nedostává, není to skóre.
   var ICO_STAR = '<img src="assets/ico-star.png" alt="" style="width:1em;height:1em;vertical-align:-0.14em;flex:none;display:inline-block">';
   function starScore(n) { return ICO_STAR + " <b>" + n + "</b>"; }
+  // Průběžné skóre ve hře nese i slovo (hráč 18. 12.: samotná hvězdička nic neříká).
+  function pillScore(n) { return '<span class="qz-pilltext">Body:</span> <b>' + n + "</b>"; }
 
   // Ghost soupeř se hráči ukazuje pod LIDSKÝM jménem, ne pod přezdívkou bota („Chytrá
   // sova (ligový)" = jasný NPC signál). Účet bota se NEPŘEJMENOVÁVÁ (nick_lower je UNIQUE,
@@ -1132,7 +1134,7 @@ window.ZKOnline = (function () {
       body.innerHTML =
         '<div class="qz-screen qz-play">' +
         '<div class="qz-top"><span class="qz-progress">Otázka ' + (q.n + 1) + "/" + q.total + "</span>" +
-          '<span class="qz-scorepill" id="zk-score">' + starScore(g.score) + "</span>" +
+          '<span class="qz-scorepill" id="zk-score">' + pillScore(g.score) + "</span>" +
           '<span class="qz-meta zk-oppbar" id="zk-opp"></span></div>' +
         '<div class="qz-box" id="qz-box">' +
           '<div class="qz-timerbar" id="zk-timer"><div style="width:100%"></div></div>' +
@@ -1334,7 +1336,7 @@ window.ZKOnline = (function () {
       if (pill) {
         var cislo = pill.querySelector("b");
         if (cislo && window.ZKAnim) window.ZKAnim.cislo(cislo, Number(cislo.textContent) || 0, a.score);
-        else pill.innerHTML = starScore(a.score);
+        else pill.innerHTML = pillScore(a.score);
       }
 
       var more = a.more_fact

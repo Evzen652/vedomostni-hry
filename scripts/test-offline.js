@@ -1708,7 +1708,7 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(/id="dn-proc"/.test(SRC_KVIZ) && /function procPrihlasit()/.test(SRC_KVIZ) && /Escape/.test(SRC_KVIZ.slice(SRC_KVIZ.indexOf("function procPrihlasit"), SRC_KVIZ.indexOf("function zavriLupu"))),
     "úvod: zmizelo „i“ s důvody přihlášení (hráč 17. 12.) nebo okno nejde zavřít Escapem");
   kontrola(SRC_KVIZ.includes('(dohrano ? rychlaDenniHtml() : "")')
-    && SRC_KVIZ.includes('(karta ? "" : odpocetHtml) + rychlaDenniHtml()'),
+    && /'<\/button><\/div><div id="kz-poradi"><\/div><\/section>' \+\s*rychlaDenniHtml\(\)/.test(SRC_KVIZ),
     "denní desítka: rychlá hra po dohrání zmizela, nebo se nabízí i před dohráním (hráč 17. 12.)");
   kontrola(/\.dn-rozbor \.zk-rev \{[^}]*grid-template-columns: minmax\(0, 1fr\);/.test(css),
     "výsledek dne: obrázek v přehledu otázek už není přes celou šířku nad textem");

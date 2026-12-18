@@ -1917,7 +1917,7 @@
 
   // obsah bodového praporku v sólu — sdíleno mezi prvním vykreslením (topHtml) a
   // dopočtem po odpovědi (answer), aby se čísla v obou nikdy nerozjela
-  function scorePillHtml(){ return `${ICO_STAR} <b>${cur().score}</b>`; }
+  function scorePillHtml(){ return `<span class="qz-pilltext">Body:</span> <b>${cur().score}</b>`; }
   function topHtml(n, total){
     if(S.mode==="party"){
       // Praporek hráče není tlačítko: poklep na něj dřív natáčel obrazovku k hráči,
@@ -1935,7 +1935,7 @@
           <button class="qz-rotbtn" id="qz-rot" type="button">Otoč obrazovku</button></div>`;
     }
     if(document.getElementById("qz-shell").classList.contains("dn-rychlahra")){
-      return `<div class="qz-top"><span class="kz-uvodobal"><button class="kz-uvod" id="qz-uvod" type="button" aria-label="${esc(T("Na úvod"))}" title="${esc(T("Na úvod"))}"><img src="assets/ico-domu.png" alt=""></button></span>
+      return `<div class="qz-top"><span class="kz-uvodobal"><button class="kz-uvod" id="qz-uvod" type="button" aria-label="${esc(T("Na úvod"))}" title="${esc(T("Na úvod"))}"><img src="assets/ico-domu.png" alt=""><span class="kz-uvodpopis" aria-hidden="true">${esc(T("Domů"))}</span></button></span>
         <span class="qz-progress">${T("Otázka {n}/{total}", {n, total})}</span>
         <span class="kz-skoreobal"><span class="qz-scorepill" id="qz-scorepill">${scorePillHtml()}</span></span></div>`;
     }
@@ -2280,7 +2280,7 @@
   function endRychlaDenni(spravne, n, score){
     say("");
     body.innerHTML = `<div class="qz-screen qz-end kz-wrap dn-vysledek">
-      <span class="kz-uvodobal"><button class="kz-uvod" id="qz-uvod" type="button" aria-label="${esc(T("Na úvod"))}" title="${esc(T("Na úvod"))}"><img src="assets/ico-domu.png" alt=""></button></span>
+      <span class="kz-uvodobal"><button class="kz-uvod" id="qz-uvod" type="button" aria-label="${esc(T("Na úvod"))}" title="${esc(T("Na úvod"))}"><img src="assets/ico-domu.png" alt=""><span class="kz-uvodpopis" aria-hidden="true">${esc(T("Domů"))}</span></button></span>
       <h2>${T("{t} z {n} správně", {t: spravne, n})}</h2>
       <section class="kz-karta dn-ulozit dn-mojemisto"><img class="dn-ulozobr" src="assets/kviz-rychla-siroky.jpg" alt="" onerror="this.remove()">
         <div class="kz-obsah">

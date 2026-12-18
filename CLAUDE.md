@@ -81,6 +81,43 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 — Druhá várka podle person (hráč vybral body). NENASAZENO.**
+  - **Výsledek dne:** pořadí hned pod kartou s místem, rychlá hra až pod pořadím (Ondra: „jde mi hlavně o pořadí“).
+  - **Úvod:** podtitulek zkrácen na „Každý den deset otázek o světě. Vízum nechceme, kufr nevážíme.“ (Tadeáš: moc textu).
+  - **Předokno hádanky:** jedna věta „Najdi v obrázku schované známé kousky. Máš 90 vteřin, čas běží až po tlačítku.“
+  - **Domeček** má pod sebou popisek „Domů“ (babička nevěděla, kam ikona vede), `.kz-uvodpopis`, mimo tok.
+  - **Řádek nad otázkou** (země · téma · obtížnost) 13 px tučně a tmavší, vysvětlení v barvě textu, ne šedé.
+  - **Pravidla bodů** s příkladem: „Odpověď v polovině času dá 150, okamžitá skoro 200.“
+  - Výzva „Zlatá medaile zatím čeká na celnici…“ (nikdo ji nechápal) → „Jsi první, jenže zatím bez jména na
+    startovní listině. S profilem se zapíšeš a ostatní uvidí, koho mají porazit.“
+  - **`za-q-rugby1995` (Mandela):** dva ze čtyř tipů byly o předání trofeje, takže se odpověď dala odhadnout. Všechny
+    tři distraktory teď mluví o trofeji a mají podobnou délku. **Při nasazení `db:sync --remote`.**
+
+- **2026-12-18 — NOVÁ ILUSTRACE NA ÚVOD DENNÍ DESÍTKY** (`assets/kviz-hero-siroky.jpg`, 1100×619). Hráč: „ta ilustrace je
+  vlastně nejpodstatnější“, má „evokovat chuť k cestování a objevování“ a „nést barvu červeného tlačítka“. Je to
+  PŘEMALOVANÝ dosavadní turista (hráč ho chtěl zachovat, „dá se to udělat líp“), vygeneroval ho hráč sám v Gemini
+  ve třech krocích Upravit: pop-up krajina z mapy + korálový batoh, šátek, balon a máky → mapa jako skutečná stará
+  mapa s ohyby a korálovou čárkovanou cestou ke křížku s jiskrou (pohádkové obrázky v mapě „nepůsobí věrohodně“).
+  **Zamítnuté směry:** parta u stolu na glóbu („moc AI“), trojice s mapou na glóbu, glóbus jako vajíčko u snídaně
+  („není to ono“), poutník vykračující z mapy do krajiny zezadu („není vidět do radostného obličeje“).
+  Ořez `object-position: 50% 10%`: celé vlasy i křížek na pruhu notebooku (838×271), telefon 325×181 skoro celý.
+
+- **2026-12-18 — Opravy po pěti personách (babička, táta, studentka, kvízař, puberťák). NENASAZENO.**
+  - **„[object Object]“ v hlášce:** 8 starších otázek má `quip_*` jako objekt po pásmech a `seed-d1.js` i `sync-d1-questions.js`
+    ho zapisovaly přes `String()`. Nově helper `hlaska(q, v)` bere text pro pásmo otázky. **Je to i v produkční D1, při
+    nasazení nutný `db:sync --remote`.** Klient má navíc pojistku `textHlasky()` v `kviz.js`.
+  - **Zdvojený verdikt** („Správně! Správně.“, „Tentokrát vedle. Vedle.“): `bezOpakovani()` v `kviz.js` utne začátek hlášky,
+    když opakuje verdikt („Správně“ / „Vedle“ s tečkou, vykřičníkem nebo čárkou), a zbytek začne velkým písmenem.
+  - **Přepínač pořadí** je jedna lišta se dvěma záložkami, vybraná plná (`.dn-prepinac`).
+  - **Hádanka s výběrem:** nad dlaždicemi „Označ 3 možnosti a potvrď Hotovo.“, počítadlo při nule „Zatím nic neoznačeno“,
+    vypnuté Hotovo je čárkovaný obrys místo vybledlé plochy.
+  - Větší podněty (přeskládat výsledek dne, sdílení výsledku, série dní v profilu, změna přezdívky) čekají na hráče.
+
+- **2026-12-18 — Skóre ve hře je „Body: 0“ bez ikony (hráč zkusil i „Tvoje body“ a vrátil; hvězdičku pak odstranil: „vůbec se nehodí“), ne holá hvězdička.** Hráč: „ta hvězdička nikomu vlastně nic neříká“.
+  Text `.qz-pilltext` (stejně velký jako číslo, hráč: „stejnou velikostí jako ta čísla“) v praporku skóre ve všech režimech: `scorePillHtml` v `quiz.js`, obě místa v `kviz.js`,
+  `pillScore` v `online.js` (tabulky a výsledky dál bez slova). „Otázka N/10“, „Body:“ i číslo jedním písmem 19 px / 800 (do 420 px šířky 17 px; hráč: „každý je jiná velikost“), praporek se nezalomí; na 375 px se lišta vejde.
+  Taky 18. 12.: obrázek na kartě úvodu ukotven shora (`50% 0%`, hráč: „neuřež mu tu hlavu“).
+
 - **2026-12-17 — VYSOKÉ OKNO POČÍTAČE: obrázek přes celou šířku, pod ním otázka a odpovědi 2 × 2. NENASAZENO.**
   Hráč po náhledu: „u velkého monitoru je to ok“ → „jen vysoká okna“. Blok na konci `quiz.css`, `@media (min-width: 900px)
   and (min-height: 850px)`: karta 840 px, rám s vlajkou 300 px, po odpovědi ilustrace 16:9 přes celou šířku, hláška
@@ -577,6 +614,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
     v Alert Inboxu aplikace). Vyplněno: zpracovatel Cloudflare, Inc. (IT/cloud, USA + Česko), správce DATALAB
     spol. s r.o. (CZ), žádosti úřadů „No“, postupy: prověření zákonnosti + minimalizace dat; návod pro kontrolora
     míří na `cestokviz.cz/?fb=1`. Hráč výslovně schválil i potvrzení Meta Platform Terms. Žádost už nejde upravit.
+  - **18. 12. META APP REVIEW SCHVÁLILA (odesláno 17. 12., výsledek za necelý den) a TLAČÍTKO FACEBOOKU VIDÍ VŠICHNI:**
+    `FB_JEN_S_PARAMETREM = false`, `master` = `da45c60`, nasazení `b7091be1`. Přihlášení cizím účtem zatím NEOVĚŘENO.
+    **Past: na webu bylo 94 ilustrací, které v `master` nejsou** (dávky se nasazují z worktree bez commitu). Čistá kopie
+    `master` by je smazala; před nasazením porovnat `data/bez-ilustrace.json` z webu s `master` a chybějící obrázky přidat.
 
 - **2026-12-14 — Šipka na tlačítku se už neodtrhne od textu.** Hráč: „oprav tu zalomenou šipku na
   telefonu“ („Pokračovat od otázky 6“ a pod tím samotná šipka). Dvě úpravy:
