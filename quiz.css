@@ -1724,6 +1724,15 @@
 .dn-procov .qz-cardbody h3 { margin: 0 0 14px; font-size: 21px; color: var(--ink); }
 .dn-procov .kz-odrazky { gap: 10px; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .dn-procov .qz-cardclose { display: block; margin: 22px auto 0; }
+/* Potvrzení po přihlášení (18. 12.): nadpis, přezdívka velká, jedna věta a tlačítko. */
+.dn-vitej .qz-cardbody { padding: 42px 24px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.dn-vitej .qz-cardbody h3 { margin: 0 0 18px; font-size: 24px; color: var(--teal); }
+.dn-vitejkdo { margin: 0; font-size: 16px; color: var(--ink); }
+.dn-vitejkdo b { display: block; margin-top: 4px; font-size: 28px; line-height: 1.2; overflow-wrap: anywhere; }
+.dn-vitejtext { margin: 16px 0 0; max-width: 24em; text-wrap: balance; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.dn-oknoakce.qz-go { margin: 26px 0 0; padding: 13px 22px; font-size: 18px; }
+.dn-vitej .qz-cardbox { position: relative; }
+.dn-oknozavri { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
 .kz-pinform { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px;
   margin-top: 6px; padding-top: 18px; border-top: 1px dashed #dccdb0; }
 .kz-pinform[hidden] { display: none; }

@@ -1705,7 +1705,11 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
     "výsledek dne: výzva k přihlášení přišla o obrázek nebo místo, vrátily se štítky důvodů (hráč 17. 12.: „evokuje to, že je to klikací“), nebo se karta rozjela do řádku");
   kontrola(/var mojeKarta = !d.host && d.poradi.ja ?/.test(SRC_KVIZ) && /d.poradi.ja && !mojeKarta ?/.test(SRC_KVIZ),
     "výsledek dne: přihlášený přišel o kartu s místem (hráč 17. 12.), nebo se místo ukazuje dvakrát");
-  kontrola(/id="dn-proc"/.test(SRC_KVIZ) && /function procPrihlasit()/.test(SRC_KVIZ) && /Escape/.test(SRC_KVIZ.slice(SRC_KVIZ.indexOf("function procPrihlasit"), SRC_KVIZ.indexOf("function zavriLupu"))),
+  // Potvrzení po přihlášení (hráč 18. 12.: „nikde jsem to z toho nepoznal“): každá cesta k tokenu ho musí ohlásit.
+  kontrola((SRC_KVIZ.match(/ulozToken\([^)]*\); cerstve = "(?:zpet|novy)";/g) || []).length === (SRC_KVIZ.match(/ulozToken\((?!t\))/g) || []).length,
+    "přihlášení: některá cesta uloží token, ale neukáže okno, že se přihlášení povedlo");
+  kontrola((SRC_KVIZ.match(/vitejOkno\((?:true|false)\)/g) || []).length === 3, "přihlášení: okno s potvrzením chybí na úvodu, u výsledku nebo v profilu");
+  kontrola(/id="dn-proc"/.test(SRC_KVIZ) && /function procPrihlasit()/.test(SRC_KVIZ) && /Escape/.test(SRC_KVIZ.slice(SRC_KVIZ.indexOf("function okno("), SRC_KVIZ.indexOf("function procPrihlasit"))),
     "úvod: zmizelo „i“ s důvody přihlášení (hráč 17. 12.) nebo okno nejde zavřít Escapem");
   kontrola(SRC_KVIZ.includes('(dohrano ? rychlaDenniHtml() : "")')
     && /'<\/button><\/div><div id="kz-poradi"><\/div><\/section>' \+\s*rychlaDenniHtml\(\)/.test(SRC_KVIZ),

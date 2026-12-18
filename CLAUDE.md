@@ -81,6 +81,12 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 — PO PŘIHLÁŠENÍ SE UKÁŽE OKNO „Přihlášení se povedlo!“. Přihlášení přes Facebook hráč ověřil cizím účtem, funguje.** Hráč:
+  „mělo tam naskočit nějaké popup okno… nikde jsem to z toho nepoznal“. `vitejOkno()` v `kviz.js`: přezdívka, kde je profil, „Hrát dnešní
+  desítku“ (rozehráno „Pokračovat ve hře“), u nového profilu „Profil je na světě!“. Platí pro Facebook, Google, e-mail i PIN, jednou po
+  přihlášení (`cerstve`), ne po obnovení stránky. Okna kreslí společné `okno()`, i „Proč se přihlásit?“. Nové texty nemají překlad.
+  **Bez ilustrace a bez odkazu „Teď ne…“** (hráč obojí hned zamítl), zavírá křížek, Escape nebo klepnutí vedle.
+
 - **2026-12-18 — Obrazovka „Ještě přezdívka“ má ilustraci. NASAZENO.** Hráč: „chybí tu ilustrace“. Karta jako profil a výsledek dne,
   obrázek `assets/kviz-prezdivka-siroky.jpg` (Gemini od hráče: cestovatel se čtyřmi klobouky a falešným knírem, kufr převleků), formulář
   v tmavší patičce, hostitel s bublinou tu není. Na nízkém okně notebooku je karta menší, ať je Hotovo vidět.

@@ -426,6 +426,8 @@ window.ZKKviz = (function () {
   // viz functions/_lib/prihlaseni.js. Fragment se hned smaže, ať token nezůstane
   // v historii ani v záložce.
   var hlaskaPrihlaseni = "";
+  // Právě proběhlo přihlášení: "zpet" (známý profil) nebo "novy". Po načtení ukáže vitejOkno().
+  var cerstve = "";
   // Funkce, ne konstanta: T() se musí zavolat až po nastavení jazyka.
   function chybaPrihlaseni(kod) {
     return {
@@ -442,7 +444,7 @@ window.ZKKviz = (function () {
     if (!m) return null;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     var hodnota = decodeURIComponent(m[2]);
-    if (m[1] === "prihlasen") { ulozToken(hodnota); return null; }
+    if (m[1] === "prihlasen") { ulozToken(hodnota); cerstve = "zpet"; return null; }
     if (m[1] === "odkaz" && hodnota.indexOf(".") > 0) {
       // Odkaz z e-mailu otevřený v jiném prohlížeči, než kde hráč hrál (typicky uvnitř
       // Facebooku): nese číslo hosta, ať se dnešní výsledek neztratí.
@@ -462,7 +464,7 @@ window.ZKKviz = (function () {
     say(T("Moment, ověřuju odkaz…"));
     body.innerHTML = '<div class="qz-screen qz-end kz-wrap"><h2>' + T("Přihlašování") + '</h2><p class="kz-tichy">' + T("Moment…") + "</p></div>";
     req("/auth/odkaz/over", { method: "POST", body: { token: t } }).then(function (r) {
-      if (r.status === 200 && r.body && r.body.token) { ulozToken(r.body.token); return nacti(); }
+      if (r.status === 200 && r.body && r.body.token) { ulozToken(r.body.token); cerstve = "zpet"; return nacti(); }
       if (r.status === 200 && r.body && r.body.novy) return dokoncitProfil(r.body.novy, r.body.email);
       hlaskaPrihlaseni = velke((r.body && r.body.error) || T("Odkaz se nepodařilo ověřit."));
       nacti();
@@ -494,7 +496,7 @@ window.ZKKviz = (function () {
     btn.addEventListener("click", function () {
       btn.disabled = true; chybaEl.textContent = "";
       req("/auth/dokoncit", { method: "POST", body: { pruchod: pruchod, nick: nick.value.trim(), age13: true } }).then(function (r) {
-        if (r.status === 201 && r.body && r.body.token) { ulozToken(r.body.token); return nacti(); }
+        if (r.status === 201 && r.body && r.body.token) { ulozToken(r.body.token); cerstve = "novy"; return nacti(); }
         if (r.status === 410) { hlaskaPrihlaseni = velke(r.body.error); return nacti(); }
         chybaEl.textContent = velke((r.body && r.body.error) || T("Profil se nepodařilo založit."));
         hlidej();
@@ -984,7 +986,7 @@ window.ZKKviz = (function () {
   }
 
   function zapis(el) {
-    if (DENNI) { chceHrat(true); return nacti(); }
+    if (DENNI) { chceHrat(true); cerstve = "zpet"; return nacti(); }
     var btn = el.querySelector("#kz-prihlasit");
     if (btn) btn.disabled = true;
     req("/kviz/" + K.id + "/prihlasit", { method: "POST", body: { zdroj: zdroj() } }).then(function (r) {
@@ -1474,31 +1476,53 @@ window.ZKKviz = (function () {
   }
   // Obrázek přes celou obrazovku. Na telefonu má plnou VÝŠKU a posouvá se do stran: na šířku
   // displeje by byl stejně velký jako v rámu. Čas otázky běží dál; konec otázky lupu zavře (zastav).
-  // Okno „Proč se přihlásit?“ z úvodu denní desítky. Bez rodu; slibuje jen to, co appka opravdu dělá.
-  function procPrihlasit() {
+  // Malé okno nad stránkou. `akce` = další tlačítko před zavíracím: { text, klik }. `zpet` = kam vrátit fokus.
+  function okno(nadpis, obsah, zavrit, akce, zpet) {
     var stare = document.querySelector(".dn-procov"); if (stare) stare.remove();
     var ov = document.createElement("div");
     ov.className = "qz-cardov dn-procov";
     ov.setAttribute("role", "dialog");
     ov.setAttribute("aria-modal", "true");
-    ov.setAttribute("aria-label", T("Proč se přihlásit?"));
-    ov.innerHTML = '<div class="qz-cardbox"><div class="qz-cardbody"><h3>' + T("Proč se přihlásit?") + "</h3>" +
-      '<ul class="kz-odrazky">' + [
-        T("Hrát jde i bez profilu. Jen tě pak nikdo neuvidí v pořadí."),
-        T("S profilem se objevíš v pořadí dne i týdne."),
-        T("Kdo má po půlnoci nejvíc bodů, je <b>vítěz dne</b>. Druhý den ho tu uvidí všichni."),
-        T("Stačí e-mail, žádné heslo. Ostatní uvidí jen tvou přezdívku.")
-      ].map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" +
-      '<button type="button" class="qz-cardclose">' + T("Rozumím") + "</button></div></div>";
-    var zavri = function () { ov.remove(); var p = document.getElementById("dn-proc"); if (p) p.focus(); };
+    ov.setAttribute("aria-label", nadpis);
+    ov.innerHTML = '<div class="qz-cardbox"><div class="qz-cardbody"><h3>' + esc(nadpis) + "</h3>" + obsah +
+      (akce ? '<button type="button" class="qz-go dn-oknoakce">' + akce.text + "</button>" : "") +
+      (akce ? '<button type="button" class="dn-oknozavri" aria-label="' + esc(zavrit) + '" title="' + esc(zavrit) + '">×</button>'
+        : '<button type="button" class="qz-cardclose">' + zavrit + "</button>") + "</div></div>";
+    var zavri = function () { ov.remove(); var p = zpet && document.getElementById(zpet); if (p) p.focus({ preventScroll: true }); };
     ov.addEventListener("click", function (e) { if (e.target === ov) zavri(); });
     ov.addEventListener("keydown", function (e) {
       e.stopPropagation();
       if (e.key === "Escape") { e.preventDefault(); zavri(); }
     });
-    ov.querySelector(".qz-cardclose").addEventListener("click", zavri);
+    ov.querySelector(".qz-cardclose, .dn-oknozavri").addEventListener("click", zavri);
+    var a = ov.querySelector(".dn-oknoakce");
+    if (a) a.addEventListener("click", function () { ov.remove(); akce.klik(); });
     document.getElementById("qz-shell").appendChild(ov);
-    ov.querySelector(".qz-cardclose").focus();
+    (a || ov.querySelector(".qz-cardclose")).focus({ preventScroll: true });
+    return ov;
+  }
+  // Okno „Proč se přihlásit?“ z úvodu denní desítky. Bez rodu; slibuje jen to, co appka opravdu dělá.
+  function procPrihlasit() {
+    okno(T("Proč se přihlásit?"), '<ul class="kz-odrazky">' + [
+        T("Hrát jde i bez profilu. Jen tě pak nikdo neuvidí v pořadí."),
+        T("S profilem se objevíš v pořadí dne i týdne."),
+        T("Kdo má po půlnoci nejvíc bodů, je <b>vítěz dne</b>. Druhý den ho tu uvidí všichni."),
+        T("Stačí e-mail, žádné heslo. Ostatní uvidí jen tvou přezdívku.")
+      ].map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>", T("Rozumím"), null, "dn-proc");
+  }
+  // Potvrzení po přihlášení (hráč 18. 12.: „nikde jsem to z toho nepoznal“). Dřív se po návratu
+  // z Facebooku jen objevila přezdívka v rohu. Ukáže se jednou, hned po přihlášení.
+  function vitejOkno(uvod) {
+    var jak = cerstve; cerstve = "";
+    if (!jak || !data || !data.ja) return;
+    var h = data.denni && data.denni.hrac, hrat = uvod && !(h && h.dohrano) && body.querySelector("#dn-hrat");
+    var ov = okno(jak === "novy" ? T("Profil je na světě!") : T("Přihlášení se povedlo!"),
+      '<p class="dn-vitejkdo">' + T("Cestuješ jako") + " <b>" + esc(data.ja) + "</b></p>" +
+      '<p class="dn-vitejtext">' + (uvod ? T("Svůj profil najdeš nahoře, stačí klepnout na přezdívku.") : T("Můžeš pokračovat tam, kde to před přihlášením skončilo.")) + "</p>",
+      hrat ? T("Zavřít") : T("Rozumím"),
+      hrat ? { text: (h && h.hotove.length ? T("Pokračovat ve hře") : T("Hrát dnešní desítku")) + "\u00a0" + handArrowSvg(false), klik: function () { hrat.click(); } } : null,
+      "kz-profil");
+    ov.classList.add("dn-vitej");
   }
   // Pár starších otázek má hlášku po pásmech ({deti, starsi, dospeli}); bez toho se ukázalo „[object Object]“ (18. 12.).
   function bezOpakovani(h, trefa) {
@@ -2240,10 +2264,11 @@ window.ZKKviz = (function () {
         h.hotove.forEach(function (n) { hotove[n] = true; });
         h.trefene.forEach(function (n) { trefene[n] = true; });
       }
-      if (zpetDoProfilu(false) && data.ja) { zpetDoProfilu(null); return profil(); }
+      if (zpetDoProfilu(false) && data.ja) { zpetDoProfilu(null); profil(); return vitejOkno(false); }
       // Přihlásil se u výsledku → zpátky na výsledek, už s místem v pořadí.
-      if (chceHrat()) { var zpet = data.ja && h && h.dohrano; if (data.ja) chceHrat(false); if (zpet) return vysledekDne(); }
+      if (chceHrat()) { var zpet = data.ja && h && h.dohrano; if (data.ja) chceHrat(false); if (zpet) { vysledekDne(); return vitejOkno(false); } }
       domuDenni();
+      vitejOkno(true);
     });
   }
 
