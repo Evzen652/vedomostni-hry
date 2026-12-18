@@ -1498,7 +1498,11 @@ window.ZKKviz = (function () {
   }
   // Pár starších otázek má hlášku po pásmech ({deti, starsi, dospeli}); bez toho se ukázalo „[object Object]“ (18. 12.).
   function bezOpakovani(h, trefa) {
-    var zbytek = h.replace(trefa ? /^Správně[.!,]?\s+/ : /^Vedle[.!,]?\s+/, "");
+    // I s předponou a pomlčkou („Tentokrát vedle – …“, „Odvážný tip, bohužel vedle – …“, hráč 18. 12.).
+    // Bez oddělovače se nestříhá: „Vedle mísy — …“ je obrat, ne verdikt.
+    var zbytek = h.replace(trefa
+      ? /^(?:(?:Jupí|Bravo|Výborně|Super|Bez mrknutí oka),\s+|(?:Bez zaváhání|Bez váhání,? a|Chladnokrevně|Zaslouženě)\s+)?správně(?:[.!,]|\s*[—–-](?=\s))\s+/i
+      : /^(?:[^.!?—–]{0,40},\s+(?:ale|bohužel|přesto|ovšem)\s+|(?:Ne|Škoda),\s+)?(?:tentokrát\s+)?vedle(?:\s+tentokrát)?(?:[.!,]|\s*[—–-](?=\s))\s+/i, "");
     return zbytek === h ? h : velke(zbytek);
   }
   function textHlasky(x) {
@@ -2245,6 +2249,8 @@ window.ZKKviz = (function () {
     var vcera = v ? '<section class="dn-vcera"><img src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()"><div>' +
       '<p class="kz-stitek">' + T("Vítěz včerejška") + '</p><p class="dn-vitez">' + esc(v.nick) + "</p>" +
       '<p class="kz-tichy">' + T("{t} z {n} správně", { t: v.spravne, n: d.pocet_otazek }) + " · " + N(v.score, "{n} bod", "{n} body", "{n} bodů", { n: cislo(v.score) }) +
+        // Z kolika vyhrál (hráč 18. 12.: „není tam z kolika“). Počet je stejný jako ve výsledku dne.
+        "<br>" + T("Nejlepší z {n} hráčů", { n: v.pocet }) +
         (v.moje_misto === 1 ? "<br><b>" + T("To jsi ty. Gratulujeme!") + "</b>" : v.moje_misto ? "<br>" + T("Tvoje včerejší místo: <b>{misto}.</b> z {pocet}", { misto: v.moje_misto, pocet: v.pocet }) : "") +
       "</p></div></section>" : "";
     body.innerHTML =

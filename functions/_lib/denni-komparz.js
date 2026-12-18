@@ -1,4 +1,4 @@
-import { dohrali, posunDen, zacatekDne, konecDne, lepsi } from './denni.js';
+import { dohrali, poradiDne, posunDen, zacatekDne, konecDne, lepsi } from './denni.js';
 import { PREZDIVKY } from './kviz-komparz.js';
 
 /**
@@ -12,15 +12,14 @@ import { PREZDIVKY } from './kviz-komparz.js';
  *  - VÍTĚZ DNE I TÝDNE JE VŽDYCKY ČLOVĚK: každý falešný má vlastní strop pod úrovní nejlepšího
  *    skutečného hráče s přezdívkou (55–93 %, ať se nedělá shluk těsně pod ním jako u večerů).
  *    vitezDne, minulý týden na úvodu i příspěvek na Facebooku a Instagramu čtou databázi,
- *    falešné tedy nikdy nevidí.
- *  - Kolik jich je: CIL až CIL + 6 na den, MÍNUS kolik skutečných lidí s přezdívkou hrálo
- *    PŘEDCHOZÍ den. Bere se předchozí den, aby počet během dne neskákal (falešný by jinak
- *    zmizel, když přijde člověk). Jak lidí přibude, komparz sám odejde.
- *  - Přibývají během dne: každý má svůj čas dohrání (7:00–23:30) a ukáže se až po něm.
+ *    falešné tedy nikdy nevidí. Úvod komparz používá jen k počtu hráčů a „moje místo“ (vceraSKomparzem).
+ *  - V POŘADÍ JE VŽDY ASPOŇ CIL HRÁČŮ (hráč 18. 12.: „vždy musí být min. 27 lidí“), i hned po
+ *    půlnoci. Prvních CIL je proto vidět od začátku dne a další 3 až 9 přibývají do 23:30.
+ *  - Až den předtím hrálo CIL a víc skutečných lidí s přezdívkou, komparz jen doplňuje do CIL.
  *  - Deterministické podle data, takže všichni vidí totéž a obnovení stránky nic nezmění.
  *  - Přezdívka shodná se skutečným hráčem se vynechá.
  */
-export const CIL = 20;
+export const CIL = 27;
 
 const OSOBY = [
   ...PREZDIVKY,
@@ -43,7 +42,8 @@ function hash(s) {
  * `lidi` = skuteční, kdo den dohráli (řádky z dohrali), `vcera` = kolik lidí s přezdívkou hrálo předchozí den.
  */
 export function komparzDne(den, lidi, vcera, now) {
-  const n = Math.max(0, CIL + Math.floor(hash(den + ':pocet') * 7) - vcera);
+  const n = vcera < CIL ? CIL + 3 + Math.floor(hash(den + ':pocet') * 7)
+    : Math.max(0, CIL - lidi.filter(r => r.soutez).length);
   if (!n) return [];
   const jmena = new Set(lidi.filter(r => r.nick).map(r => r.nick.toLowerCase()));
   const strop = Math.max(0, ...lidi.filter(r => r.soutez).map(r => r.score));
@@ -55,9 +55,8 @@ export function komparzDne(den, lidi, vcera, now) {
   const dnes = poradi.filter(({ nick }) => !jmena.has(nick.toLowerCase())).slice(0, n);
   for (const [i, { nick }] of dnes.entries()) {
     const k = x => hash(den + ':' + nick + ':' + x);
-    // Dohrál v 6:30–23:30 pražského dne; první tři jsou noční sovy (0:02–1:30), ať pořadí
-    // nezůstane prázdné ani hned po půlnoci. Změna času to posune o hodinu, to nevadí.
-    const kdy = Math.min(konec - 60000, zacatek + (i < 3 ? 0.03 + k('kdy') * 1.47 : 6.5 + k('kdy') * 17) * 3600000);
+    // Prvních CIL je vidět hned od půlnoci, zbytek dohraje v 6:30–23:30 pražského dne.
+    const kdy = i < CIL ? zacatek : Math.min(konec - 60000, zacatek + (6.5 + k('kdy') * 17) * 3600000);
     if (now < kdy) continue;
     // Většinou 4 až 8 správně, za každou 100 bodů a bonus za rychlost.
     let spravne = Math.max(1, Math.min(10, Math.round(2 + k('a') * 4 + k('b') * 4)));
@@ -81,6 +80,14 @@ export async function komparzDneZDb(env, den, now) {
 /** Skuteční + komparz, seřazení jako pořadí (bez ohledu na misto ve vstupu), s novým místem. */
 export function smichej(radky, komparz) {
   return [...radky, ...komparz].sort((a, b) => (lepsi(a, b) ? -1 : lepsi(b, a) ? 1 : 0)).map((r, i) => ({ ...r, misto: i + 1 }));
+}
+
+/** Vítěz včerejška pro úvod: vítěze určila databáze, komparz mění jen počet hráčů a hráčovo místo. */
+export async function vceraSKomparzem(env, den, hrac, vitez, now) {
+  if (!vitez) return null;
+  const p = smichej(await poradiDne(env, den), await komparzDneZDb(env, den, now));
+  const ja = vitez.moje_misto && p.find(r => r.hrac === hrac);
+  return { ...vitez, pocet: p.length, moje_misto: ja ? ja.misto : null };
 }
 
 /**

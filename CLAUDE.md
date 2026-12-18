@@ -81,6 +81,10 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 — V POŘADÍ DNE JE VŽDY ASPOŇ 27 HRÁČŮ a úvod říká „Nejlepší z N hráčů“.** Hráč: „není tam z kolika… vždy musí být min. 27 lidí, i když budou fejkový“.
+  Mění komparz z 16. 12.: CIL 27, prvních 27 je vidět hned od půlnoci (noční sovy zrušené), dalších 3–9 přibývá přes den. Od 27 skutečných hráčů
+  předchozí den komparz jen doplňuje do 27. Úvod bere počet i „moje místo“ přes vceraSKomparzem(), takže sedí s výsledkem dne; vítěze dál určuje databáze.
+
 - **2026-12-18 odpoledne — NASAZENO VŠECHNO Z 17.–18. 12.** Zápisy z těchto dvou dnů níž s „NENASAZENO“ jsou tím na webu.
   `db:sync --remote` proběhl (8 hlášek „[object Object]“ → 0, Mandela opravený), účty a odpovědi beze změny (5 lidí, 47 účtů).
   94 ilustrací, které byly jen na webu, je teď v gitu i v `master`, takže se dá nasazovat rovnou z pracovní složky.

@@ -44,8 +44,8 @@ const kontrola = (podminka, popis, detail) => {
     const rano = komparzDne(den, [], 0, z + 9 * 3600000), vecer = komparzDne(den, [], 0, z + 22 * 3600000);
     kontrola(rano.length < vecer.length && rano.length > 0, "falešní nepřibývají během dne", rano.length + " → " + vecer.length);
     kontrola(rano.every(r => vecer.some(v => v.nick === r.nick)), "falešný hráč během dne zmizel");
-    const noc = komparzDne(den, [], 0, z + 2 * 3600000).length, ctyri = komparzDne(den, [], 0, z + 4 * 3600000).length;
-    kontrola(noc >= 1 && noc <= 3 && ctyri === noc, "po půlnoci nejsou noční sovy, nebo jich je moc", noc + " / " + ctyri);
+    const noc = komparzDne(den, [], 0, z + 60000).length;
+    kontrola(noc === CIL, "minutu po půlnoci není v pořadí přesně " + CIL + " hráčů", noc);
     kontrola(!/Zatím tu není nikdo/.test(require("fs").readFileSync(require("path").join(__dirname, "..", "kviz.js"), "utf8")), "prázdné pořadí zase říká, že tu nikdo není");
   }
 
@@ -56,11 +56,16 @@ const kontrola = (podminka, popis, detail) => {
     kontrola(a === b, "komparz není deterministický");
   }
 
-  // 5) Odchází, jak přibývají lidé: s 30 lidmi předchozí den už žádný.
+  // 5) V pořadí je vždy aspoň CIL hráčů (hráč 18. 12.), ať včera i dnes hrálo kolik chce lidí.
   {
     const den = "2027-04-12";
-    kontrola(komparzDne(den, [], 30, KONEC(den)).length === 0, "komparz zůstal, i když předchozí den hrálo 30 lidí");
-    kontrola(komparzDne(den, [], 10, KONEC(den)).length < komparzDne(den, [], 0, KONEC(den)).length, "komparz neubývá s lidmi předchozího dne");
+    const z = zacatekDne(den);
+    for (const vcera of [0, 1, 10, 26, 27, 60]) for (const dnes of [0, 1, 5, 26, 27, 40]) for (const t of [z, z + 8 * 3600000, KONEC(den)]) {
+      const lidi = Array.from({ length: dnes }, (_, i) => clovek("Clovek" + i, 800 + i));
+      const celkem = dnes + komparzDne(den, lidi, vcera, t).length;
+      kontrola(celkem >= CIL, "v pořadí je míň než " + CIL + " hráčů", vcera + "/" + dnes + " → " + celkem);
+    }
+    kontrola(komparzDne(den, Array.from({ length: 40 }, (_, i) => clovek("C" + i, 900)), 40, KONEC(den)).length === 0, "komparz zůstal, i když hraje 40 lidí");
   }
 
   // 6) Přezdívka skutečného hráče se mezi falešnými neobjeví.
@@ -75,7 +80,7 @@ const kontrola = (podminka, popis, detail) => {
   {
     const fs = require("fs"), path = require("path"), src = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
     const denni = src("functions/_lib/denni.js"), fb = src("functions/_lib/fb-vitez.js"), index = src("functions/api/denni/index.js");
-    kontrola(!/komparz/i.test(denni.slice(denni.indexOf("export async function vitezDne"))) && !/denni-komparz/.test(fb + index),
+    kontrola(!/komparz/i.test(denni.slice(denni.indexOf("export async function vitezDne"))) && !/denni-komparz/.test(fb) && /vceraSKomparzem\([^;]*vitezDne\(/.test(index),
       "vítěz dne, minulý týden nebo příspěvek na sítě počítá i s komparzem");
     const vys = src("functions/api/denni/[den]/vysledek.js");
     kontrola(/smichej\(await poradiDne/.test(vys) && /tydenSKomparzem\(/.test(vys) && /\.\.\.komparz\]/.test(vys),

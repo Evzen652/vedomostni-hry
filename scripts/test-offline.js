@@ -1876,6 +1876,27 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   kontrola(/\.kz-lupaplocha img \{[^}]*height: 100%; width: auto; max-width: none; margin: auto/.test(css), "quiz.css: zvětšený obrázek na telefonu nemá plnou výšku s posouváním do stran");
 }
 
+// Hláška nesmí zopakovat tučný verdikt před ní (hráč 18. 12.: „Tentokrát vedle. Tentokrát vedle – …“).
+{
+  const zac = SRC_KVIZ.indexOf("function bezOpakovani"), kon = SRC_KVIZ.indexOf("function textHlasky");
+  const bez = vm.runInNewContext("(" + SRC_KVIZ.slice(zac, kon) + ")", { velke: (s) => s.charAt(0).toUpperCase() + s.slice(1) });
+  for (const [vstup, trefa, ceka] of [
+    ["Tentokrát vedle – čtyři roky", false, "Čtyři roky"],
+    ["Vedle — kongres", false, "Kongres"],
+    ["Odvážný tip, bohužel vedle – žádná stezka", false, "Žádná stezka"],
+    ["Vedle mísy — etymologie", false, "Vedle mísy — etymologie"],
+    ["Správně — a nečekaně", true, "A nečekaně"],
+    ["Bez zaváhání správně. Z ostrůvku", true, "Z ostrůvku"],
+  ]) kontrola(bez(vstup, trefa) === ceka, "kviz.js: bezOpakovani(„" + vstup + "“) vrací „" + bez(vstup, trefa) + "“");
+  for (const f of fs.readdirSync("data/questions")) for (const q of JSON.parse(fs.readFileSync("data/questions/" + f, "utf8"))) {
+    for (const [h, trefa] of [[q.quip_correct, true], [q.quip_wrong, false]]) for (const t of h && typeof h === "object" ? Object.values(h) : [h]) {
+      if (!t) continue;
+      const v = bez(t, trefa);
+      if (!v.trim() || (trefa ? /^správně\s*[.!,—–-]/i : /^(tentokrát )?vedle\s*[.!,—–-]/i).test(v)) kontrola(false, q.id + ": hláška opakuje verdikt nebo zbyla prázdná: " + t);
+    }
+  }
+}
+
 console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"
                          : "VŠE V POŘÁDKU: " + ok + " kontrol"));
 process.exit(chyb ? 1 : 0);
