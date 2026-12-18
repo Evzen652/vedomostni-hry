@@ -2354,7 +2354,7 @@
    s výběrem má vlastní rozložení (výš), tady se vynechává. Práh 850 px: monitor 1920×1080 má okno ~910. */
 @media (min-width: 900px) and (min-height: 850px) {
   #qz-body:has(.qz-play):not(:has(.kz-vyber)) { max-width: 888px; }
-  .qz-play:not(:has(.kz-vyber)) { grid-template-columns: 1fr; grid-template-areas: none; row-gap: 18px; align-content: start; }
+  .qz-play:not(:has(.kz-vyber)) { grid-template-columns: 1fr; grid-template-areas: none; row-gap: 24px; align-content: start; }
   .qz-play:not(:has(.kz-vyber)) > * { grid-area: auto; }
   .qz-play:not(:has(.kz-vyber)) .qz-picwrap { display: contents; }
   .qz-play:not(:has(.kz-vyber)) > .qz-top { order: 0; }
@@ -2362,7 +2362,7 @@
   .qz-play:not(:has(.kz-vyber)) .qz-picframe.revealed { height: auto; aspect-ratio: 16 / 9; }
   /* Obrázková otázka (obrázek je zadání): vyšší rám hned u otázky (hráč: „tenhle obrázek může být klidně i vyšší“),
      ale jen tolik, aby se pod něj vešly odpovědi. */
-  .qz-play:not(:has(.kz-vyber)) .qz-picframe.obr { height: auto; aspect-ratio: 16 / 9; max-height: calc(100vh - 430px); }
+  .qz-play:not(:has(.kz-vyber)) .qz-picframe.obr { height: auto; aspect-ratio: 16 / 9; max-height: calc(100vh - 430px); justify-self: center; }
   .qz-play:not(:has(.kz-vyber)) > .qz-box { order: 2; margin-top: 0; }
   .qz-play:not(:has(.kz-vyber)) .qz-extra { order: 3; }
   .qz-play:not(:has(.kz-vyber)) .qz-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -2380,3 +2380,19 @@
 .kz-uvodpopis { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; font: 800 11px/1 'Nunito', sans-serif; color: var(--teal); letter-spacing: .02em; white-space: nowrap; pointer-events: none; }
 /* Rychlá hra je od 18. 12. pod pořadím: mezi nimi vzduch jako mezi kartami. */
 .dn-vysledek > .dn-poradi + .kz-rychla { margin-top: 34px; }
+
+/* Karta s otázkou dýchá (hráč 18. 12.: „pořád je to moc nahuštěné na sebe“). Mezery tvoří skupiny: štítek patří
+   k otázce (malá), otázka | odpovědi | hláška mají mezi sebou velkou. Výběr z více možností má vlastní rozložení.
+   .qz-box má gap 8 px, marginy se k němu přičítají. */
+@media (min-width: 900px) {
+  .qz-play:not(:has(.kz-vyber)) > .qz-box { padding: 20px 24px 24px; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-ans { margin-top: 12px; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-quipbox { margin-top: 18px; }
+}
+@media (min-width: 900px) and (min-height: 850px) {
+  .qz-play:not(:has(.kz-vyber)) > .qz-box { padding: 28px 32px 32px; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-q { margin-top: 4px; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-ans { margin-top: 20px; gap: 16px; grid-auto-rows: 1fr; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-quipbox { margin-top: 26px; }
+  .qz-play:not(:has(.kz-vyber)) > .qz-box .qz-quipbox > .qz-ht { padding: 14px 20px; line-height: 1.5; }
+}

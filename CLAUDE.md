@@ -81,6 +81,10 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-18 večer — KARTA S OTÁZKOU DÝCHÁ (jen počítač, od 900 px). NASAZENO.** Hráč: „pořád je to moc nahuštěné na sebe“. Velké okno: otázka → odpovědi 28 px,
+  odpovědi → hláška 34, obrázek → karta 24, okraj karty 28/32; dlaždice odpovědí stejně vysoké. Notebook menší mezery, telefon a výběr z více možností beze změny.
+  **Před nasazením porovnat data/bez-ilustrace.json z webu s gitem:** session s ilustracemi nasazuje obrázky, které v gitu ještě nejsou, a čistá kopie by je smazala.
+
 - **2026-12-18 — ÚČET PROVOZOVATELE HRAJE DENNÍ DESÍTKU MIMO SOUTĚŽ. NASAZENO (`master` `d005b22`, nasazení `2b54b0da`).** Hráč nad
   „Vítěz včerejška: Evzen“: „moje jméno tam nedávej!!“. `MIMO_SOUTEZ` v `functions/_lib/denni.js` (id účtu): není vítěz dne
   ani týdne (ani v příspěvku na sítě) a přezdívka není v pořadí; on sám po dohrání nevidí své místo. Když den nedohraje nikdo jiný
