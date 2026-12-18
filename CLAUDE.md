@@ -85,7 +85,7 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   Bezplatný D1 má 100 000 zápisů denně ZA CELÝ ÚČET (reset 1:00 našeho času), naměřeno 176 402. Vyčerpalo je opakované nahrávání otázek:
   `db:sync` přepisoval pokaždé celý fond i s indexy. **Opraveno:** `ON CONFLICT … DO UPDATE … WHERE sloupec IS NOT excluded.sloupec`
   (beze změn 0 řádků místo 4 931), totéž u překladů, hlídá `test:offline`. Nebyla to síť ani nasazení, jak tvrdí zápis níž.
-  **Klamavý příznak:** INSERT (otevření otázky) procházel, UPDATE (tip) ne. „Spojení vázne“ ve hře tedy může být i chyba serveru:
+  **Klamavý příznak:** blokování je nárazové, něco projde (ve 21:48 otevření otázky, ve 22:00 mazání), ve 22:01 už hlásilo 500 i otevření otázky. Jeden úspěšný zápis tedy není důkaz, že to jede. „Spojení vázne“ ve hře tedy může být i chyba serveru:
   příčinu ukáže `wrangler pages deployment tail`, spotřebu `wrangler d1 info zemekviz`. Doporučený Workers Paid (5 USD měsíčně) rozhodne hráč.
 
 - **2026-12-18 večer — Okno po přihlášení: fokus dostává OKNO, ne tlačítko. NASAZENO.** Hráč: „proč má to tlačítko jiný vizuál než všechny
