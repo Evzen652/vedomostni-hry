@@ -96,7 +96,10 @@ window.ZKKviz = (function () {
     var t = token();
     if (t) h.authorization = "Bearer " + t;
     if (DENNI && host()) h["x-host"] = host();
-    return fetch(API + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+    // `limit_ms`: na mrtvém spojení umí fetch viset desítky vteřin, po limitu se vzdá jako výpadek.
+    var ac = opts.limit_ms && window.AbortController ? new AbortController() : null;
+    if (ac) setTimeout(function () { ac.abort(); }, opts.limit_ms);
+    return fetch(API + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ac ? ac.signal : undefined })
       .then(function (r) {
         return r.json().catch(function () { return null; }).then(function (b) {
           if (b && typeof b.server_now === "number") posun = b.server_now - Date.now();
@@ -1566,11 +1569,15 @@ window.ZKKviz = (function () {
     // Než server odpoví, ať je vidět, že se něco děje (jinak se klikalo znovu, persony 2026-12-10).
     zamkni(T("Odesílám…"));
     say("");
+    // VÝPADEK NESMÍ HRU ZASEKNOUT (hráč 18. 12.: zamčené odpovědi, „Tip se nepodařilo odeslat“ a nic dál).
+    // Dokud běží čas otázky, tip se posílá znovu, i při chybě serveru. Potom se ukáže odhalení
+    // s „Další otázka“ stejně jako po vypršení času; odhal() si na spojení počká.
+    var box = body.querySelector("#qz-box");
+    var konec = stav.q.lhuta + TOLERANCE_MS;
     var posli = function (pokus) {
       // Výběr z více možností posílá seznam označených, běžná otázka jedno číslo.
-      req(cesta() + "/odpoved" + jazykParam(), { method: "POST", body: Array.isArray(pick) ? { n: n, picks: pick } : { n: n, pick: pick } }).then(function (r) {
-        if (stav.n !== n) return;
-        if (r.status === 0 && pokus < 2) return za(600, function () { posli(pokus + 1); });
+      req(cesta() + "/odpoved" + jazykParam(), { method: "POST", body: Array.isArray(pick) ? { n: n, picks: pick } : { n: n, pick: pick }, limit_ms: 6000 }).then(function (r) {
+        if (stav.n !== n || !pripojeno(box)) return;
         // Odpověď rovnou nese odhalení (server 2026-12-09), čekat se na nic nemusí.
         if (r.status === 200) return kresliOdhaleni(r.body);
         // Už odpovězeno (dvojklik, opakování po výpadku) nebo pozdě → odhalení zvlášť.
@@ -1578,7 +1585,15 @@ window.ZKKviz = (function () {
           if (r.status === 410) zamkni(T("Tip dorazil pozdě, tahle otázka se nepočítá."));
           return odhal(n);
         }
+        var docasna = r.status === 0 || r.status === 429 || r.status >= 500;
+        var pauza = Math.min(600 * (pokus + 1), 2400);
+        if (docasna && ted() + pauza < konec) {
+          zamkni(T("Spojení vázne, zkouším to znovu…"));
+          return za(pauza, function () { posli(pokus + 1); });
+        }
         zamkni(T("Tip se nepodařilo odeslat."));
+        // Server odhalení vydá až po lhůtě i s tolerancí.
+        za(konec + 200 - ted(), function () { if (stav.n === n) odhal(n); });
       });
     };
     posli(0);

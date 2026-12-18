@@ -1898,6 +1898,34 @@ sekce("Náhled pro sdílení: značky v hlavičce, obrázek a dosazení adresy")
   }
 }
 
+// Výpadek při odesílání tipu nesmí hru zaseknout (hráč 18. 12.). Pouští se skutečná odpovez()
+// s falešným časem: odpovědi serveru jdou po řadě ze seznamu, poslední se opakuje.
+{
+  const zac = SRC_KVIZ.indexOf("function odpovez("), kon = SRC_KVIZ.indexOf("function odhal(");
+  const pust = (stavy) => {
+    let cas = 0, fronta = [], posl = [], co = null, hlaska = "";
+    const splnene = (v) => ({ then: (f) => f(v) });
+    const ctx = {
+      stav: { n: 0, tip: null, q: { lhuta: 20000 } }, TOLERANCE_MS: 1500, T: (t) => t, say() {}, cesta: () => "", jazykParam: () => "",
+      body: { querySelector: () => ({}) }, pripojeno: () => true, ted: () => cas, zamkni: (t) => { hlaska = t; },
+      za: (ms, fn) => fronta.push([cas + Math.max(0, ms), fn]),
+      req: () => { posl.push(cas); return splnene({ status: stavy[Math.min(posl.length, stavy.length) - 1], body: {} }); },
+      kresliOdhaleni: () => { co = "odhaleni"; }, odhal: () => { co = "odhal"; },
+    };
+    vm.runInNewContext(SRC_KVIZ.slice(zac, kon) + "; odpovez(0, 1);", ctx);
+    while (fronta.length && posl.length < 100) { fronta.sort((a, b) => a[0] - b[0]); const [kdy, fn] = fronta.shift(); cas = kdy; fn(); }
+    return { co, cas, pokusu: posl.length, hlaska };
+  };
+  for (const st of [0, 500, 503, 429]) {
+    const a = pust([st, st, st, st, 200]), b = pust([st]);
+    kontrola(a.co === "odhaleni" && a.pokusu === 5, "kviz.js: tip se po chybě " + st + " neposílá znovu, dokud běží čas");
+    kontrola(b.co === "odhal" && b.cas > 21500 && b.pokusu < 20, "kviz.js: trvalá chyba " + st + " nechá otázku viset bez odhalení");
+  }
+  const c = pust([400]);
+  kontrola(c.pokusu === 1 && c.co === "odhal", "kviz.js: odmítnutý tip (400) nechá otázku viset nebo se posílá dokola");
+  kontrola(pust([0, 409]).co === "odhal", "kviz.js: tip, který dorazil napoprvé a odpověď se ztratila, neukáže odhalení");
+}
+
 console.log("\n" + (chyb ? "NEPROŠLO: " + chyb + " chyb, " + ok + " v pořádku"
                          : "VŠE V POŘÁDKU: " + ok + " kontrol"));
 process.exit(chyb ? 1 : 0);

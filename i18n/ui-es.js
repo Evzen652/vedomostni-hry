@@ -188,6 +188,7 @@ window.ZKJazyk.pridej("es", {
  "Tentokrát vedle.": "Esta vez no.",
  "Tip": "Respuesta",
  "Tip dorazil pozdě, tahle otázka se nepočítá.": "Tu respuesta llegó tarde; esta pregunta no cuenta.",
+ "Spojení vázne, zkouším to znovu…": "La conexión falla, lo intento de nuevo…",
  "Tip se nepodařilo odeslat.": "No se ha podido enviar la respuesta.",
  "Tip třídy": "Respuesta de la clase",
  "Tohle nevypadá jako e-mail.": "Esto no parece un correo electrónico.",

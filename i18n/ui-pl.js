@@ -188,6 +188,7 @@ window.ZKJazyk.pridej("pl", {
  "Tentokrát vedle.": "Tym razem pudło.",
  "Tip": "Typ",
  "Tip dorazil pozdě, tahle otázka se nepočítá.": "Typ dotarł za późno, to pytanie się nie liczy.",
+ "Spojení vázne, zkouším to znovu…": "Połączenie szwankuje, próbuję ponownie…",
  "Tip se nepodařilo odeslat.": "Nie udało się wysłać typu.",
  "Tip třídy": "Typ klasy",
  "Tohle nevypadá jako e-mail.": "To nie wygląda na e-mail.",

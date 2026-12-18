@@ -188,6 +188,7 @@ window.ZKJazyk.pridej("de", {
   "Tentokrát vedle.": "Diesmal daneben.",
   "Tip": "Tipp",
   "Tip dorazil pozdě, tahle otázka se nepočítá.": "Dein Tipp kam zu spät, diese Frage zählt nicht.",
+  "Spojení vázne, zkouším to znovu…": "Die Verbindung hakt, ich versuche es noch einmal…",
   "Tip se nepodařilo odeslat.": "Der Tipp konnte nicht abgeschickt werden.",
   "Tip třídy": "Tipp der Klasse",
   "Tohle nevypadá jako e-mail.": "Das sieht nicht nach einer E-Mail-Adresse aus.",

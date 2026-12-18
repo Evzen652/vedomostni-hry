@@ -218,6 +218,7 @@ window.ZKJazyk.pridej("en", {
  "Tentokrát vedle.": "Not this time.",
  "Tip": "Guess",
  "Tip dorazil pozdě, tahle otázka se nepočítá.": "Your guess arrived too late, so this question doesn't count.",
+ "Spojení vázne, zkouším to znovu…": "The connection is shaky, trying again…",
  "Tip se nepodařilo odeslat.": "Your guess couldn't be sent.",
  "Tip třídy": "Class guess",
  "Tohle nevypadá jako e-mail.": "That doesn't look like an email address.",

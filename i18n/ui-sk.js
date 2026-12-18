@@ -238,6 +238,7 @@ window.ZKJazyk.pridej("sk", {
  "Tentokrát vedle.": "Tentoraz vedľa.",
  "Tip": "Tip",
  "Tip dorazil pozdě, tahle otázka se nepočítá.": "Tip prišiel neskoro, táto otázka sa nepočíta.",
+ "Spojení vázne, zkouším to znovu…": "Spojenie viazne, skúšam to znova…",
  "Tip se nepodařilo odeslat.": "Tip sa nepodarilo odoslať.",
  "Tip třídy": "Tip triedy",
  "Tohle nevypadá jako e-mail.": "Toto nevyzerá ako e-mail.",

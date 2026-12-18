@@ -85,6 +85,10 @@ Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
   obrázek `assets/kviz-prezdivka-siroky.jpg` (Gemini od hráče: cestovatel se čtyřmi klobouky a falešným knírem, kufr převleků), formulář
   v tmavší patičce, hostitel s bublinou tu není. Na nízkém okně notebooku je karta menší, ať je Hotovo vidět.
 
+- **2026-12-18 večer — VÝPADEK SPOJENÍ UŽ HRU NEZASEKNE. NASAZENO.** Hráči zůstalo na telefonu „Tip se nepodařilo odeslat.“ a zamčené odpovědi bez další cesty
+  (minutu po nasazení, příčina nejistá: nasazení, nebo síť). `odpovez()` v `kviz.js` teď tip posílá znovu, dokud běží čas otázky, i při 5xx a 429, pokus se po 6 s
+  bez odpovědi vzdá. Když se to nepovede, po vypršení času přijde odhalení a „Další otázka“. Hlídá `test:offline` (skutečná funkce s falešným časem).
+
 - **2026-12-18 večer — KARTA S OTÁZKOU DÝCHÁ (jen počítač, od 900 px). NASAZENO.** Hráč: „pořád je to moc nahuštěné na sebe“. Velké okno: otázka → odpovědi 28 px,
   odpovědi → hláška 34, obrázek → karta 24, okraj karty 28/32; dlaždice odpovědí stejně vysoké. Notebook menší mezery, telefon a výběr z více možností beze změny.
   **Před nasazením porovnat data/bez-ilustrace.json z webu s gitem:** session s ilustracemi nasazuje obrázky, které v gitu ještě nejsou, a čistá kopie by je smazala.
