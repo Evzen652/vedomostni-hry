@@ -2126,7 +2126,6 @@
 .dn-vysledek > h2:has(+ .dn-ulozit) { margin-bottom: 0; }
 .dn-vysledek > h2 + .dn-ulozit { margin-top: 22px; }
 .dn-vysledek > .dn-ulozit + .dn-datum { margin-top: 40px; }
-.dn-misto { margin: 10px 0 0; font-size: 17px; color: var(--ink); }
 .dn-vcera { position: relative; z-index: 1; display: flex; align-items: center; gap: 18px; width: min(520px, 100%); box-sizing: border-box;
   margin-top: 22px; padding: 14px 18px; text-align: left; }
 .dn-vcera img { width: 84px; height: 84px; object-fit: cover; border-radius: 16px; flex: none; }

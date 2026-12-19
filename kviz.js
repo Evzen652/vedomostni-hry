@@ -2466,7 +2466,7 @@ window.ZKKviz = (function () {
     // Body patří k místu na kartě (hráč 17. 12.: „body tam dej taky“ / „to jsem chtěl přidat k obrázku“),
     // u hosta i u přihlášeného; řádek pod srovnáním je pak bez nich.
     var bodyKarty = '<p class="dn-ulozbody">' + ICO_STAR + " " + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") + "</p>";
-    var bodyNaKarte = d.host ? !poPulnoci : !!d.poradi.ja;
+    var bodyNaKarte = !d.host || !poPulnoci;
     var bodyRadek = bodyNaKarte ? (d.serie > 1 ? '<p class="kz-tichy">' + serieText(d.serie) + "</p>" : "")
       : '<p class="kz-tichy">' + N(ja.score, "<b>{n}</b> bod", "<b>{n}</b> body", "<b>{n}</b> bodů") +
         (d.serie > 1 ? " · " + serieText(d.serie) : "") + "</p>";
@@ -2486,14 +2486,16 @@ window.ZKKviz = (function () {
         '<div class="kz-prihlaska" id="dn-prihlaska"></div></div></section>';
     // Přihlášený hráč v pořadí dostane tutéž kartu bez výzvy (hráč 17. 12.: „po přihlášení zmizela
     // ta část s obrázkem?“ → „přidej kartu“). Místo se tím z řádku pod body stěhuje sem.
-    var mojeKarta = !d.host && d.poradi.ja ? '<section class="kz-karta dn-ulozit dn-mojemisto"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
+    // Kdo v pořadí není (účet mimo soutěž, přihlášení až po vyhlášení), má kartu taky, jen bez místa
+    // (hráč 19. 12.: „proč tam zmizela ilustrace?“).
+    var mojeKarta = !d.host ? '<section class="kz-karta dn-ulozit dn-mojemisto"><img class="dn-ulozobr" src="assets/kviz-vitez-siroky.jpg" alt="" onerror="this.remove()">' +
         // „Z 28 cestovatelů v dnešním pořadí“ hráč 17. 12. vrátil („češtinsky dost divné“): počet
         // patří k místu („3. místo z 28“), štítek říká kde a věta pod tím jen to, že se může hnout.
-        '<div class="kz-obsah"><p class="kz-stitek">' + (poPulnoci ? T("Konečné pořadí dne") : T("V dnešním pořadí")) + "</p>" +
+        '<div class="kz-obsah">' + (d.poradi.ja ? '<p class="kz-stitek">' + (poPulnoci ? T("Konečné pořadí dne") : T("V dnešním pořadí")) + "</p>" +
         '<p class="dn-ulozmisto">' + T("<b>{misto}.</b> místo", { misto: ja.misto }) +
-          ' <span class="dn-ulozz">' + T("z {pocet}", { pocet: ja.v_poradi }) + "</span></p>" +
+          ' <span class="dn-ulozz">' + T("z {pocet}", { pocet: ja.v_poradi }) + "</span></p>" : "") +
         bodyKarty +
-        (poPulnoci ? "" : '<p class="dn-uloztext">' + T("Do půlnoci se to ještě může hnout.") + "</p>") + spodekKarty + "</div></section>" : "";
+        (poPulnoci || !d.poradi.ja ? "" : '<p class="dn-uloztext">' + T("Do půlnoci se to ještě může hnout.") + "</p>") + spodekKarty + "</div></section>" : "";
     var karta = d.host ? kartaHtml : mojeKarta;
     body.innerHTML =
       '<div class="qz-screen qz-end kz-wrap dn-vysledek">' +
@@ -2502,11 +2504,8 @@ window.ZKKviz = (function () {
       tlacitkoDomu() +
       // Hráč bez profilu (hráč 17. 12.: „ideálně by to začínalo rovnou tímhle, max nad to 6 z 10“)
       // vidí nahoře jen počet správných a hned kartu s místem; datum a kostičky jdou pod ni.
-      (karta ? "" : datumHtml) +
       "<h2>" + T("{t} z {n} správně", { t: ja.spravne, n: celkem }) + "</h2>" +
-      (karta ? karta : '<p class="dn-srovnani">' + esc(srovnani(ja)) + "</p>" + bodyRadek) +
-      (d.poradi.ja && !mojeKarta ? '<p class="dn-misto">' + T("Dnešní místo: <b>{misto}.</b> z {pocet}", { misto: ja.misto, pocet: ja.v_poradi }) + "</p>" : "") +
-      (karta ? "" : odpocetHtml) +
+      karta +
       // Pořadí hned pod kartou s místem, rychlá hra až za ním (persony 18. 12.: Ondrovi jde hlavně o pořadí).
       '<section class="dn-poradi"><div class="dn-prepinac" role="group" aria-label="' + T("Pořadí") + '">' +
         '<button type="button" data-p="poradi" aria-pressed="true">' + T("Dnešní pořadí") + "</button>" +

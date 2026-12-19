@@ -81,6 +81,10 @@ jsou rozhodnutí hráče. **Po nasazení se hned vrať na pracovní větev**, ji
 
 Nejnovější nahoře. Formát: **datum — název** + jednou větou co a proč.
 
+- **2026-12-19 — Kartu s obrázkem na výsledku dne má KAŽDÝ přihlášený, i kdo není v pořadí.** Hráč: „proč tam zmizela ilustrace?“
+  Účet provozovatele je od 18. 12. mimo soutěž, takže nemá místo, a karta visela na místě. Teď má kartu bez místa, s body (`mojeKarta` v `kviz.js`).
+  Tlačítko po desáté otázce je „Mrkni, jak to dopadlo“ (bylo „Můj výsledek“).
+
 - **2026-12-19 — NAŠE ZÁPISY DO D1 KONČÍ NA 70 000 DENNĚ, zbytek limitu patří hráčům.** Hráč: „kdyby to dosáhlo 70 000, ať to stopneme a nedotkne se to hráčů“.
   Na web se SQL nahrává JEN přes `npm run db:nahraj -- <databáze> <soubor>` (brzda po dávkách), nikdy `wrangler d1 execute --remote --file`.
   Stav `npm run limit`. E-mail při 70 000 posílá GitHub (`limit-d1.yml`, z `master`, secret `CF_ANALYTIKA`). Hlídá `test:limit`. Běžné dny mají 14 až 43 tisíc.
