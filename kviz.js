@@ -1705,7 +1705,7 @@ window.ZKKviz = (function () {
         (podil ? '<span class="kz-podil">' + podil + "</span>" : "") + "</div>" +
       '<div class="qz-fbtns">' +
         (a.more_fact ? '<button class="qz-more" id="kz-more">' + viceO(a.about) + "</button>" : "") +
-        '<button class="qz-next" id="kz-dalsi">' + (posledniVKole ? (K.denni ? T("Můj výsledek") : T("Dokončit kolo")) : T("Další otázka")) + "\u00a0" + handArrowSvg(false) + "</button>" +
+        '<button class="qz-next" id="kz-dalsi">' + (posledniVKole ? (K.denni ? T("Mrkni, jak to dopadlo") : T("Dokončit kolo")) : T("Další otázka")) + "\u00a0" + handArrowSvg(false) + "</button>" +
       "</div></div>");
     if (window.ZKPicframe && window.ZKPicframe.podObrazek) window.ZKPicframe.podObrazek(box);
     // Zisk se přetočí od nuly souběžně s celkovým skóre nahoře, ať je vidět, že spolu souvisí.

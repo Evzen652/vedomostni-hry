@@ -320,7 +320,7 @@ window.ZKJazyk.pridej("es", {
  "Každý den nových deset otázek o světě.": "Cada día, diez preguntas nuevas sobre el mundo.",
  "Každý den od půlnoci do půlnoci je tu <b>deset nových otázek</b>, pro všechny stejných. Včerejší se nevracejí, svět je dost velký.": "Cada día, de medianoche a medianoche (hora de Praga), hay <b>diez preguntas nuevas</b>, las mismas para todos. Las de ayer no vuelven: el mundo es bastante grande.",
  "Lepší výsledek než {p} % hráčů": "Mejor que el {p} % de los jugadores",
- "Můj výsledek": "Mi resultado",
+ "Mrkni, jak to dopadlo": "Mira cómo ha ido",
  "No teda! Tenhle svět znáš.": "¡Vaya! Este mundo te lo conoces.",
  "Nová desítka je tady.": "Ya están aquí las diez nuevas.",
  "Nová desítka: {za}": "Próximas diez: {za}",
